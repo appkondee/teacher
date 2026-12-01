@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ระบบงานครู บ้านห้วยสะแก</title>
+<meta name="theme-color" content="#0f5132">
+<meta name="description" content="รวมทางเข้าระบบเช็คชื่อ ปพ.5 และกรอกคะแนน โรงเรียนบ้านห้วยสะแก">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="งานครู">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Prompt:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly, plain, for busy teachers at 7 a.m.
+   IDEA: the school gate's notice board — two big doors to walk through
+   PICTURE: two large door-cards, each with its own drawn emblem (record book / check list)
+   COLOUR and TYPE: deep school green ground, white cards, warm yellow accent; Prompt titles + Sarabun body
+   LAYOUT: header band with date, two doors side by side (stack on phone), short tips below */
+:root{
+  --bg:#f4f7f2;--ink:#14231b;--mute:#5a6b61;
+  --band:#0f5132;--card:#ffffff;--line:#dde6df;
+  --gold:#f2b705;--a:#0f5132;--b:#1d4ed8;--c:#c2410c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"TH SarabunPSK",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:Prompt,Sarabun,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
+.top{background:var(--band);color:#fff;padding:clamp(22px,3.5vw,44px) max(5vw,16px) clamp(70px,9vw,110px)}
+.wrap{max-width:1100px;margin:0 auto}
+.school{display:flex;align-items:center;gap:14px}
+.seal{width:52px;height:52px;flex:none}
+.school small{display:block;opacity:.8;font-size:15px}
+.top h1{font-size:clamp(28px,4.4vw,44px);margin-top:22px}
+.top p{margin:8px 0 0;opacity:.88;max-width:60ch}
+.now{display:inline-flex;gap:10px;align-items:center;margin-top:16px;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:99px;font-size:15px}
+.now b{color:var(--gold)}
+.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:calc(1100px + 10vw);margin-inline:auto;gap:clamp(16px,2.4vw,28px);margin-top:calc(-1 * clamp(50px,7vw,80px));padding:0 max(5vw,16px)}
+.door{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,32px);text-decoration:none;color:inherit;box-shadow:0 14px 34px -18px rgba(0,40,20,.45);transition:transform .18s,box-shadow .18s;min-height:330px}
+.door:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(0,40,20,.55)}
+.door:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
+.art{height:130px;border-radius:16px;display:grid;place-items:center;margin-bottom:18px}
+.art svg{height:110px;width:auto}
+.d1 .art{background:#e3f1e8}
+.d2 .art{background:#e2eafd}
+.door h2{font-size:clamp(24px,2.6vw,30px)}
+.door p{color:var(--mute);margin:6px 0 16px}
+.door ul{margin:0 0 20px;padding-left:1.1em;color:var(--mute);font-size:16px}
+.go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;color:#fff;font:600 18px Prompt,Sarabun,sans-serif}
+.d1 .go{background:var(--a)}.d2 .go{background:var(--b)}.d3 .go{background:var(--c)}
+.d3 .art{background:#fdeadf}
+.door.off{cursor:not-allowed}.door.off .go{background:#8a948e}
+.door.off:hover{transform:none}
+.info{max-width:1100px;margin:clamp(28px,4vw,48px) auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.info div{border-top:3px solid var(--gold);padding-top:12px}
+.info h3{margin:0 0 4px;font:600 17px Prompt,Sarabun,sans-serif}
+.info p{margin:0;color:var(--mute);font-size:16px}
+footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 16px 34px}
+@media(max-width:980px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.d3{grid-column:1/-1}}
+@media(max-width:720px){.doors,.info{grid-template-columns:minmax(0,1fr)}.d3{grid-column:auto}.door{min-height:0}.art{height:110px}}
+@media(prefers-reduced-motion:reduce){.door{transition:none}}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a14;--ink:#e8f1ea;--mute:#9db3a5;--band:#0a2b1c;--card:#13261c;--line:#22392c}.d1 .art{background:#173528}.d2 .art{background:#16223f}.d3 .art{background:#3a1d10}}
+.top{padding-top:max(clamp(22px,3.5vw,44px),env(safe-area-inset-top))}
+footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
+.inst{display:none;max-width:1100px;margin:18px auto 0;padding:0 max(5vw,16px)}
+.inst.show{display:block}
+.inst div{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;background:var(--card);border:2px dashed var(--gold);border-radius:16px;padding:14px 18px}
+.inst p{margin:0;flex:1 1 260px}
+.inst button{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--gold);color:#14231b;font:600 17px Prompt,Sarabun,sans-serif;cursor:pointer}
+.inst button.x{background:transparent;color:var(--mute);padding:0 10px}
+@media(max-width:600px){.door{padding:18px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 14px}.art{width:76px;height:76px;margin:0;flex:none}.art svg{height:62px}.door .t{flex:1}.door ul{display:none}.door p{margin:2px 0 0;font-size:15px}.go{flex-basis:100%;margin-top:14px;min-height:50px}.top h1{font-size:26px}.now span,.now b{white-space:nowrap}.now{flex-wrap:wrap;border-radius:14px}}
+.off-note{display:none;text-align:center;background:#c2410c;color:#fff;padding:8px 16px;font-size:15px}
+body.offline .off-note{display:block}
+</style>
+</head>
+<body>
+<div class="off-note">ไม่มีสัญญาณอินเทอร์เน็ต — เปิดหน้านี้ได้ แต่เข้าระบบต่าง ๆ ไม่ได้จนกว่าจะออนไลน์</div>
+
+<header class="top">
+  <div class="wrap">
+    <div class="school">
+      <svg class="seal" viewBox="0 0 52 52" aria-hidden="true"><circle cx="26" cy="26" r="25" fill="#f2b705"/><circle cx="26" cy="26" r="19" fill="#0f5132"/><path d="M14 30 26 17l12 13" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/><rect x="19" y="29" width="14" height="9" fill="#fff"/><rect x="24" y="32" width="4" height="6" fill="#0f5132"/></svg>
+      <div><b>โรงเรียนบ้านห้วยสะแก</b><small>สพป.เพชรบูรณ์ เขต 1</small></div>
+    </div>
+    <h1>ระบบงานครู ปีการศึกษา 2569</h1>
+    <p>รวมทางเข้าระบบเช็คชื่อ ปพ.5 และชีตกรอกคะแนนไว้ที่เดียว กดครั้งเดียวเข้าใช้ได้ทันที</p>
+    <div class="now"><span id="today">วันนี้</span><b id="term">ภาคเรียนที่ 2/2569</b></div>
+  </div>
+</header>
+
+<main class="doors">
+  <a class="door d2" id="door-check" href="#">
+    <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
+      <rect x="18" y="8" width="84" height="96" rx="10" fill="#1d4ed8"/><rect x="26" y="20" width="68" height="76" rx="6" fill="#fff"/>
+      <rect x="44" y="2" width="32" height="14" rx="5" fill="#f2b705"/>
+      <g stroke="#1d4ed8" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M33 36l5 5 9-10"/><path d="M33 58l5 5 9-10"/><path d="M34 76l10 10M44 76 34 86"/></g>
+      <g fill="#c7d4f7"><rect x="54" y="34" width="32" height="6" rx="3"/><rect x="54" y="56" width="32" height="6" rx="3"/><rect x="54" y="78" width="26" height="6" rx="3"/></g>
+    </svg></div>
+    <div class="t"><h2>เช็คชื่อนักเรียน</h2>
+    <p>บันทึกการมาเรียนประจำวันและรายคาบ</p></div>
+    <ul><li>ครูประจำชั้นเช็คชื่อตอนเช้า</li><li>ครูประจำวิชาเช็ครายคาบ</li><li>ข้อมูลส่งเข้าเวลาเรียนใน ปพ.5 ให้อัตโนมัติ</li></ul>
+    <span class="go">เข้าระบบเช็คชื่อ <span aria-hidden="true">→</span></span>
+  </a>
+
+  <a class="door d1" id="door-pp5" href="#">
+    <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
+      <path d="M60 22C46 12 28 10 12 14v80c16-4 34-2 48 8z" fill="#0f5132"/><path d="M60 22c14-10 32-12 48-8v80c-16-4-34-2-48 8z" fill="#17734a"/>
+      <path d="M60 26c-12-8-27-9-41-6v68c14-3 29-2 41 6z" fill="#fff"/><path d="M60 26c12-8 27-9 41-6v68c-14-3-29-2-41 6z" fill="#f3faf5"/>
+      <g fill="#cfe5d7"><rect x="26" y="34" width="26" height="5" rx="2.5"/><rect x="26" y="46" width="26" height="5" rx="2.5"/><rect x="26" y="58" width="20" height="5" rx="2.5"/></g>
+      <g fill="#f2b705"><rect x="70" y="60" width="7" height="18" rx="2"/><rect x="80" y="50" width="7" height="28" rx="2"/><rect x="90" y="40" width="7" height="38" rx="2"/></g>
+      <text x="76" y="44" font-family="Prompt,sans-serif" font-weight="700" font-size="13" fill="#0f5132">ปพ.5</text>
+    </svg></div>
+    <div class="t"><h2>ปพ.5 ออนไลน์</h2>
+    <p>แบบบันทึกผลการพัฒนาคุณภาพผู้เรียน</p></div>
+    <ul><li>เวลาเรียน คะแนน และตัวชี้วัด</li><li>คุณลักษณะฯ อ่าน-คิด-เขียน สมรรถนะ</li><li>พิมพ์ ปพ.5 เป็น PDF</li></ul>
+    <span class="go">เข้าระบบ ปพ.5 <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="door d3" id="door-score" href="#">
+    <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
+      <rect x="14" y="10" width="92" height="90" rx="10" fill="#c2410c"/><rect x="22" y="22" width="76" height="70" rx="5" fill="#fff"/>
+      <g fill="#fde2cf"><rect x="22" y="22" width="76" height="14"/></g>
+      <g stroke="#f3c9ad" stroke-width="2"><path d="M22 50h76M22 64h76M22 78h76M50 22v70M74 22v70"/></g>
+      <g fill="#fde68a"><rect x="51" y="37" width="22" height="12"/><rect x="51" y="51" width="22" height="12"/><rect x="51" y="65" width="22" height="12"/></g>
+      <g font-family="Prompt,sans-serif" font-weight="700" font-size="10" fill="#c2410c"><text x="56" y="46">85</text><text x="56" y="60">72</text><text x="56" y="74">90</text><text x="80" y="46">4</text><text x="78" y="60">3</text><text x="80" y="74">4</text></g>
+    </svg></div>
+    <div class="t"><h2>กรอกคะแนน ม.1–ม.3</h2>
+    <p>บัญชีบันทึกคะแนนและเกรดรายวิชา (Google Sheets)</p></div>
+    <ul><li>กรอกคะแนนเต็ม 100 เฉพาะช่องสีเหลือง</li><li>เกรดและเกรดเฉลี่ยคำนวณให้อัตโนมัติ</li><li>ใช้กับระบบประกาศผลการเรียน</li></ul>
+    <span class="go">เปิดชีตกรอกคะแนน <span aria-hidden="true">→</span></span>
+  </a>
+</main>
+
+
+<section class="inst" id="inst"><div>
+  <p id="inst-text"><b>ติดตั้งเป็นแอพบนมือถือ</b> กดครั้งเดียว จะได้ไอคอนไว้เปิดเร็วขึ้น</p>
+  <button id="inst-btn" type="button">ติดตั้งแอพ</button>
+  <button class="x" id="inst-x" type="button" aria-label="ปิด">ไว้ทีหลัง</button>
+</div></section>
+
+<section class="info">
+  <div><h3>ลืมรหัสเข้าใช้</h3><p>ระบบ ปพ.5 เข้าด้วย PIN ของครูแต่ละคน ถ้าลืมให้ติดต่อผู้ดูแลระบบ</p></div>
+  <div><h3>ใช้บนมือถือได้</h3><p>Android: กดปุ่ม "ติดตั้งแอพ" · iPhone: เปิดใน Safari กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p></div>
+  <div><h3>เช็คชื่อก่อน แล้วค่อยเปิด ปพ.5</h3><p>เวลาเรียนใน ปพ.5 ดึงมาจากระบบเช็คชื่อ เช็คชื่อให้ครบก่อนพิมพ์รายงาน</p></div>
+</section>
+<footer>โรงเรียนบ้านห้วยสะแก · ตำบลห้วยสะแก อำเภอเมืองเพชรบูรณ์</footer>
+
+<script>
+{
+  /* ใส่ลิงก์ Web app ของแต่ละระบบตรงนี้ */
+  const LINKS = {
+    pp5:   'https://script.google.com/macros/s/AKfycbyxG7WyGDA-fY-H6lscBBErsBQqTNXoXfdc0xo8UdCIu7wTFN_uE-TfcFBErpDuuoKJ/exec',
+    check: 'https://script.google.com/macros/s/AKfycbxBM7lU5Pld-zICpBWqjhgM1RDdvedRxCdzd8kiWVwCi-j8e4egRUV2Z2mBZV64gcanVw/exec',
+    score: 'https://docs.google.com/spreadsheets/d/1DtoK-MLEr0kDR4TJKBNod7rPQYLNEvFIu4XbFryhhG8/edit?gid=1767587306#gid=1767587306'
+  };
+  const set = (id, url) => {
+    const a = document.getElementById(id);
+    if (url) { a.href = url; a.target = '_blank'; a.rel = 'noopener'; }
+    else {
+      a.classList.add('off'); a.removeAttribute('href'); a.setAttribute('aria-disabled', 'true');
+      a.querySelector('.go').textContent = 'ยังไม่ได้ใส่ลิงก์';
+    }
+  };
+  set('door-pp5', LINKS.pp5);
+  set('door-check', LINKS.check);
+  set('door-score', LINKS.score);
+
+  const d = new Date();
+  const th = d.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  document.getElementById('today').textContent = th;
+  const y = d.getFullYear() + 543, m = d.getMonth() + 1, day = d.getDate();
+  // ภาค 1: 16 พ.ค.–9 ต.ค.  ภาค 2: ต.ค.–มี.ค.
+  let t, ay;
+  if (m >= 5 && m <= 10 && !(m === 10 && day > 9) && !(m === 5 && day < 16)) { t = 1; ay = y; }
+  else { t = 2; ay = m <= 4 ? y - 1 : y; }
+  document.getElementById('term').textContent = 'ภาคเรียนที่ ' + t + '/' + ay;
+  /* ---------- PWA ---------- */
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
+  const upd = () => document.body.classList.toggle('offline', !navigator.onLine);
+  window.addEventListener('online', upd); window.addEventListener('offline', upd); upd();
+
+  const inst = document.getElementById('inst'), btn = document.getElementById('inst-btn'), txt = document.getElementById('inst-text');
+  const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+  let skip = false; try { skip = localStorage.getItem('instSkip') === '1'; } catch (e) {}
+  const ua = navigator.userAgent;
+  const ios = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+  const inApp = /Line\/|FBAN|FBAV|Instagram/i.test(ua);
+  let deferred = null;
+  if (!standalone && !skip) {
+    if (inApp) {
+      txt.innerHTML = '<b>เปิดจาก LINE อยู่</b> กดเมนู ⋮ หรือ ⋯ มุมขวาบน แล้วเลือก "เปิดในเบราว์เซอร์" ก่อน จึงจะติดตั้งแอพได้';
+      btn.style.display = 'none'; inst.classList.add('show');
+    } else if (ios) {
+      txt.innerHTML = '<b>ติดตั้งบน iPhone</b> กดปุ่มแชร์ <span aria-hidden="true">⎋</span> ด้านล่างของ Safari แล้วเลือก <b>"เพิ่มไปยังหน้าจอโฮม"</b>';
+      btn.style.display = 'none'; inst.classList.add('show');
+    }
+    window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; inst.classList.add('show'); });
+  }
+  btn.addEventListener('click', async () => {
+    if (!deferred) return;
+    deferred.prompt(); await deferred.userChoice.catch(() => {}); deferred = null; inst.classList.remove('show');
+  });
+  document.getElementById('inst-x').addEventListener('click', () => {
+    inst.classList.remove('show'); try { localStorage.setItem('instSkip', '1'); } catch (e) {}
+  });
+  window.addEventListener('appinstalled', () => inst.classList.remove('show'));
+}
+</script>
+</body>
+</html>

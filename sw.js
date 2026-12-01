@@ -1,0 +1,31 @@
+// เปลี่ยนเลขเวอร์ชันทุกครั้งที่แก้ไฟล์ เพื่อให้มือถือครูโหลดของใหม่
+const CACHE = 'งานครู-v1';
+const FILES = ['./', 'index.html', 'manifest.webmanifest',
+  'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
+  'icons/apple-touch-icon.png', 'icons/favicon-32.png'];
+
+self.addEventListener('install', e => {
+  e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
+});
+self.addEventListener('activate', e => {
+  e.waitUntil(caches.keys()
+    .then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k))))
+    .then(() => self.clients.claim()));
+});
+self.addEventListener('fetch', e => {
+  const req = e.request;
+  if (req.method !== 'GET') return;
+  const url = new URL(req.url);
+  if (url.origin === location.origin) {
+    // ไฟล์ของแอพ: ใช้เน็ตก่อน ถ้าไม่มีเน็ตใช้ของที่เก็บไว้
+    e.respondWith(fetch(req).then(r => {
+      const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r;
+    }).catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
+  } else if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {
+    // ฟอนต์: เก็บไว้ใช้ตอนออฟไลน์
+    e.respondWith(caches.match(req).then(r => r || fetch(req).then(res => {
+      const copy = res.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return res;
+    })));
+  }
+  // ลิงก์ไประบบอื่น (Google Apps Script / Sheets) ปล่อยผ่านตามปกติ
+});
