@@ -25,7 +25,7 @@
 :root{
   --bg:#f4f7f2;--ink:#14231b;--mute:#5a6b61;
   --band:#0f5132;--card:#ffffff;--line:#dde6df;
-  --gold:#f2b705;--a:#0f5132;--b:#1d4ed8;--c:#c2410c}
+  --gold:#f2b705;--a:#0f5132;--b:#1d4ed8;--c:#c2410c;--d:#6d28d9}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"TH SarabunPSK",system-ui,sans-serif;overflow-x:clip}
 h1,h2{font-family:Prompt,Sarabun,sans-serif;margin:0;line-height:1.15;text-wrap:balance}
@@ -38,7 +38,7 @@ h1,h2{font-family:Prompt,Sarabun,sans-serif;margin:0;line-height:1.15;text-wrap:
 .top p{margin:8px 0 0;opacity:.88;max-width:60ch}
 .now{display:inline-flex;gap:10px;align-items:center;margin-top:16px;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:99px;font-size:15px}
 .now b{color:var(--gold)}
-.doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:calc(1100px + 10vw);margin-inline:auto;gap:clamp(16px,2.4vw,28px);margin-top:calc(-1 * clamp(50px,7vw,80px));padding:0 max(5vw,16px)}
+.doors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:calc(1240px + 10vw);margin-inline:auto;gap:clamp(16px,2.4vw,28px);margin-top:calc(-1 * clamp(50px,7vw,80px));padding:0 max(5vw,16px)}
 .door{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,32px);text-decoration:none;color:inherit;box-shadow:0 14px 34px -18px rgba(0,40,20,.45);transition:transform .18s,box-shadow .18s;min-height:330px}
 .door:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(0,40,20,.55)}
 .door:focus-visible{outline:3px solid var(--gold);outline-offset:4px}
@@ -52,6 +52,7 @@ h1,h2{font-family:Prompt,Sarabun,sans-serif;margin:0;line-height:1.15;text-wrap:
 .go{margin-top:auto;display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;border-radius:14px;color:#fff;font:600 18px Prompt,Sarabun,sans-serif}
 .d1 .go{background:var(--a)}.d2 .go{background:var(--b)}.d3 .go{background:var(--c)}
 .d3 .art{background:#fdeadf}
+.d4 .art{background:#ede5fd}.d4 .go{background:var(--d)}
 .door.off{cursor:not-allowed}.door.off .go{background:#8a948e}
 .door.off:hover{transform:none}
 .info{max-width:1100px;margin:clamp(28px,4vw,48px) auto;padding:0 max(5vw,16px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
@@ -59,10 +60,10 @@ h1,h2{font-family:Prompt,Sarabun,sans-serif;margin:0;line-height:1.15;text-wrap:
 .info h3{margin:0 0 4px;font:600 17px Prompt,Sarabun,sans-serif}
 .info p{margin:0;color:var(--mute);font-size:16px}
 footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 16px 34px}
-@media(max-width:980px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}.d3{grid-column:1/-1}}
-@media(max-width:720px){.doors,.info{grid-template-columns:minmax(0,1fr)}.d3{grid-column:auto}.door{min-height:0}.art{height:110px}}
+@media(max-width:1180px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.doors,.info{grid-template-columns:minmax(0,1fr)}.door{min-height:0}.art{height:110px}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1a14;--ink:#e8f1ea;--mute:#9db3a5;--band:#0a2b1c;--card:#13261c;--line:#22392c}.d1 .art{background:#173528}.d2 .art{background:#16223f}.d3 .art{background:#3a1d10}}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a14;--ink:#e8f1ea;--mute:#9db3a5;--band:#0a2b1c;--card:#13261c;--line:#22392c}.d1 .art{background:#173528}.d2 .art{background:#16223f}.d3 .art{background:#3a1d10}.d4 .art{background:#261a40}}
 .top{padding-top:max(clamp(22px,3.5vw,44px),env(safe-area-inset-top))}
 footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .inst{display:none;max-width:1100px;margin:18px auto 0;padding:0 max(5vw,16px)}
@@ -86,7 +87,7 @@ body.offline .off-note{display:block}
       <div><b>โรงเรียนบ้านห้วยสะแก</b><small>สพป.เพชรบูรณ์ เขต 1</small></div>
     </div>
     <h1>ระบบงานครู ปีการศึกษา 2569</h1>
-    <p>รวมทางเข้าระบบเช็คชื่อ ปพ.5 และชีตกรอกคะแนนไว้ที่เดียว กดครั้งเดียวเข้าใช้ได้ทันที</p>
+    <p>รวมทางเข้าระบบเช็คชื่อ ปพ.5 ชีตกรอกคะแนน และตารางสอนไว้ที่เดียว กดครั้งเดียวเข้าใช้ได้ทันที</p>
     <div class="now"><span id="today">วันนี้</span><b id="term">ภาคเรียนที่ 2/2569</b></div>
   </div>
 </header>
@@ -132,6 +133,20 @@ body.offline .off-note{display:block}
     <ul><li>กรอกคะแนนเต็ม 100 เฉพาะช่องสีเหลือง</li><li>เกรดและเกรดเฉลี่ยคำนวณให้อัตโนมัติ</li><li>ใช้กับระบบประกาศผลการเรียน</li></ul>
     <span class="go">เปิดชีตกรอกคะแนน <span aria-hidden="true">→</span></span>
   </a>
+  <a class="door d4" id="door-tt" href="#">
+    <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
+      <rect x="12" y="14" width="96" height="86" rx="10" fill="#6d28d9"/><rect x="20" y="30" width="80" height="62" rx="5" fill="#fff"/>
+      <rect x="32" y="6" width="8" height="18" rx="4" fill="#f2b705"/><rect x="80" y="6" width="8" height="18" rx="4" fill="#f2b705"/>
+      <g fill="#ddd0fb"><rect x="26" y="36" width="20" height="14" rx="3"/><rect x="50" y="36" width="20" height="14" rx="3"/><rect x="74" y="36" width="20" height="14" rx="3"/>
+      <rect x="26" y="54" width="20" height="14" rx="3"/><rect x="74" y="54" width="20" height="14" rx="3"/>
+      <rect x="26" y="72" width="20" height="14" rx="3"/><rect x="50" y="72" width="20" height="14" rx="3"/><rect x="74" y="72" width="20" height="14" rx="3"/></g>
+      <rect x="50" y="54" width="20" height="14" rx="3" fill="#f2b705"/>
+    </svg></div>
+    <div class="t"><h2>ตารางสอน</h2>
+    <p>ดูตารางเรียนรายชั้น หรือตารางสอนของครูแต่ละคน</p></div>
+    <ul><li>เลือกดูตามชั้น หรือตามชื่อครู</li><li>ไฮไลต์คาบที่กำลังเรียนอยู่ตอนนี้</li><li>ข้อมูลชุดเดียวกับระบบเช็คชื่อ</li></ul>
+    <span class="go">ดูตารางสอน <span aria-hidden="true">→</span></span>
+  </a>
 </main>
 
 
@@ -154,7 +169,8 @@ body.offline .off-note{display:block}
   const LINKS = {
     pp5:   'https://script.google.com/macros/s/AKfycbyxG7WyGDA-fY-H6lscBBErsBQqTNXoXfdc0xo8UdCIu7wTFN_uE-TfcFBErpDuuoKJ/exec',
     check: 'https://script.google.com/macros/s/AKfycbxBM7lU5Pld-zICpBWqjhgM1RDdvedRxCdzd8kiWVwCi-j8e4egRUV2Z2mBZV64gcanVw/exec',
-    score: 'https://docs.google.com/spreadsheets/d/1DtoK-MLEr0kDR4TJKBNod7rPQYLNEvFIu4XbFryhhG8/edit?gid=1767587306#gid=1767587306'
+    score: 'https://docs.google.com/spreadsheets/d/1DtoK-MLEr0kDR4TJKBNod7rPQYLNEvFIu4XbFryhhG8/edit?gid=1767587306#gid=1767587306',
+    tt:    'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec'
   };
   const set = (id, url) => {
     const a = document.getElementById(id);
@@ -167,6 +183,7 @@ body.offline .off-note{display:block}
   set('door-pp5', LINKS.pp5);
   set('door-check', LINKS.check);
   set('door-score', LINKS.score);
+  set('door-tt', LINKS.tt);
 
   const d = new Date();
   const th = d.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
