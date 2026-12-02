@@ -86,7 +86,7 @@ body.offline .off-note{display:block}
       <img class="seal" src="icons/logo.png" alt="ตราโรงเรียนบ้านห้วยสะแก" width="84" height="84">
       <div><b>โรงเรียนบ้านห้วยสะแก</b><small>สพป.เพชรบูรณ์ เขต 1</small></div>
     </div>
-    <h1>ระบบงานครู ปีการศึกษา 2569</h1>
+    <h1>ระบบงานครู ปีการศึกษา <span id="yr">2569</span></h1>
     <p>รวมทางเข้าระบบเช็คชื่อ ปพ.5 ชีตกรอกคะแนน และตารางสอนไว้ที่เดียว กดครั้งเดียวเข้าใช้ได้ทันที</p>
     <div class="now"><span id="today">วันนี้</span><b id="term">ภาคเรียนที่ 2/2569</b></div>
   </div>
@@ -194,6 +194,7 @@ body.offline .off-note{display:block}
   if (m >= 5 && m <= 10 && !(m === 10 && day > 9) && !(m === 5 && day < 16)) { t = 1; ay = y; }
   else { t = 2; ay = m <= 4 ? y - 1 : y; }
   document.getElementById('term').textContent = 'ภาคเรียนที่ ' + t + '/' + ay;
+  document.getElementById('yr').textContent = ay;
   /* ---------- PWA ---------- */
   if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
