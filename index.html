@@ -151,7 +151,7 @@ body.offline .off-note{display:block}
     <ul><li>เลือกดูตามชั้น หรือตามชื่อครู</li><li>ไฮไลต์คาบที่กำลังเรียนอยู่ตอนนี้</li><li>ข้อมูลชุดเดียวกับระบบเช็คชื่อ</li></ul>
     <span class="go">ดูตารางสอน <span aria-hidden="true">→</span></span>
   </a>
-  <a class="door d5" id="door-hw" href="student/?t=1">
+  <a class="door d5" id="door-hw" href="https://appkondee.github.io/student/?t=1">
     <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
       <rect x="20" y="10" width="70" height="90" rx="8" fill="#0f766e"/><rect x="28" y="18" width="58" height="74" rx="4" fill="#fff"/>
       <g fill="#ccebe7"><rect x="34" y="28" width="40" height="5" rx="2.5"/><rect x="34" y="40" width="34" height="5" rx="2.5"/></g>
@@ -177,7 +177,7 @@ body.offline .off-note{display:block}
   <div><h3>ลืมรหัสเข้าใช้</h3><p>ระบบ ปพ.5 เข้าด้วย PIN ของครูแต่ละคน ถ้าลืมให้ติดต่อผู้ดูแลระบบ</p></div>
   <div><h3>ใช้บนมือถือได้</h3><p>Android: กดปุ่ม "ติดตั้งแอพ" · iPhone: เปิดใน Safari กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p></div>
   <div><h3>แอพสำหรับนักเรียน</h3><p>นักเรียนดูการบ้าน ผลการเรียน และตารางเรียนได้ที่ลิงก์นี้ (ติดตั้งเป็นแอพบนมือถือได้)</p>
-    <div class="stu"><a href="student/" id="stu-link">เปิดแอพนักเรียน</a><button type="button" class="ln" id="stu-line">ส่งลิงก์เข้า LINE</button><button type="button" id="stu-copy">คัดลอกลิงก์</button></div></div>
+    <div class="stu"><a href="https://appkondee.github.io/student/" id="stu-link">เปิดแอพนักเรียน</a><button type="button" class="ln" id="stu-line">ส่งลิงก์เข้า LINE</button><button type="button" id="stu-copy">คัดลอกลิงก์</button></div></div>
   <div><h3>เช็คชื่อก่อน แล้วค่อยเปิด ปพ.5</h3><p>เวลาเรียนใน ปพ.5 ดึงมาจากระบบเช็คชื่อ เช็คชื่อให้ครบก่อนพิมพ์รายงาน</p></div>
 </section>
 <footer>โรงเรียนบ้านห้วยสะแก · ตำบลห้วยสะแก อำเภอเมืองเพชรบูรณ์</footer>
@@ -215,7 +215,7 @@ body.offline .off-note{display:block}
   document.getElementById('term').textContent = 'ภาคเรียนที่ ' + t + '/' + ay;
   document.getElementById('yr').textContent = ay;
   /* ---------- ลิงก์แอพนักเรียน ---------- */
-  const stuUrl = new URL('student/', location.href).href;
+  const stuUrl = 'https://appkondee.github.io/student/';
   document.getElementById('stu-line').addEventListener('click', () => window.open('https://line.me/R/share?text=' + encodeURIComponent('📚 แอพนักเรียน โรงเรียนบ้านห้วยสะแก\nดูการบ้าน ผลการเรียน และตารางเรียน\n👉 ' + stuUrl), '_blank'));
   document.getElementById('stu-copy').addEventListener('click', e => {
     const b = e.currentTarget;

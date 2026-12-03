@@ -3,9 +3,6 @@
 - แก้ลิงก์ระบบ: index.html ค้นหาคำว่า LINKS
 - ทุกครั้งที่แก้ไฟล์: เปลี่ยน 'งานครู-v1' ใน sw.js เป็น v2, v3 ...
 
-แอพนักเรียน + ระบบการบ้าน (โฟลเดอร์ student/)
-- ลิงก์นักเรียน: https://appkondee.github.io/teacher/student/
+แอพนักเรียน + ระบบการบ้าน: ย้ายไป repo appkondee/student → https://appkondee.github.io/student/
 - ครูเข้าระบบการบ้านจากปุ่ม "การบ้านออนไลน์" ในหน้านี้ (student/?t=1)
-- ข้อมูลทั้งหมดอยู่ที่ Google Sheets "ระบบการบ้านออนไลน์" ผ่าน Apps Script
-- เปลี่ยนลิงก์ Apps Script: student/index.html ค้นหาคำว่า window.API_URL
-- ทุกครั้งที่แก้ไฟล์ใน student/: เปลี่ยน 'นักเรียน-v1' ใน student/sw.js เป็น v2, v3 ...
+- โฟลเดอร์ student/ ในนี้เป็นแค่หน้าพาไปที่ใหม่ (สำหรับลิงก์เก่า)

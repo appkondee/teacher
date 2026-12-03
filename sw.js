@@ -1,5 +1,5 @@
 // เปลี่ยนเลขเวอร์ชันทุกครั้งที่แก้ไฟล์ เพื่อให้มือถือครูโหลดของใหม่
-const CACHE = 'งานครู-v7';
+const CACHE = 'งานครู-v8';
 const FILES = ['./', 'index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/logo.png'];
@@ -28,5 +28,4 @@ self.addEventListener('fetch', e => {
     })));
   }
   // ลิงก์ไประบบอื่น (Google Apps Script / Sheets) ปล่อยผ่านตามปกติ
-  // หมายเหตุ: โฟลเดอร์ student/ มี sw.js ของตัวเอง (แอพนักเรียน)
 });
