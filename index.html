@@ -38,6 +38,9 @@ h1,h2{font-family:Prompt,Sarabun,sans-serif;margin:0;line-height:1.15;text-wrap:
 .top p{margin:8px 0 0;opacity:.88;max-width:60ch}
 .now{display:inline-flex;gap:10px;align-items:center;margin-top:16px;background:rgba(255,255,255,.12);padding:6px 14px;border-radius:99px;font-size:15px}
 .now b{color:var(--gold)}
+.nowrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:16px}.nowrow .now{margin-top:0}
+.subbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;border-radius:99px;border:1px solid rgba(255,255,255,.35);color:#fff;text-decoration:none;font-size:15px;opacity:.9}
+.subbtn:hover{background:rgba(255,255,255,.12);opacity:1}
 .doors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:calc(1240px + 10vw);margin-inline:auto;gap:clamp(16px,2.4vw,28px);margin-top:calc(-1 * clamp(50px,7vw,80px));padding:0 max(5vw,16px)}
 .door{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(20px,2.6vw,32px);text-decoration:none;color:inherit;box-shadow:0 14px 34px -18px rgba(0,40,20,.45);transition:transform .18s,box-shadow .18s;min-height:330px}
 .door:hover{transform:translateY(-4px);box-shadow:0 22px 40px -18px rgba(0,40,20,.55)}
@@ -92,7 +95,7 @@ body.offline .off-note{display:block}
     </div>
     <h1>ระบบงานครู ปีการศึกษา <span id="yr">2569</span></h1>
     <p>รวมทางเข้าระบบเช็คชื่อ ปพ.5 ชีตกรอกคะแนน ตารางสอน และการบ้านออนไลน์ไว้ที่เดียว กดครั้งเดียวเข้าใช้ได้ทันที</p>
-    <div class="now"><span id="today">วันนี้</span><b id="term">ภาคเรียนที่ 2/2569</b></div>
+    <div class="nowrow"><div class="now"><span id="today">วันนี้</span><b id="term">ภาคเรียนที่ 2/2569</b></div><a class="subbtn" href="sub/">🔄 หาครูสอนแทน</a></div>
   </div>
 </header>
 
