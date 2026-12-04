@@ -293,7 +293,7 @@ body.offline .off-note{display:block}
   const HOME_API = 'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec';
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let AUTH = LS.get('home_auth'), TTD = LS.get('home_tt'), LAST = null, meErr = '';
+  let AUTH = LS.get('home_auth'), TTD = LS.get('home_tt'), LAST = null, meErr = '', meNote = '';
   const TICKET_MS = 8 * 60 * 1000;   // ตั๋วมีอายุ 10 นาที ต่ออายุทุก 8 นาที
   async function homeLogin(pin) {
     const r = await fetch(HOME_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'login', pin }) }).then(x => x.json());
@@ -321,6 +321,16 @@ body.offline .off-note{display:block}
     if (LINKS.pp5) document.getElementById('door-pp5').href = ssoUrl(LINKS.pp5);
     if (LINKS.check) document.getElementById('door-check').href = ssoUrl(LINKS.check);
   }
+  // ยังไม่ได้ใส่ PIN ที่หน้านี้ แล้วกดเข้า ปพ.5/เช็คชื่อ → เปิดช่องใส่ PIN ให้ก่อน (กดซ้ำ = เข้าแบบใส่ PIN ที่ระบบนั้นเอง)
+  let askedLogin = false;
+  document.addEventListener('click', e => {
+    const a = e.target.closest('#door-pp5, #door-check');
+    if (!a || AUTH || askedLogin) return;
+    e.preventDefault(); e.stopImmediatePropagation(); askedLogin = true;
+    meErr = ''; meNote = 'ใส่ PIN ตรงนี้ครั้งเดียว แล้วกดปุ่ม ' + (a.id === 'door-pp5' ? 'ปพ.5' : 'เช็คชื่อ') + ' อีกครั้ง ต่อไปจะเข้าทุกระบบได้เลยโดยไม่ต้องใส่ซ้ำ';
+    const d = document.getElementById('me-d'); d.open = true; renderMe();
+    d.scrollIntoView({ behavior: 'smooth', block: 'center' }); setTimeout(() => { const i = document.getElementById('me-pin'); if (i) i.focus(); }, 300);
+  }, true);
   // กดลิงก์ตอนตั๋วหมดอายุ → ต่ออายุก่อนแล้วค่อยเปิด
   document.addEventListener('click', async e => {
     const a = e.target.closest('a[data-sso], #door-pp5, #door-check');
@@ -340,11 +350,11 @@ body.offline .off-note{display:block}
       document.getElementById('me-sum').innerHTML = '🔑 เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ';
       box.innerHTML = '<p class="hint" style="margin-top:0">ใส่ PIN เดียวกับที่ใช้เข้า ปพ.5 แล้วเปิด ปพ.5 เช็คชื่อ และการบ้าน ได้เลยโดยไม่ต้องใส่ซ้ำ พร้อมเห็นคาบสอนของตัวเองวันนี้</p>'
         + '<form class="lg" id="me-f"><input id="me-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" aria-label="PIN ของครู"><button type="submit">เข้าสู่ระบบ</button></form>'
-        + (meErr ? '<p class="err">' + escH(meErr) + '</p>' : '');
+        + (meErr ? '<p class="err">' + escH(meErr) + '</p>' : '') + (meNote ? '<p class="hint" style="color:var(--band);font-weight:600">👉 ' + escH(meNote) + '</p>' : '');
       document.getElementById('me-f').addEventListener('submit', async e => {
         e.preventDefault(); const b = e.target.querySelector('button'), pin = document.getElementById('me-pin').value.trim();
         if (!pin) return; b.disabled = true; b.textContent = 'กำลังตรวจสอบ…';
-        try { meErr = ''; await homeLogin(pin); loadMine(); } catch (er) { meErr = er.message; renderMe(); }
+        try { meErr = ''; meNote = ''; await homeLogin(pin); loadMine(); } catch (er) { meErr = er.message; renderMe(); }
       });
       return;
     }
