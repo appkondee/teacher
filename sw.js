@@ -1,5 +1,5 @@
 // เปลี่ยนเลขเวอร์ชันทุกครั้งที่แก้ไฟล์ เพื่อให้มือถือครูโหลดของใหม่
-const CACHE = 'งานครู-v19';
+const CACHE = 'งานครู-v20';
 const FILES = ['./', 'index.html', 'hw/', 'hw/index.html', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/logo.png'];
@@ -18,7 +18,8 @@ self.addEventListener('fetch', e => {
   const url = new URL(req.url);
   if (url.origin === location.origin) {
     // ไฟล์ของแอพ: ใช้เน็ตก่อน ถ้าไม่มีเน็ตใช้ของที่เก็บไว้
-    e.respondWith(fetch(req).then(r => {
+    // cache:'no-cache' = ถามเซิร์ฟเวอร์ทุกครั้งว่ามีไฟล์ใหม่ไหม (ไม่ใช้สำเนาเก่าในเบราว์เซอร์ที่ค้างได้ถึง 10 นาที)
+    e.respondWith(fetch(req.url, { cache: 'no-cache', credentials: 'same-origin' }).then(r => {
       const copy = r.clone(); caches.open(CACHE).then(c => c.put(req, copy)); return r;
     }).catch(() => caches.match(req).then(r => r || caches.match('index.html'))));
   } else if (/fonts\.(googleapis|gstatic)\.com$/.test(url.hostname)) {

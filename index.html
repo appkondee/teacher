@@ -225,8 +225,16 @@ body.offline .off-note{display:block}
   });
   /* ---------- PWA ---------- */
   if ('serviceWorker' in navigator) {
-    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+    let reg = null;
+    const hadCtl = !!navigator.serviceWorker.controller;
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { reg = r; }).catch(() => {}));
+    // มีเวอร์ชันใหม่ติดตั้งเสร็จ → โหลดหน้าใหม่ครั้งเดียว
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (hadCtl && !window._rl) { window._rl = 1; location.reload(); } });
+    // กลับมาที่แอพ (สลับแอพ/กดย้อนกลับ) → เช็คเวอร์ชันใหม่
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && reg) reg.update().catch(() => {}); });
   }
+  // กดย้อนกลับจากระบบอื่น เบราว์เซอร์อาจคืนหน้าเก่าที่ค้างในหน่วยความจำ → โหลดใหม่ให้เป็นเวอร์ชันล่าสุด
+  window.addEventListener('pageshow', e => { if (e.persisted) location.reload(); });
   const upd = () => document.body.classList.toggle('offline', !navigator.onLine);
   window.addEventListener('online', upd); window.addEventListener('offline', upd); upd();
 
