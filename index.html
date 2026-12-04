@@ -80,22 +80,25 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 @media(max-width:600px){.door{padding:18px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 14px}.art{width:76px;height:76px;margin:0;flex:none}.art svg{height:62px}.door .t{flex:1}.door ul{display:none}.door p{margin:2px 0 0;font-size:15px}.go{flex-basis:100%;margin-top:14px;min-height:50px}.top h1{font-size:26px}.now span,.now b{white-space:nowrap}.now{flex-wrap:wrap;border-radius:14px}}
 .dash{max-width:calc(1240px + 10vw);margin:calc(-1 * clamp(50px,7vw,80px)) auto 0;padding:0 max(5vw,16px)}
 .dash{display:grid;gap:14px}
-.me h2{font-size:clamp(20px,2.2vw,24px)}
+.me h2{font-size:clamp(17px,1.8vw,20px)}
 .me .lg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .me .lg input{flex:1 1 160px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:600 20px Sarabun,sans-serif;letter-spacing:4px;background:var(--bg);color:var(--ink)}
 .me .lg button,.me .out{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--band);color:#fff;font:600 17px Prompt,Sarabun,sans-serif;cursor:pointer}
 .me .out{min-height:34px;padding:0 12px;background:transparent;color:var(--mute);border:1px solid var(--line);font:600 14px Sarabun,sans-serif}
 .me .err{color:#dc2626;font-size:15px;margin:6px 0 0}
 .me .hint{color:var(--mute);font-size:15px;margin:4px 0 0}
-.mp{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;text-decoration:none;color:inherit}
-.mp b{font:700 16px Prompt,Sarabun,sans-serif}
-.mp .tm{color:var(--mute);font-size:13px;grid-column:1;white-space:nowrap}
-.mp .sb{grid-row:1/3;grid-column:2;font-weight:600;line-height:1.35}
-.mp .sb small{display:block;color:var(--mute);font-size:14px;font-weight:400}
-.me .dh h2{flex:1 1 auto}
-.mp .pl{grid-row:1/3;grid-column:3;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.mp{display:flex;align-items:center;gap:8px;padding:5px 10px;border:1px solid var(--line);border-radius:10px;margin-top:5px;text-decoration:none;color:inherit;font-size:15px;line-height:1.3}
+.mp b{font:600 14px Prompt,Sarabun,sans-serif;white-space:nowrap;min-width:52px}
+.mp .tm{display:none}
+.mp .sb{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600}
+.mp .sb small{display:inline;color:var(--mute);font-size:14px;font-weight:400;margin-left:6px}
+.mp .pl{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;white-space:nowrap}
 .pl.ok{background:#dcfce7;color:#166534}.pl.no{background:#fee2e2;color:#b91c1c}.pl.wait{background:var(--bg);color:var(--mute)}
 .mp.now{border:2px solid var(--gold)}
+.dash>.me{padding:12px 14px}
+.me .dh{margin-bottom:4px;flex-wrap:nowrap}
+.me .dh small{color:var(--mute);font-size:14px;font-weight:400}
+.me .hint{font-size:14px}
 @media(prefers-color-scheme:dark){.pl.ok{background:#14532d;color:#bbf7d0}.pl.no{background:#7f1d1d;color:#fecaca}}
 .dash>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px);box-shadow:0 14px 34px -18px rgba(0,40,20,.45)}
 .dh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-bottom:12px}
@@ -337,7 +340,7 @@ body.offline .off-note{display:block}
     const times = (TTD && TTD.times) || [];
     const rows = ((TTD && TTD.rows) || []).filter(r => r.d === day && mine(r.t)).sort((a, b) => a.p - b.p || a.c.localeCompare(b.c, 'th'));
     const nm = nowMin();
-    let h = '<div class="dh"><h2>คาบของฉันวันนี้ · ' + escH(AUTH.name.replace(/^(นางสาว|นาง|นาย)/, 'ครู')) + '</h2><button class="out" type="button" id="me-out">ออกจากระบบ</button></div>';
+    let h = '<div class="dh"><h2>คาบของฉันวันนี้ <small>' + escH(AUTH.name.replace(/^(นางสาว|นาง|นาย)/, 'ครู').split(' ')[0]) + '</small></h2><button class="out" type="button" id="me-out">ออก</button></div>';
     const item = (link, top, title, sub, ok, tm) => {
       const t = tMin(tm), past = t && nm > t[0] + 10, now = t && nm >= t[0] && nm < (t[1] || t[0] + 60);
       const pl = ok ? '<span class="pl ok">✓ เช็คแล้ว</span>' : past ? '<span class="pl no">ยังไม่เช็ค</span>' : '<span class="pl wait">ยังไม่ถึงเวลา</span>';
