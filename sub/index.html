@@ -17,7 +17,8 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"TH SarabunPSK",system-ui,sans-serif}
 h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;margin:0;line-height:1.2}
-button,select,input{font:inherit;color:inherit}
+button,select,input,textarea{font:inherit;color:inherit}
+select,option{color-scheme:light dark}
 .top{background:var(--band);color:#fff;padding:max(18px,env(safe-area-inset-top)) max(4vw,16px) 64px}
 .wrap{max-width:900px;margin:0 auto}
 .back{color:#fff;opacity:.85;text-decoration:none;font-size:15px;display:inline-flex;gap:6px;align-items:center;min-height:36px}
@@ -62,7 +63,7 @@ select,input[type=date]{width:100%;min-height:48px;border:1px solid var(--line);
 .none{color:var(--acc);font-weight:600;margin-top:10px;font-size:15px}
 .empty{text-align:center;color:var(--mute);padding:26px 10px}
 .empty .ic{font-size:40px}
-.sum textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.6 Sarabun,sans-serif;background:var(--bg);resize:vertical}
+.sum textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.6 Sarabun,sans-serif;background:var(--bg);color:var(--ink);resize:vertical}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
 .acts button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:600 16px Prompt,Sarabun,sans-serif}
 .acts .ln{background:#06c755;border-color:#06c755;color:#fff}
@@ -252,7 +253,7 @@ function dates() {
 
 const dmy = v => { if (!v) return ''; const [y, m, d] = v.split('-'); return d + '/' + m + '/' + (Number(y) + 543); };
 function showDates() {
-  [[d1, '#d1t', 'เลือกวันที่'], [d2, '#d2t', 'ลาวันเดียวไม่ต้องเลือก']].forEach(([el, id, ph]) => {
+  [[d1, '#d1t', 'เลือกวันที่'], [d2, '#d2t', 'ลาวันเดียวเว้นว่าง']].forEach(([el, id, ph]) => {
     const t = $(id); t.textContent = el.value ? dmy(el.value) : ph; t.classList.toggle('ph', !el.value);
   });
 }
