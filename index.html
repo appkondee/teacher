@@ -78,6 +78,34 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .inst button{min-height:46px;padding:0 20px;border:0;border-radius:12px;background:var(--gold);color:#14231b;font:600 17px Prompt,Sarabun,sans-serif;cursor:pointer}
 .inst button.x{background:transparent;color:var(--mute);padding:0 10px}
 @media(max-width:600px){.door{padding:18px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 14px}.art{width:76px;height:76px;margin:0;flex:none}.art svg{height:62px}.door .t{flex:1}.door ul{display:none}.door p{margin:2px 0 0;font-size:15px}.go{flex-basis:100%;margin-top:14px;min-height:50px}.top h1{font-size:26px}.now span,.now b{white-space:nowrap}.now{flex-wrap:wrap;border-radius:14px}}
+.dash{max-width:calc(1240px + 10vw);margin:calc(-1 * clamp(50px,7vw,80px)) auto 0;padding:0 max(5vw,16px)}
+.dash>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px);box-shadow:0 14px 34px -18px rgba(0,40,20,.45)}
+.dh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-bottom:12px}
+.dh h2{font-size:clamp(21px,2.3vw,26px)}
+.dh small{color:var(--mute);font-size:14px}
+.dh span{display:flex;align-items:center;gap:8px}
+.dh button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:34px;padding:0 12px;font:600 14px Sarabun,sans-serif;cursor:pointer}
+.kp{display:grid;grid-template-columns:1.6fr repeat(4,minmax(0,1fr));gap:10px}
+.kp div{border-radius:14px;padding:10px 12px;background:var(--bg)}
+.kp b{display:block;font:700 clamp(24px,3vw,32px)/1.1 Prompt,Sarabun,sans-serif}
+.kp span{font-size:14px;color:var(--mute)}
+.kp .k1{background:#e3f1e8}.kp .k1 b{color:#0f5132}
+.kp .k2 b{color:#dc2626}.kp .k3 b{color:#c2410c}.kp .k4 b{color:#1d4ed8}.kp .k5 b{color:#a16207}
+.prog{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:12px 0 4px}
+.prog i{display:block;height:100%;background:var(--gold);border-radius:9px}
+.pnote{font-size:14px;color:var(--mute)}
+.cls{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:12px}
+.cl{border:1px solid var(--line);border-radius:12px;padding:8px 10px;font-size:14px;line-height:1.4}
+.cl b{font:700 16px Prompt,Sarabun,sans-serif}
+.cl .bar{height:6px;border-radius:6px;background:var(--line);margin:4px 0;overflow:hidden}
+.cl .bar i{display:block;height:100%;background:#16a34a}
+.cl .x{color:#dc2626;font-weight:600}
+.cl.no{border-style:dashed;color:var(--mute)}
+.cl .pc{float:right;font-weight:700}
+.dmsg{color:var(--mute);padding:8px 0}
+.doors{margin-top:clamp(18px,2.4vw,28px)!important}
+@media(max-width:600px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}.kp .k1{grid-column:1/-1}.kp div{padding:8px}.cls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-color-scheme:dark){.kp .k1{background:#173528}.kp .k1 b{color:#86efac}}
 .off-note{display:none;text-align:center;background:#c2410c;color:#fff;padding:8px 16px;font-size:15px}
 body.offline .off-note{display:block}
 </style>
@@ -96,6 +124,11 @@ body.offline .off-note{display:block}
     <div class="now"><span id="today">วันนี้</span><b id="term">ภาคเรียนที่ 2/2569</b></div>
   </div>
 </header>
+
+<section class="dash" id="dash"><div>
+  <div class="dh"><h2 id="d-title">การมาเรียนวันนี้</h2><span><small id="d-at">กำลังโหลด…</small> <button type="button" id="d-re">รีเฟรช</button></span></div>
+  <div id="d-body"><p class="dmsg">กำลังโหลดข้อมูลการเช็คชื่อ…</p></div>
+</div></section>
 
 <main class="doors">
   <a class="door d2" id="door-check" href="#">
@@ -223,6 +256,42 @@ body.offline .off-note{display:block}
     const b = e.currentTarget;
     (navigator.clipboard ? navigator.clipboard.writeText(stuUrl) : Promise.reject()).then(() => { b.textContent = 'คัดลอกแล้ว ✓'; }, () => { prompt('คัดลอกลิงก์นี้', stuUrl); });
   });
+  /* ---------- Dashboard: การมาเรียนวันนี้ (ตัวเลขรวม ไม่มีรายชื่อ) ---------- */
+  const DASH_API = 'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec?api=today';
+  const $d = id => document.getElementById(id);
+  const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
+  const thDate = iso => { const [Y, M, D] = iso.split('-').map(Number); return new Date(Y, M - 1, D).toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'short' }); };
+  let dashBusy = false;
+  function loadDash() {
+    if (dashBusy) return; dashBusy = true;
+    fetch(DASH_API, { cache: 'no-store' }).then(r => r.json()).then(renderDash).catch(() => {
+      $d('d-at').textContent = 'โหลดไม่สำเร็จ';
+      if (!$d('d-body').dataset.ok) $d('d-body').innerHTML = '<p class="dmsg">ดึงข้อมูลการเช็คชื่อไม่ได้ ลองกดรีเฟรชอีกครั้ง</p>';
+    }).finally(() => { dashBusy = false; });
+  }
+  function renderDash(x) {
+    const S = x.sum, pres = S.ma + S.sai;
+    $d('d-title').textContent = x.fallback ? 'การมาเรียนล่าสุด · ' + thDate(x.date) : 'การมาเรียนวันนี้';
+    $d('d-at').textContent = 'ข้อมูล ณ ' + x.at + ' น.';
+    const b = $d('d-body'); b.dataset.ok = 1;
+    if (!S.done) { b.innerHTML = '<p class="dmsg">วันนี้ยังไม่มีห้องไหนเช็คชื่อ ตัวเลขจะขึ้นเมื่อครูประจำชั้นเช็คชื่อตอนเช้า</p>'; return; }
+    const cl = x.classes.map(c => {
+      if (c.tot == null) return '<div class="cl no"><b>' + c.c + '</b><br>ยังไม่เช็คชื่อ</div>';
+      const p = c.ma + c.sai, q = pct(p, c.tot), ab = c.khad, lv = c.sick + c.kij;
+      return '<div class="cl"><b>' + c.c + '</b><span class="pc">' + q + '%</span><div class="bar"><i style="width:' + q + '%"></i></div>'
+        + 'มา ' + p + '/' + c.tot + (ab ? ' · <span class="x">ขาด ' + ab + '</span>' : '') + (lv ? ' · ลา ' + lv : '') + (c.sai ? ' · สาย ' + c.sai : '')
+        + (c.src !== 'เข้าแถว' ? '<br><span style="color:var(--mute)">(จาก' + c.src + ')</span>' : '') + '</div>';
+    }).join('');
+    b.innerHTML = '<div class="kp"><div class="k1"><b>' + pres + ' <small style="font-size:.55em">/ ' + S.tot + ' คน</small></b><span>มาเรียน ' + pct(pres, S.tot) + '%</span></div>'
+      + '<div class="k2"><b>' + S.khad + '</b><span>ขาด</span></div><div class="k3"><b>' + S.sick + '</b><span>ลาป่วย</span></div>'
+      + '<div class="k4"><b>' + S.kij + '</b><span>ลากิจ</span></div><div class="k5"><b>' + S.sai + '</b><span>สาย</span></div></div>'
+      + '<div class="prog"><i style="width:' + pct(S.done, S.all) + '%"></i></div><div class="pnote">เช็คชื่อแล้ว ' + S.done + ' จาก ' + S.all + ' ห้อง'
+      + (S.done < S.all ? ' · ตัวเลขรวมเฉพาะห้องที่เช็คแล้ว' : ' · ครบทุกห้องแล้ว') + '</div><div class="cls">' + cl + '</div>';
+  }
+  $d('d-re').addEventListener('click', loadDash);
+  loadDash();
+  setInterval(() => { if (!document.hidden) loadDash(); }, 120000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadDash(); });
   /* ---------- PWA ---------- */
   if ('serviceWorker' in navigator) {
     let reg = null;
