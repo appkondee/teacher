@@ -312,7 +312,7 @@ async function uploadFile(file) { const d = await compress(file); return await c
 
 /* หน้าต่าง */
 function topbar(title, back) {
-  $('#top').innerHTML = `<header>${back ? '<button class="ib" id="hb" aria-label="ย้อนกลับ">‹</button>' : ''}<div class="tt">${esc(title)}</div>${S.user ? '<button class="ib sm" id="ho">ออกจากระบบ</button>' : ''}</header>`;
+  $('#top').innerHTML = `<header>${back ? '<button class="ib" id="hb" aria-label="ย้อนกลับ">‹</button>' : (MODE === 'teacher' ? '<a class="ib" href="../" aria-label="หน้าหลักงานครู" title="หน้าหลักงานครู" style="text-decoration:none;display:inline-grid;place-items:center">⌂</a>' : '')}<div class="tt">${esc(title)}</div>${S.user ? '<button class="ib sm" id="ho">ออกจากระบบ</button>' : ''}</header>`;
   if (S.user && S.user.viewOnly) {
     $('#top').insertAdjacentHTML('beforeend', `<div class="vo">👁 กำลังดูแบบ <b>${esc(S.user.name)}</b> (${esc(S.user.cls)}) — อ่านอย่างเดียว <button id="vo-sw">เปลี่ยนคน</button></div>`);
     $('#vo-sw').onclick = () => go(adminPick);

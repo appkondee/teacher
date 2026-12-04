@@ -79,6 +79,24 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .inst button.x{background:transparent;color:var(--mute);padding:0 10px}
 @media(max-width:600px){.door{padding:18px;flex-direction:row;flex-wrap:wrap;align-items:center;gap:0 14px}.art{width:76px;height:76px;margin:0;flex:none}.art svg{height:62px}.door .t{flex:1}.door ul{display:none}.door p{margin:2px 0 0;font-size:15px}.go{flex-basis:100%;margin-top:14px;min-height:50px}.top h1{font-size:26px}.now span,.now b{white-space:nowrap}.now{flex-wrap:wrap;border-radius:14px}}
 .dash{max-width:calc(1240px + 10vw);margin:calc(-1 * clamp(50px,7vw,80px)) auto 0;padding:0 max(5vw,16px)}
+.dash{display:grid;gap:14px}
+.me h2{font-size:clamp(20px,2.2vw,24px)}
+.me .lg{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.me .lg input{flex:1 1 160px;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 14px;font:600 20px Sarabun,sans-serif;letter-spacing:4px;background:var(--bg);color:var(--ink)}
+.me .lg button,.me .out{min-height:48px;padding:0 20px;border:0;border-radius:12px;background:var(--band);color:#fff;font:600 17px Prompt,Sarabun,sans-serif;cursor:pointer}
+.me .out{min-height:34px;padding:0 12px;background:transparent;color:var(--mute);border:1px solid var(--line);font:600 14px Sarabun,sans-serif}
+.me .err{color:#dc2626;font-size:15px;margin:6px 0 0}
+.me .hint{color:var(--mute);font-size:15px;margin:4px 0 0}
+.mp{display:grid;grid-template-columns:76px minmax(0,1fr) auto;gap:0 10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:12px;margin-top:8px;text-decoration:none;color:inherit}
+.mp b{font:700 16px Prompt,Sarabun,sans-serif}
+.mp .tm{color:var(--mute);font-size:13px;grid-column:1;white-space:nowrap}
+.mp .sb{grid-row:1/3;grid-column:2;font-weight:600;line-height:1.35}
+.mp .sb small{display:block;color:var(--mute);font-size:14px;font-weight:400}
+.me .dh h2{flex:1 1 auto}
+.mp .pl{grid-row:1/3;grid-column:3;font-size:13px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.pl.ok{background:#dcfce7;color:#166534}.pl.no{background:#fee2e2;color:#b91c1c}.pl.wait{background:var(--bg);color:var(--mute)}
+.mp.now{border:2px solid var(--gold)}
+@media(prefers-color-scheme:dark){.pl.ok{background:#14532d;color:#bbf7d0}.pl.no{background:#7f1d1d;color:#fecaca}}
 .dash>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px);box-shadow:0 14px 34px -18px rgba(0,40,20,.45)}
 .dh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-bottom:12px}
 .dh h2{font-size:clamp(21px,2.3vw,26px)}
@@ -125,7 +143,7 @@ body.offline .off-note{display:block}
   </div>
 </header>
 
-<section class="dash" id="dash"><div>
+<section class="dash" id="dash"><div class="me" id="me"></div><div>
   <div class="dh"><h2 id="d-title">การมาเรียนวันนี้</h2><span><small id="d-at">กำลังโหลด…</small> <button type="button" id="d-re">รีเฟรช</button></span></div>
   <div id="d-body"><p class="dmsg">กำลังโหลดข้อมูลการเช็คชื่อ…</p></div>
 </div></section>
@@ -256,6 +274,98 @@ body.offline .off-note{display:block}
     const b = e.currentTarget;
     (navigator.clipboard ? navigator.clipboard.writeText(stuUrl) : Promise.reject()).then(() => { b.textContent = 'คัดลอกแล้ว ✓'; }, () => { prompt('คัดลอกลิงก์นี้', stuUrl); });
   });
+  /* ---------- เข้าระบบครั้งเดียว + คาบของฉันวันนี้ ---------- */
+  const HOME_API = 'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec';
+  const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+  const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  let AUTH = LS.get('home_auth'), TTD = LS.get('home_tt'), LAST = null, meErr = '';
+  const TICKET_MS = 8 * 60 * 1000;   // ตั๋วมีอายุ 10 นาที ต่ออายุทุก 8 นาที
+  async function homeLogin(pin) {
+    const r = await fetch(HOME_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'login', pin }) }).then(x => x.json());
+    if (!r.ok) throw new Error(r.error || 'เข้าสู่ระบบไม่สำเร็จ');
+    AUTH = Object.assign({ pin, tAt: Date.now() }, r.data); LS.set('home_auth', AUTH);
+    // ระบบการบ้าน (อยู่ในแอพนี้) ใช้ PIN เดียวกัน → เข้าให้เลย
+    LS.set('hw_cred_teacher', { role: 'teacher', id: '', pin }); LS.set('hw_role', 'teacher');
+    applyLinks(); renderMe();
+  }
+  function homeLogout() {
+    AUTH = null; LS.set('home_auth', null); LS.set('hw_cred_teacher', null);
+    applyLinks(); renderMe();
+  }
+  const fresh = () => AUTH && AUTH.ticket && Date.now() - AUTH.tAt < TICKET_MS;
+  async function renewTicket() {
+    if (!AUTH || fresh()) return;
+    try { await homeLogin(AUTH.pin); } catch (e) { if (/PIN/.test(e.message)) homeLogout(); }
+  }
+  const ssoUrl = (base, extra) => {
+    let u = base;
+    if (AUTH && AUTH.ticket) u += (u.includes('?') ? '&' : '?') + 'sso=' + encodeURIComponent(AUTH.ticket);
+    return extra ? u + (u.includes('?') ? '&' : '?') + extra : u;
+  };
+  function applyLinks() {
+    if (LINKS.pp5) document.getElementById('door-pp5').href = ssoUrl(LINKS.pp5);
+    if (LINKS.check) document.getElementById('door-check').href = ssoUrl(LINKS.check);
+  }
+  // กดลิงก์ตอนตั๋วหมดอายุ → ต่ออายุก่อนแล้วค่อยเปิด
+  document.addEventListener('click', async e => {
+    const a = e.target.closest('a[data-sso], #door-pp5, #door-check');
+    if (!a || !AUTH || fresh()) return;
+    e.preventDefault();
+    await renewTicket();
+    const url = a.id === 'door-pp5' ? ssoUrl(LINKS.pp5) : ssoUrl(LINKS.check, a.dataset.sso || '');
+    if (!window.open(url, '_blank')) location.href = url;
+  });
+  const DAYS = ['อาทิตย์', 'จันทร์', 'อังคาร', 'พุธ', 'พฤหัสบดี', 'ศุกร์', 'เสาร์'];
+  const mine = t => { const n = String(t || '').replace(/^ครู/, '').replace(/\s/g, ''); return n && AUTH && AUTH.name.replace(/\s/g, '').includes(n); };
+  const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+  const tMin = s => { const m = String(s || '').match(/(\d{1,2})[.:](\d{2})/g); return m ? m.map(x => { const [h, mm] = x.split(/[.:]/).map(Number); return h * 60 + mm; }) : null; };
+  function renderMe() {
+    const box = document.getElementById('me');
+    if (!AUTH) {
+      box.innerHTML = '<h2>เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ</h2><p class="hint">ใส่ PIN เดียวกับที่ใช้เข้า ปพ.5 แล้วเปิด ปพ.5 เช็คชื่อ และการบ้าน ได้เลยโดยไม่ต้องใส่ซ้ำ พร้อมเห็นคาบสอนของตัวเองวันนี้</p>'
+        + '<form class="lg" id="me-f"><input id="me-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" aria-label="PIN ของครู"><button type="submit">เข้าสู่ระบบ</button></form>'
+        + (meErr ? '<p class="err">' + escH(meErr) + '</p>' : '');
+      document.getElementById('me-f').addEventListener('submit', async e => {
+        e.preventDefault(); const b = e.target.querySelector('button'), pin = document.getElementById('me-pin').value.trim();
+        if (!pin) return; b.disabled = true; b.textContent = 'กำลังตรวจสอบ…';
+        try { meErr = ''; await homeLogin(pin); loadMine(); } catch (er) { meErr = er.message; renderMe(); }
+      });
+      return;
+    }
+    const d = new Date(), day = DAYS[d.getDay()], today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+    const chk = (LAST && LAST.date === today && LAST.chk) || {};
+    const times = (TTD && TTD.times) || [];
+    const rows = ((TTD && TTD.rows) || []).filter(r => r.d === day && mine(r.t)).sort((a, b) => a.p - b.p || a.c.localeCompare(b.c, 'th'));
+    const nm = nowMin();
+    let h = '<div class="dh"><h2>คาบของฉันวันนี้ · ' + escH(AUTH.name.replace(/^(นางสาว|นาง|นาย)/, 'ครู')) + '</h2><button class="out" type="button" id="me-out">ออกจากระบบ</button></div>';
+    const item = (link, top, title, sub, ok, tm) => {
+      const t = tMin(tm), past = t && nm > t[0] + 10, now = t && nm >= t[0] && nm < (t[1] || t[0] + 60);
+      const pl = ok ? '<span class="pl ok">✓ เช็คแล้ว</span>' : past ? '<span class="pl no">ยังไม่เช็ค</span>' : '<span class="pl wait">ยังไม่ถึงเวลา</span>';
+      return '<a class="mp' + (now && !ok ? ' now' : '') + '" target="_blank" rel="noopener" data-sso="' + escH(link) + '" href="' + escH(ssoUrl(LINKS.check, link)) + '"><b>' + escH(top) + '</b><span class="tm">' + escH(tm || '') + '</span><span class="sb">' + escH(title) + '<small>' + escH(sub) + '</small></span>' + pl + '</a>';
+    };
+    if (AUTH.homeroom) AUTH.homeroom.split(/[,\s]+/).filter(Boolean).forEach(c => {
+      h += item('type=h&cls=' + encodeURIComponent(c), 'เข้าแถว', c, 'เช็คชื่อตอนเช้า (ครูประจำชั้น)', (chk[c] || {}).h, '08.00–08.30');
+    });
+    if (d.getDay() === 0 || d.getDay() === 6) h += '<p class="hint">วันนี้วัน' + day + ' ไม่มีคาบสอน</p>';
+    else if (!TTD) h += '<p class="hint">กำลังโหลดตารางสอน…</p>';
+    else if (!rows.length) h += '<p class="hint">วันนี้ไม่มีคาบสอนในตารางของคุณ</p>';
+    else rows.forEach(r => {
+      const p = Number(r.p);
+      h += item('cls=' + encodeURIComponent(r.c) + '&p=' + p, 'คาบ ' + p, r.c, r.s, ((chk[r.c] || {}).p || []).includes(p), times[p - 1]);
+    });
+    box.innerHTML = h;
+    document.getElementById('me-out').addEventListener('click', homeLogout);
+  }
+  function loadMine() {
+    if (!AUTH) return;
+    fetch(HOME_API + '?api=tt', { cache: 'no-store' }).then(r => r.json()).then(t => { if (t && t.rows) { TTD = t; LS.set('home_tt', t); renderMe(); } }).catch(() => {});
+  }
+  // เคยเข้าแอพการบ้านด้วย PIN ไว้แล้ว → ใช้ต่อเลย
+  if (!AUTH) { const c = LS.get('hw_cred_teacher'); if (c && c.pin) homeLogin(c.pin).then(loadMine).catch(() => {}); }
+  applyLinks(); renderMe(); loadMine(); renewTicket();
+  setInterval(() => { if (!document.hidden) renewTicket(); }, 60000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { renewTicket(); renderMe(); } });
+
   /* ---------- Dashboard: การมาเรียนวันนี้ (ตัวเลขรวม ไม่มีรายชื่อ) ---------- */
   const DASH_API = 'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec?api=today';
   const $d = id => document.getElementById(id);
@@ -264,12 +374,13 @@ body.offline .off-note{display:block}
   let dashBusy = false;
   function loadDash() {
     if (dashBusy) return; dashBusy = true;
-    fetch(DASH_API, { cache: 'no-store' }).then(r => r.json()).then(renderDash).catch(() => {
+    fetch(DASH_API, { cache: 'no-store' }).then(r => r.json()).then(x => { LS.set('home_dash', x); renderDash(x); }).catch(() => {
       $d('d-at').textContent = 'โหลดไม่สำเร็จ';
       if (!$d('d-body').dataset.ok) $d('d-body').innerHTML = '<p class="dmsg">ดึงข้อมูลการเช็คชื่อไม่ได้ ลองกดรีเฟรชอีกครั้ง</p>';
     }).finally(() => { dashBusy = false; });
   }
   function renderDash(x) {
+    LAST = x; renderMe();
     const S = x.sum, pres = S.ma + S.sai;
     $d('d-title').textContent = x.fallback ? 'การมาเรียนล่าสุด · ' + thDate(x.date) : 'การมาเรียนวันนี้';
     $d('d-at').textContent = 'ข้อมูล ณ ' + x.at + ' น.';
@@ -289,6 +400,7 @@ body.offline .off-note{display:block}
       + (S.done < S.all ? ' · ตัวเลขรวมเฉพาะห้องที่เช็คแล้ว' : ' · ครบทุกห้องแล้ว') + '</div><div class="cls">' + cl + '</div>';
   }
   $d('d-re').addEventListener('click', loadDash);
+  { const c = LS.get('home_dash'); if (c && c.sum) renderDash(c); }   // แสดงตัวเลขล่าสุดที่จำไว้ทันที แล้วค่อยอัปเดต
   loadDash();
   setInterval(() => { if (!document.hidden) loadDash(); }, 120000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) loadDash(); });
