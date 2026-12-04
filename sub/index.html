@@ -30,6 +30,10 @@ main{max-width:900px;margin:-44px auto 0;padding:0 max(4vw,16px) 40px}
 .tabs button[aria-selected=true]{background:var(--band);color:#fff}
 .form{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
 label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+.dfield{position:relative;display:flex;align-items:center;justify-content:space-between;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card)}
+.dfield .dtxt.ph{color:var(--mute)}
+.dfield input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0}
+.dfield:focus-within{outline:2px solid var(--band)}
 select,input[type=date]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card)}
 .quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .quick button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
@@ -101,8 +105,8 @@ select,input[type=date]{width:100%;min-height:48px;border:1px solid var(--line);
     <div class="card">
       <div class="form">
         <div class="who"><label for="who">ครูที่จะลา</label><select id="who"></select></div>
-        <div><label for="d1">ลาวันที่</label><input type="date" id="d1"></div>
-        <div><label for="d2">ถึงวันที่</label><input type="date" id="d2"></div>
+        <div><label for="d1">ลาวันที่</label><div class="dfield"><span class="dtxt" id="d1t"></span><span aria-hidden="true">📅</span><input type="date" id="d1"></div></div>
+        <div><label for="d2">ถึงวันที่</label><div class="dfield"><span class="dtxt" id="d2t"></span><span aria-hidden="true">📅</span><input type="date" id="d2"></div></div>
       </div>
       <div class="quick">
         <button type="button" data-q="0">วันนี้</button>
@@ -246,7 +250,14 @@ function dates() {
   return out;
 }
 
+const dmy = v => { if (!v) return ''; const [y, m, d] = v.split('-'); return d + '/' + m + '/' + (Number(y) + 543); };
+function showDates() {
+  [[d1, '#d1t', 'เลือกวันที่'], [d2, '#d2t', 'ลาวันเดียวไม่ต้องเลือก']].forEach(([el, id, ph]) => {
+    const t = $(id); t.textContent = el.value ? dmy(el.value) : ph; t.classList.toggle('ph', !el.value);
+  });
+}
 function render() {
+  showDates();
   const t = who.value, out = $('#out');
   store.set('sub-who', t);
   if (!t) { out.innerHTML = `<div class="card empty"><div class="ic">👆</div>เลือกชื่อครูที่จะลาก่อน</div>`; $('#sum').hidden = true; return; }
