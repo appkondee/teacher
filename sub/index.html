@@ -1,3 +1,369 @@
-<!DOCTYPE html><html lang="th"><head><meta charset="utf-8"><title>ย้ายไปแล้ว</title>
-<meta http-equiv="refresh" content="0;url=../tt/#leave"><script>location.replace('../tt/#leave')</script></head>
-<body><a href="../tt/#leave">ไปหน้าตารางสอน / หาครูสอนแทน</a></body></html>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>หาครูสอนแทน · งานครู บ้านห้วยสะแก</title>
+<meta name="theme-color" content="#0f5132">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../icons/favicon-32.png" type="image/png">
+<link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700&family=Prompt:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7f2;--ink:#14231b;--mute:#5a6b61;--band:#0f5132;--card:#fff;--line:#dde6df;--gold:#f2b705;--acc:#be185d;--accbg:#fce7f3;--ok:#0f5132;--okbg:#e3f1e8;--warn:#9a3412;--warnbg:#fff1e6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"TH SarabunPSK",system-ui,sans-serif}
+h1,h2,h3{font-family:Prompt,Sarabun,sans-serif;margin:0;line-height:1.2}
+button,select,input{font:inherit;color:inherit}
+.top{background:var(--band);color:#fff;padding:max(18px,env(safe-area-inset-top)) max(4vw,16px) 64px}
+.wrap{max-width:900px;margin:0 auto}
+.back{color:#fff;opacity:.85;text-decoration:none;font-size:15px;display:inline-flex;gap:6px;align-items:center;min-height:36px}
+.top h1{font-size:clamp(26px,4.4vw,38px);margin-top:8px}
+.top p{margin:6px 0 0;opacity:.88}
+main{max-width:900px;margin:-44px auto 0;padding:0 max(4vw,16px) 40px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,3vw,24px);box-shadow:0 12px 30px -20px rgba(0,40,20,.45);margin-bottom:16px}
+.tabs{display:flex;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:5px;margin-bottom:14px;box-shadow:0 12px 30px -20px rgba(0,40,20,.45)}
+.tabs button{flex:1;min-height:44px;border:0;border-radius:10px;background:transparent;font:600 16px Prompt,Sarabun,sans-serif;cursor:pointer;color:var(--mute)}
+.tabs button[aria-selected=true]{background:var(--band);color:#fff}
+.form{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:12px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:4px}
+select,input[type=date]{width:100%;min-height:48px;border:1px solid var(--line);border-radius:12px;padding:0 12px;background:var(--card)}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.quick button{min-height:38px;padding:0 14px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-size:15px}
+.hint{color:var(--mute);font-size:15px;margin:10px 0 0}
+.day{margin:22px 0 10px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.day h2{font-size:21px}
+.day span{color:var(--mute);font-size:15px}
+.per{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:10px;background:var(--card)}
+.per.skip{opacity:.5}
+.per-h{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.per-h .no{flex:none;width:46px;height:46px;border-radius:12px;background:var(--accbg);color:var(--acc);display:grid;place-items:center;font:700 20px Prompt,sans-serif;line-height:1}
+.per-h .no small{display:block;font:600 10px Sarabun,sans-serif}
+.per-h .what{flex:1}
+.per-h .what b{font-size:18px}
+.per-h .what div{color:var(--mute);font-size:15px}
+.tg{display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mute);cursor:pointer;white-space:nowrap}
+.tg input{width:20px;height:20px;accent-color:var(--band)}
+.note{background:var(--warnbg);color:var(--warn);border-radius:10px;padding:6px 10px;font-size:14px;margin-top:10px}
+.cands{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.cand{display:flex;flex-direction:column;align-items:flex-start;text-align:left;min-height:52px;padding:6px 12px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;line-height:1.3}
+.cand b{font-size:16px}
+.cand small{color:var(--mute);font-size:12.5px}
+.cand .bd{color:var(--ok);font-weight:600}
+.cand[aria-pressed=true]{border-color:var(--band);background:var(--okbg);box-shadow:inset 0 0 0 1px var(--band)}
+.cand[aria-pressed=true] b::before{content:"✓ ";color:var(--band)}
+.none{color:var(--acc);font-weight:600;margin-top:10px;font-size:15px}
+.empty{text-align:center;color:var(--mute);padding:26px 10px}
+.empty .ic{font-size:40px}
+.sum textarea{width:100%;min-height:200px;border:1px solid var(--line);border-radius:12px;padding:12px;font:15px/1.6 Sarabun,sans-serif;background:var(--bg);resize:vertical}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.acts button{min-height:48px;padding:0 18px;border-radius:12px;border:1px solid var(--line);background:var(--card);cursor:pointer;font:600 16px Prompt,Sarabun,sans-serif}
+.acts .ln{background:#06c755;border-color:#06c755;color:#fff}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--mute);font-size:14px;margin-top:8px}
+/* ภาพรวมทั้งสัปดาห์ */
+.grid{display:grid;grid-template-columns:64px repeat(6,minmax(0,1fr));gap:5px;font-size:14px}
+.grid .h{font-weight:700;text-align:center;color:var(--mute);font-size:13px;line-height:1.25}
+.grid .d{font-weight:700;display:flex;align-items:center}
+.cell{min-height:54px;border-radius:10px;border:1px solid var(--line);background:var(--okbg);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;padding:4px 2px}
+.cell b{font:700 20px Prompt,sans-serif;color:var(--ok)}
+.cell small{font-size:11px;color:var(--mute)}
+.cell.low{background:var(--warnbg)}.cell.low b{color:var(--warn)}
+.cell.zero{background:var(--accbg)}.cell.zero b{color:var(--acc)}
+.cell[aria-pressed=true]{outline:3px solid var(--gold);outline-offset:1px}
+.cell .act{font-size:10px;color:var(--warn)}
+.pick{margin-top:14px;border-top:1px dashed var(--line);padding-top:12px}
+.pick h3{font-size:17px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips span{background:var(--okbg);color:var(--ok);border-radius:99px;padding:3px 12px;font-size:15px;font-weight:600}
+.chips span.busy{background:var(--bg);color:var(--mute);font-weight:400}
+[hidden]{display:none!important}
+@media(max-width:640px){.form{grid-template-columns:1fr 1fr}.form .who{grid-column:1/-1}.grid{grid-template-columns:44px repeat(6,minmax(0,1fr));gap:3px}.cell{min-height:48px}.cell b{font-size:17px}}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a14;--ink:#e8f1ea;--mute:#9db3a5;--band:#0a2b1c;--card:#13261c;--line:#22392c;--accbg:#3a1529;--acc:#f9a8d4;--okbg:#173528;--ok:#8fd5ac;--warnbg:#3a1d10;--warn:#fdba74}.tabs button[aria-selected=true]{background:#17734a}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="back" href="../">← กลับหน้างานครู</a>
+  <h1>หาครูสอนแทน</h1>
+  <p>เลือกชื่อตัวเองและวันที่จะลา ระบบจะบอกว่าแต่ละคาบมีครูคนไหนว่างบ้าง</p>
+</div></header>
+
+<main>
+  <div class="tabs" role="tablist">
+    <button role="tab" aria-selected="true" data-tab="leave">ฉันจะลา</button>
+    <button role="tab" aria-selected="false" data-tab="week">ครูว่างทั้งสัปดาห์</button>
+  </div>
+
+  <section id="tab-leave">
+    <div class="card">
+      <div class="form">
+        <div class="who"><label for="who">ครูที่จะลา</label><select id="who"></select></div>
+        <div><label for="d1">ลาวันที่</label><input type="date" id="d1"></div>
+        <div><label for="d2">ถึงวันที่</label><input type="date" id="d2"></div>
+      </div>
+      <div class="quick">
+        <button type="button" data-q="0">วันนี้</button>
+        <button type="button" data-q="1">พรุ่งนี้</button>
+        <button type="button" data-q="week">ทั้งสัปดาห์หน้า</button>
+      </div>
+      <p class="hint">ลาครึ่งวันหรือบางคาบ: เอาเครื่องหมายถูก “ลาคาบนี้” ออกในคาบที่ไม่ได้ลา</p>
+    </div>
+    <div id="out"></div>
+    <div class="card sum" id="sum" hidden>
+      <h2 style="font-size:20px;margin-bottom:8px">ข้อความฝากสอนแทน</h2>
+      <textarea id="msg" aria-label="ข้อความฝากสอนแทน"></textarea>
+      <div class="acts">
+        <button type="button" class="ln" id="share">ส่งเข้า LINE</button>
+        <button type="button" id="copy">คัดลอกข้อความ</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-week" hidden>
+    <div class="card">
+      <h2 style="font-size:20px">จำนวนครูที่ว่างแต่ละคาบ</h2>
+      <p class="hint" style="margin-top:4px">แตะช่องเพื่อดูชื่อครูที่ว่าง</p>
+      <div class="grid" id="grid" style="margin-top:12px"></div>
+      <div class="legend"><span>🟩 ว่าง 3 คนขึ้นไป</span><span>🟧 ว่าง 1–2 คน</span><span>🟪 ไม่มีครูว่าง</span><span style="color:var(--warn)">กิจ = มีคาบกิจกรรม</span></div>
+      <div class="pick" id="pick" hidden></div>
+    </div>
+  </section>
+</main>
+
+<script>
+/* ===== ตารางสอน ภาคเรียนที่ 2/2569 (คัดจากชีต "ระบบเช็คชื่อ 2569" แท็บ ตารางสอน) =====
+   แต่ละชั้น แต่ละวัน = 6 คาบ เขียนแบบ "วิชา:ชื่อครู" (ไม่มีชื่อครู = คาบกิจกรรมรวม)
+   ถ้าตารางสอนเปลี่ยน ให้แก้ตรงนี้ */
+const TIMES = ['08.30–09.30','09.30–10.30','10.30–11.30','12.30–13.30','13.30–14.30','14.30–15.30'];
+const DAYS = ['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์'];
+const P12 = [
+  ['คณิตศาสตร์:มธุรดา','อังกฤษ:ธิดาพร','การอ่านเขียน สะกดคำ:ชญามินทร์','แนะแนว:ธิดาพร','สังคมศึกษา:สักการะ','ภาษาไทย:มธุรดา'],
+  ['คณิตศาสตร์:มธุรดา','ศิลปะ:ชญามินทร์','วิทยาศาสตร์:สักการะ','ซ่อมเสริม:สักการะ','คำศัพท์แสนสนุก:ธิดาพร','ภาษาไทย:มธุรดา'],
+  ['คณิตศาสตร์:มธุรดา','ภาษาไทย:มธุรดา','สังคมศึกษา:สักการะ','สุขศึกษาและพลศึกษา:พงษ์ศักดิ์','อังกฤษ:ธิดาพร','ชุมนุม:'],
+  ['คณิตศาสตร์:มธุรดา','ภาษาไทย:มธุรดา','วิทยาศาสตร์:สักการะ','ซ่อมเสริม:สักการะ','คำศัพท์แสนสนุก:ธิดาพร','ลูกเสือ-เนตรนารี:'],
+  ['คณิตศาสตร์:มธุรดา','ภาษาไทย:มธุรดา','อังกฤษ:ธิดาพร','ประวัติศาสตร์:สักการะ','การงานอาชีพ:ธิดาพร','จริยธรรม:']];
+const TT = {
+ 'ป.1': P12,
+ 'ป.2': P12,
+ 'ป.3': [
+  ['คณิตศาสตร์:ศศิกาล','การอ่านเขียน สะกดคำ:ชญามินทร์','ภาษาไทย:ศศิกาล','การงานอาชีพ:ศศิกาล','คำศัพท์แสนสนุก:ธิดาพร','ซ่อมเสริม:ศศิกาล'],
+  ['คณิตศาสตร์:ศศิกาล','ภาษาไทย:ศศิกาล','วิทยาศาสตร์:ศศิกาล','คำศัพท์แสนสนุก:ธิดาพร','สุขศึกษาและพลศึกษา:พงษ์ศักดิ์','สังคมศึกษา:ศศิกาล'],
+  ['คณิตศาสตร์:ศศิกาล','ภาษาไทย:ศศิกาล','ศิลปะ:ชญามินทร์','อังกฤษ:ธิดาพร','ประวัติศาสตร์:ศศิกาล','ชุมนุม:'],
+  ['คณิตศาสตร์:ศศิกาล','ภาษาไทย:ศศิกาล','วิทยาศาสตร์:ศศิกาล','อังกฤษ:ธิดาพร','สังคมศึกษา:ศศิกาล','ลูกเสือ-เนตรนารี:'],
+  ['คณิตศาสตร์:ศศิกาล','อังกฤษ:ธิดาพร','ภาษาไทย:ศศิกาล','แนะแนว:พงษ์ศักดิ์','ซ่อมเสริม:ศศิกาล','จริยธรรม:ศศิกาล']],
+ 'ป.4': [
+  ['วิทยาศาสตร์:มนตรี','ภาษาไทย:สักการะ','คณิตศาสตร์:ธนยพร','สังคมศึกษา:ธนยพร','พลศึกษา:พงษ์ศักดิ์','ศิลปะ:ชญามินทร์'],
+  ['สุขศึกษา:พงษ์ศักดิ์','คณิตศาสตร์:ธนยพร','วิทยาศาสตร์:มนตรี','แนะแนว:ธนยพร','ศิลปะ:ชญามินทร์','ต้านทุจริต:สักการะ'],
+  ['อังกฤษ:ปุณยภัทร','ภาษาไทย:สักการะ','การงานอาชีพ:พงษ์ศักดิ์','ประวัติศาสตร์:ธนยพร','ซ่อมเสริม:ชญามินทร์','ชุมนุม:'],
+  ['คณิตศาสตร์:ธนยพร','ภาษาไทย:สักการะ','การงานอาชีพ:พงษ์ศักดิ์','คอมพิวเตอร์:มนตรี','คอมพิวเตอร์:มนตรี','ลูกเสือ-เนตรนารี:'],
+  ['คณิตศาสตร์:ธนยพร','อังกฤษ:ปุณยภัทร','ภาษาไทย:สักการะ','สังคมศึกษา:ธนยพร','ซ่อมเสริม:ชญามินทร์','จริยธรรม:']],
+ 'ป.5': [
+  ['ภาษาไทย:สุภาพร','คณิตศาสตร์:ธนยพร','สุขศึกษา:พงษ์ศักดิ์','ศิลปะ:ชญามินทร์','ประวัติศาสตร์:ทศพร','ต้านทุจริต:สักการะ'],
+  ['วิทยาศาสตร์:มนตรี','ซ่อมเสริม:ธิดาพร','ซ่อมเสริม:ธิดาพร','แนะแนว:ปุณยภัทร','คอมพิวเตอร์:ตุลธร','คอมพิวเตอร์:ตุลธร'],
+  ['คณิตศาสตร์:ธนยพร','ภาษาไทย:สุภาพร','วิทยาศาสตร์:มนตรี','สังคมศึกษา:ทศพร','พลศึกษา:พงษ์ศักดิ์','ชุมนุม:'],
+  ['อังกฤษ:ปุณยภัทร','คณิตศาสตร์:ธนยพร','ภาษาไทย:สุภาพร','การงานอาชีพ:พงษ์ศักดิ์','ศิลปะ:ชญามินทร์','ลูกเสือ-เนตรนารี:'],
+  ['การงานอาชีพ:พงษ์ศักดิ์','ภาษาไทย:สุภาพร','คณิตศาสตร์:ธนยพร','อังกฤษ:ปุณยภัทร','สังคมศึกษา:ทศพร','จริยธรรม:']],
+ 'ป.6': [
+  ['คณิตศาสตร์:ธนยพร','วิทยาศาสตร์:มนตรี','ประวัติศาสตร์:ทศพร','ต้านทุจริต:สักการะ','ภาษาไทย:สุภาพร','พลศึกษา:พงษ์ศักดิ์'],
+  ['คณิตศาสตร์:ธนยพร','อังกฤษ:ปุณยภัทร','ภาษาไทย:สุภาพร','สังคมศึกษา:ทศพร','ซ่อมเสริม2:ธนยพร','แนะแนว:ปุณยภัทร'],
+  ['สุขศึกษา:พงษ์ศักดิ์','คณิตศาสตร์:ธนยพร','อังกฤษ:ปุณยภัทร','ซ่อมเสริม1:สุภาพร','การงานอาชีพ:ธนยพร','ชุมนุม:'],
+  ['ภาษาไทย:สุภาพร','วิทยาศาสตร์:มนตรี','ศิลปะ:ชญามินทร์','การงานอาชีพ:ธนยพร','สังคมศึกษา:ทศพร','ลูกเสือ-เนตรนารี:'],
+  ['ภาษาไทย:สุภาพร','คณิตศาสตร์:ธนยพร','ศิลปะ:ชญามินทร์','คอมพิวเตอร์:ตุลธร','คอมพิวเตอร์:ตุลธร','จริยธรรม:']],
+ 'ม.1': [
+  ['คณิตศาสตร์:ตุลธร','คอมพิวเตอร์:มธุรดา','คอมพิวเตอร์:มธุรดา','สังคมศึกษา:ทศพร','ชุมนุม:','ชุมนุม:'],
+  ['คณิตศาสตร์:ตุลธร','ภาษาไทย:สุภาพร','อังกฤษ:ปุณยภัทร','พลศึกษา:พงษ์ศักดิ์','การงานอาชีพ:สักการะ','สังคมศึกษา:ทศพร'],
+  ['ภาษาไทย:สุภาพร','คณิตศาสตร์:ตุลธร','อังกฤษสื่อสาร:ธิดาพร','ดนตรี:ชญามินทร์','วิทยาศาสตร์:มนตรี','วิทยาศาสตร์:มนตรี'],
+  ['ศิลปะ:ชญามินทร์','ภาษาไทย:สุภาพร','อังกฤษ:ปุณยภัทร','ประวัติศาสตร์:ทศพร','วิทยาการคำนวณ:ตุลธร','ลูกเสือ-เนตรนารี:'],
+  ['คณิตศาสตร์ (เพิ่มเติม):ตุลธร','สุขศึกษา:พงษ์ศักดิ์','วิทยาศาสตร์:มนตรี','สังคมศึกษา:ทศพร','อังกฤษ:ปุณยภัทร','แนะแนว:สักการะ']],
+ 'ม.2': [
+  ['สังคมศึกษา:ทศพร','ภาษาไทย:สุภาพร','อังกฤษ:ปุณยภัทร','พลศึกษา:พงษ์ศักดิ์','ชุมนุม:','ชุมนุม:'],
+  ['ภาษาไทย:สุภาพร','คณิตศาสตร์:ตุลธร','สังคมศึกษา:ทศพร','ศิลปะ:ชญามินทร์','วิทยาศาสตร์:มนตรี','วิทยาศาสตร์:มนตรี'],
+  ['คณิตศาสตร์:ตุลธร','อังกฤษ:ปุณยภัทร','สังคมศึกษา:ทศพร','คอมพิวเตอร์:มธุรดา','คอมพิวเตอร์:มธุรดา','วิทยาการคำนวณ:ตุลธร'],
+  ['คณิตศาสตร์:ตุลธร','อังกฤษ:ปุณยภัทร','อังกฤษสื่อสาร:ธิดาพร','ภาษาไทย:สุภาพร','แนะแนว:สักการะ','ลูกเสือ-เนตรนารี:'],
+  ['วิทยาศาสตร์:มนตรี','ประวัติศาสตร์:ทศพร','คณิตศาสตร์ (เพิ่มเติม):ตุลธร','ดนตรี:ชญามินทร์','การงานอาชีพ:สักการะ','สุขศึกษา:พงษ์ศักดิ์']],
+ 'ม.3': [
+  ['อังกฤษสื่อสาร:ธิดาพร','คณิตศาสตร์:ตุลธร','ภาษาไทย:สุภาพร','อังกฤษ:ปุณยภัทร','ชุมนุม:','ชุมนุม:'],
+  ['ศิลปะ:ชญามินทร์','คอมพิวเตอร์:มธุรดา','คอมพิวเตอร์:มธุรดา','ภาษาไทย:สุภาพร','สังคมศึกษา:ทศพร','พลศึกษา:พงษ์ศักดิ์'],
+  ['การงานอาชีพ:สักการะ','วิทยาศาสตร์:มนตรี','คณิตศาสตร์:ตุลธร','แนะแนว:สักการะ','ประวัติศาสตร์:ทศพร','อังกฤษ:ปุณยภัทร'],
+  ['สังคมศึกษา:ทศพร','คณิตศาสตร์:ตุลธร','วิทยาการคำนวณ:มธุรดา','ดนตรี:ชญามินทร์','สุขศึกษา:พงษ์ศักดิ์','ลูกเสือ-เนตรนารี:'],
+  ['อังกฤษ:ปุณยภัทร','คณิตศาสตร์ (เพิ่มเติม):ตุลธร','ภาษาไทย:สุภาพร','วิทยาศาสตร์:มนตรี','วิทยาศาสตร์:มนตรี','สังคมศึกษา:ทศพร']]
+};
+
+/* ===== เตรียมข้อมูล ===== */
+const SLOTS = [];               // SLOTS[d][p] = [{cls, subj, t}]
+for (let d = 0; d < 5; d++) { SLOTS.push([[],[],[],[],[],[]]); }
+const TEACHERS = new Set();
+for (const cls in TT) TT[cls].forEach((row, d) => row.forEach((s, p) => {
+  const [subj, t] = s.split(':');
+  SLOTS[d][p].push({ cls, subj, t: t || '' });
+  if (t) TEACHERS.add(t);
+}));
+const ALL = [...TEACHERS].sort((a, b) => a.localeCompare(b, 'th'));
+const busyAt = (d, p) => new Set(SLOTS[d][p].filter(x => x.t).map(x => x.t));
+const actAt = (d, p) => [...new Set(SLOTS[d][p].filter(x => !x.t).map(x => x.subj))];
+const loadOf = (t, d) => SLOTS[d].filter(arr => arr.some(x => x.t === t)).length;
+const classesOf = t => new Set(Object.values(SLOTS).flat(2).filter(x => x.t === t).map(x => x.cls));
+const subjOf = t => new Set(Object.values(SLOTS).flat(2).filter(x => x.t === t).map(x => x.subj.replace(/\s*\(.*\)|\d+$/g, '')));
+const CLS = {}, SUBJ = {};
+ALL.forEach(t => { CLS[t] = classesOf(t); SUBJ[t] = subjOf(t); });
+
+/* ===== ตัวช่วย ===== */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} } };
+const ymd = dt => dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0');
+const parse = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
+const thDate = dt => dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' });
+const thShort = dt => dt.toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: '2-digit' });
+const dayIdx = dt => { const w = dt.getDay(); return w >= 1 && w <= 5 ? w - 1 : -1; };
+
+/* ===== แท็บ ===== */
+if (location.hash === '#week') setTimeout(() => document.querySelector('[data-tab=week]').click());
+document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('[data-tab]').forEach(x => x.setAttribute('aria-selected', x === b));
+  $('#tab-leave').hidden = b.dataset.tab !== 'leave';
+  $('#tab-week').hidden = b.dataset.tab !== 'week';
+}));
+
+/* ===== ฉันจะลา ===== */
+const who = $('#who'), d1 = $('#d1'), d2 = $('#d2');
+who.innerHTML = '<option value="">— เลือกชื่อครู —</option>' + ALL.map(t => `<option value="${esc(t)}">ครู${esc(t)}</option>`).join('');
+who.value = store.get('sub-who') || '';
+const today = new Date(); today.setHours(0, 0, 0, 0);
+d1.value = ymd(today); d2.value = '';
+
+let picks = {};   // key "yyyy-mm-dd|p" -> ชื่อครูที่เลือก
+let skips = {};   // key -> true ถ้าไม่ได้ลาคาบนี้
+
+function dates() {
+  if (!d1.value) return [];
+  const a = parse(d1.value), b = d2.value ? parse(d2.value) : a;
+  const out = [];
+  for (let x = new Date(a); x <= b && out.length < 31; x.setDate(x.getDate() + 1)) out.push(new Date(x));
+  return out;
+}
+
+function render() {
+  const t = who.value, out = $('#out');
+  store.set('sub-who', t);
+  if (!t) { out.innerHTML = `<div class="card empty"><div class="ic">👆</div>เลือกชื่อครูที่จะลาก่อน</div>`; $('#sum').hidden = true; return; }
+  if (d2.value && d1.value && d2.value < d1.value) { out.innerHTML = `<div class="card empty"><div class="ic">📅</div>“ถึงวันที่” ต้องไม่ก่อน “ลาวันที่”</div>`; $('#sum').hidden = true; return; }
+  const ds = dates();
+  let html = '', any = false;
+  ds.forEach(dt => {
+    const di = dayIdx(dt), key0 = ymd(dt);
+    const head = `<div class="day"><h2>วัน${di < 0 ? dt.toLocaleDateString('th-TH', { weekday: 'long' }).replace('วัน', '') : DAYS[di]}ที่ ${thDate(dt)}</h2>`;
+    if (di < 0) { if (ds.length === 1) html += head + `<span>วันหยุด ไม่มีคาบสอน</span></div>`; return; }
+    const mine = [];
+    for (let p = 0; p < 6; p++) {
+      const rows = SLOTS[di][p].filter(x => x.t === t);
+      if (rows.length) mine.push({ p, rows });
+    }
+    html += head + `<span>${mine.length ? 'สอน ' + mine.length + ' คาบ' : 'ไม่มีคาบสอน'}</span></div>`;
+    mine.forEach(({ p, rows }) => {
+      any = true;
+      const key = key0 + '|' + p, skip = !!skips[key];
+      const busy = busyAt(di, p);
+      const clsList = [...new Set(rows.map(r => r.cls))], subjList = [...new Set(rows.map(r => r.subj))];
+      const subjBase = subjList.map(s => s.replace(/\s*\(.*\)|\d+$/g, ''));
+      const free = ALL.filter(x => x !== t && !busy.has(x)).map(x => ({
+        x, load: loadOf(x, di),
+        knows: clsList.some(c => CLS[x].has(c)),
+        same: subjBase.some(s => SUBJ[x].has(s)),
+        taken: Object.entries(picks).filter(([k, v]) => v === x && k.startsWith(key0) && k !== key && !skips[k]).length
+      })).sort((a, b) => (b.same - a.same) || (b.knows - a.knows) || (a.load + a.taken - b.load - b.taken) || a.x.localeCompare(b.x, 'th'));
+      const acts = actAt(di, p);
+      html += `<div class="per${skip ? ' skip' : ''}">
+        <div class="per-h"><div class="no"><small>คาบ</small>${p + 1}</div>
+          <div class="what"><b>${esc(clsList.join(', '))} · ${esc(subjList.join(' / '))}</b><div>${TIMES[p]} น.</div></div>
+          <label class="tg"><input type="checkbox" data-skip="${key}" ${skip ? '' : 'checked'}>ลาคาบนี้</label></div>
+        ${skip ? '' : (acts.length ? `<div class="note">คาบนี้บางชั้นมีกิจกรรม${esc(acts.join(', '))} — ครูที่ว่างอาจต้องช่วยดูแลกิจกรรม</div>` : '') +
+          (free.length ? `<div class="cands">${free.map(f => `<button type="button" class="cand" data-pick="${key}" data-t="${esc(f.x)}" aria-pressed="${picks[key] === f.x}">
+            <b>ครู${esc(f.x)}</b><small>สอน ${f.load} คาบวันนี้${f.taken ? ' · รับแทนแล้ว ' + f.taken : ''}${f.same ? ' · <span class="bd">วิชาเดียวกัน</span>' : ''}${f.knows ? ' · <span class="bd">สอนชั้นนี้</span>' : ''}</small></button>`).join('')}</div>`
+          : `<div class="none">ไม่มีครูว่างคาบนี้ — ปรึกษาฝ่ายวิชาการ หรือให้ครูประจำชั้นดูแล</div>`)}
+      </div>`;
+    });
+  });
+  out.innerHTML = html || `<div class="card empty"><div class="ic">📅</div>เลือกวันที่จะลา</div>`;
+  if (!any && ds.length) out.innerHTML += `<div class="card empty"><div class="ic">🎉</div>ช่วงวันที่เลือกไม่มีคาบสอนของครู${esc(t)}</div>`;
+  $('#sum').hidden = !any;
+  if (any) buildMsg(t, ds);
+}
+
+function buildMsg(t, ds) {
+  const lines = ['📝 ขอฝากสอนแทน', 'ครู' + t + ' ลา' + (ds.length > 1 ? ' ' + thShort(ds[0]) + ' – ' + thShort(ds[ds.length - 1]) : ' วัน' + DAYS[Math.max(0, dayIdx(ds[0]))] + 'ที่ ' + thDate(ds[0]))];
+  ds.forEach(dt => {
+    const di = dayIdx(dt); if (di < 0) return;
+    const items = [];
+    for (let p = 0; p < 6; p++) {
+      const rows = SLOTS[di][p].filter(x => x.t === t), key = ymd(dt) + '|' + p;
+      if (!rows.length || skips[key]) continue;
+      const cls = [...new Set(rows.map(r => r.cls))].join(', '), subj = [...new Set(rows.map(r => r.subj))].join(' / ');
+      items.push(`• คาบ ${p + 1} (${TIMES[p]}) ${cls} ${subj} → ${picks[key] ? 'ครู' + picks[key] : '(ยังไม่ได้เลือก)'}`);
+    }
+    if (!items.length) return;
+    if (ds.length > 1) lines.push('', '📅 วัน' + DAYS[di] + 'ที่ ' + thDate(dt));
+    else lines.push('');
+    lines.push(...items);
+  });
+  lines.push('', 'ขอบคุณค่ะ/ครับ 🙏');
+  $('#msg').value = lines.join('\n');
+}
+
+$('#out').addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]'); if (!b) return;
+  const k = b.dataset.pick;
+  picks[k] = picks[k] === b.dataset.t ? undefined : b.dataset.t;
+  render();
+});
+$('#out').addEventListener('change', e => {
+  const c = e.target.closest('[data-skip]'); if (!c) return;
+  skips[c.dataset.skip] = !c.checked; render();
+});
+who.addEventListener('change', () => { picks = {}; skips = {}; render(); });
+d1.addEventListener('change', render); d2.addEventListener('change', render);
+document.querySelectorAll('[data-q]').forEach(b => b.addEventListener('click', () => {
+  const q = b.dataset.q, x = new Date(today);
+  if (q === 'week') {
+    x.setDate(x.getDate() + ((8 - x.getDay()) % 7 || 7));
+    const f = new Date(x); f.setDate(f.getDate() + 4);
+    d1.value = ymd(x); d2.value = ymd(f);
+  } else { x.setDate(x.getDate() + Number(q)); d1.value = ymd(x); d2.value = ''; }
+  render();
+}));
+$('#share').addEventListener('click', () => window.open('https://line.me/R/share?text=' + encodeURIComponent($('#msg').value), '_blank'));
+$('#copy').addEventListener('click', e => {
+  const b = e.currentTarget, v = $('#msg').value;
+  (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => { b.textContent = 'คัดลอกแล้ว ✓'; setTimeout(() => b.textContent = 'คัดลอกข้อความ', 1800); },
+    () => { $('#msg').select(); document.execCommand('copy'); });
+});
+render();
+
+/* ===== ครูว่างทั้งสัปดาห์ ===== */
+const grid = $('#grid');
+let g = '<div></div>' + TIMES.map((tm, p) => `<div class="h">คาบ ${p + 1}<br>${tm.slice(0, 5)}</div>`).join('');
+DAYS.forEach((dn, d) => {
+  g += `<div class="d">${['จ.','อ.','พ.','พฤ.','ศ.'][d]}</div>`;
+  for (let p = 0; p < 6; p++) {
+    const n = ALL.filter(x => !busyAt(d, p).has(x)).length, a = actAt(d, p).length;
+    g += `<button type="button" class="cell ${n === 0 ? 'zero' : n <= 2 ? 'low' : ''}" data-d="${d}" data-p="${p}" aria-pressed="false" aria-label="${dn} คาบ ${p + 1} ว่าง ${n} คน"><b>${n}</b><small>ว่าง</small>${a ? '<span class="act">กิจ</span>' : ''}</button>`;
+  }
+});
+grid.innerHTML = g;
+grid.addEventListener('click', e => {
+  const c = e.target.closest('.cell'); if (!c) return;
+  grid.querySelectorAll('.cell').forEach(x => x.setAttribute('aria-pressed', x === c));
+  const d = +c.dataset.d, p = +c.dataset.p, busy = busyAt(d, p), acts = actAt(d, p);
+  const free = ALL.filter(x => !busy.has(x)), on = ALL.filter(x => busy.has(x));
+  const pk = $('#pick'); pk.hidden = false;
+  pk.innerHTML = `<h3>วัน${DAYS[d]} คาบ ${p + 1} (${TIMES[p]})</h3>
+    ${acts.length ? `<div class="note" style="margin:0 0 8px">มีกิจกรรม${esc(acts.join(', '))} ในบางชั้น</div>` : ''}
+    <div class="chips">${free.length ? free.map(x => `<span>ครู${esc(x)} · สอน ${loadOf(x, d)} คาบวันนี้</span>`).join('') : '<span class="busy">ไม่มีครูว่าง</span>'}</div>
+    <p class="hint">มีคาบสอน: ${on.map(x => 'ครู' + esc(x) + ' (' + esc([...new Set(SLOTS[d][p].filter(r => r.t === x).map(r => r.cls))].join(', ')) + ')').join(' · ')}</p>`;
+});
+</script>
+</body>
+</html>

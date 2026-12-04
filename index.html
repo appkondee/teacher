@@ -56,6 +56,7 @@ h1,h2{font-family:Prompt,Sarabun,sans-serif;margin:0;line-height:1.15;text-wrap:
 .d5 .art{background:#e0f2f1}.d5 .go{background:#0f766e}
 .stu{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .stu a,.stu button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Sarabun,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
+.sublink{color:var(--ink);font-weight:600;white-space:nowrap}
 .stu .ln{background:#06c755;color:#fff;border-color:#06c755}
 .door.off{cursor:not-allowed}.door.off .go{background:#8a948e}
 .door.off:hover{transform:none}
@@ -91,7 +92,7 @@ body.offline .off-note{display:block}
       <div><b>โรงเรียนบ้านห้วยสะแก</b><small>สพป.เพชรบูรณ์ เขต 1</small></div>
     </div>
     <h1>ระบบงานครู ปีการศึกษา <span id="yr">2569</span></h1>
-    <p>รวมทางเข้าระบบเช็คชื่อ ปพ.5 ชีตกรอกคะแนน ตารางสอน (หาครูสอนแทน) และการบ้านออนไลน์ไว้ที่เดียว กดครั้งเดียวเข้าใช้ได้ทันที</p>
+    <p>รวมทางเข้าระบบเช็คชื่อ ปพ.5 ชีตกรอกคะแนน ตารางสอน และการบ้านออนไลน์ไว้ที่เดียว กดครั้งเดียวเข้าใช้ได้ทันที</p>
     <div class="now"><span id="today">วันนี้</span><b id="term">ภาคเรียนที่ 2/2569</b></div>
   </div>
 </header>
@@ -147,8 +148,8 @@ body.offline .off-note{display:block}
       <rect x="50" y="54" width="20" height="14" rx="3" fill="#f2b705"/>
     </svg></div>
     <div class="t"><h2>ตารางสอน</h2>
-    <p>ดูตารางเรียนรายชั้น ตารางสอนครู และหาครูสอนแทน</p></div>
-    <ul><li>เลือกดูตามชั้น หรือตามชื่อครู</li><li>ไฮไลต์คาบที่กำลังเรียนอยู่ตอนนี้</li><li>จะลา? เช็คว่าคาบไหนมีครูว่างสอนแทน</li></ul>
+    <p>ดูตารางเรียนรายชั้น หรือตารางสอนของครูแต่ละคน</p></div>
+    <ul><li>เลือกดูตามชั้น หรือตามชื่อครู</li><li>ไฮไลต์คาบที่กำลังเรียนอยู่ตอนนี้</li><li>ข้อมูลชุดเดียวกับระบบเช็คชื่อ</li></ul>
     <span class="go">ดูตารางสอน <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d5" id="door-hw" href="hw/">
@@ -179,6 +180,7 @@ body.offline .off-note{display:block}
   <div><h3>แอพสำหรับนักเรียน</h3><p>นักเรียนดูการบ้าน ผลการเรียน และตารางเรียนได้ที่ลิงก์นี้ (ติดตั้งเป็นแอพบนมือถือได้)</p>
     <div class="stu"><a href="https://appkondee.github.io/student/" id="stu-link">เปิดแอพนักเรียน</a><button type="button" class="ln" id="stu-line">ส่งลิงก์เข้า LINE</button><button type="button" id="stu-copy">คัดลอกลิงก์</button></div></div>
   <div><h3>เช็คชื่อก่อน แล้วค่อยเปิด ปพ.5</h3><p>เวลาเรียนใน ปพ.5 ดึงมาจากระบบเช็คชื่อ เช็คชื่อให้ครบก่อนพิมพ์รายงาน</p></div>
+  <div><h3>จะลา?</h3><p>เช็คว่าคาบที่ลามีครูคนไหนว่างสอนแทน <a href="sub/" class="sublink">หาครูสอนแทน →</a></p></div>
 </section>
 <footer>โรงเรียนบ้านห้วยสะแก · ตำบลห้วยสะแก อำเภอเมืองเพชรบูรณ์</footer>
 
@@ -189,7 +191,7 @@ body.offline .off-note{display:block}
     pp5:   'https://script.google.com/macros/s/AKfycbyxG7WyGDA-fY-H6lscBBErsBQqTNXoXfdc0xo8UdCIu7wTFN_uE-TfcFBErpDuuoKJ/exec',
     check: 'https://script.google.com/macros/s/AKfycbxBM7lU5Pld-zICpBWqjhgM1RDdvedRxCdzd8kiWVwCi-j8e4egRUV2Z2mBZV64gcanVw/exec',
     score: 'https://docs.google.com/spreadsheets/d/1DtoK-MLEr0kDR4TJKBNod7rPQYLNEvFIu4XbFryhhG8/edit?gid=1767587306#gid=1767587306',
-    tt:    'tt/'   // เดิมใช้ Apps Script: https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec?page=tt
+    tt:    'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec?page=tt'
   };
   const set = (id, url) => {
     const a = document.getElementById(id);
@@ -202,7 +204,7 @@ body.offline .off-note{display:block}
   set('door-pp5', LINKS.pp5);
   set('door-check', LINKS.check);
   set('door-score', LINKS.score);
-  document.getElementById('door-tt').href = LINKS.tt;
+  set('door-tt', LINKS.tt);
 
   const d = new Date();
   const th = d.toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
