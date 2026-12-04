@@ -95,12 +95,21 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .mp .pl{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;white-space:nowrap}
 .pl.ok{background:#dcfce7;color:#166534}.pl.no{background:#fee2e2;color:#b91c1c}.pl.wait{background:var(--bg);color:var(--mute)}
 .mp.now{border:2px solid var(--gold)}
-.dash>.me{padding:12px 14px}
+.dash{gap:10px}
+.dash summary{list-style:none;display:flex;align-items:center;gap:10px;padding:13px 16px;cursor:pointer;font:600 16px Prompt,Sarabun,sans-serif;-webkit-tap-highlight-color:transparent}
+.dash summary::-webkit-details-marker{display:none}
+.dash summary span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dash summary .bad{color:#dc2626}
+.dash summary .chev{font-style:normal;color:var(--mute);transition:transform .2s}
+.dash details[open] .chev{transform:rotate(180deg)}
+.dash .in{padding:0 16px 16px}
+#d-title{display:none}
+#d-d .dh{justify-content:flex-end}
 .me .dh{margin-bottom:4px;flex-wrap:nowrap}
 .me .dh small{color:var(--mute);font-size:14px;font-weight:400}
 .me .hint{font-size:14px}
 @media(prefers-color-scheme:dark){.pl.ok{background:#14532d;color:#bbf7d0}.pl.no{background:#7f1d1d;color:#fecaca}}
-.dash>div{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(18px,2.4vw,28px);box-shadow:0 14px 34px -18px rgba(0,40,20,.45)}
+.dash>details{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:0;box-shadow:0 14px 34px -18px rgba(0,40,20,.45)}
 .dh{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 12px;margin-bottom:12px}
 .dh h2{font-size:clamp(21px,2.3vw,26px)}
 .dh small{color:var(--mute);font-size:14px}
@@ -146,10 +155,13 @@ body.offline .off-note{display:block}
   </div>
 </header>
 
-<section class="dash" id="dash"><div class="me" id="me"></div><div>
+<section class="dash" id="dash">
+<details class="me" id="me-d"><summary><span id="me-sum">🔑 เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in" id="me"></div></details>
+<details id="d-d"><summary><span id="d-sum">📊 การมาเรียนวันนี้</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in">
   <div class="dh"><h2 id="d-title">การมาเรียนวันนี้</h2><span><small id="d-at">กำลังโหลด…</small> <button type="button" id="d-re">รีเฟรช</button></span></div>
   <div id="d-body"><p class="dmsg">กำลังโหลดข้อมูลการเช็คชื่อ…</p></div>
-</div></section>
+</div></details>
+</section>
 
 <main class="doors">
   <a class="door d2" id="door-check" href="#">
@@ -325,7 +337,8 @@ body.offline .off-note{display:block}
   function renderMe() {
     const box = document.getElementById('me');
     if (!AUTH) {
-      box.innerHTML = '<h2>เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ</h2><p class="hint">ใส่ PIN เดียวกับที่ใช้เข้า ปพ.5 แล้วเปิด ปพ.5 เช็คชื่อ และการบ้าน ได้เลยโดยไม่ต้องใส่ซ้ำ พร้อมเห็นคาบสอนของตัวเองวันนี้</p>'
+      document.getElementById('me-sum').innerHTML = '🔑 เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ';
+      box.innerHTML = '<p class="hint" style="margin-top:0">ใส่ PIN เดียวกับที่ใช้เข้า ปพ.5 แล้วเปิด ปพ.5 เช็คชื่อ และการบ้าน ได้เลยโดยไม่ต้องใส่ซ้ำ พร้อมเห็นคาบสอนของตัวเองวันนี้</p>'
         + '<form class="lg" id="me-f"><input id="me-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" aria-label="PIN ของครู"><button type="submit">เข้าสู่ระบบ</button></form>'
         + (meErr ? '<p class="err">' + escH(meErr) + '</p>' : '');
       document.getElementById('me-f').addEventListener('submit', async e => {
@@ -340,10 +353,13 @@ body.offline .off-note{display:block}
     const times = (TTD && TTD.times) || [];
     const rows = ((TTD && TTD.rows) || []).filter(r => r.d === day && mine(r.t)).sort((a, b) => a.p - b.p || a.c.localeCompare(b.c, 'th'));
     const nm = nowMin();
-    let h = '<div class="dh"><h2>คาบของฉันวันนี้ <small>' + escH(AUTH.name.replace(/^(นางสาว|นาง|นาย)/, 'ครู').split(' ')[0]) + '</small></h2><button class="out" type="button" id="me-out">ออก</button></div>';
+    const who = escH(AUTH.name.replace(/^(นางสาว|นาง|นาย)/, 'ครู').split(' ')[0]);
+    let h = '<div class="dh"><small style="color:var(--mute)">' + who + '</small><button class="out" type="button" id="me-out">ออกจากระบบ</button></div>';
+    let nAll = 0, nMiss = 0;
     const item = (link, top, title, sub, ok, tm) => {
       const t = tMin(tm), past = t && nm > t[0] + 10, now = t && nm >= t[0] && nm < (t[1] || t[0] + 60);
       const pl = ok ? '<span class="pl ok">✓ เช็คแล้ว</span>' : past ? '<span class="pl no">ยังไม่เช็ค</span>' : '<span class="pl wait">ยังไม่ถึงเวลา</span>';
+      nAll++; if (!ok && past) nMiss++;
       return '<a class="mp' + (now && !ok ? ' now' : '') + '" target="_blank" rel="noopener" data-sso="' + escH(link) + '" href="' + escH(ssoUrl(LINKS.check, link)) + '"><b>' + escH(top) + '</b><span class="tm">' + escH(tm || '') + '</span><span class="sb">' + escH(title) + '<small>' + escH(sub) + '</small></span>' + pl + '</a>';
     };
     if (AUTH.homeroom) AUTH.homeroom.split(/[,\s]+/).filter(Boolean).forEach(c => {
@@ -357,6 +373,8 @@ body.offline .off-note{display:block}
       h += item('cls=' + encodeURIComponent(r.c) + '&p=' + p, 'คาบ ' + p, r.c, r.s, ((chk[r.c] || {}).p || []).includes(p), times[p - 1]);
     });
     box.innerHTML = h;
+    const wk = d.getDay() === 0 || d.getDay() === 6;
+    document.getElementById('me-sum').innerHTML = '📅 คาบของฉันวันนี้' + (wk ? ' · วันหยุด' : !TTD ? '' : nMiss ? ' · <b class="bad">ยังไม่เช็ค ' + nMiss + '</b>' : nAll ? ' · ' + nAll + ' รายการ' : ' · ไม่มีคาบ');
     document.getElementById('me-out').addEventListener('click', homeLogout);
   }
   function loadMine() {
@@ -365,6 +383,8 @@ body.offline .off-note{display:block}
   }
   // เคยเข้าแอพการบ้านด้วย PIN ไว้แล้ว → ใช้ต่อเลย
   if (!AUTH) { const c = LS.get('hw_cred_teacher'); if (c && c.pin) homeLogin(c.pin).then(loadMine).catch(() => {}); }
+  // จำว่าเปิด/ปิดแถบไหนไว้ (เริ่มต้นปิด ให้เห็นปุ่มระบบงานก่อน)
+  ['me-d', 'd-d'].forEach(id => { const el = document.getElementById(id); if (LS.get('open_' + id)) el.open = true; el.addEventListener('toggle', () => LS.set('open_' + id, el.open ? 1 : null)); });
   applyLinks(); renderMe(); loadMine(); renewTicket();
   setInterval(() => { if (!document.hidden) renewTicket(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { renewTicket(); renderMe(); } });
@@ -388,6 +408,7 @@ body.offline .off-note{display:block}
     $d('d-title').textContent = x.fallback ? 'การมาเรียนล่าสุด · ' + thDate(x.date) : 'การมาเรียนวันนี้';
     $d('d-at').textContent = 'ข้อมูล ณ ' + x.at + ' น.';
     const b = $d('d-body'); b.dataset.ok = 1;
+    $d('d-sum').innerHTML = '📊 ' + (x.fallback ? 'การมาเรียนล่าสุด' : 'การมาเรียนวันนี้') + (S.done ? ' · มา ' + pct(pres, S.tot) + '%' + (S.khad ? ' · <b class="bad">ขาด ' + S.khad + '</b>' : '') : ' · ยังไม่มีห้องเช็คชื่อ');
     if (!S.done) { b.innerHTML = '<p class="dmsg">วันนี้ยังไม่มีห้องไหนเช็คชื่อ ตัวเลขจะขึ้นเมื่อครูประจำชั้นเช็คชื่อตอนเช้า</p>'; return; }
     const cl = x.classes.map(c => {
       if (c.tot == null) return '<div class="cl no"><b>' + c.c + '</b><br>ยังไม่เช็คชื่อ</div>';
