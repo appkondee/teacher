@@ -54,6 +54,7 @@ h1,h2{font-family:Prompt,Sarabun,sans-serif;margin:0;line-height:1.15;text-wrap:
 .d3 .art{background:#fdeadf}
 .d4 .art{background:#ede5fd}.d4 .go{background:var(--d)}
 .d5 .art{background:#e0f2f1}.d5 .go{background:#0f766e}
+.d6 .art{background:#fce7f3}.d6 .go{background:#be185d}
 .stu{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
 .stu a,.stu button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:600 15px Sarabun,sans-serif;cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}
 .stu .ln{background:#06c755;color:#fff;border-color:#06c755}
@@ -67,7 +68,7 @@ footer{text-align:center;color:var(--mute);font-size:14px;padding:10px 16px 34px
 @media(max-width:1180px){.doors{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.doors,.info{grid-template-columns:minmax(0,1fr)}.door{min-height:0}.art{height:110px}}
 @media(prefers-reduced-motion:reduce){.door{transition:none}}
-@media(prefers-color-scheme:dark){:root{--bg:#0d1a14;--ink:#e8f1ea;--mute:#9db3a5;--band:#0a2b1c;--card:#13261c;--line:#22392c}.d1 .art{background:#173528}.d2 .art{background:#16223f}.d3 .art{background:#3a1d10}.d4 .art{background:#261a40}.d5 .art{background:#10302d}}
+@media(prefers-color-scheme:dark){:root{--bg:#0d1a14;--ink:#e8f1ea;--mute:#9db3a5;--band:#0a2b1c;--card:#13261c;--line:#22392c}.d1 .art{background:#173528}.d2 .art{background:#16223f}.d3 .art{background:#3a1d10}.d4 .art{background:#261a40}.d5 .art{background:#10302d}.d6 .art{background:#3a1529}}
 .top{padding-top:max(clamp(22px,3.5vw,44px),env(safe-area-inset-top))}
 footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .inst{display:none;max-width:1100px;margin:18px auto 0;padding:0 max(5vw,16px)}
@@ -91,7 +92,7 @@ body.offline .off-note{display:block}
       <div><b>โรงเรียนบ้านห้วยสะแก</b><small>สพป.เพชรบูรณ์ เขต 1</small></div>
     </div>
     <h1>ระบบงานครู ปีการศึกษา <span id="yr">2569</span></h1>
-    <p>รวมทางเข้าระบบเช็คชื่อ ปพ.5 ชีตกรอกคะแนน ตารางสอน และการบ้านออนไลน์ไว้ที่เดียว กดครั้งเดียวเข้าใช้ได้ทันที</p>
+    <p>รวมทางเข้าระบบเช็คชื่อ ปพ.5 ชีตกรอกคะแนน ตารางสอน การบ้านออนไลน์ และหาครูสอนแทนไว้ที่เดียว กดครั้งเดียวเข้าใช้ได้ทันที</p>
     <div class="now"><span id="today">วันนี้</span><b id="term">ภาคเรียนที่ 2/2569</b></div>
   </div>
 </header>
@@ -163,6 +164,17 @@ body.offline .off-note{display:block}
     <p>สั่งการบ้าน ตรวจอัตโนมัติ ดูว่าใครส่ง/ยังไม่ส่ง</p></div>
     <ul><li>ปรนัย เติมคำตอบ เขียนตอบ แนบรูปวิธีทำ</li><li>ใช้ได้ทุกวิชา ระบบตรวจคำตอบให้เอง</li><li>ส่งลิงก์และเตือนคนยังไม่ส่งเข้า LINE</li></ul>
     <span class="go">เข้าระบบการบ้าน <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="door d6" id="door-sub" href="sub/">
+    <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
+      <circle cx="40" cy="36" r="16" fill="#be185d"/><path d="M14 96c0-18 12-30 26-30s26 12 26 30z" fill="#be185d"/>
+      <circle cx="82" cy="40" r="14" fill="#f9a8d4"/><path d="M60 96c0-16 10-27 22-27s22 11 22 27z" fill="#f9a8d4"/>
+      <path d="M52 20h20m-6-6 6 6-6 6" stroke="#f2b705" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg></div>
+    <div class="t"><h2>หาครูสอนแทน</h2>
+    <p>จะลา? เช็คว่าคาบไหนมีครูว่างสอนแทน</p></div>
+    <ul><li>เลือกชื่อตัวเองและวันที่ลา</li><li>เห็นครูที่ว่างทุกคาบ เรียงคนที่เหมาะก่อน</li><li>ส่งข้อความฝากสอนแทนเข้า LINE</li></ul>
+    <span class="go">หาครูสอนแทน <span aria-hidden="true">→</span></span>
   </a>
 </main>
 
