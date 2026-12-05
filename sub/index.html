@@ -139,10 +139,12 @@ select,input[type=date]{width:100%;min-height:48px;border:1px solid var(--line);
 </main>
 
 <script>
-/* ===== ตารางสอน ภาคเรียนที่ 2/2569 (คัดจากชีต "ระบบเช็คชื่อ 2569" แท็บ ตารางสอน) =====
-   แต่ละชั้น แต่ละวัน = 6 คาบ เขียนแบบ "วิชา:ชื่อครู" (ไม่มีชื่อครู = คาบกิจกรรมรวม)
-   ถ้าตารางสอนเปลี่ยน ให้แก้ตรงนี้ */
-const TIMES = ['08.30–09.30','09.30–10.30','10.30–11.30','12.30–13.30','13.30–14.30','14.30–15.30'];
+/* ===== ตารางสอน =====
+   หน้านี้ดึงตารางสอนล่าสุดอัตโนมัติจาก API ของ Homepage ระบบครู (?api=tt)
+   ซึ่งอ่านจากชีต "ระบบเช็คชื่อ 2569" แท็บ ตารางสอน → แก้ตารางสอนที่ชีตที่เดียวพอ
+   ตารางด้านล่าง (2/2569) เป็น "ตัวสำรอง" ใช้เฉพาะตอนโหลดจาก API ไม่ได้และยังไม่เคยโหลดสำเร็จเลย
+   รูปแบบ: แต่ละชั้น แต่ละวัน = 6 คาบ เขียนแบบ "วิชา:ชื่อครู" (ไม่มีชื่อครู = คาบกิจกรรมรวม) */
+let TIMES = ['08.30–09.30','09.30–10.30','10.30–11.30','12.30–13.30','13.30–14.30','14.30–15.30'];
 const DAYS = ['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์'];
 const P12 = [
   ['คณิตศาสตร์:มธุรดา','อังกฤษ:ธิดาพร','การอ่านเขียน สะกดคำ:ชญามินทร์','แนะแนว:ธิดาพร','สังคมศึกษา:สักการะ','ภาษาไทย:มธุรดา'],
@@ -150,7 +152,7 @@ const P12 = [
   ['คณิตศาสตร์:มธุรดา','ภาษาไทย:มธุรดา','สังคมศึกษา:สักการะ','สุขศึกษาและพลศึกษา:พงษ์ศักดิ์','อังกฤษ:ธิดาพร','ชุมนุม:'],
   ['คณิตศาสตร์:มธุรดา','ภาษาไทย:มธุรดา','วิทยาศาสตร์:สักการะ','ซ่อมเสริม:สักการะ','คำศัพท์แสนสนุก:ธิดาพร','ลูกเสือ-เนตรนารี:'],
   ['คณิตศาสตร์:มธุรดา','ภาษาไทย:มธุรดา','อังกฤษ:ธิดาพร','ประวัติศาสตร์:สักการะ','การงานอาชีพ:ธิดาพร','จริยธรรม:']];
-const TT = {
+let TT = {
  'ป.1': P12,
  'ป.2': P12,
  'ป.3': [
@@ -197,6 +199,76 @@ const TT = {
   ['อังกฤษ:ปุณยภัทร','คณิตศาสตร์ (เพิ่มเติม):ตุลธร','ภาษาไทย:สุภาพร','วิทยาศาสตร์:มนตรี','วิทยาศาสตร์:มนตรี','สังคมศึกษา:ทศพร']]
 };
 
+/* ===== โหลดตารางสอนล่าสุดจาก API ===== */
+const TT_API = 'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec?api=tt';
+const TT_KEY = 'sub-tt-v1';
+const DAY_NAMES = ['จันทร์','อังคาร','พุธ','พฤหัสบดี','ศุกร์'];
+// ชื่อครูใน API อาจมาเป็น "ครูธนยพร" หรือ "นางสาวธนยพร สิทธิเกษร" → ให้เหลือชื่อต้นแบบเดียวกับตารางเดิม
+const shortName = t => String(t || '').trim().replace(/^ครู/, '').replace(/^(นางสาว|นาง|นาย|ว่าที่ร้อยตรี|ว่าที่ ร\.ต\.)\s*/, '').split(/\s+/)[0] || '';
+const dayOf = d => typeof d === 'number' ? d - 1 : DAY_NAMES.indexOf(String(d || '').replace(/^วัน/, '').trim());
+// แปลง {times, rows:[{d,p,c,t,s}]} ของ API → รูปแบบ TT เดิม
+function fromApi(x) {
+  if (!x || !Array.isArray(x.rows) || x.rows.length < 20) return null;
+  const tt = {};
+  x.rows.forEach(r => {
+    const d = dayOf(r.d), p = Number(r.p) - 1, c = String(r.c || '').trim();
+    if (d < 0 || d > 4 || !(p >= 0 && p < 6) || !c) return;
+    if (!tt[c]) tt[c] = [0, 1, 2, 3, 4].map(() => ['', '', '', '', '', '']);
+    const cell = String(r.s || '').trim() + ':' + shortName(r.t);
+    const old = tt[c][d][p];
+    // คาบเดียวกันมีหลายแถว (เช่น สอนร่วม) → เก็บแถวที่มีชื่อครูไว้ก่อน
+    if (!old || /:$/.test(old)) tt[c][d][p] = cell;
+  });
+  const n = Object.keys(tt).length;
+  if (!n) return null;
+  for (const c in tt) tt[c] = tt[c].map(row => row.map(x => x || ':'));
+  const times = Array.isArray(x.times) && x.times.length >= 6 ? x.times.slice(0, 6).map(t => String(t).replace(/\s*-\s*/, '–').replace(/\s*น\.?$/, '')) : null;
+  return { tt, times };
+}
+const sameTT = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+let STARTED = false;
+function boot(data, src) {
+  if (STARTED) return;
+  STARTED = true;
+  if (data) { TT = data.tt; if (data.times) TIMES = data.times; }
+  start(src);
+}
+(function load() {
+  let cached = null;
+  try { cached = JSON.parse(localStorage.getItem(TT_KEY) || 'null'); } catch (e) {}
+  if (cached && cached.tt) boot(cached, 'cache');          // มีของเดิม → เปิดเร็วทันที
+  const timer = setTimeout(() => boot(null, 'file'), 8000); // API ช้า/ล่ม → ใช้ตัวสำรองในไฟล์
+  fetch(TT_API, { cache: 'no-store' }).then(r => r.json()).then(x => {
+    const data = fromApi(x);
+    if (!data) throw new Error('bad data');
+    data.at = Date.now();
+    const changed = !cached || !sameTT(cached.tt, data.tt) || !sameTT(cached.times, data.times);
+    try { localStorage.setItem(TT_KEY, JSON.stringify(data)); } catch (e) {}
+    clearTimeout(timer);
+    if (!STARTED) boot(data, 'api');
+    else if (changed && STARTED) showUpdate();
+  }).catch(() => { clearTimeout(timer); if (!STARTED) boot(null, 'file'); else srcNote('cache-offline'); });
+})();
+function srcNote(src) {
+  let el = document.getElementById('tt-src');
+  if (!el) { el = document.createElement('p'); el.id = 'tt-src'; el.style.cssText = 'margin:6px 0 0;font-size:13px;color:var(--mute,#888)'; const o = document.getElementById('out'); o.parentNode.insertBefore(el, o); }
+  let at = ''; try { const c = JSON.parse(localStorage.getItem(TT_KEY) || 'null'); if (c && c.at) at = new Date(c.at).toLocaleString('th-TH', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }); } catch (e) {}
+  el.innerHTML = {
+    api: '✓ ตารางสอนล่าสุดจากระบบ',
+    cache: '✓ ตารางสอนจากระบบ' + (at ? ' (โหลดเมื่อ ' + at + ')' : ''),
+    'cache-offline': '⚠️ ออฟไลน์ — ใช้ตารางสอนที่โหลดไว้' + (at ? 'เมื่อ ' + at : ''),
+    file: '⚠️ โหลดตารางสอนจากระบบไม่ได้ — ใช้ตารางสำรอง 2/2569 ในไฟล์ (อาจไม่ตรงกับปัจจุบัน)'
+  }[src] || '';
+}
+function showUpdate() {
+  srcNote('cache');
+  const el = document.getElementById('tt-src');
+  el.innerHTML += ' · <a href="#" id="tt-reload" style="color:inherit;font-weight:700">ตารางสอนมีการเปลี่ยนแปลง แตะเพื่อโหลดใหม่</a>';
+  document.getElementById('tt-reload').addEventListener('click', e => { e.preventDefault(); location.reload(); });
+}
+
+function start(src) {
+srcNote(src);
 /* ===== เตรียมข้อมูล ===== */
 const SLOTS = [];               // SLOTS[d][p] = [{cls, subj, t}]
 for (let d = 0; d < 5; d++) { SLOTS.push([[],[],[],[],[],[]]); }
@@ -376,6 +448,7 @@ grid.addEventListener('click', e => {
     <div class="chips">${free.length ? free.map(x => `<span>ครู${esc(x)} · สอน ${loadOf(x, d)} คาบวันนี้</span>`).join('') : '<span class="busy">ไม่มีครูว่าง</span>'}</div>
     <p class="hint">มีคาบสอน: ${on.map(x => 'ครู' + esc(x) + ' (' + esc([...new Set(SLOTS[d][p].filter(r => r.t === x).map(r => r.cls))].join(', ')) + ')').join(' · ')}</p>`;
 });
+} // end start()
 </script>
 </body>
 </html>
