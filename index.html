@@ -150,6 +150,11 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .st .stp{margin:8px 12px 4px;font-size:15px}.st .stp .ok{color:#15803d}.st .stp .bad{color:#dc2626}
 @media(prefers-color-scheme:dark){.sm{background:#1e3a8a;color:#bfdbfe}.sf{background:#831843;color:#fbcfe8}}
 .dmsg{color:var(--mute);padding:8px 0}
+.dnav{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:-4px 0 12px;padding:8px;border-radius:12px;background:rgba(234,179,8,.12)}
+.dnav button,.dnav input{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:36px;padding:0 12px;font:600 15px Sarabun,sans-serif}
+.dnav input{flex:1;min-width:150px}
+.dnav button{cursor:pointer}.dnav button:disabled{opacity:.4;cursor:default}
+#d-hist{white-space:nowrap}#d-hist.on{background:#fde68a;color:#713f12}
 .doors{margin-top:clamp(18px,2.4vw,28px)!important}
 @media(max-width:600px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}.kp .k1{grid-column:1/-1}.kp div{padding:8px}.cls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-color-scheme:dark){.kp .k1{background:#173528}.kp .k1 b{color:#86efac}}
@@ -175,7 +180,8 @@ body.offline .off-note{display:block}
 <section class="dash" id="dash">
 <details class="me" id="me-d"><summary><span id="me-sum">🔑 เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in" id="me"></div></details>
 <details id="d-d"><summary><span id="d-sum">📊 การมาเรียนวันนี้</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in">
-  <div class="dh"><h2 id="d-title">การมาเรียนวันนี้</h2><span><small id="d-at">กำลังโหลด…</small> <button type="button" id="d-re">รีเฟรช</button></span></div>
+  <div class="dh"><h2 id="d-title">การมาเรียนวันนี้</h2><span><small id="d-at">กำลังโหลด…</small> <button type="button" id="d-hist">📅 ดูย้อนหลัง</button> <button type="button" id="d-re">รีเฟรช</button></span></div>
+  <div class="dnav" id="d-nav" hidden><button type="button" id="d-prev" aria-label="วันก่อนหน้า">◀</button><input type="date" id="d-date" aria-label="เลือกวันที่"><button type="button" id="d-next" aria-label="วันถัดไป">▶</button><button type="button" id="d-today">กลับวันนี้</button></div>
   <div id="d-body"><p class="dmsg">กำลังโหลดข้อมูลการเช็คชื่อ…</p></div>
 </div></details>
 </section>
@@ -421,22 +427,54 @@ body.offline .off-note{display:block}
   const $d = id => document.getElementById(id);
   const pct = (a, b) => b ? Math.round(a / b * 1000) / 10 : 0;
   const thDate = iso => { const [Y, M, D] = iso.split('-').map(Number); return new Date(Y, M - 1, D).toLocaleDateString('th-TH', { weekday: 'long', day: 'numeric', month: 'short' }); };
-  let dashBusy = false;
+  let dashBusy = false, DASH_DATE = '';   // DASH_DATE = วันที่ที่เลือกดูย้อนหลัง ('' = วันนี้)
+  const isoOf = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+  const todayISO = () => isoOf(new Date());
   function loadDash() {
     if (dashBusy) return; dashBusy = true;
-    fetch(DASH_API, { cache: 'no-store' }).then(r => r.json()).then(x => { LS.set('home_dash', x); renderDash(x); }).catch(() => {
+    const want = DASH_DATE;
+    if (want) { $d('d-at').textContent = 'กำลังโหลด…'; }
+    fetch(DASH_API + (want ? '&date=' + want : ''), { cache: 'no-store' }).then(r => r.json()).then(x => {
+      if (want !== DASH_DATE) return;   // เปลี่ยนวันระหว่างโหลด
+      if (!want) LS.set('home_dash', x);
+      renderDash(x);
+    }).catch(() => {
       $d('d-at').textContent = 'โหลดไม่สำเร็จ';
       if (!$d('d-body').dataset.ok) $d('d-body').innerHTML = '<p class="dmsg">ดึงข้อมูลการเช็คชื่อไม่ได้ ลองกดรีเฟรชอีกครั้ง</p>';
-    }).finally(() => { dashBusy = false; });
+    }).finally(() => { dashBusy = false; if (want !== DASH_DATE) loadDash(); });
   }
+  // ดูย้อนหลัง: เลือกวันที่ / เลื่อนทีละวันทำการ (ข้ามเสาร์-อาทิตย์)
+  function setDashDate(iso) {
+    const t = todayISO();
+    DASH_DATE = (!iso || iso >= t) ? '' : iso;
+    $d('d-date').value = DASH_DATE || t; $d('d-date').max = t;
+    $d('d-next').disabled = !DASH_DATE; $d('d-today').hidden = !DASH_DATE;
+    $d('d-body').dataset.ok = ''; $d('d-body').innerHTML = '<p class="dmsg">กำลังโหลดข้อมูล' + (DASH_DATE ? thDate(DASH_DATE) : 'วันนี้') + '…</p>';
+    loadDash();
+  }
+  function stepDay(n) {
+    const [Y, M, D] = ($d('d-date').value || todayISO()).split('-').map(Number), d = new Date(Y, M - 1, D);
+    do d.setDate(d.getDate() + n); while (d.getDay() === 0 || d.getDay() === 6);
+    setDashDate(isoOf(d));
+  }
+  $d('d-hist').addEventListener('click', () => {
+    const nav = $d('d-nav'), open = nav.hidden;
+    nav.hidden = !open; $d('d-hist').classList.toggle('on', open);
+    if (open) { if (!DASH_DATE) stepDay(-1); } else if (DASH_DATE) setDashDate('');
+  });
+  $d('d-prev').addEventListener('click', () => stepDay(-1));
+  $d('d-next').addEventListener('click', () => stepDay(1));
+  $d('d-today').addEventListener('click', () => setDashDate(''));
+  $d('d-date').addEventListener('change', e => setDashDate(e.target.value));
   function renderDash(x) {
-    LAST = x; renderMe();
+    const past = !!DASH_DATE;
+    if (!past) { LAST = x; renderMe(); }
     const S = x.sum, pres = S.ma + S.sai;
-    $d('d-title').textContent = x.fallback ? 'การมาเรียนล่าสุด · ' + thDate(x.date) : 'การมาเรียนวันนี้';
-    $d('d-at').textContent = 'ข้อมูล ณ ' + x.at + ' น.';
+    $d('d-title').textContent = past ? 'การมาเรียน · ' + thDate(x.date) : x.fallback ? 'การมาเรียนล่าสุด · ' + thDate(x.date) : 'การมาเรียนวันนี้';
+    $d('d-at').textContent = past ? 'ข้อมูลย้อนหลัง' : 'ข้อมูล ณ ' + x.at + ' น.';
     const b = $d('d-body'); b.dataset.ok = 1;
-    $d('d-sum').innerHTML = '📊 ' + (x.fallback ? 'การมาเรียนล่าสุด' : 'การมาเรียนวันนี้') + (S.done ? ' · มา ' + pct(pres, S.tot) + '%' + (S.khad ? ' · <b class="bad">ขาด ' + S.khad + '</b>' : '') : ' · ยังไม่มีห้องเช็คชื่อ');
-    if (!S.done) { b.innerHTML = '<p class="dmsg">วันนี้ยังไม่มีห้องไหนเช็คชื่อ ตัวเลขจะขึ้นเมื่อครูประจำชั้นเช็คชื่อตอนเช้า</p>'; return; }
+    $d('d-sum').innerHTML = '📊 ' + (past ? 'การมาเรียน ' + x.date.split('-').slice(1).reverse().map(Number).join('/') + ' (ย้อนหลัง)' : x.fallback ? 'การมาเรียนล่าสุด' : 'การมาเรียนวันนี้') + (S.done ? ' · มา ' + pct(pres, S.tot) + '%' + (S.khad ? ' · <b class="bad">ขาด ' + S.khad + '</b>' : '') : ' · ยังไม่มีห้องเช็คชื่อ');
+    if (!S.done) { b.innerHTML = '<p class="dmsg">' + (past ? thDate(x.date) + ' ไม่มีข้อมูลการเช็คชื่อ (อาจเป็นวันหยุด) ลองเลือกวันอื่น' : 'วันนี้ยังไม่มีห้องไหนเช็คชื่อ ตัวเลขจะขึ้นเมื่อครูประจำชั้นเช็คชื่อตอนเช้า') + '</p>'; return; }
     const cl = x.classes.map(c => {
       if (c.tot == null) return '<div class="cl no"><b>' + c.c + '</b><br>ยังไม่เช็คชื่อ</div>';
       const p = c.ma + c.sai, q = pct(p, c.tot), ab = c.khad, lv = c.sick + c.kij;
@@ -476,8 +514,8 @@ body.offline .off-note{display:block}
   $d('d-re').addEventListener('click', loadDash);
   { const c = LS.get('home_dash'); if (c && c.sum) renderDash(c); }   // แสดงตัวเลขล่าสุดที่จำไว้ทันที แล้วค่อยอัปเดต
   loadDash();
-  setInterval(() => { if (!document.hidden) loadDash(); }, 120000);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) loadDash(); });
+  setInterval(() => { if (!document.hidden && !DASH_DATE) loadDash(); }, 120000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && !DASH_DATE) loadDash(); });
   /* ---------- PWA ---------- */
   if ('serviceWorker' in navigator) {
     let reg = null;
