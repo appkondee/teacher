@@ -139,10 +139,10 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .st>summary{padding:10px 12px;cursor:pointer;font:600 15px Prompt,Sarabun,sans-serif;list-style:none}
 .st>summary::-webkit-details-marker{display:none}
 .st .tw{overflow-x:auto;padding:0 8px}
-.st table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;text-align:center}
-.st th,.st td{border:1px solid var(--line);padding:4px 6px}
+.st table{border-collapse:collapse;width:100%;min-width:280px;font-size:14px;text-align:center}
+.st th,.st td{border:1px solid var(--line);padding:4px 3px}
 .st thead th{font-weight:600;background:rgba(0,0,0,.03)}
-.st .hm{color:#1d4ed8}.st .hf{color:#be185d}
+.st .hm{color:#1d4ed8}.st .hf{color:#be185d}.st .hp{color:#15803d}.st .ha{color:#dc2626}.st td.tt{font-weight:700}
 .st tfoot th,.st tfoot td{font-weight:700;background:rgba(22,163,74,.08)}
 .st .mu{color:var(--mute)}
 .st .pnote{padding:0 12px 10px}
@@ -446,13 +446,14 @@ body.offline .off-note{display:block}
     // ตารางสถิติประจำวัน แยกชาย/หญิง (ใช้ลงสมุดสถิติของโรงเรียน)
     let tb = '';
     if (S.m) {
-      const td = g => g ? '<td>' + g.tot + '</td><td>' + (g.ma + g.sai) + '</td><td>' + (g.sick + g.kij) + '</td><td>' + g.khad + '</td>' : '<td colspan="4" class="mu">ยังไม่เช็คชื่อ</td>';
-      const tt = c => c.m ? { tot: c.m.tot + c.f.tot, ma: c.m.ma + c.f.ma, sai: c.m.sai + c.f.sai, sick: c.m.sick + c.f.sick, kij: c.m.kij + c.f.kij, khad: c.m.khad + c.f.khad } : null;
-      const rw = x.classes.map(c => '<tr><th>' + c.c + '</th>' + (c.m ? td(c.m) + td(c.f) + td(tt(c)) : '<td colspan="12" class="mu">ยังไม่เช็คชื่อ</td>') + '</tr>').join('');
-      const all = { tot: S.m.tot + S.f.tot, ma: S.m.ma + S.f.ma, sai: S.m.sai + S.f.sai, sick: S.m.sick + S.f.sick, kij: S.m.kij + S.f.kij, khad: S.m.khad + S.f.khad };
-      tb = '<details class="st" id="d-st"><summary>📋 สถิติประจำวัน แยกชาย/หญิง</summary><div class="tw"><table><thead><tr><th rowspan="2">ชั้น</th><th colspan="4" class="hm">ชาย</th><th colspan="4" class="hf">หญิง</th><th colspan="4">รวม</th></tr><tr>'
-        + '<th>ทั้งหมด</th><th>มา</th><th>ลา</th><th>ขาด</th>'.repeat(3) + '</tr></thead><tbody>' + rw + '</tbody><tfoot><tr><th>รวม</th>' + td(S.m) + td(S.f) + td(all) + '</tr></tfoot></table></div>'
-        + '<p class="pnote">มา = มาเรียน (รวมมาสาย) · ลา = ลาป่วย + ลากิจ · ทั้งหมด = นักเรียนในห้องที่เช็คชื่อแล้ว' + (S.done < S.all ? ' · รวมเฉพาะห้องที่เช็คแล้ว' : '') + '</p></details>';
+      // มาเรียน = มา + สาย · ไม่มาเรียน = ขาด + ลาป่วย + ลากิจ
+      const pr = g => g.ma + g.sai, ab = g => g.khad + g.sick + g.kij;
+      const row = (m, f) => '<td>' + pr(m) + '</td><td>' + pr(f) + '</td><td class="tt">' + (pr(m) + pr(f)) + '</td>'
+        + '<td>' + ab(m) + '</td><td>' + ab(f) + '</td><td class="tt">' + (ab(m) + ab(f)) + '</td>';
+      const rw = x.classes.map(c => '<tr><th>' + c.c + '</th>' + (c.m ? row(c.m, c.f) : '<td colspan="6" class="mu">ยังไม่เช็คชื่อ</td>') + '</tr>').join('');
+      tb = '<details class="st" id="d-st"><summary>📋 สถิติประจำวัน แยกชาย/หญิง</summary><div class="tw"><table><thead><tr><th rowspan="2">ชั้น</th><th colspan="3" class="hp">มาเรียน</th><th colspan="3" class="ha">ไม่มาเรียน</th></tr><tr>'
+        + '<th class="hm">ชาย</th><th class="hf">หญิง</th><th>รวม</th>'.repeat(2) + '</tr></thead><tbody>' + rw + '</tbody><tfoot><tr><th>รวม</th>' + row(S.m, S.f) + '</tr></tfoot></table></div>'
+        + '<p class="pnote">มาเรียน = มา + มาสาย · ไม่มาเรียน = ขาด + ลาป่วย + ลากิจ' + (S.done < S.all ? ' · แถวรวมนับเฉพาะห้องที่เช็คแล้ว' : '') + '</p></details>';
     }
     b.innerHTML = '<div class="kp"><div class="k1"><b>' + pres + ' <small style="font-size:.55em">/ ' + S.tot + ' คน</small></b><span>มาเรียน ' + pct(pres, S.tot) + '%</span></div>'
       + '<div class="k2"><b>' + S.khad + '</b><span>ขาด</span></div><div class="k3"><b>' + S.sick + '</b><span>ลาป่วย</span></div>'
