@@ -146,6 +146,8 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .st tfoot th,.st tfoot td{font-weight:700;background:rgba(22,163,74,.08)}
 .st .mu{color:var(--mute)}
 .st .pnote{padding:0 12px 10px}
+.st tfoot tr.pc th,.st tfoot tr.pc td{font-weight:600;font-size:11.5px;padding:4px 1px;background:transparent;letter-spacing:-.2px}
+.st .stp{margin:8px 12px 4px;font-size:15px}.st .stp .ok{color:#15803d}.st .stp .bad{color:#dc2626}
 @media(prefers-color-scheme:dark){.sm{background:#1e3a8a;color:#bfdbfe}.sf{background:#831843;color:#fbcfe8}}
 .dmsg{color:var(--mute);padding:8px 0}
 .doors{margin-top:clamp(18px,2.4vw,28px)!important}
@@ -450,10 +452,15 @@ body.offline .off-note{display:block}
       const pr = g => g.ma + g.sai, ab = g => g.khad + g.sick + g.kij;
       const row = (m, f) => '<td>' + pr(m) + '</td><td>' + pr(f) + '</td><td class="tt">' + (pr(m) + pr(f)) + '</td>'
         + '<td>' + ab(m) + '</td><td>' + ab(f) + '</td><td class="tt">' + (ab(m) + ab(f)) + '</td>';
+      // ร้อยละ: เทียบกับนักเรียนเพศนั้น (หรือทั้งหมด) ในห้องที่เช็คชื่อแล้ว
+      const pcRow = (m, f) => { const tm = pr(m) + ab(m), tf = pr(f) + ab(f), t = tm + tf;
+        return '<td>' + pct(pr(m), tm) + '%</td><td>' + pct(pr(f), tf) + '%</td><td class="tt">' + pct(pr(m) + pr(f), t) + '%</td>'
+          + '<td>' + pct(ab(m), tm) + '%</td><td>' + pct(ab(f), tf) + '%</td><td class="tt">' + pct(ab(m) + ab(f), t) + '%</td>'; };
       const rw = x.classes.map(c => '<tr><th>' + c.c + '</th>' + (c.m ? row(c.m, c.f) : '<td colspan="6" class="mu">ยังไม่เช็คชื่อ</td>') + '</tr>').join('');
       tb = '<details class="st" id="d-st"><summary>📋 สถิติประจำวัน แยกชาย/หญิง</summary><div class="tw"><table><thead><tr><th rowspan="2">ชั้น</th><th colspan="3" class="hp">มาเรียน</th><th colspan="3" class="ha">ไม่มาเรียน</th></tr><tr>'
-        + '<th class="hm">ชาย</th><th class="hf">หญิง</th><th>รวม</th>'.repeat(2) + '</tr></thead><tbody>' + rw + '</tbody><tfoot><tr><th>รวม</th>' + row(S.m, S.f) + '</tr></tfoot></table></div>'
-        + '<p class="pnote">มาเรียน = มา + มาสาย · ไม่มาเรียน = ขาด + ลาป่วย + ลากิจ' + (S.done < S.all ? ' · แถวรวมนับเฉพาะห้องที่เช็คแล้ว' : '') + '</p></details>';
+        + '<th class="hm">ชาย</th><th class="hf">หญิง</th><th>รวม</th>'.repeat(2) + '</tr></thead><tbody>' + rw + '</tbody><tfoot><tr><th>รวม</th>' + row(S.m, S.f) + '</tr><tr class="pc"><th>ร้อยละ</th>' + pcRow(S.m, S.f) + '</tr></tfoot></table></div>'
+        + '<p class="stp">ทั้งโรงเรียน: <b class="ok">มาเรียน ' + pct(pr(S.m) + pr(S.f), pr(S.m) + pr(S.f) + ab(S.m) + ab(S.f)) + '%</b> · <b class="bad">ไม่มาเรียน ' + pct(ab(S.m) + ab(S.f), pr(S.m) + pr(S.f) + ab(S.m) + ab(S.f)) + '%</b></p>'
+        + '<p class="pnote">มาเรียน = มา + มาสาย · ไม่มาเรียน = ขาด + ลาป่วย + ลากิจ · ร้อยละคิดจากนักเรียนเพศนั้นในห้องที่เช็คชื่อแล้ว' + (S.done < S.all ? ' · แถวรวมนับเฉพาะห้องที่เช็คแล้ว' : '') + '</p></details>';
     }
     b.innerHTML = '<div class="kp"><div class="k1"><b>' + pres + ' <small style="font-size:.55em">/ ' + S.tot + ' คน</small></b><span>มาเรียน ' + pct(pres, S.tot) + '%</span></div>'
       + '<div class="k2"><b>' + S.khad + '</b><span>ขาด</span></div><div class="k3"><b>' + S.sick + '</b><span>ลาป่วย</span></div>'
