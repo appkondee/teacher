@@ -132,6 +132,21 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .cl .x{color:#dc2626;font-weight:600}
 .cl.no{border-style:dashed;color:var(--mute)}
 .cl .pc{float:right;font-weight:700}
+.cl .sx{margin-top:4px;padding-top:4px;border-top:1px dashed var(--line);font-size:13px}
+.sm,.sf{display:inline-block;min-width:1.5em;padding:0 5px;border-radius:6px;font-weight:700;text-align:center;font-size:12px}
+.sm{background:#dbeafe;color:#1d4ed8}.sf{background:#fce7f3;color:#be185d}
+.st{margin-top:12px;border:1px solid var(--line);border-radius:12px}
+.st>summary{padding:10px 12px;cursor:pointer;font:600 15px Prompt,Sarabun,sans-serif;list-style:none}
+.st>summary::-webkit-details-marker{display:none}
+.st .tw{overflow-x:auto;padding:0 8px}
+.st table{border-collapse:collapse;width:100%;min-width:560px;font-size:14px;text-align:center}
+.st th,.st td{border:1px solid var(--line);padding:4px 6px}
+.st thead th{font-weight:600;background:rgba(0,0,0,.03)}
+.st .hm{color:#1d4ed8}.st .hf{color:#be185d}
+.st tfoot th,.st tfoot td{font-weight:700;background:rgba(22,163,74,.08)}
+.st .mu{color:var(--mute)}
+.st .pnote{padding:0 12px 10px}
+@media(prefers-color-scheme:dark){.sm{background:#1e3a8a;color:#bfdbfe}.sf{background:#831843;color:#fbcfe8}}
 .dmsg{color:var(--mute);padding:8px 0}
 .doors{margin-top:clamp(18px,2.4vw,28px)!important}
 @media(max-width:600px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}.kp .k1{grid-column:1/-1}.kp div{padding:8px}.cls{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -425,14 +440,31 @@ body.offline .off-note{display:block}
       const p = c.ma + c.sai, q = pct(p, c.tot), ab = c.khad, lv = c.sick + c.kij;
       return '<div class="cl"><b>' + c.c + '</b><span class="pc">' + q + '%</span><div class="bar"><i style="width:' + q + '%"></i></div>'
         + 'มา ' + p + '/' + c.tot + (ab ? ' · <span class="x">ขาด ' + ab + '</span>' : '') + (lv ? ' · ลา ' + lv : '') + (c.sai ? ' · สาย ' + c.sai : '')
+        + (c.m ? '<div class="sx"><span class="sm">ช</span> มา ' + (c.m.ma + c.m.sai) + '/' + c.m.tot + gx(c.m) + '<br><span class="sf">ญ</span> มา ' + (c.f.ma + c.f.sai) + '/' + c.f.tot + gx(c.f) + '</div>' : '')
         + (c.src !== 'เข้าแถว' ? '<br><span style="color:var(--mute)">(จาก' + c.src + ')</span>' : '') + '</div>';
     }).join('');
+    // ตารางสถิติประจำวัน แยกชาย/หญิง (ใช้ลงสมุดสถิติของโรงเรียน)
+    let tb = '';
+    if (S.m) {
+      const td = g => g ? '<td>' + g.tot + '</td><td>' + (g.ma + g.sai) + '</td><td>' + (g.sick + g.kij) + '</td><td>' + g.khad + '</td>' : '<td colspan="4" class="mu">ยังไม่เช็คชื่อ</td>';
+      const tt = c => c.m ? { tot: c.m.tot + c.f.tot, ma: c.m.ma + c.f.ma, sai: c.m.sai + c.f.sai, sick: c.m.sick + c.f.sick, kij: c.m.kij + c.f.kij, khad: c.m.khad + c.f.khad } : null;
+      const rw = x.classes.map(c => '<tr><th>' + c.c + '</th>' + (c.m ? td(c.m) + td(c.f) + td(tt(c)) : '<td colspan="12" class="mu">ยังไม่เช็คชื่อ</td>') + '</tr>').join('');
+      const all = { tot: S.m.tot + S.f.tot, ma: S.m.ma + S.f.ma, sai: S.m.sai + S.f.sai, sick: S.m.sick + S.f.sick, kij: S.m.kij + S.f.kij, khad: S.m.khad + S.f.khad };
+      tb = '<details class="st" id="d-st"><summary>📋 สถิติประจำวัน แยกชาย/หญิง</summary><div class="tw"><table><thead><tr><th rowspan="2">ชั้น</th><th colspan="4" class="hm">ชาย</th><th colspan="4" class="hf">หญิง</th><th colspan="4">รวม</th></tr><tr>'
+        + '<th>ทั้งหมด</th><th>มา</th><th>ลา</th><th>ขาด</th>'.repeat(3) + '</tr></thead><tbody>' + rw + '</tbody><tfoot><tr><th>รวม</th>' + td(S.m) + td(S.f) + td(all) + '</tr></tfoot></table></div>'
+        + '<p class="pnote">มา = มาเรียน (รวมมาสาย) · ลา = ลาป่วย + ลากิจ · ทั้งหมด = นักเรียนในห้องที่เช็คชื่อแล้ว' + (S.done < S.all ? ' · รวมเฉพาะห้องที่เช็คแล้ว' : '') + '</p></details>';
+    }
     b.innerHTML = '<div class="kp"><div class="k1"><b>' + pres + ' <small style="font-size:.55em">/ ' + S.tot + ' คน</small></b><span>มาเรียน ' + pct(pres, S.tot) + '%</span></div>'
       + '<div class="k2"><b>' + S.khad + '</b><span>ขาด</span></div><div class="k3"><b>' + S.sick + '</b><span>ลาป่วย</span></div>'
       + '<div class="k4"><b>' + S.kij + '</b><span>ลากิจ</span></div><div class="k5"><b>' + S.sai + '</b><span>สาย</span></div></div>'
       + '<div class="prog"><i style="width:' + pct(S.done, S.all) + '%"></i></div><div class="pnote">เช็คชื่อแล้ว ' + S.done + ' จาก ' + S.all + ' ห้อง'
-      + (S.done < S.all ? ' · ตัวเลขรวมเฉพาะห้องที่เช็คแล้ว' : ' · ครบทุกห้องแล้ว') + '</div><div class="cls">' + cl + '</div>';
+      + (S.done < S.all ? ' · ตัวเลขรวมเฉพาะห้องที่เช็คแล้ว' : ' · ครบทุกห้องแล้ว') + '</div>'
+      + (S.m ? '<div class="pnote"><span class="sm">ชาย</span> มา ' + (S.m.ma + S.m.sai) + '/' + S.m.tot + gx(S.m) + ' &nbsp;·&nbsp; <span class="sf">หญิง</span> มา ' + (S.f.ma + S.f.sai) + '/' + S.f.tot + gx(S.f) + '</div>' : '')
+      + '<div class="cls">' + cl + '</div>' + tb;
+    const st = $d('d-st'); if (st) { if (LS.get('open_d-st')) st.open = true; st.addEventListener('toggle', () => LS.set('open_d-st', st.open ? 1 : null)); }
   }
+  // ข้อความ ขาด/ลา/สาย ต่อท้ายยอดแยกเพศ (แสดงเฉพาะที่มี)
+  function gx(g) { return (g.khad ? ' · <span class="x">ขาด ' + g.khad + '</span>' : '') + ((g.sick + g.kij) ? ' · ลา ' + (g.sick + g.kij) : '') + (g.sai ? ' · สาย ' + g.sai : ''); }
   $d('d-re').addEventListener('click', loadDash);
   { const c = LS.get('home_dash'); if (c && c.sum) renderDash(c); }   // แสดงตัวเลขล่าสุดที่จำไว้ทันที แล้วค่อยอัปเดต
   loadDash();
