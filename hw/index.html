@@ -963,6 +963,7 @@ async function tSubs(aid, filter, justPub) {
     ${justPub ? '<div class="card" style="background:#ecfdf3;border-color:#bbf7d0"><b>✅ เผยแพร่แล้ว</b><div class="sm">กด “ส่งลิงก์เข้า LINE” เพื่อแจ้งนักเรียนในกลุ่มห้อง</div></div>' : ''}
     ${d.a.status === 'ฉบับร่าง' ? '<div class="card sm" style="background:#fffbea">📝 การบ้านนี้ยังเป็น <b>ฉบับร่าง</b> นักเรียนยังมองไม่เห็น — กด “แก้ไข” แล้วกดเผยแพร่</div>' : ''}
     <div class="stats"><div class="stat"><b>${sent.length}/${r.length}</b><span>ส่งแล้ว</span></div><div class="stat"><b>${notS.length}</b><span>ยังไม่ส่ง</span></div><div class="stat"><b>${pend.length}</b><span>รอตรวจ</span></div><div class="stat"><b>${d.avg == null ? '-' : fmtN(d.avg)}</b><span>เฉลี่ย/${fmtN(d.a.max)}</span></div></div>
+    ${pend.length ? `<div class="card row" style="background:#eff6ff;border-color:#bfdbfe"><span class="sm">มี <b>${pend.length}</b> คนรอตรวจ (ข้อเขียนตอบ/แนบรูป)</span><button class="btn pri" id="gall">✅ ตรวจทุกคน</button></div>` : ''}
     <div class="btnrow"><button class="btn" id="shl">🔗 ส่งลิงก์เข้า LINE</button><button class="btn" id="shr">📢 เตือนคนยังไม่ส่ง</button><button class="btn" id="exp">📊 ส่งออกคะแนน</button><button class="btn" id="edt">✏️ แก้ไขการบ้าน</button></div>
     <div class="card"><details><summary>📈 วิเคราะห์รายข้อ (ข้อไหนนักเรียนผิดเยอะ)</summary>${qAnalysis(d)}</details></div>
     <div class="filters">${[['all', 'ทั้งหมด', r.length], ['sent', 'ส่งแล้ว', sent.length], ['pend', 'รอตรวจ', pend.length], ['not', 'ยังไม่ส่ง', notS.length]].map(([k, l, n]) => `<button data-f="${k}" class="${S.sf === k ? 'on' : ''}">${l} (${n})</button>`).join('')}</div>
@@ -986,8 +987,33 @@ async function tSubs(aid, filter, justPub) {
     notS.forEach(x => { if (x.cls !== c) { c = x.cls; lines.push(`\n[${c}]`); } lines.push(`เลขที่ ${x.no} ${x.name}`); });
     shareLine(`📢 ยังไม่ส่งการบ้าน “${d.a.title}” (${notS.length} คน)\n⏰ กำหนดส่ง ${fdt(d.a.due)}${lines.join('\n')}\n\nส่งได้ที่ 👇\n${link}`);
   };
+  if ($('#gall')) $('#gall').onclick = () => go(async () => {
+    if (!await ask(`ตรวจทุกคนที่รอตรวจ (${pend.length} คน)?\n\nข้อเขียนตอบ/แนบรูปที่ยังไม่ได้ให้คะแนน จะได้คะแนนเต็มทุกคน\n(ข้อที่นักเรียนปล่อยว่าง ไม่ตอบและไม่แนบรูป ได้ 0)\nคะแนนที่ให้ไว้แล้วไม่เปลี่ยน · แตะชื่อนักเรียนเพื่อแก้รายคนได้ภายหลัง`, 'ตรวจทุกคน')) return;
+    let res;
+    try { res = await call('apiGradeAll', aid); }
+    catch (e) { if (!/ไม่รู้จักคำสั่ง/.test(errMsg(e))) throw e; res = await gradeAllSlow(aid, pend); } // เซิร์ฟเวอร์ยังเป็นรุ่นเก่า → ตรวจทีละคน
+    toast(`ตรวจแล้ว ${res.count} คน ✓` + (res.blank ? ` · มี ${res.blank} ข้อที่ไม่ได้ตอบ ให้ 0` : ''), !!res.blank);
+    await tSubs(aid);
+  });
   $('#exp').onclick = () => go(async () => { const url = await call('apiExport', aid); toast('สร้างชีตคะแนนแล้ว'); window.open(url, '_blank'); });
   $('#edt').onclick = () => go(() => tEdit(aid));
+}
+/** สำรอง: ถ้าโค้ด Apps Script ยังไม่มี apiGradeAll ให้ตรวจทีละคนด้วย apiGrade (ช้ากว่าแต่ผลเหมือนกัน) */
+async function gradeAllSlow(aid, pend) {
+  let count = 0, blank = 0;
+  for (const x of pend) {
+    toast(`กำลังตรวจ ${count + 1}/${pend.length}…`);
+    const d = await call('apiSubDetail', aid, x.sid), s = d.sub, man = Object.assign({}, s.manual);
+    d.questions.forEach((q, i) => {
+      if ((q.type !== 'work' && q.type !== 'text') || (man[i] !== undefined && man[i] !== null && man[i] !== '')) return;
+      const a = s.answers[i] || {}, empty = !String(a.text || '').trim() && !(a.imgs && a.imgs.length);
+      if (empty) blank++;
+      man[i] = empty ? 0 : (+q.points || 1);
+    });
+    await call('apiGrade', aid, x.sid, man, s.feedback || '');
+    count++;
+  }
+  return { count, blank };
 }
 function qAnalysis(d) {
   if (!d.qstats.some(s => s.n)) return '<div class="sm mut" style="margin-top:8px">ยังไม่มีข้อมูล รอนักเรียนส่งงานก่อน</div>';
