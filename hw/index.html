@@ -268,7 +268,13 @@ function M(el, n) {
     try { renderMathInElement(el, { delimiters: [{ left: '$$', right: '$$', display: true }, { left: '$', right: '$', display: false }], throwOnError: false }); } catch (e) {}
   } else if ((n || 0) < 20) setTimeout(() => M(el, (n || 0) + 1), 250);
 }
-function pd(s) { const m = String(s || '').match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) : null; }
+/* กำหนดส่งบางแถวในชีตถูกแปลงเป็นวันที่ เช่น "2026-12-14 0:00" → ทำให้เป็น 2026-12-14T00:00 */
+function normDue(v) {
+  const t = String(v == null ? '' : v).trim(), m = t.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T ]+(\d{1,2}):(\d{2}))?/);
+  if (!m) return t;
+  return `${m[1]}-${pad(+m[2])}-${pad(+m[3])}T${m[4] === undefined ? '23' : pad(+m[4])}:${m[5] === undefined ? '59' : m[5]}`;
+}
+function pd(s) { const m = normDue(s).match(/^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2})/); return m ? new Date(+m[1], m[2] - 1, +m[3], +m[4], +m[5]) : null; }
 function fdt(s) { const d = pd(s); if (!d) return 'ไม่กำหนด'; return `${TH_D[d.getDay()]} ${d.getDate()} ${TH_M[d.getMonth()]} ${String(d.getFullYear() + 543).slice(2)} · ${pad(d.getHours())}:${pad(d.getMinutes())} น.`; }
 function left(s) {
   const d = pd(s); if (!d) return '';
@@ -744,7 +750,7 @@ function defaultDue() { const d = new Date(); d.setDate(d.getDate() + 1); return
 async function tEdit(id, copy) {
   let a;
   if (id) {
-    a = await call('apiGetAssignment', id);
+    a = await call('apiGetAssignment', id); a.due = normDue(a.due);
     if (copy) { a.id = ''; a.title += ' (สำเนา)'; a.status = 'ฉบับร่าง'; a.due = defaultDue(); }
   } else a = { id: '', title: '', subject: (S.mySubjects && S.mySubjects[0] && S.mySubjects[0].name) || S.user.subject || LS.get('hw_last_subj') || '', classes: S.tcls ? [S.tcls] : [], due: defaultDue(), instructions: '', reveal: 'หลังกำหนดส่ง', allowLate: true, status: 'ฉบับร่าง', questions: [newQ('mc')] };
   S.ed = a; S.showMath = undefined;
