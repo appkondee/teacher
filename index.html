@@ -160,6 +160,16 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .doors{margin-top:clamp(18px,2.4vw,28px)!important}
 @media(max-width:600px){.kp{grid-template-columns:repeat(4,minmax(0,1fr))}.kp .k1{grid-column:1/-1}.kp div{padding:8px}.cls{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-color-scheme:dark){.kp .k1{background:#173528}.kp .k1 b{color:#86efac}}
+.rk-f{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.rk-f button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;min-height:34px;padding:0 12px;font:600 14px Sarabun,sans-serif;cursor:pointer}
+.rk-f button.on{background:var(--band);border-color:var(--band);color:#fff}
+.rk-c{margin:12px 0 4px;font:600 15px Prompt,Sarabun,sans-serif}
+.rk{border:1px solid var(--line);border-left:5px solid #dc2626;border-radius:12px;padding:8px 12px;margin-top:6px;font-size:15px;line-height:1.45}
+.rk.y{border-left-color:#eab308}
+.rk b{font-weight:700}.rk .no{color:var(--mute);font-size:13px;margin-left:6px}
+.rk ul{margin:4px 0 0;padding-left:1.1em}.rk li{margin:1px 0}
+.rk .r{color:#dc2626;font-weight:600}.rk .w{color:#a16207;font-weight:600}
+.rk .mu{color:var(--mute);font-size:13px}
 .off-note{display:none;text-align:center;background:#c2410c;color:#fff;padding:8px 16px;font-size:15px}
 body.offline .off-note{display:block}
 </style>
@@ -185,6 +195,10 @@ body.offline .off-note{display:block}
   <div class="dh"><h2 id="d-title">การมาเรียนวันนี้</h2><span><small id="d-at">กำลังโหลด…</small> <button type="button" id="d-hist">📅 ดูย้อนหลัง</button> <button type="button" id="d-re">รีเฟรช</button></span></div>
   <div class="dnav" id="d-nav" hidden><button type="button" id="d-prev" aria-label="วันก่อนหน้า">◀</button><input type="date" id="d-date" aria-label="เลือกวันที่"><button type="button" id="d-next" aria-label="วันถัดไป">▶</button><button type="button" id="d-today">กลับวันนี้</button></div>
   <div id="d-body"><p class="dmsg">กำลังโหลดข้อมูลการเช็คชื่อ…</p></div>
+</div></details>
+<details id="r-d" hidden><summary><span id="r-sum">⚠️ นักเรียนกลุ่มเสี่ยง (เวลาเรียน)</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in">
+  <div class="dh"><small id="r-at">ข้อมูลจากระบบเช็คชื่อ</small><span><button type="button" id="r-copy">📋 คัดลอกรายชื่อ</button> <button type="button" id="r-re">รีเฟรช</button></span></div>
+  <div id="r-body"><p class="dmsg">กำลังโหลด…</p></div>
 </div></details>
 </section>
 
@@ -326,11 +340,11 @@ body.offline .off-note{display:block}
     AUTH = Object.assign({ pin, tAt: Date.now() }, r.data); LS.set('home_auth', AUTH);
     // ระบบการบ้าน (อยู่ในแอพนี้) ใช้ PIN เดียวกัน → เข้าให้เลย
     LS.set('hw_cred_teacher', { role: 'teacher', id: '', pin }); LS.set('hw_role', 'teacher');
-    applyLinks(); renderMe();
+    applyLinks(); renderMe(); riskShow();
   }
   function homeLogout() {
-    AUTH = null; LS.set('home_auth', null); LS.set('hw_cred_teacher', null);
-    applyLinks(); renderMe();
+    AUTH = null; LS.set('home_auth', null); LS.set('hw_cred_teacher', null); LS.set('home_risk', null); RISK = null;
+    applyLinks(); renderMe(); riskShow();
   }
   const fresh = () => AUTH && AUTH.ticket && Date.now() - AUTH.tAt < TICKET_MS;
   async function renewTicket() {
@@ -419,7 +433,7 @@ body.offline .off-note{display:block}
   // เคยเข้าแอพการบ้านด้วย PIN ไว้แล้ว → ใช้ต่อเลย
   if (!AUTH) { const c = LS.get('hw_cred_teacher'); if (c && c.pin) homeLogin(c.pin).then(loadMine).catch(() => {}); }
   // จำว่าเปิด/ปิดแถบไหนไว้ (เริ่มต้นปิด ให้เห็นปุ่มระบบงานก่อน)
-  ['me-d', 'd-d'].forEach(id => { const el = document.getElementById(id); if (LS.get('open_' + id)) el.open = true; el.addEventListener('toggle', () => LS.set('open_' + id, el.open ? 1 : null)); });
+  ['me-d', 'd-d', 'r-d'].forEach(id => { const el = document.getElementById(id); if (LS.get('open_' + id)) el.open = true; el.addEventListener('toggle', () => LS.set('open_' + id, el.open ? 1 : null)); });
   applyLinks(); renderMe(); loadMine(); renewTicket();
   setInterval(() => { if (!document.hidden) renewTicket(); }, 60000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { renewTicket(); renderMe(); } });
@@ -520,6 +534,66 @@ body.offline .off-note{display:block}
   loadDash();
   setInterval(() => { if (!document.hidden && !DASH_DATE) loadDash(); }, 120000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden && !DASH_DATE) loadDash(); });
+  /* ---------- นักเรียนกลุ่มเสี่ยงเวลาเรียน (มีรายชื่อ → เฉพาะครูที่เข้าระบบแล้ว) ---------- */
+  let RISK = LS.get('home_risk'), riskBusy = false, riskAt = 0, riskMine = LS.get('risk_mine') !== 0, riskErr = '';
+  const myClasses = () => AUTH && AUTH.homeroom ? AUTH.homeroom.split(/[,\s]+/).filter(Boolean) : [];
+  const dShort = iso => { const [Y, M, D] = iso.split('-').map(Number); return new Date(Y, M - 1, D).toLocaleDateString('th-TH', { day: 'numeric', month: 'short' }); };
+  function riskShow() {
+    $d('r-d').hidden = !AUTH;
+    if (!AUTH) return;
+    renderRisk();
+    if ($d('r-d').open || !RISK || RISK.today !== todayISO()) loadRisk();
+  }
+  async function loadRisk(force) {
+    if (!AUTH || riskBusy || (!force && Date.now() - riskAt < 60000)) return;
+    riskBusy = true; $d('r-at').textContent = 'กำลังโหลด…';
+    try {
+      await renewTicket();
+      if (!AUTH) return;
+      const r = await fetch(HOME_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'risk', ticket: AUTH.ticket }) }).then(x => x.json());
+      if (!r.ok) throw new Error(r.error || 'โหลดไม่สำเร็จ');
+      RISK = r.data; riskErr = ''; riskAt = Date.now(); LS.set('home_risk', RISK);
+    } catch (e) {
+      riskErr = /ไม่รู้จักคำสั่ง/.test(e.message) ? 'soon' : (e.message || 'โหลดไม่สำเร็จ');
+    } finally { riskBusy = false; renderRisk(); }
+  }
+  function renderRisk() {
+    const b = $d('r-body');
+    if (riskErr === 'soon' && !RISK) { b.innerHTML = '<p class="dmsg">เมนูนี้กำลังจะเปิดใช้ (รอผู้ดูแลระบบอัปเดตระบบหลังบ้าน)</p>'; $d('r-at').textContent = ''; return; }
+    if (!RISK) { b.innerHTML = '<p class="dmsg">' + (riskErr ? 'โหลดไม่สำเร็จ: ' + escH(riskErr) : 'กำลังโหลด…') + '</p>'; return; }
+    const X = RISK, mineC = myClasses(), useMine = riskMine && mineC.length;
+    const list = X.list.filter(p => !useMine || mineC.includes(p.c));
+    const nr = list.filter(p => p.lv === 'r').length, ny = list.length - nr;
+    $d('r-sum').innerHTML = '⚠️ กลุ่มเสี่ยงเวลาเรียน · ' + (nr ? '<b class="bad">เสี่ยง ' + nr + ' คน</b>' : 'ไม่มีคนเสี่ยง') + (ny ? ' · เฝ้าระวัง ' + ny : '');
+    $d('r-at').textContent = (riskErr ? 'ออฟไลน์ · ' : '') + 'ข้อมูล ณ ' + X.at + ' น. · นับตั้งแต่ ' + dShort(X.from);
+    let h = mineC.length ? '<div class="rk-f"><button type="button" data-m="1" class="' + (useMine ? 'on' : '') + '">ห้องของฉัน (' + escH(mineC.join(', ')) + ')</button><button type="button" data-m="0" class="' + (useMine ? '' : 'on') + '">ทุกห้อง</button></div>' : '';
+    if (!list.length) h += '<p class="dmsg">✅ ไม่มีนักเรียนที่เวลาเรียนต่ำกว่า ' + X.watch + '% หรือขาดติดกัน ' + X.streak + ' วันขึ้นไป</p>';
+    let cur = '';
+    list.forEach(p => {
+      if (p.c !== cur) { cur = p.c; h += '<div class="rk-c">' + escH(p.c) + '</div>'; }
+      const it = [];
+      if (p.streak) it.push('<li class="r">ขาดติดกัน ' + p.streak + ' วันล่าสุด (' + p.miss.slice(-p.streak).map(dShort).join(', ') + ')</li>');
+      if (p.home.n >= X.minN && p.home.pct < X.watch) it.push('<li><span class="' + (p.home.pct < X.pass ? 'r' : 'w') + '">มาเรียน (เข้าแถว) ' + p.home.pct + '%</span> <span class="mu">ขาด ' + p.home.kh + ' · ลา ' + p.home.la + ' จาก ' + p.home.n + ' วัน</span></li>');
+      p.subs.forEach(s => it.push('<li><span class="' + (s.pct < X.pass ? 'r' : 'w') + '">' + escH(s.s) + ' ' + s.pct + '%</span> <span class="mu">ขาด ' + s.kh + ' · ลา ' + s.la + ' จาก ' + s.n + ' คาบ</span></li>'));
+      h += '<div class="rk' + (p.lv === 'y' ? ' y' : '') + '"><b>' + escH(p.name) + '</b><span class="no">เลขที่ ' + p.no + '</span><ul>' + it.join('') + '</ul></div>';
+    });
+    h += '<p class="pnote" style="margin-top:10px">🟥 เสี่ยง = ต่ำกว่า ' + X.pass + '% (เสี่ยง มส.) หรือขาดติดกัน ' + X.streak + ' วันขึ้นไป · 🟨 เฝ้าระวัง = ' + X.pass + '–' + X.watch + '% · ร้อยละ = (มา + สาย) ÷ ครั้งที่ครูเช็คแล้ว · คิดเมื่อเช็คแล้วอย่างน้อย ' + X.minN + ' ครั้ง</p>';
+    b.innerHTML = h;
+    b.querySelectorAll('.rk-f button').forEach(x => x.addEventListener('click', () => { riskMine = x.dataset.m === '1'; LS.set('risk_mine', riskMine ? null : 0); renderRisk(); }));
+  }
+  $d('r-re').addEventListener('click', () => loadRisk(true));
+  $d('r-d').addEventListener('toggle', () => { if ($d('r-d').open) loadRisk(); });
+  $d('r-copy').addEventListener('click', e => {
+    if (!RISK) return;
+    const mineC = myClasses(), useMine = riskMine && mineC.length;
+    const list = RISK.list.filter(p => !useMine || mineC.includes(p.c));
+    const t = 'นักเรียนกลุ่มเสี่ยงเวลาเรียน ณ ' + dShort(RISK.today) + '\n' + (list.length ? list.map(p => '• ' + p.c + ' ' + p.name + ' — '
+      + [p.streak ? 'ขาดติดกัน ' + p.streak + ' วัน' : '', p.home.n >= RISK.minN && p.home.pct < RISK.watch ? 'มาเรียน ' + p.home.pct + '%' : '']
+        .concat(p.subs.map(s => s.s + ' ' + s.pct + '%')).filter(Boolean).join(', ')).join('\n') : 'ไม่มี');
+    const btn = e.currentTarget;
+    (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { btn.textContent = 'คัดลอกแล้ว ✓'; setTimeout(() => { btn.textContent = '📋 คัดลอกรายชื่อ'; }, 2000); }, () => prompt('คัดลอกข้อความนี้', t));
+  });
+  riskShow();
   /* ---------- PWA ---------- */
   if ('serviceWorker' in navigator) {
     let reg = null;
