@@ -34,6 +34,7 @@ main{padding:16px}
 .math{font-size:clamp(30px,4.6vw,56px);line-height:1.1;letter-spacing:.01em}
 .math sup{font-size:.55em}
 .ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+button:disabled{opacity:.45;cursor:default}
 button,.btn{font-size:16px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
 button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
 button:disabled{opacity:.45;cursor:default}
@@ -142,7 +143,7 @@ footer{color:var(--mute);font-size:14px;padding:8px 16px 28px}
 <div class="side">
 <div class="tray"><h3>แผ่นที่ต้องใช้</h3><div class="src" id="src"></div>
 <small>ลากแผ่นลงกระดาน แตะแผ่น x เพื่อหมุน ลากออกนอกกระดานเพื่อเก็บคืน</small></div>
-<div class="acts"><button class="pri" id="check">ตรวจคำตอบ</button><button id="zpb">เพิ่มคู่ศูนย์</button><button id="show">ดูวิธีจัด</button><button id="clear">ล้างกระดาน</button></div>
+<div class="acts"><button class="pri" id="check">ตรวจคำตอบ</button><button id="zpb">เพิ่มคู่ศูนย์</button><button id="show">ดูวิธีจัด</button><button id="undo" disabled title="ย้อนขั้นตอนล่าสุด (Ctrl+Z)">↶ ย้อนขั้น</button><button id="clear">ล้างกระดาน</button></div>
 <div class="msg" id="msg" aria-live="polite">ลากแผ่น x² ลงกระดานก่อน แล้วต่อแผ่น x กับแผ่น 1 ให้เต็มเป็นสี่เหลี่ยม แผ่นสีแดงคือค่าลบ (แตะแผ่น x เพื่อหมุน)</div>
 <div class="help"><h3>แผ่นแต่ละแบบ</h3><ol>
 <li>แผ่น x² ยาว x กว้าง x</li><li>แผ่น x ยาว x กว้าง 1</li><li>แผ่น 1 ยาว 1 กว้าง 1</li><li>แผ่นสีแดงคือค่าลบ (−x, −1)</li><li>คู่ศูนย์: แผ่น x คู่กับ −x รวมกันได้ 0 เติมลงไปได้โดยค่าของโจทย์ไม่เปลี่ยน</li></ol></div>
@@ -205,7 +206,7 @@ function say(h,cl=''){msg.innerHTML=h;msg.className='msg '+cl}
 function startMsg(f){return 'ลากแผ่น x² ลงกระดานก่อน แล้วต่อแผ่น x กับแผ่น 1 ให้เต็มเป็นสี่เหลี่ยม แผ่นสีแดงคือค่าลบ (แตะแผ่น x เพื่อหมุน)'+
   (needZp(f)>0?'<br><b>โจทย์นี้แผ่น x ไม่พอต่อเป็นสี่เหลี่ยม ลองกด "เพิ่มคู่ศูนย์" เพื่อเติมแผ่น x กับ −x</b>':'')}
 function setupBoard(){
-  timers.forEach(clearTimeout);tiles=[];zp=0;board.innerHTML='';
+  timers.forEach(clearTimeout);tiles=[];zp=0;board.innerHTML='';forget();
   const f=tileable();
   $('#negnote').hidden=!!f;$('#play').hidden=!f;
   if(!f)return;
@@ -247,6 +248,19 @@ function snap(v,w,ax,skip){
   let lb=0;bd=1e9;for(let i=0;i<=5;i++)for(let j=0;j<=40;j++){const c=i*XV+j*UV;if(c>B-w)break;const d=Math.abs(c-v);if(d<bd){bd=d;lb=c}}
   return lb;
 }
+/* ---------- ย้อนขั้น (undo) ---------- */
+let UNDO=[];
+const snapState=()=>({zp,T:tiles.map(o=>({id:o.id,t:o.t,n:o.n,x:o.x,y:o.y}))});
+function remember(){UNDO.push(snapState());if(UNDO.length>100)UNDO.shift();$('#undo').disabled=false}
+function forget(){UNDO=[];$('#undo').disabled=true}
+function undo(){
+  if(!UNDO.length)return;
+  timers.forEach(clearTimeout);timers=[];
+  const st=UNDO.pop();zp=st.zp;board.innerHTML='';clearDims();
+  tiles=st.T.map(o=>Object.assign({},o));tiles.forEach(place);renderSrc();
+  $('#undo').disabled=!UNDO.length;
+  say(UNDO.length?'ย้อนกลับ 1 ขั้นแล้ว':'ย้อนกลับจนถึงจุดเริ่มต้นแล้ว');
+}
 let dragging=false;
 document.addEventListener('touchmove',e=>{if(dragging)e.preventDefault()},{passive:false});
 document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('#board .tile,.srcitem:not(.empty)'))e.preventDefault()},{passive:false});
@@ -266,9 +280,11 @@ function drag(e,o,srcT,srcEl,srcN){
     const br=board.getBoundingClientRect(),gl=ev.clientX-ox,gt=ev.clientY-oy,[w,h]=DIM[t0];
     const cx=gl+w*sc/2,cy=gt+h*sc/2;
     if(cx<br.left||cx>br.right||cy<br.top||cy>br.bottom){
-      if(o){tiles=tiles.filter(x=>x!==o);o.el.remove();renderSrc();say('เก็บแผ่นคืนแล้ว')}return}
+      if(o){remember();tiles=tiles.filter(x=>x!==o);o.el.remove();renderSrc();say('เก็บแผ่นคืนแล้ว')}return}
     const x=snap((gl-br.left)/sc,w,0,o),y=snap((gt-br.top)/sc,h,1,o);
     if(!ok(t0,x,y,o)){say('วางทับแผ่นอื่นไม่ได้ ลองขยับไปที่ว่าง','bad');if(o)shake(o.el);return}
+    if(o&&o.x==x&&o.y==y)return;
+    remember();
     if(o){o.x=x;o.y=y;place(o)}else{const n={id:++tid,t:t0,n:n0,x,y};tiles.push(n);place(n);renderSrc()}
     hint();
   };
@@ -278,7 +294,7 @@ function rotate(o,srcT){
   if(!o){if(srcT=='xh'||srcT=='xv'){tray=tray=='h'?'v':'h';renderSrc()}return}
   if(kind(o.t)!='x')return;
   const nt=o.t=='xh'?'xv':'xh';
-  if(ok(nt,o.x,o.y,o)){o.t=nt;place(o)}else{shake(o.el);say('หมุนตรงนี้ไม่ได้ เพราะจะทับแผ่นอื่น','bad')}
+  if(ok(nt,o.x,o.y,o)){remember();o.t=nt;place(o)}else{shake(o.el);say('หมุนตรงนี้ไม่ได้ เพราะจะทับแผ่นอื่น','bad')}
 }
 function hint(){const sp=supply(),l=Object.keys(SRC).reduce((s,k)=>s+sp[k]-usedK(k),0);
   say(l?`วางแล้ว ${tiles.length} แผ่น เหลือในถาดอีก ${l} แผ่น`:'วางครบทุกแผ่นแล้ว กด <b>ตรวจคำตอบ</b> ได้เลย')}
@@ -318,6 +334,7 @@ function drawDims(w,h){
 let timers=[];
 function solve(){
   const f=tileable();if(!f)return;timers.forEach(clearTimeout);timers=[];
+  remember();
   tiles=[];board.innerHTML='';zp=Math.max(0,needZp(f));renderSrc();
   const{p,q,r,s}=f,Q=Math.abs(q),S=Math.abs(s),sq=Math.sign(q),ss=Math.sign(s),L=[];
   for(let k=0;k<r;k++)for(let i=0;i<p;i++)L.push(['x2',1,i*XV,k*XV]);
@@ -375,10 +392,11 @@ document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.v));
 $('#newp').onclick=()=>setProblem(gen(+$('#level').value));
 $('#level').onchange=()=>setProblem(gen(+$('#level').value));
 $('#posp').onclick=()=>setProblem(gen(+$('#level').value));
-$('#zpb').onclick=()=>{zp++;renderSrc();say('เพิ่มแผ่น x และ −x อย่างละ 1 แผ่นในถาดแล้ว สองแผ่นนี้รวมกันได้ 0 จึงไม่เปลี่ยนค่าของโจทย์')};
+$('#zpb').onclick=()=>{remember();zp++;renderSrc();say('เพิ่มแผ่น x และ −x อย่างละ 1 แผ่นในถาดแล้ว สองแผ่นนี้รวมกันได้ 0 จึงไม่เปลี่ยนค่าของโจทย์')};
 $('#gosteps').onclick=()=>go('steps');
-$('#check').onclick=check;$('#show').onclick=solve;
-$('#clear').onclick=()=>{timers.forEach(clearTimeout);tiles=[];zp=0;board.innerHTML='';renderSrc();say('ล้างกระดานแล้ว เริ่มวางใหม่ได้เลย')};
+$('#check').onclick=check;$('#undo').onclick=undo;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()=='z'&&view=='tiles'&&!/INPUT|SELECT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}});$('#show').onclick=solve;
+$('#clear').onclick=()=>{if(tiles.length||zp)remember();timers.forEach(clearTimeout);tiles=[];zp=0;board.innerHTML='';renderSrc();say('ล้างกระดานแล้ว เริ่มวางใหม่ได้เลย')};
 $('#next').onclick=()=>{shown++;renderSteps();$('#steps').lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'})};
 $('#all').onclick=()=>{shown=STEPS.length;renderSteps()};
 $('#reset').onclick=()=>{shown=1;renderSteps()};
