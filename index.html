@@ -222,6 +222,23 @@ body.vmode>*:not(.view):not(script){display:none!important}
 .cv-top h2{font-size:22px}
 .cv-top button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font:600 15px Sarabun,sans-serif;cursor:pointer;white-space:nowrap}
 .cv-in{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:14px max(3vw,10px);padding:14px 16px 18px}
+.d7 .art{background:#fef3c7}.d7 .go{background:#a16207}
+@media(prefers-color-scheme:dark){.d7 .art{background:#3a2a08}}
+.md-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.md-bar input{flex:1 1 180px;min-height:42px;border:1px solid var(--line);border-radius:12px;padding:0 12px;font:16px Sarabun,sans-serif;background:var(--bg);color:var(--ink)}
+.md-bar button,.md-it .ac button,.md-it .ac a{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:38px;padding:0 12px;font:600 14px Sarabun,sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+.md-bar #md-add{background:var(--band);color:#fff;border-color:var(--band)}
+.md-ch{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
+.md-ch button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;min-height:32px;padding:0 12px;font:600 13px Sarabun,sans-serif;cursor:pointer}
+.md-ch button.on{background:var(--band);border-color:var(--band);color:#fff}
+.md-it{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:10px;font-size:15px;line-height:1.45}
+.md-it h3{margin:0;font:600 17px Prompt,Sarabun,sans-serif}
+.md-it .mt{font-size:13px;color:var(--mute);margin:2px 0}
+.md-it .tg{font-size:12px;border-radius:99px;padding:0 8px;background:var(--bg);color:var(--mute);white-space:nowrap;margin-right:4px}
+.md-it .ds{margin:4px 0 0;white-space:pre-wrap}
+.md-it .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.md-it .ac a.op{background:#a16207;color:#fff;border-color:#a16207}
+.md-it .ac .ln{background:#06c755;color:#fff;border-color:#06c755}
 </style>
 </head>
 <body>
@@ -264,6 +281,15 @@ body.vmode>*:not(.view):not(script){display:none!important}
   <div class="cg" id="c-grid"></div>
   <div id="c-form"></div>
   <div id="c-list"></div>
+</div>
+</section>
+<section class="view" id="mediav" hidden aria-label="สื่อการสอน">
+<div class="cv-top"><button type="button" id="mv-back">← กลับหน้าแรก</button><h2>🎬 สื่อการสอน</h2></div>
+<div class="cv-in">
+  <div class="md-bar"><input type="search" id="md-q" placeholder="ค้นหาชื่อสื่อ วิชา ชั้น…" aria-label="ค้นหาสื่อ"><button type="button" id="md-add">＋ เพิ่มสื่อ</button></div>
+  <div class="md-ch" id="md-ch"></div>
+  <div id="md-form"></div>
+  <div id="md-list"><p class="dmsg">กำลังโหลด…</p></div>
 </div>
 </section>
 <main class="doors">
@@ -359,6 +385,17 @@ body.vmode>*:not(.view):not(script){display:none!important}
     <p id="cal-next">วันสำคัญ กิจกรรม วันงดเช็คชื่อ</p></div>
     <ul><li>ลงกิจกรรม/วันสำคัญ เตือนครูล่วงหน้า</li><li>ติ๊ก "งดเช็คชื่อ" ระบบไม่เตือนยังไม่เช็ค</li><li>ส่งรายการกิจกรรมเข้า LINE</li></ul>
     <span class="go">เปิดปฏิทิน <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="door d7" id="door-media" href="#media">
+    <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
+      <rect x="10" y="18" width="84" height="60" rx="8" fill="#a16207"/><rect x="16" y="24" width="72" height="48" rx="4" fill="#fff"/>
+      <path d="M44 36v24l20-12z" fill="#f2b705"/><rect x="44" y="80" width="16" height="10" fill="#a16207"/><rect x="32" y="90" width="40" height="6" rx="3" fill="#a16207"/>
+      <g transform="translate(78 46)"><rect width="34" height="44" rx="5" fill="#fde68a" stroke="#a16207" stroke-width="3"/><g fill="#a16207"><rect x="7" y="9" width="20" height="4" rx="2"/><rect x="7" y="18" width="14" height="4" rx="2"/><rect x="7" y="27" width="18" height="4" rx="2"/></g></g>
+    </svg></div>
+    <div class="t"><h2>สื่อการสอน</h2>
+    <p id="media-sum">รวมลิงก์สื่อการสอนของครูทุกคน</p></div>
+    <ul><li>ครูเพิ่มลิงก์สื่อเองได้ (เว็บ วิดีโอ สไลด์ ใบงาน)</li><li>ค้นหาตามวิชา/ชั้น เปิดบนจอทีวีได้ทันที</li><li>ส่งลิงก์ให้นักเรียนทาง LINE</li></ul>
+    <span class="go">เปิดคลังสื่อ <span aria-hidden="true">→</span></span>
   </a>
 </main>
 
@@ -838,7 +875,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     window.open('https://line.me/R/share?text=' + encodeURIComponent(txt), '_blank');
   });
   // ปุ่มระบบที่เปิดเป็นหน้าแยกในไฟล์นี้: #today = ภาพรวมวันนี้, #cal = ปฏิทินโรงเรียน · ปุ่มย้อนกลับมือถือพากลับหน้าแรก
-  const VIEWS = { today: 'todayv', cal: 'calv' };
+  const VIEWS = { today: 'todayv', cal: 'calv', media: 'mediav' };
   let viewPushed = false;
   // ย้ายแถบ การมาเรียนวันนี้ + กลุ่มเสี่ยง เข้าหน้า "ภาพรวมวันนี้" (คาบของฉัน ย้ายตอน renderMe)
   ['d-d', 'r-d'].forEach(id => $d('tv-in').appendChild($d(id)));
@@ -849,6 +886,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     Object.keys(VIEWS).forEach(k => { $d(VIEWS[k]).hidden = k !== on; });
     if (on) window.scrollTo(0, 0);
     if (on === 'cal') { renderCal(); renderForm(); loadCal(); }
+    if (on === 'media') { renderMedia(); renderMForm(); loadMedia(); }
     if (on === 'today') {
       $d('d-d').open = true; if (AUTH) $d('me-d').open = true;
       renderMe(); loadMine(); loadDash(); riskShow();
@@ -862,15 +900,106 @@ body.vmode>*:not(.view):not(script){display:none!important}
   $d('door-today').addEventListener('click', e => { e.preventDefault(); openView('today'); });
   $d('cv-back').addEventListener('click', closeView);
   $d('tv-back').addEventListener('click', closeView);
+  $d('mv-back').addEventListener('click', closeView);
+  $d('door-media').addEventListener('click', e => { e.preventDefault(); openView('media'); });
   window.addEventListener('hashchange', () => { if (!VIEWS[location.hash.slice(1)]) viewPushed = false; routeView(); });
   // สรุปบนการ์ด "ภาพรวมวันนี้" ตามตัวเลขล่าสุด
   { const mo = new MutationObserver(todaySum); ['me-sum', 'd-sum', 'r-sum'].forEach(id => mo.observe($d(id), { childList: true, characterData: true, subtree: true })); mo.observe($d('r-d'), { attributes: true, attributeFilter: ['hidden'] }); }
   todaySum();
-  routeView();
   if (CAL) { renderAlert(); renderCal(); }
   loadCal();
   setInterval(() => { if (!document.hidden) loadCal(); }, 600000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderAlert(); loadCal(); } });
+  /* ---------- คลังสื่อการสอน (18 ธ.ค. 2569) ----------
+   * อ่าน ?api=media (ข้อมูลกลาง แท็บ "สื่อการสอน") · เพิ่ม/แก้/ลบ POST mediaSave/mediaDel + ตั๋ว SSO
+   * ถ้าหลังบ้านยังไม่มีคำสั่งนี้ ใช้รายการตั้งต้นในไฟล์ (MEDIA_SEED) */
+  const MEDIA_SEED = [{ id: 'm1', t: 'แยกตัวประกอบพหุนามดีกรีสอง (Algebra Tiles)', s: 'คณิตศาสตร์', g: 'ม.2', u: 'https://appkondee.github.io/teacher/media/factoring/', k: 'สื่อโต้ตอบ', d: 'ลากแผ่นพีชคณิต x², x, 1 (มีแผ่นลบและคู่ศูนย์) ต่อเป็นสี่เหลี่ยม แล้วอ่านตัวประกอบ · โหมดหาคู่เลขทีละขั้น · ใช้บนมือถือ/จอทีวีได้', by: 'ผู้ดูแลระบบ' }];
+  const MK = { 'สื่อโต้ตอบ': '🧩', 'วิดีโอ': '🎬', 'สไลด์': '📊', 'ใบงาน': '📝', 'เกม/แบบทดสอบ': '🎮', 'อื่น ๆ': '🔗' };
+  let MEDIA = LS.get('home_media'), mediaOff = false, mFilter = '', mEdit = null, mErr = '', mSaving = false, mBusy = false;
+  const mItems = () => (MEDIA && MEDIA.items) || MEDIA_SEED;
+  function loadMedia() {
+    if (mBusy) return; mBusy = true;
+    fetch(HOME_API + '?api=media', { cache: 'no-store' }).then(r => r.json()).then(x => {
+      if (!x || !Array.isArray(x.items)) throw new Error('no media');
+      MEDIA = x; mediaOff = false; LS.set('home_media', x);
+    }).catch(() => { mediaOff = true; }).finally(() => { mBusy = false; renderMedia(); });
+  }
+  function renderMedia() {
+    const all = mItems();
+    $d('media-sum').textContent = all.length ? 'มี ' + all.length + ' สื่อ · ล่าสุด: ' + all[0].t : 'รวมลิงก์สื่อการสอนของครูทุกคน';
+    const subs = [...new Set(all.map(m => m.s).filter(Boolean))];
+    $d('md-ch').innerHTML = subs.length > 1 ? ['', ...subs].map(x => '<button type="button" data-f="' + escH(x) + '" class="' + (x === mFilter ? 'on' : '') + '">' + (x ? escH(x) : 'ทุกวิชา') + '</button>').join('') : '';
+    $d('md-ch').querySelectorAll('button').forEach(b => b.onclick = () => { mFilter = b.dataset.f; renderMedia(); });
+    const q = $d('md-q').value.trim().toLowerCase();
+    const list = all.filter(m => (!mFilter || m.s === mFilter) && (!q || [m.t, m.s, m.g, m.k, m.d, m.by].join(' ').toLowerCase().includes(q)));
+    let h = list.map(m => '<div class="md-it"><h3>' + (MK[m.k] || '🔗') + ' ' + escH(m.t) + '</h3>'
+      + '<div class="mt">' + [m.s, m.g, m.k].filter(Boolean).map(x => '<span class="tg">' + escH(x) + '</span>').join('') + (m.by ? ' เพิ่มโดย ' + escH(m.by) : '') + '</div>'
+      + (m.d ? '<p class="ds">' + escH(m.d) + '</p>' : '')
+      + '<div class="ac"><a class="op" href="' + escH(m.u) + '" target="_blank" rel="noopener">เปิดสื่อ ↗</a>'
+      + '<button type="button" class="ln" data-l="' + escH(m.id) + '">ส่งให้นักเรียนทาง LINE</button><button type="button" data-c="' + escH(m.id) + '">คัดลอกลิงก์</button>'
+      + (!mediaOff && AUTH && (AUTH.admin || !m.by || m.by === AUTH.name) ? '<button type="button" data-e="' + escH(m.id) + '">แก้ไข</button><button type="button" data-x="' + escH(m.id) + '">ลบ</button>' : '')
+      + '</div></div>').join('');
+    if (!list.length) h = '<p class="dmsg">' + (all.length ? 'ไม่พบสื่อที่ค้นหา' : 'ยังไม่มีสื่อ กด "＋ เพิ่มสื่อ" เพื่อเพิ่มลิงก์แรก') + '</p>';
+    const L = $d('md-list'); L.innerHTML = h;
+    const byId = id => all.find(m => m.id === id);
+    L.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const m = byId(b.dataset.l); window.open('https://line.me/R/share?text=' + encodeURIComponent('📚 ' + m.t + (m.s ? ' (' + m.s + (m.g ? ' ' + m.g : '') + ')' : '') + '\n👉 ' + m.u), '_blank'); });
+    L.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const u = byId(b.dataset.c).u; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { b.textContent = 'คัดลอกแล้ว ✓'; }, () => prompt('คัดลอกลิงก์นี้', u)); });
+    L.querySelectorAll('[data-e]').forEach(b => b.onclick = () => openMForm(Object.assign({}, byId(b.dataset.e))));
+    L.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => {
+      const m = byId(b.dataset.x); if (!m || !confirm('ลบ "' + m.t + '" ออกจากคลังสื่อ?')) return;
+      b.disabled = true; b.textContent = 'กำลังลบ…';
+      if (!await mediaPost('mediaDel', { id: m.id })) alert(mErr);
+    });
+  }
+  function openMForm(m) { mEdit = Object.assign({ k: 'สื่อโต้ตอบ' }, m); mErr = ''; renderMForm(); setTimeout(() => { const i = $d('md-form').querySelector('input'); if (i) { i.focus(); $d('md-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 50); }
+  function renderMForm() {
+    const f = $d('md-form');
+    if (!mEdit) { f.innerHTML = ''; return; }
+    if (mediaOff) {
+      f.innerHTML = '<div class="cf"><p style="margin:0">ระบบเพิ่มสื่อกำลังจะเปิดใช้ (รอผู้ดูแลอัปเดตระบบหลังบ้าน) ตอนนี้ดูและส่งลิงก์สื่อที่มีอยู่ได้ก่อน</p><div class="bt"><button type="button" id="m-cancel">ปิด</button></div></div>';
+      f.querySelector('#m-cancel').onclick = () => { mEdit = null; renderMForm(); }; return;
+    }
+    if (!AUTH) {
+      f.innerHTML = '<div class="cf"><p style="margin:0">ต้องเข้าสู่ระบบด้วย PIN ก่อน จึงจะเพิ่มสื่อได้</p><div class="bt"><button type="submit" id="m-login">🔑 ไปใส่ PIN</button><button type="button" id="m-cancel">ปิด</button></div></div>';
+      f.querySelector('#m-cancel').onclick = () => { mEdit = null; renderMForm(); };
+      f.querySelector('#m-login').onclick = () => { mEdit = null; renderMForm(); closeView(); const m = $d('me-d'); m.open = true; setTimeout(() => { m.scrollIntoView({ behavior: 'smooth', block: 'center' }); const i = $d('me-pin'); if (i) i.focus(); }, 80); };
+      return;
+    }
+    const m = mEdit;
+    f.innerHTML = '<form class="cf" id="m-f"><h3>' + (m.id ? '✏️ แก้ไขสื่อ' : '＋ เพิ่มสื่อการสอน') + '</h3>'
+      + '<label>ชื่อสื่อ<input name="t" required maxlength="120" value="' + escH(m.t || '') + '" placeholder="เช่น คลิปสอนเศษส่วน, สไลด์ระบบสุริยะ"></label>'
+      + '<label>ลิงก์ <small>(วางลิงก์ YouTube, Canva, Google Slides/Drive, Wordwall ฯลฯ)</small><input name="u" required type="url" inputmode="url" maxlength="1000" value="' + escH(m.u || '') + '" placeholder="https://"></label>'
+      + '<div class="r2"><label>วิชา<input name="s" maxlength="60" list="md-subs" value="' + escH(m.s || '') + '" placeholder="เช่น คณิตศาสตร์"></label><label>ชั้น<input name="g" maxlength="60" value="' + escH(m.g || '') + '" placeholder="เช่น ม.2, ป.4–6"></label></div>'
+      + '<datalist id="md-subs">' + ['ภาษาไทย', 'คณิตศาสตร์', 'วิทยาศาสตร์และเทคโนโลยี', 'สังคมศึกษา', 'สุขศึกษาและพลศึกษา', 'ศิลปะ', 'การงานอาชีพ', 'ภาษาอังกฤษ', 'กิจกรรมพัฒนาผู้เรียน'].map(x => '<option value="' + x + '">').join('') + '</datalist>'
+      + '<label>ประเภท<select name="k">' + Object.keys(MK).map(k => '<option' + (k === m.k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select></label>'
+      + '<label>คำอธิบาย <small>(ไม่บังคับ)</small><textarea name="d" rows="2" maxlength="500">' + escH(m.d || '') + '</textarea></label>'
+      + (mErr ? '<p class="err">' + escH(mErr) + '</p>' : '')
+      + '<div class="bt"><button type="submit">' + (mSaving ? 'กำลังบันทึก…' : 'บันทึก') + '</button><button type="button" id="m-cancel">ยกเลิก</button></div></form>';
+    f.querySelector('#m-cancel').onclick = () => { mEdit = null; mErr = ''; renderMForm(); };
+    f.querySelector('#m-f').addEventListener('submit', async ev => {
+      ev.preventDefault(); if (mSaving) return;
+      const F = ev.target, v = n => F.elements[n].value.trim();
+      mEdit = { id: m.id || '', t: v('t'), u: v('u'), s: v('s'), g: v('g'), k: v('k'), d: v('d') };
+      if (!/^https:\/\//i.test(mEdit.u)) { mErr = 'ลิงก์ต้องขึ้นต้นด้วย https://'; renderMForm(); return; }
+      mSaving = true; mErr = ''; renderMForm();
+      if (await mediaPost('mediaSave', mEdit)) { $d('md-q').value = ''; mFilter = ''; renderMedia(); }
+    });
+  }
+  async function mediaPost(fn, ev) {
+    try {
+      await renewTicket();
+      if (!AUTH) throw new Error('กรุณาเข้าสู่ระบบด้วย PIN ก่อน');
+      const r = await fetch(HOME_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, ticket: AUTH.ticket, ev }) }).then(x => x.json());
+      if (!r.ok) throw new Error(/ไม่รู้จักคำสั่ง/.test(r.error || '') ? 'ระบบเพิ่มสื่อยังไม่เปิดใช้ (รอผู้ดูแลอัปเดตระบบหลังบ้าน)' : r.error || 'บันทึกไม่สำเร็จ');
+      MEDIA = r.data; mediaOff = false; LS.set('home_media', MEDIA); mEdit = null; mErr = '';
+      return true;
+    } catch (er) { mErr = er.message || 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'; return false; }
+    finally { mSaving = false; renderMedia(); renderMForm(); }
+  }
+  $d('md-q').addEventListener('input', renderMedia);
+  $d('md-add').addEventListener('click', () => openMForm({}));
+  renderMedia();
+  routeView();   // เปิดตรงหน้า #today / #cal / #media ได้
   /* ---------- PWA ---------- */
   if ('serviceWorker' in navigator) {
     let reg = null;

@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แยกตัวประกอบพหุนามดีกรีสอง</title>
+<meta name="claude:search" content="สื่อการสอนคณิตศาสตร์เรื่องการแยกตัวประกอบพหุนามดีกรีสอง นักเรียนลากแผ่นพีชคณิต x², x และ 1 มาต่อเป็นสี่เหลี่ยมผืนผ้า แล้วอ่านตัวประกอบจากด้านกว้างและด้านยาว มีโหมดเฉลยทีละขั้นด้วยการหาเลขสองตัวที่คูณกันและบวกกันได้ตามโจทย์ รองรับแผ่นลบและคู่ศูนย์ คล้าย Algebra Tiles ใช้ได้บนมือถือและจอทีวี">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--band:light-dark(#2f5fe8,#1d3aa0);--bandink:#fff;
+--board:light-dark(#f3f5fb,#191c2a);--dot:light-dark(#cdd3e6,#2f3448);--line:light-dark(#dfe3ef,#2a2e40);
+--x2:#3d6df2;--x:#12a99a;--u:#ffc93a;--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);
+--card:light-dark(#ffffff,#161927);--neg:#e0344e;--dim:light-dark(#2f5fe8,#8fb0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.math,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:18px 16px 0}
+.wrap{max-width:1240px;margin:0 auto}
+h1{margin:0;font-size:clamp(24px,3.4vw,40px);line-height:1.1}
+header p{margin:4px 0 14px;opacity:.88;font-size:16px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:17px;padding:10px 16px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.8}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+.tab:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--dim);outline-offset:2px}
+main{padding:16px}
+.prob{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-bottom:14px}
+.prob .lab{color:var(--mute);font-size:16px}
+.math{font-size:clamp(30px,4.6vw,56px);line-height:1.1;letter-spacing:.01em}
+.math sup{font-size:.55em}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-left:auto}
+button,.btn{font-size:16px;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+select,input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+details.own{margin:-4px 0 14px}
+details.own summary{cursor:pointer;color:var(--mute);min-height:44px;display:inline-flex;align-items:center}
+.own form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.own input{width:5.5em}
+.view[hidden]{display:none}
+/* tiles */
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:18px;align-items:start}
+@media(max-width:820px){.play{grid-template-columns:minmax(0,1fr)}}
+.bwrap{padding:40px 8px 8px 44px;position:relative}
+#board{position:relative;background:var(--board);border-radius:10px;background-image:radial-gradient(var(--dot) 1.2px,transparent 1.3px);background-size:var(--g,20px) var(--g,20px);touch-action:none;outline:2px dashed var(--line);outline-offset:0}
+.tile{position:absolute;display:flex;align-items:center;justify-content:center;font-family:Mitr,sans-serif;color:#fff;border:2px solid rgba(0,0,0,.28);border-radius:4px;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none;transition:left .25s,top .25s,width .2s,height .2s;font-size:var(--fs,16px);line-height:1}
+.tile.x2{background:var(--x2)}.tile.xh,.tile.xv{background:var(--x)}.tile.u{background:var(--u);color:#3b2f00}.tile.neg{background:var(--neg);color:#fff}
+.tile sup{font-size:.6em}
+.ghost{position:fixed;z-index:50;transition:none;box-shadow:0 10px 24px rgba(0,0,0,.3);opacity:.92;cursor:grabbing;pointer-events:none}
+.shake{animation:sh .3s}
+@keyframes sh{25%{translate:-5px}75%{translate:5px}}
+.pop{animation:pop .3s}
+@keyframes pop{from{scale:.6;opacity:0}}
+@media (prefers-reduced-motion:reduce){.tile{transition:none}.shake,.pop{animation:none}}
+.dim{position:absolute;color:var(--dim);font-family:Mitr,sans-serif;font-size:clamp(17px,2.2vw,26px);display:flex;align-items:center;justify-content:center;pointer-events:none;white-space:nowrap}
+.dim.top{height:32px;border-bottom:3px solid var(--dim);border-left:3px solid var(--dim);border-right:3px solid var(--dim);border-radius:2px}
+.dim.left{width:36px;border-right:3px solid var(--dim);border-top:3px solid var(--dim);border-bottom:3px solid var(--dim)}
+.dim.left span{transform:rotate(-90deg)}
+.side{display:grid;gap:14px}
+.tray{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px}
+.tray h3,.help h3{margin:0 0 8px;font-size:18px}
+.src{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end}
+.srcitem{display:grid;justify-items:center;align-content:end;gap:4px;font-size:15px;color:var(--mute);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;padding:6px;min-width:64px;min-height:64px;cursor:grab}
+.tray,.tile{touch-action:none;-webkit-touch-callout:none}
+body.dragging{overflow:hidden;overscroll-behavior:none}
+.srcitem .tile{position:relative;font-size:min(var(--fs),15px)}
+.tile{overflow:hidden}.tile.u.neg{letter-spacing:-.06em;font-size:calc(var(--fs) * .85)}
+.srcitem.empty .tile{opacity:.25;cursor:default}
+.tray small{display:block;color:var(--mute);margin-top:8px;font-size:14px}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.msg{min-height:3.2em;font-size:18px;padding:10px 14px;border-radius:12px;background:var(--board)}
+.msg.good{background:light-dark(#e3f6ee,#123326);color:var(--ok)}
+.msg.bad{background:light-dark(#fdebe7,#3a1a14);color:var(--acc)}
+.msg b{font-family:Mitr,sans-serif;font-weight:500}
+.help{font-size:15px;color:var(--mute)}
+.help ol{margin:0;padding-left:1.2em}
+.note{background:light-dark(#fff4d6,#2e2610);border-radius:12px;padding:14px;margin-bottom:12px}
+/* steps */
+.steps{display:grid;gap:12px;max-width:900px}
+.step{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 16px}
+.step h3{margin:0 0 6px;font-size:19px;display:flex;gap:10px;align-items:baseline}
+.step h3 i{font-style:normal;background:var(--band);color:#fff;border-radius:99px;min-width:30px;height:30px;display:inline-grid;place-items:center;font-size:16px}
+.step .eq{font-family:Mitr,sans-serif;font-size:clamp(20px,2.8vw,32px);line-height:1.35}
+.step .eq sup{font-size:.6em}
+.goal{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px}
+.goal span{border:2px solid var(--line);border-radius:12px;padding:6px 14px;font-family:Mitr,sans-serif;font-size:clamp(18px,2.2vw,24px)}
+.hl{color:var(--acc)}
+.pairs{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;margin-top:8px}
+.pair{text-align:left;display:grid;gap:2px;font-family:Mitr,sans-serif;font-size:18px;min-height:64px}
+.pair small{font-family:Sarabun,sans-serif;font-size:15px;color:var(--mute)}
+.pair.yes{border-color:var(--ok);background:light-dark(#e3f6ee,#123326)}
+.pair.yes small{color:var(--ok)}
+.pair.no small{color:var(--acc)}
+.stepbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+@media(max-width:820px){.tray{position:fixed;left:0;right:0;bottom:0;z-index:20;border-radius:16px 16px 0 0;padding:8px 14px 10px;border-width:2px 0 0;box-shadow:0 -6px 20px rgba(0,0,0,.12)}
+.tray h3,.tray small{display:none}.src{justify-content:space-around;gap:8px}#v-tiles{padding-bottom:var(--tp,140px)}}
+footer{color:var(--mute);font-size:14px;padding:8px 16px 28px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>แยกตัวประกอบพหุนามดีกรีสอง</h1>
+<p>ต่อแผ่นให้เป็นสี่เหลี่ยมผืนผ้า แล้วอ่านคำตอบจากด้านกว้างกับด้านยาว ใช้ได้ทั้งโจทย์บวกและโจทย์ติดลบ</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" id="tab-tiles" data-v="tiles" aria-selected="true">ต่อแผ่นพีชคณิต</button>
+<button class="tab" role="tab" id="tab-steps" data-v="steps" aria-selected="false">หาคู่เลข ทีละขั้น</button>
+</div></div></header>
+
+<main class="wrap">
+<section class="prob">
+<div><div class="lab">แยกตัวประกอบของ</div><div class="math" id="poly"></div></div>
+<div class="ctl">
+<select id="level" aria-label="ระดับโจทย์">
+<option value="1">ระดับ 1: x² + bx + c (บวก)</option>
+<option value="2">ระดับ 2: x² + bx + c (มีลบ)</option>
+<option value="3">ระดับ 3: ax² + bx + c</option>
+</select>
+<button class="pri" id="newp">สุ่มโจทย์ใหม่</button>
+<button id="fs">เต็มจอ</button>
+</div>
+</section>
+<details class="own"><summary>พิมพ์โจทย์เอง</summary>
+<form id="ownf">
+<label><input id="ia" type="number" value="1" min="1" max="9" aria-label="a"> x² +</label>
+<label><input id="ib" type="number" value="7" aria-label="b"> x +</label>
+<input id="ic" type="number" value="12" aria-label="c">
+<button type="submit">ใช้โจทย์นี้</button>
+<span id="ownmsg" class="help"></span>
+</form></details>
+
+<section class="view" id="v-tiles">
+<div id="negnote" class="note" hidden>โจทย์นี้แยกตัวประกอบในจำนวนเต็มไม่ได้ หรือใหญ่เกินกระดาน
+<div class="acts" style="margin-top:8px"><button id="gosteps">ดูวิธีหาคู่เลขแทน</button><button id="posp">สุ่มโจทย์ใหม่</button></div></div>
+<div class="play" id="play">
+<div class="bwrap" id="bwrap"><div id="board" aria-label="กระดานต่อแผ่น"></div></div>
+<div class="side">
+<div class="tray"><h3>แผ่นที่ต้องใช้</h3><div class="src" id="src"></div>
+<small>ลากแผ่นลงกระดาน แตะแผ่น x เพื่อหมุน ลากออกนอกกระดานเพื่อเก็บคืน</small></div>
+<div class="acts"><button class="pri" id="check">ตรวจคำตอบ</button><button id="zpb">เพิ่มคู่ศูนย์</button><button id="show">ดูวิธีจัด</button><button id="clear">ล้างกระดาน</button></div>
+<div class="msg" id="msg" aria-live="polite">ลากแผ่น x² ลงกระดานก่อน แล้วต่อแผ่น x กับแผ่น 1 ให้เต็มเป็นสี่เหลี่ยม แผ่นสีแดงคือค่าลบ (แตะแผ่น x เพื่อหมุน)</div>
+<div class="help"><h3>แผ่นแต่ละแบบ</h3><ol>
+<li>แผ่น x² ยาว x กว้าง x</li><li>แผ่น x ยาว x กว้าง 1</li><li>แผ่น 1 ยาว 1 กว้าง 1</li><li>แผ่นสีแดงคือค่าลบ (−x, −1)</li><li>คู่ศูนย์: แผ่น x คู่กับ −x รวมกันได้ 0 เติมลงไปได้โดยค่าของโจทย์ไม่เปลี่ยน</li></ol></div>
+</div></div>
+</section>
+
+<section class="view" id="v-steps" hidden>
+<div class="steps" id="steps"></div>
+<div class="stepbar" style="margin-top:12px"><button class="pri" id="next">ขั้นต่อไป</button><button id="all">แสดงทุกขั้น</button><button id="reset">เริ่มใหม่</button></div>
+</section>
+</main>
+<footer class="wrap">ตัวอย่างสื่อการสอน ม.2 · โรงเรียนบ้านห้วยสะแก</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const XV=36,UV=10; // x ยาว 3.6 หน่วย ไม่เป็นจำนวนเท่าของ 1
+const DIM={x2:[XV,XV],xh:[XV,UV],xv:[UV,XV],u:[UV,UV]};
+const LBL={x2:'x<sup>2</sup>',xh:'x',xv:'x',u:'1'};
+const M='−';
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const rnd=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const num=n=>n<0?M+(-n):''+n;
+const ax=k=>(Math.abs(k)==1?'':Math.abs(k))+'x';
+const pn=n=>n<0?'('+M+(-n)+')':''+n;
+function lin(p,q){let s=(p==1?'':p==-1?M:num(p))+'x';if(q>0)s+=' + '+q;else if(q<0)s+=' '+M+' '+(-q);return s}
+function poly(a,b,c){let s=(a==1?'':num(a))+'x<sup>2</sup>';if(b)s+=(b>0?' + ':' '+M+' ')+(Math.abs(b)==1?'':Math.abs(b))+'x';if(c)s+=(c>0?' + ':' '+M+' ')+Math.abs(c);return s}
+
+let P={a:1,b:5,c:6},view='tiles',tiles=[],tid=0,tray='h',sc=1,B=0,zp=0;
+
+/* ---------- problems ---------- */
+function gen(lv){
+  let a,b,c,g=0;
+  do{
+    if(lv==1){const q=rnd(1,5),s=rnd(1,5);a=1;b=q+s;c=q*s}
+    else if(lv==2){let m,n;do{m=rnd(-6,6);n=rnd(-6,6)}while(!m||!n||(m>0&&n>0)||!(m+n));a=1;b=m+n;c=m*n}
+    else{const r=rnd(2,3);let q=rnd(1,4),s=rnd(1,4);if(Math.random()<.5){Math.random()<.5?q=-q:s=-s}
+      if(!(r*q+s)){g++;continue}a=r;b=r*q+s;c=q*s}
+  }while((a==P.a&&b==P.b&&c==P.c)&&g++<20);
+  return{a,b,c};
+}
+function factorAny(a,b,c){
+  if(!c)return null;
+  for(let p=1;p<=a;p++){if(a%p)continue;const r=a/p;
+    for(let d=1;d<=Math.abs(c);d++){if(c%d)continue;for(const q of[d,-d]){const s=c/q;if(p*s+q*r==b)return{p,q,r,s}}}}
+  return null;
+}
+function tileable(){const{a,b,c}=P;if(a<1||!c)return null;const f=factorAny(a,b,c);return f&&Math.max(f.p,f.r)<=3&&Math.max(Math.abs(f.q),Math.abs(f.s))<=8?f:null}
+function needZp(f){const{p,q,r,s}=f;return(q>0?q*r:0)+(s>0?p*s:0)-Math.max(P.b,0)}
+function setProblem(p){P=p;$('#poly').innerHTML=poly(P.a,P.b,P.c);setupBoard();buildSteps()}
+
+/* ---------- tiles ---------- */
+const board=$('#board'),bwrap=$('#bwrap'),msg=$('#msg');
+const kind=t=>t=='xh'||t=='xv'?'x':t;
+const SRC={x2:['x2',1],'x+':['x',1],'x-':['x',-1],'u+':['u',1],'u-':['u',-1]};
+const supply=()=>({x2:P.a,'x+':Math.max(P.b,0)+zp,'x-':Math.max(-P.b,0)+zp,'u+':Math.max(P.c,0),'u-':Math.max(-P.c,0)});
+const usedK=key=>{const[k,n]=SRC[key];return tiles.filter(o=>kind(o.t)==k&&(k=='x2'||o.n==n)).length};
+const lbl=(t,n)=>(n<0?M:'')+LBL[t];
+function say(h,cl=''){msg.innerHTML=h;msg.className='msg '+cl}
+function startMsg(f){return 'ลากแผ่น x² ลงกระดานก่อน แล้วต่อแผ่น x กับแผ่น 1 ให้เต็มเป็นสี่เหลี่ยม แผ่นสีแดงคือค่าลบ (แตะแผ่น x เพื่อหมุน)'+
+  (needZp(f)>0?'<br><b>โจทย์นี้แผ่น x ไม่พอต่อเป็นสี่เหลี่ยม ลองกด "เพิ่มคู่ศูนย์" เพื่อเติมแผ่น x กับ −x</b>':'')}
+function setupBoard(){
+  timers.forEach(clearTimeout);tiles=[];zp=0;board.innerHTML='';
+  const f=tileable();
+  $('#negnote').hidden=!!f;$('#play').hidden=!f;
+  if(!f)return;
+  const W=Math.max(f.p,f.r)*XV+Math.max(Math.abs(f.q),Math.abs(f.s))*UV;
+  B=Math.max(W+3*UV,2*XV+4*UV);
+  layout();
+  say(startMsg(f));
+}
+function layout(){
+  if(!B||$('#play').hidden||view!='tiles')return;
+  const avail=bwrap.clientWidth-52,maxH=Math.max(260,innerHeight*.66);
+  const side=Math.min(avail,maxH,760);
+  sc=side/B;
+  board.style.width=board.style.height=side+'px';
+  board.style.setProperty('--g',UV*sc+'px');
+  document.documentElement.style.setProperty('--fs',Math.max(12,Math.min(24,UV*sc*.8))+'px');
+  tiles.forEach(place);
+  drawDims();renderSrc();
+}
+function sizeEl(el,t){el.style.width=DIM[t][0]*sc+'px';el.style.height=DIM[t][1]*sc+'px'}
+function mkTile(t,n){const el=document.createElement('div');el.className='tile '+t+(n<0?' neg':'');el.innerHTML='<span>'+lbl(t,n)+'</span>';sizeEl(el,t);return el}
+function place(o){if(!o.el){o.el=mkTile(o.t,o.n);o.el.classList.add('pop');board.append(o.el);o.el.addEventListener('pointerdown',e=>drag(e,o))}
+  o.el.className='tile '+o.t+(o.n<0?' neg':'');o.el.innerHTML='<span>'+lbl(o.t,o.n)+'</span>';sizeEl(o.el,o.t);o.el.style.left=o.x*sc+'px';o.el.style.top=o.y*sc+'px'}
+function renderSrc(){
+  const tf=Math.min(1,(matchMedia('(max-width:820px)').matches?64:110)/(XV*sc));
+  const sp=supply(),xt=tray=='h'?'xh':'xv';
+  $('#src').innerHTML=Object.keys(SRC).filter(k=>sp[k]>0).map(k=>{const[kk,n]=SRC[k],t=kk=='x'?xt:kk,left=sp[k]-usedK(k);
+    return `<div class="srcitem${left?'':' empty'}" data-k="${k}"><div class="tile ${t}${n<0?' neg':''}" style="width:${DIM[t][0]*sc*tf}px;height:${DIM[t][1]*sc*tf}px"><span>${lbl(t,n)}</span></div>เหลือ ${left}</div>`}).join('');
+  requestAnimationFrame(()=>{const tr=$('.tray');document.documentElement.style.setProperty('--tp',tr.offsetHeight+16+'px')});
+  $('#src').querySelectorAll('.srcitem').forEach(el=>{const[kk,n]=SRC[el.dataset.k],t=kk=='x'?xt:kk;if(!el.classList.contains('empty'))el.addEventListener('pointerdown',e=>drag(e,null,t,el.firstChild,n))});
+}
+function ok(t,x,y,skip){const[w,h]=DIM[t];if(x<0||y<0||x+w>B||y+h>B)return false;
+  return tiles.every(o=>o===skip||!(x<o.x+DIM[o.t][0]&&o.x<x+w&&y<o.y+DIM[o.t][1]&&o.y<y+h))}
+function snap(v,w,ax,skip){
+  const cs=[0,B-w];
+  tiles.forEach(o=>{if(o===skip)return;const p=ax?o.y:o.x,d=DIM[o.t][ax];cs.push(p,p+d,p-w,p+d-w)});
+  let best=null,bd=1e9;cs.forEach(c=>{if(c<0||c>B-w)return;const d=Math.abs(c-v);if(d<bd){bd=d;best=c}});
+  if(bd<=8)return best;
+  let lb=0;bd=1e9;for(let i=0;i<=5;i++)for(let j=0;j<=40;j++){const c=i*XV+j*UV;if(c>B-w)break;const d=Math.abs(c-v);if(d<bd){bd=d;lb=c}}
+  return lb;
+}
+let dragging=false;
+document.addEventListener('touchmove',e=>{if(dragging)e.preventDefault()},{passive:false});
+document.addEventListener('touchstart',e=>{if(e.target.closest&&e.target.closest('#board .tile,.srcitem:not(.empty)'))e.preventDefault()},{passive:false});
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+function drag(e,o,srcT,srcEl,srcN){
+  e.preventDefault();clearDims();
+  const t0=o?o.t:srcT,n0=o?o.n:srcN,r=(o?o.el:srcEl).getBoundingClientRect(),cl=(v,m)=>Math.max(0,Math.min(m,v)),ox=cl(e.clientX-r.left,r.width)*DIM[t0][0]*sc/r.width,oy=cl(e.clientY-r.top,r.height)*DIM[t0][1]*sc/r.height,sx=e.clientX,sy=e.clientY;
+  const g=mkTile(t0,n0);g.classList.add('ghost');g.style.left=e.clientX-ox+'px';g.style.top=e.clientY-oy+'px';document.body.append(g);
+  let moved=false;if(o)o.el.style.visibility='hidden';
+  const pid=e.pointerId;dragging=true;document.body.classList.add('dragging');
+  try{e.currentTarget.releasePointerCapture&&e.currentTarget.releasePointerCapture(pid)}catch(_){}
+  const mv=ev=>{if(ev.pointerId!=pid)return;ev.preventDefault();if(Math.hypot(ev.clientX-sx,ev.clientY-sy)>6)moved=true;g.style.left=ev.clientX-ox+'px';g.style.top=ev.clientY-oy+'px'};
+  const end=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',cancel);g.remove();dragging=false;document.body.classList.remove('dragging');if(o)o.el.style.visibility=''};
+  const cancel=ev=>{if(ev.pointerId==pid)end()};
+  const up=ev=>{if(ev.pointerId!=pid)return;end();
+    if(!moved){rotate(o,srcT);return}
+    const br=board.getBoundingClientRect(),gl=ev.clientX-ox,gt=ev.clientY-oy,[w,h]=DIM[t0];
+    const cx=gl+w*sc/2,cy=gt+h*sc/2;
+    if(cx<br.left||cx>br.right||cy<br.top||cy>br.bottom){
+      if(o){tiles=tiles.filter(x=>x!==o);o.el.remove();renderSrc();say('เก็บแผ่นคืนแล้ว')}return}
+    const x=snap((gl-br.left)/sc,w,0,o),y=snap((gt-br.top)/sc,h,1,o);
+    if(!ok(t0,x,y,o)){say('วางทับแผ่นอื่นไม่ได้ ลองขยับไปที่ว่าง','bad');if(o)shake(o.el);return}
+    if(o){o.x=x;o.y=y;place(o)}else{const n={id:++tid,t:t0,n:n0,x,y};tiles.push(n);place(n);renderSrc()}
+    hint();
+  };
+  addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',cancel);
+}
+function rotate(o,srcT){
+  if(!o){if(srcT=='xh'||srcT=='xv'){tray=tray=='h'?'v':'h';renderSrc()}return}
+  if(kind(o.t)!='x')return;
+  const nt=o.t=='xh'?'xv':'xh';
+  if(ok(nt,o.x,o.y,o)){o.t=nt;place(o)}else{shake(o.el);say('หมุนตรงนี้ไม่ได้ เพราะจะทับแผ่นอื่น','bad')}
+}
+function hint(){const sp=supply(),l=Object.keys(SRC).reduce((s,k)=>s+sp[k]-usedK(k),0);
+  say(l?`วางแล้ว ${tiles.length} แผ่น เหลือในถาดอีก ${l} แผ่น`:'วางครบทุกแผ่นแล้ว กด <b>ตรวจคำตอบ</b> ได้เลย')}
+function bbox(){const xs=tiles.map(o=>o.x),ys=tiles.map(o=>o.y);const x0=Math.min(...xs),y0=Math.min(...ys),
+  x1=Math.max(...tiles.map(o=>o.x+DIM[o.t][0])),y1=Math.max(...tiles.map(o=>o.y+DIM[o.t][1]));return{x0,y0,x1,y1}}
+function check(){
+  if(!tiles.length)return say('ยังไม่มีแผ่นบนกระดาน','bad');
+  const n2=tiles.filter(o=>o.t=='x2').length,nx=tiles.filter(o=>kind(o.t)=='x').reduce((s,o)=>s+o.n,0),nu=tiles.filter(o=>o.t=='u').reduce((s,o)=>s+o.n,0);
+  if(n2!=P.a||nx!=P.b||nu!=P.c)return say(`บนกระดานตอนนี้มี x² ${n2} แผ่น · x รวม ${num(nx)} · 1 รวม ${num(nu)}<br>แต่โจทย์ต้องการ x² ${P.a} แผ่น · x รวม ${num(P.b)} · 1 รวม ${num(P.c)} ลองใช้แผ่นในถาดให้ครบ`,'bad');
+  const b=bbox(),area=tiles.reduce((s,o)=>s+DIM[o.t][0]*DIM[o.t][1],0);
+  if(area!=(b.x1-b.x0)*(b.y1-b.y0))return say('ยังไม่เป็นสี่เหลี่ยมผืนผ้า มีช่องว่างหรือมุมที่ยื่นออกมา ลองย้ายแผ่นดูอีกครั้ง'+(needZp(tileable())>zp?' ถ้าแผ่นไม่พอ ลองกด "เพิ่มคู่ศูนย์"':''),'bad');
+  const cx=[...new Set(tiles.flatMap(o=>[o.x,o.x+DIM[o.t][0]]))].sort((p,q)=>p-q),cy=[...new Set(tiles.flatMap(o=>[o.y,o.y+DIM[o.t][1]]))].sort((p,q)=>p-q);
+  const G=cy.slice(1).map(()=>[]);
+  for(const o of tiles){const j=cx.indexOf(o.x),i=cy.indexOf(o.y);
+    if(cx[j+1]!=o.x+DIM[o.t][0]||cy[i+1]!=o.y+DIM[o.t][1])return say('แผ่นยังเรียงไม่ตรงแถวตรงคอลัมน์ ลองจัดให้ขอบแผ่นต่อกันเป็นเส้นตรง','bad');
+    G[i][j]=o}
+  const R=G.map(row=>row[0].n),C=G[0].map(o=>o.n*R[0]);
+  const bad=tiles.filter(o=>o.n!=R[cy.indexOf(o.y)]*C[cx.indexOf(o.x)]);
+  if(bad.length){bad.forEach(o=>shake(o.el));return say('เป็นสี่เหลี่ยมแล้ว แต่สีของแผ่นยังไม่เข้ากัน แผ่นที่สั่นอยู่ผิดที่<br>หลักคือ แถวกับคอลัมน์เดียวกัน บวก×บวก = บวก, บวก×ลบ = ลบ, ลบ×ลบ = บวก ลองสลับแผ่นบวกกับแผ่นลบ','bad')}
+  const cw=cx.slice(1).map((v,j)=>v-cx[j]),rh=cy.slice(1).map((v,i)=>v-cy[i]);
+  const fc=C[cw.indexOf(XV)]<0?-1:1,fr=R[rh.indexOf(XV)]<0?-1:1;
+  const w=[cw.filter(v=>v==XV).length,cw.reduce((s,v,j)=>s+(v==UV?C[j]*fc:0),0)],h=[rh.filter(v=>v==XV).length,rh.reduce((s,v,i)=>s+(v==UV?R[i]*fr:0),0)];
+  if(w[0]*h[0]!=P.a||w[0]*h[1]+w[1]*h[0]!=P.b||w[1]*h[1]!=P.c)return say('เป็นสี่เหลี่ยมแล้ว แต่ยังอ่านตัวประกอบไม่ได้ ลองจัดแผ่น x ให้ชิดแผ่น x²','bad');
+  drawDims(w,h);
+  const z=Math.min(tiles.filter(o=>kind(o.t)=='x'&&o.n>0).length,tiles.filter(o=>kind(o.t)=='x'&&o.n<0).length);
+  say(`ถูกต้อง! ด้านข้าง <b>${lin(h[0],h[1])}</b> ด้านบน <b>${lin(w[0],w[1])}</b><br>ดังนั้น <b>${poly(P.a,P.b,P.c)} = (${lin(h[0],h[1])})(${lin(w[0],w[1])})</b>`+(z?`<br>ในรูปมีแผ่น x กับ −x ที่หักล้างกัน ${z} คู่ จึงเหลือ x รวม ${num(P.b)} ตามโจทย์`:''),'good');
+}
+let dims=null;
+function clearDims(){dims=null;board.querySelectorAll('.dim').forEach(d=>d.remove())}
+function drawDims(w,h){
+  if(w){dims=[w,h]}board.querySelectorAll('.dim').forEach(d=>d.remove());if(!dims||!tiles.length)return;
+  const b=bbox();
+  const t=document.createElement('div');t.className='dim top';t.style.left=b.x0*sc+'px';t.style.width=(b.x1-b.x0)*sc+'px';t.style.top=b.y0*sc-38+'px';t.innerHTML='<span>'+lin(...dims[0])+'</span>';
+  const l=document.createElement('div');l.className='dim left';l.style.top=b.y0*sc+'px';l.style.height=(b.y1-b.y0)*sc+'px';l.style.left=b.x0*sc-42+'px';l.innerHTML='<span>'+lin(...dims[1])+'</span>';
+  board.append(t,l);
+}
+let timers=[];
+function solve(){
+  const f=tileable();if(!f)return;timers.forEach(clearTimeout);timers=[];
+  tiles=[];board.innerHTML='';zp=Math.max(0,needZp(f));renderSrc();
+  const{p,q,r,s}=f,Q=Math.abs(q),S=Math.abs(s),sq=Math.sign(q),ss=Math.sign(s),L=[];
+  for(let k=0;k<r;k++)for(let i=0;i<p;i++)L.push(['x2',1,i*XV,k*XV]);
+  for(let k=0;k<r;k++)for(let j=0;j<Q;j++)L.push(['xv',sq,p*XV+j*UV,k*XV]);
+  for(let l=0;l<S;l++)for(let i=0;i<p;i++)L.push(['xh',ss,i*XV,r*XV+l*UV]);
+  for(let l=0;l<S;l++)for(let j=0;j<Q;j++)L.push(['u',sq*ss,p*XV+j*UV,r*XV+l*UV]);
+  const gap=matchMedia('(prefers-reduced-motion:reduce)').matches?0:Math.min(160,2400/L.length);
+  say('ดูการจัดแผ่น: x² ไว้มุมบนซ้าย แผ่น x ต่อด้านขวาและด้านล่าง แผ่น 1 เติมมุมที่เหลือ'+(zp?` · โจทย์นี้ต้องเติมคู่ศูนย์ ${zp} คู่`:''));
+  L.forEach(([t,n,x,y],i)=>timers.push(setTimeout(()=>{const o={id:++tid,t,n,x,y};tiles.push(o);place(o);renderSrc();if(i==L.length-1)check()},i*gap)));
+}
+
+/* ---------- steps ---------- */
+let shown=1,STEPS=[];
+function pairsOf(N){const r=[];for(let d=1;d*d<=Math.abs(N);d++){if(N%d)continue;r.push([d,N/d],[-d,-N/d])}return r}
+function buildSteps(){
+  const{a,b,c}=P,N=a*c,pr=pairsOf(N),hit=pr.find(([m,n])=>m+n==b),S=[];
+  const tip=N>0?(b>0?'เคล็ดลับ: ผลคูณเป็นบวก และผลบวกเป็นบวก สองจำนวนจึงเป็นบวกทั้งคู่':b<0?'เคล็ดลับ: ผลคูณเป็นบวก แต่ผลบวกเป็นลบ สองจำนวนจึงเป็นลบทั้งคู่':'เคล็ดลับ: ผลคูณเป็นบวก สองจำนวนมีเครื่องหมายเดียวกัน')
+    :(b?`เคล็ดลับ: ผลคูณเป็นลบ สองจำนวนจึงมีเครื่องหมายต่างกัน และตัวที่ค่ามากกว่า (ไม่คิดเครื่องหมาย) จะเป็น${b>0?'บวก':'ลบ'}ตาม b`:'เคล็ดลับ: ผลคูณเป็นลบ และผลบวกเป็น 0 สองจำนวนจึงเท่ากันแต่เครื่องหมายตรงข้าม');
+  S.push({h:'ดูโจทย์',b:`<div class="eq">${poly(a,b,c)}</div>
+  <p>a = ${num(a)}, b = ${num(b)}, c = ${num(c)}${a==1?'':` · เพราะ a ไม่ใช่ 1 ให้คูณ a × c = ${pn(a)} × ${pn(c)} = <b>${num(N)}</b>`}</p>
+  <p>หาเลขสองตัวที่</p><div class="goal"><span>คูณกันได้ <b class="hl">${num(N)}</b></span><span>บวกกันได้ <b class="hl">${num(b)}</b></span></div>`});
+  S.push({h:`ไล่คู่เลขที่คูณกันได้ ${num(N)}`,b:`<p>${tip}</p><p>แตะแต่ละคู่เพื่อดูว่าบวกกันได้เท่าไร</p><div class="pairs">${pr.map(([m,n])=>`<button class="pair" data-m="${m}" data-n="${n}">${pn(m)} × ${pn(n)}<small>บวกกันได้ ?</small></button>`).join('')}</div>`,pairs:1});
+  if(!hit){
+    S.push({h:'สรุป',b:`<p>ไม่มีคู่ไหนบวกกันได้ ${num(b)} เลย จึง<b class="hl">แยกตัวประกอบในระบบจำนวนเต็มไม่ได้</b></p>`});
+  }else{
+    const[m,n]=hit;
+    S.push({h:'เจอคู่ที่ใช้ได้',b:`<div class="eq">${pn(m)} × ${pn(n)} = ${num(N)} &nbsp;และ&nbsp; ${pn(m)} + ${pn(n)} = ${num(b)}</div>`});
+    if(a==1){
+      S.push({h:'เขียนคำตอบ',b:`<p>นำสองจำนวนไปเติมหลัง x</p><div class="eq">${poly(a,b,c)} = <b class="hl">(${lin(1,m)})(${lin(1,n)})</b></div>`});
+      S.push({h:'ตรวจด้วยการกระจาย',b:`<div class="eq">(${lin(1,m)})(${lin(1,n)})<br>= x<sup>2</sup> ${n<0?M:'+'} ${ax(n)} ${m<0?M:'+'} ${ax(m)} ${c<0?M:'+'} ${Math.abs(c)}<br>= ${poly(a,b,c)} ✓</div>`});
+    }else{
+      const g1=gcd(a,m),i1=[a/g1,m/g1];let g2=gcd(n,c);if(Math.sign(n/g2)!=Math.sign(i1[0]))g2=-g2;
+      const k=gcd(g1,g2),fin=`(${lin(g1,g2)})(${lin(...i1)})`;
+      S.push({h:'แยกพจน์กลาง',b:`<p>เขียน ${num(b)}x ใหม่เป็น ${num(m)}x กับ ${num(n)}x</p><div class="eq">${poly(a,0,0)} ${m<0?M:'+'} ${ax(m)} ${n<0?M:'+'} ${ax(n)} ${c<0?M:'+'} ${Math.abs(c)}</div>`});
+      const t1=(g1==1?'':g1)+'x',t2=(g2<0?' '+M+' ':' + ')+Math.abs(g2);
+      S.push({h:'จับกลุ่มแล้วดึงตัวร่วม',b:`<div class="eq">(${poly(a,m,0)}) + (${lin(n,c)})<br>= ${t1}(${lin(...i1)})${t2}(${lin(...i1)})</div>`});
+      S.push({h:'ดึงวงเล็บที่เหมือนกันออก',b:`<div class="eq">${poly(a,b,c)} = <b class="hl">${fin}</b>${k>1?`<br>= <b class="hl">${k}(${lin(g1/k,g2/k)})(${lin(...i1)})</b>`:''}</div>${k>1?'<p>ดึงตัวร่วม '+k+' ออกได้อีก</p>':''}`});
+      S.push({h:'ตรวจด้วยการกระจาย',b:`<div class="eq">${fin}<br>= ${poly(a,b,c)} ✓</div>`});
+    }
+  }
+  STEPS=S;shown=1;renderSteps();
+}
+function renderSteps(){
+  $('#steps').innerHTML=STEPS.slice(0,shown).map((s,i)=>`<div class="step pop"><h3><i>${i+1}</i>${s.h}</h3>${s.b}</div>`).join('');
+  $('#next').disabled=$('#all').disabled=shown>=STEPS.length;
+  $('#steps').querySelectorAll('.pair').forEach(el=>el.onclick=()=>reveal(el));
+  if(shown>2)$('#steps').querySelectorAll('.pair').forEach(reveal);
+}
+function reveal(el){const m=+el.dataset.m,n=+el.dataset.n,s=m+n,y=s==P.b;el.classList.add(y?'yes':'no');el.querySelector('small').textContent=`บวกกันได้ ${num(s)} ${y?'ใช่เลย':'ไม่ใช่'}`}
+
+/* ---------- wiring ---------- */
+function go(v){view=v;document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v==v));
+  $('#v-tiles').hidden=v!='tiles';$('#v-steps').hidden=v!='steps';if(location.hash!='#'+v)history.replaceState(null,'','#'+v);layout()}
+document.querySelectorAll('.tab').forEach(t=>t.onclick=()=>go(t.dataset.v));
+$('#newp').onclick=()=>setProblem(gen(+$('#level').value));
+$('#level').onchange=()=>setProblem(gen(+$('#level').value));
+$('#posp').onclick=()=>setProblem(gen(+$('#level').value));
+$('#zpb').onclick=()=>{zp++;renderSrc();say('เพิ่มแผ่น x และ −x อย่างละ 1 แผ่นในถาดแล้ว สองแผ่นนี้รวมกันได้ 0 จึงไม่เปลี่ยนค่าของโจทย์')};
+$('#gosteps').onclick=()=>go('steps');
+$('#check').onclick=check;$('#show').onclick=solve;
+$('#clear').onclick=()=>{timers.forEach(clearTimeout);tiles=[];zp=0;board.innerHTML='';renderSrc();say('ล้างกระดานแล้ว เริ่มวางใหม่ได้เลย')};
+$('#next').onclick=()=>{shown++;renderSteps();$('#steps').lastElementChild.scrollIntoView({behavior:'smooth',block:'nearest'})};
+$('#all').onclick=()=>{shown=STEPS.length;renderSteps()};
+$('#reset').onclick=()=>{shown=1;renderSteps()};
+$('#fs').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+$('#ownf').onsubmit=e=>{e.preventDefault();const a=Math.round(+$('#ia').value),b=Math.round(+$('#ib').value),c=Math.round(+$('#ic').value);
+  if(!(a>=1&&a<=9)||!c||Math.abs(b)>99||Math.abs(c)>99){$('#ownmsg').textContent='a ต้องเป็น 1 ถึง 9 และ c ห้ามเป็น 0';return}
+  $('#ownmsg').textContent='';setProblem({a,b,c})};
+new ResizeObserver(()=>layout()).observe(bwrap);
+addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h=='tiles'||h=='steps')go(h)});
+setProblem({a:1,b:5,c:6});
+const h0=location.hash.slice(1);go(h0=='steps'?'steps':'tiles');
+}
+</script>
+</body>
+</html>
