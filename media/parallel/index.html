@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เส้นขนาน ม.2</title>
+<meta name="description" content="สื่อการสอนคณิตศาสตร์ ม.2 เรื่องเส้นขนาน: มุมภายใน มุมแย้ง มุมภายนอกและมุมภายใน เส้นขนานกับรูปสามเหลี่ยม แบบโต้ตอบ พร้อมภารกิจหาค่ามุม">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--band:light-dark(#6a3fc9,#45288a);--bandink:#fff;
+--board:light-dark(#fbfcff,#151826);--grid:light-dark(#eef0f6,#1d2131);--lnc:light-dark(#2a2f48,#c9cde0);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--c1:light-dark(#e8462a,#ff7a5c);--c2:light-dark(#0f8a5f,#3fd39a);--c3:light-dark(#8b3fd9,#c39bff);--c4:light-dark(#d1338a,#ff7fc4);--c5:light-dark(#b8860b,#ffcf4a);
+--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab,.eq{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.88;font-size:16px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.82}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,.tab:focus-visible,.back:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+.gwrap{position:relative;height:min(72vh,720px);min-height:320px;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:var(--board)}
+@media(max-width:900px){.gwrap{height:auto;aspect-ratio:10/8;max-height:70vh}}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+canvas.hand{cursor:grab}canvas.grab{cursor:grabbing}
+.tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.tools button{min-height:40px;min-width:44px;padding:4px 10px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.badge{position:absolute;left:8px;top:8px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:2px 12px;font:500 18px Mitr,sans-serif;pointer-events:none}
+.badge.ok{border-color:var(--ok);color:var(--ok)}.badge.bad{border-color:var(--bad);color:var(--bad)}
+.gfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.gfoot .sp{flex:1}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.eq{font-size:clamp(20px,2.4vw,26px);line-height:1.35;margin:4px 0 6px;overflow-wrap:anywhere}
+.eq.ok{color:var(--ok)}.eq.bad{color:var(--bad)}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.seg.col{flex-direction:column}.seg.col button{text-align:left}
+.chk{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--c0)}
+.thm{background:var(--soft);border-radius:10px;padding:8px 12px;margin:6px 0 0;font-size:16px}
+.steps{margin:0;padding-left:1.3em;font-size:16px}
+.steps li{margin:3px 0;color:var(--mute)}
+.steps li.cur{color:var(--ink);font-weight:600}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.quiz .q{font:500 21px Mitr,sans-serif;margin:4px 0 8px;line-height:1.35}
+.quiz .ans{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:500 22px Mitr,sans-serif;margin-bottom:6px}
+.quiz .ans input{width:5em;text-align:center}
+.choices{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.choices button{text-align:left}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.score{font:500 16px Mitr,sans-serif;color:var(--mute)}
+.explain{background:var(--soft);border-radius:10px;padding:8px 12px;font-size:16px;margin:6px 0}
+footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
+.gwrap:fullscreen{height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;border:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a>
+<h1>เส้นขนาน</h1>
+<p>ลากจุดวงกลมเพื่อหมุนเส้น · ลากจุดสี่เหลี่ยมเพื่อเลื่อนเส้น · ดูว่ามุมคู่ไหนเท่ากันหรือรวมกันได้ 180° เมื่อเส้นขนานกัน</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-v="ang" aria-selected="true">มุมกับเส้นขนาน<small>มุมภายใน · มุมแย้ง · มุมภายนอก</small></button>
+<button class="tab" role="tab" data-v="tri" aria-selected="false">เส้นขนานกับรูปสามเหลี่ยม<small>มุมรวม 180° · มุมภายนอก</small></button>
+<button class="tab" role="tab" data-v="qz" aria-selected="false">ภารกิจฝึก<small>หาค่ามุม · หาค่า x</small></button>
+</div>
+</div></header>
+
+<main class="wrap">
+<div class="play">
+<div>
+  <div class="gwrap" id="gwrap">
+    <canvas id="cv" aria-label="ภาพเส้นตรงและมุม"></canvas>
+    <div class="badge" id="badge" hidden></div>
+    <div class="tools"><button id="fs" title="เต็มจอ (ฉายขึ้นทีวี)" aria-label="เต็มจอ">⛶</button></div>
+  </div>
+  <div class="gfoot">
+    <button id="undo" disabled title="ย้อนขั้นตอนล่าสุด (Ctrl+Z)">↶ ย้อนขั้น</button>
+    <label class="chk" id="optValW"><input type="checkbox" id="optVal" checked> แสดงขนาดมุม</label>
+    <span class="sp"></span>
+    <span class="mute" id="hint"></span>
+  </div>
+</div>
+
+<div class="panel">
+<!-- ===== มุมกับเส้นขนาน ===== -->
+<section data-p="ang">
+  <div class="card">
+    <h3>เลือกคู่มุมที่จะดู</h3>
+    <div class="seg sm col" role="group" aria-label="ชนิดคู่มุม" id="pairSeg">
+      <button data-k="int">มุมภายในที่อยู่บนข้างเดียวกันของเส้นตัดขวาง</button>
+      <button data-k="alt">มุมแย้ง</button>
+      <button data-k="cor">มุมภายนอกและมุมภายในที่อยู่ตรงข้ามบนข้างเดียวกันของเส้นตัดขวาง</button>
+      <button data-k="ver">มุมตรงข้าม (มุมตรงข้ามจุดยอด)</button>
+      <button data-k="all">ดูทั้ง 8 มุม</button>
+    </div>
+    <div class="seg sm" style="margin-top:6px"><button id="pairNext">คู่ถัดไป →</button></div>
+    <div class="eq" id="pairEq"></div>
+    <p class="thm" id="pairThm"></p>
+  </div>
+  <div class="card">
+    <h3>เส้นตรง ℓ₁ และ ℓ₂</h3>
+    <div class="seg sm"><button id="mkPar">ทำให้ขนาน</button><button id="mkNon">ทำให้ไม่ขนาน</button></div>
+    <label class="chk"><input type="checkbox" id="lock" checked> ล็อกให้ ℓ₁ ∥ ℓ₂ (หมุนเส้นหนึ่ง อีกเส้นหมุนตาม)</label>
+    <label class="chk"><input type="checkbox" id="optDist"> แสดงระยะห่างระหว่างเส้น</label>
+    <p class="mute" id="angTxt" style="margin:4px 0 0"></p>
+  </div>
+</section>
+
+<!-- ===== สามเหลี่ยม ===== -->
+<section data-p="tri" hidden>
+  <div class="card">
+    <div class="seg sm" role="group" aria-label="เรื่อง" id="triSeg">
+      <button data-m="sum">มุมภายในรวมกัน 180°</button><button data-m="ext">มุมภายนอก</button>
+    </div>
+    <ol class="steps" id="triSteps" style="margin-top:10px"></ol>
+    <div class="seg"><button id="tPrev">← ขั้นก่อน</button><button class="pri" id="tNext">ขั้นถัดไป →</button></div>
+    <div class="eq" id="triEq"></div>
+    <p class="mute" style="margin:0">ลากจุด A, B, C เพื่อเปลี่ยนรูปสามเหลี่ยม ผลยังเป็นจริงเสมอ</p>
+  </div>
+</section>
+
+<!-- ===== ภารกิจ ===== -->
+<section data-p="qz" hidden>
+  <div class="card">
+    <div class="seg sm" role="group" aria-label="ชนิดภารกิจ" id="qType">
+      <button data-q="mix">คละ</button><button data-q="find">หาขนาดมุม</button><button data-q="alg">หาค่า x</button><button data-q="id">บอกชนิดคู่มุม</button><button data-q="tri">สามเหลี่ยม</button>
+    </div>
+  </div>
+  <div class="card quiz">
+    <div class="score" id="qScore">ทำได้ 0 / 0 ข้อ</div>
+    <div class="q" id="qQ"></div>
+    <div class="ans" id="qNum" hidden><span id="qLbl"></span><input id="qIn" inputmode="numeric" aria-label="คำตอบ"><span id="qUnit"></span><button class="pri" id="qChk">ตรวจ</button></div>
+    <div class="choices" id="qCh" hidden></div>
+    <div class="msg" id="qMsg" aria-live="polite"></div>
+    <div class="explain" id="qExp" hidden></div>
+    <div class="seg"><button id="qShow">ดูเฉลย</button><button id="qNext">ข้อต่อไป →</button></div>
+  </div>
+</section>
+</div>
+</div>
+</main>
+<footer class="wrap">สื่อการสอนคณิตศาสตร์ ม.2 เรื่องเส้นขนาน · โรงเรียนบ้านห้วยสะแก · ใช้ได้ทั้งคอมพิวเตอร์ ทีวี และมือถือ</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cv=$('#cv'), ctx=cv.getContext('2d'), gwrap=$('#gwrap');
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);let CC={};
+const css=n=>CC[n]||(probe.style.color='var('+n+')',CC[n]=getComputedStyle(probe).color);
+const D2R=Math.PI/180, mod=(a,m)=>((a%m)+m)%m, ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1)), pick=a=>a[Math.floor(Math.random()*a.length)];
+const SUB=['','₁','₂'];
+
+// ---------- กระดาน (พิกัดโลก 1000 × 700, แกน y ชี้ขึ้น) ----------
+const BW=1000,BH=700;let W=0,H=0,DPR=1,sc=1,ox=0,oy=0;
+function resize(){const r=gwrap.getBoundingClientRect();DPR=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+  sc=Math.min(W/BW,H/BH);ox=(W-BW*sc)/2;oy=(H-BH*sc)/2;draw()}
+const SX=p=>ox+p[0]*sc, SY=p=>oy+(BH-p[1])*sc, WX=px=>(px-ox)/sc, WY=py=>BH-(py-oy)/sc;
+const dir=a=>[Math.cos(a*D2R),Math.sin(a*D2R)];
+const add=(p,v,k=1)=>[p[0]+v[0]*k,p[1]+v[1]*k];
+const ang=(p,q)=>Math.atan2(q[1]-p[1],q[0]-p[0])/D2R;
+function inter(p,a,q,b){const u=dir(a),v=dir(b),d=u[0]*v[1]-u[1]*v[0];if(Math.abs(d)<1e-9)return null;const t=((q[0]-p[0])*v[1]-(q[1]-p[1])*v[0])/d;return add(p,u,t)}
+const FS=()=>Math.max(13,Math.round(19*Math.min(1.25,sc*1.15)));
+
+// ---------- วาดพื้นฐาน ----------
+function halo(t,x,y,col,font,al='center'){ctx.save();ctx.font=font||('500 '+FS()+'px Mitr,sans-serif');ctx.textAlign=al;ctx.textBaseline='middle';ctx.lineWidth=5;ctx.lineJoin='round';ctx.strokeStyle=css('--board');ctx.strokeText(t,x,y);ctx.fillStyle=col||css('--ink');ctx.fillText(t,x,y);ctx.restore()}
+function fullLine(p,a,col,w=3,dash){const u=dir(a);const A=add(p,u,-3000),B=add(p,u,3000);ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(SX(A),SY(A));ctx.lineTo(SX(B),SY(B));ctx.stroke();ctx.restore()}
+function seg(a,b,col,w=3,dash){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.lineCap='round';if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(SX(a),SY(a));ctx.lineTo(SX(b),SY(b));ctx.stroke();ctx.restore()}
+// ส่วนของมุม: จาก a0 ทวนเข็มไป a1 (องศาแบบคณิต)
+function sector(c,a0,a1,col,r,fill=true){const x=SX(c),y=SY(c);ctx.save();ctx.beginPath();ctx.moveTo(x,y);ctx.arc(x,y,r,-a0*D2R,-a1*D2R,true);ctx.closePath();
+  if(fill){ctx.globalAlpha=.28;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=1}ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(x,y,r,-a0*D2R,-a1*D2R,true);ctx.stroke();ctx.restore()}
+function sectorAt(c,a0,a1,col,r,txt,tcol,rt){sector(c,a0,a1,col,r);if(txt){const m=(a0+a1)/2*D2R,R=rt||r+FS()*1.1;halo(txt,SX(c)+Math.cos(m)*R,SY(c)-Math.sin(m)*R,tcol||col)}}
+// มุมที่จุดยอด V ระหว่างรังสี VP กับ VQ (มุมที่เล็กกว่า 180°)
+function vAng(V,P,Q){let a=ang(V,P),b=ang(V,Q);if(mod(b-a,360)>180)[a,b]=[b,a];return[a,a+mod(b-a,360)]}
+function dot(p,col,r=6){ctx.save();ctx.beginPath();ctx.arc(SX(p),SY(p),r,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=css('--board');ctx.stroke();ctx.restore()}
+function rightMark(c,a,col){const u=dir(a),v=dir(a+90),k=14/sc;const p1=add(c,u,k),p2=add(add(c,u,k),v,k),p3=add(c,v,k);ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(SX(p1),SY(p1));ctx.lineTo(SX(p2),SY(p2));ctx.lineTo(SX(p3),SY(p3));ctx.stroke();ctx.restore()}
+function arrowMark(p,a,col,n=1){const u=dir(a),v=dir(a+90),k=10/sc;for(let i=0;i<n;i++){const c=add(p,u,i*k*1.1);const t=add(c,u,k*.6),b1=add(add(c,u,-k*.6),v,k*.7),b2=add(add(c,u,-k*.6),v,-k*.7);
+  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(SX(b1),SY(b1));ctx.lineTo(SX(t),SY(t));ctx.lineTo(SX(b2),SY(b2));ctx.stroke();ctx.restore()}}
+let HND=[];
+function hnd(p,id,col,shape){HND.push({p,id});const x=SX(p),y=SY(p),r=shape=='sq'?8:9;ctx.save();ctx.beginPath();if(shape=='sq')ctx.rect(x-r,y-r,2*r,2*r);else ctx.arc(x,y,r,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=css('--board');ctx.stroke();ctx.restore()}
+
+// ---------- มุม 8 มุม ----------
+// เลข 1–4 ที่ ℓ₁, 5–8 ที่ ℓ₂ : 1 บนซ้าย 2 บนขวา 3 ล่างซ้าย 4 ล่างขวา (บน = ฝั่งที่ ℓ₁ อยู่)
+function config(L){const X1=inter(L.l1.p,L.l1.a,L.t.p,L.t.a),X2=inter(L.l2.p,L.l2.a,L.t.p,L.t.a);if(!X1||!X2)return null;
+  const g=ang(X2,X1);const one=(X,a)=>{let al=mod(a+90,180)-90,th=mod(g-al,360);if(th>180){al+=180;th-=180}
+    return{X,al,g:al+th,th,m:[180-th,th,th,180-th],sec:[[al+th,al+180],[al,al+th],[al+180,al+180+th],[al+180+th,al+360]]}};
+  const A=one(X1,L.l1.a),B=one(X2,L.l2.a);
+  const m=n=>(n<=4?A:B).m[(n-1)%4], sec=n=>(n<=4?A:B).sec[(n-1)%4], at=n=>(n<=4?A:B).X;
+  return{X1,X2,A,B,m,sec,at,par:Math.abs(mod(L.l1.a-L.l2.a+90,180)-90)<.01}}
+const PAIRS={
+  int:{n:'มุมภายในที่อยู่บนข้างเดียวกันของเส้นตัดขวาง',s:'มุมภายในบนข้างเดียวกัน',p:[[3,5],[4,6]],rel:'sum',
+    thm:'ถ้าเส้นตรงเส้นหนึ่งตัดเส้นตรงคู่หนึ่ง เส้นตรงคู่นั้น<b>ขนานกันก็ต่อเมื่อ</b> ขนาดของมุมภายในที่อยู่บนข้างเดียวกันของเส้นตัดขวาง<b>รวมกันเท่ากับ 180°</b>'},
+  alt:{n:'มุมแย้ง',s:'มุมแย้ง',p:[[3,6],[4,5]],rel:'eq',
+    thm:'ถ้าเส้นตรงเส้นหนึ่งตัดเส้นตรงคู่หนึ่ง เส้นตรงคู่นั้น<b>ขนานกันก็ต่อเมื่อ</b> มุมแย้ง<b>มีขนาดเท่ากัน</b>'},
+  cor:{n:'มุมภายนอกและมุมภายในที่อยู่ตรงข้ามบนข้างเดียวกันของเส้นตัดขวาง',s:'มุมภายนอกกับมุมภายในที่อยู่ตรงข้ามบนข้างเดียวกัน',p:[[1,5],[2,6],[3,7],[4,8]],rel:'eq',
+    thm:'ถ้าเส้นตรงเส้นหนึ่งตัดเส้นตรงคู่หนึ่ง เส้นตรงคู่นั้น<b>ขนานกันก็ต่อเมื่อ</b> มุมภายนอกและมุมภายในที่อยู่ตรงข้ามบนข้างเดียวกันของเส้นตัดขวาง<b>มีขนาดเท่ากัน</b>'},
+  ver:{n:'มุมตรงข้าม',s:'มุมตรงข้าม',p:[[1,4],[2,3],[5,8],[6,7]],rel:'eq',always:true,
+    thm:'เมื่อเส้นตรงสองเส้นตัดกัน <b>มุมตรงข้ามมีขนาดเท่ากันเสมอ</b> (ไม่ว่าเส้นจะขนานกันหรือไม่)'},
+  lin:{n:'มุมประกอบกันเป็นมุมตรง',s:'มุมประกอบกันเป็นมุมตรง',p:[[1,2],[3,4],[5,6],[7,8]],rel:'sum',always:true,thm:''}
+};
+
+// ---------- ย้อนขั้น ----------
+const UNDO=[];let pending=null;
+function snapState(){return JSON.stringify({L:S.L,T:S.T})}
+function begin(){if(pending===null)pending=snapState()}
+function commit(){if(pending!==null&&pending!==snapState()){UNDO.push(pending);if(UNDO.length>100)UNDO.shift()}pending=null;undoBtn()}
+function act(fn){begin();fn();commit();sync()}
+function undoBtn(){$('#undo').disabled=!UNDO.length||tab=='qz'}
+function undo(){const s=UNDO.pop();if(!s)return;pending=null;const o=JSON.parse(s);S.L=o.L;S.T=o.T;sync()}
+$('#undo').onclick=undo;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()=='z'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();undo()}});
+
+// ---------- สถานะ ----------
+const S={
+  L:{l1:{p:[170,470],a:0},l2:{p:[170,230],a:0},t:{p:[520,350],a:62},lock:true,pair:'alt',idx:0},
+  T:{A:[220,170],B:[760,170],C:[420,540],mode:'sum',step:0}
+};
+let tab='ang';
+
+// ---------- แท็บมุม ----------
+function drawAng(){
+  const L=S.L,C=config(L);if(!C)return;
+  const lc=css('--lnc'),c0=css('--c0'),c3=css('--c3');
+  fullLine(L.l1.p,L.l1.a,c0,3.5);fullLine(L.l2.p,L.l2.a,c0,3.5);fullLine(L.t.p,L.t.a,c3,3);
+  if(C.par){arrowMark(add(L.l1.p,dir(L.l1.a),60),L.l1.a,c0);arrowMark(add(L.l2.p,dir(L.l2.a),60),L.l2.a,c0)}
+  // ระยะห่าง
+  if($('#optDist').checked){const g=css('--c5');[0.25,0.75].forEach((f,i)=>{const px=add(L.l1.p,dir(L.l1.a),(f-.17)*BW*0.9);
+    const n=L.l2.a+90,q=inter(px,n,L.l2.p,L.l2.a);if(!q)return;seg(px,q,g,2.5,[6,5]);rightMark(q,L.l2.a+(mod(ang(q,px)-L.l2.a,360)<180?0:180),g);
+    halo((Math.hypot(px[0]-q[0],px[1]-q[1])/50).toFixed(1)+' หน่วย',(SX(px)+SX(q))/2+(i?-1:1)*46,(SY(px)+SY(q))/2,g)})}
+  // มุม
+  const K=PAIRS[L.pair],show=$('#optVal').checked,r=Math.max(26,46*sc);
+  let hi=[],cols={};
+  if(L.pair=='all')hi=[1,2,3,4,5,6,7,8];
+  else{const pr=K.p[L.idx%K.p.length];hi=pr;cols[pr[0]]=css('--c1');cols[pr[1]]=K.rel=='eq'?css('--c1'):css('--c2')}
+  if(L.pair=='all'){for(let n=1;n<=8;n++){const k=(n-1)%4;cols[n]=(k==1||k==2)?css('--c1'):css('--c2')}}
+  for(let n=1;n<=8;n++){const s=C.sec(n),X=C.at(n);
+    if(hi.includes(n))sectorAt(X,s[0],s[1],cols[n],r,show?C.m(n)+'°':'',cols[n],r+FS()*1.25);
+    const m=(s[0]+s[1])/2*D2R,R=hi.includes(n)?r*.55:r*.62;
+    halo(String(n),SX(X)+Math.cos(m)*R,SY(X)-Math.sin(m)*R,hi.includes(n)?cols[n]:css('--mute'),'600 '+Math.round(FS()*.82)+'px Mitr,sans-serif')}
+  // ชื่อเส้น
+  const lab=(l,t,col)=>{const p=add(l.p,dir(l.a),-50);halo(t,SX(p),SY(p)-FS()*1.1,col)};
+  lab(L.l1,'ℓ₁',c0);lab(L.l2,'ℓ₂',c0);const tp=add(L.t.p,dir(L.t.a),300);halo('t',SX(tp)+16,SY(tp),c3);
+  // จุดลาก
+  hnd(L.l1.p,'m1',c0,'sq');hnd(add(L.l1.p,dir(L.l1.a),150),'r1',c0);
+  hnd(L.l2.p,'m2',c0,'sq');hnd(add(L.l2.p,dir(L.l2.a),150),'r2',c0);
+  hnd(add(L.t.p,dir(L.t.a),-260),'mt',c3,'sq');hnd(add(L.t.p,dir(L.t.a),210),'rt',c3);
+}
+function angPanel(){const L=S.L,C=config(L);if(!C)return;
+  $$('#pairSeg button').forEach(b=>b.classList.toggle('on',b.dataset.k==L.pair));
+  $('#lock').checked=L.lock;$('#pairNext').disabled=L.pair=='all';
+  const bd=$('#badge');bd.hidden=false;bd.textContent=C.par?'ℓ₁ ∥ ℓ₂ (ขนานกัน)':'ℓ₁ ไม่ขนานกับ ℓ₂';bd.className='badge '+(C.par?'ok':'bad');
+  const eq=$('#pairEq');
+  if(L.pair=='all'){eq.className='eq';eq.innerHTML=C.par?'∠1 = ∠4 = ∠5 = ∠8 = '+C.m(1)+'°<br>∠2 = ∠3 = ∠6 = ∠7 = '+C.m(2)+'°':'ที่ ℓ₁: '+C.m(1)+'° และ '+C.m(2)+'°<br>ที่ ℓ₂: '+C.m(5)+'° และ '+C.m(6)+'°';
+    $('#pairThm').innerHTML=C.par?'เมื่อ ℓ₁ ∥ ℓ₂ มุมทั้ง 8 มุมมีขนาดเพียง <b>2 แบบ</b> และสองแบบนั้นรวมกันได้ 180° เสมอ':'เมื่อเส้นไม่ขนาน มุมที่ ℓ₁ กับมุมที่ ℓ₂ มีขนาดต่างกัน'}
+  else{const K=PAIRS[L.pair],[a,b]=K.p[L.idx%K.p.length],ma=C.m(a),mb=C.m(b);
+    const holds=K.rel=='eq'?ma==mb:ma+mb==180;
+    eq.className='eq '+(holds?'ok':'bad');
+    eq.innerHTML=K.rel=='eq'?'∠'+a+' = '+ma+'° , ∠'+b+' = '+mb+'° → '+(holds?'เท่ากัน ✓':'ไม่เท่ากัน ✗'):'∠'+a+' + ∠'+b+' = '+ma+'° + '+mb+'° = '+(ma+mb)+'° '+(holds?'✓':'✗ (ไม่ใช่ 180°)');
+    $('#pairThm').innerHTML='<b>'+K.n+'</b>: ∠'+a+' กับ ∠'+b+'<br>'+K.thm}
+  $('#angTxt').textContent=C.par?'ลองหมุนเส้นตัดขวาง t ดูว่าความสัมพันธ์ยังเป็นจริงไหม':'ℓ₁ กับ ℓ₂ ทำมุมต่างกัน '+Math.abs(Math.round(mod(L.l1.a-L.l2.a+90,180)-90))+'° · ลองกด "ทำให้ขนาน"'}
+$$('#pairSeg button').forEach(b=>b.onclick=()=>{S.L.pair=b.dataset.k;S.L.idx=0;sync()});
+$('#pairNext').onclick=()=>{S.L.idx++;sync()};
+$('#mkPar').onclick=()=>act(()=>{S.L.l2.a=S.L.l1.a});
+$('#mkNon').onclick=()=>act(()=>{S.L.lock=false;let d;do d=pick([-14,-11,-9,9,11,14]);while(!okT(S.L.t.a,S.L.l1.a+d));S.L.l2.a=S.L.l1.a+d});
+$('#lock').onchange=()=>act(()=>{S.L.lock=$('#lock').checked;if(S.L.lock)S.L.l2.a=S.L.l1.a});
+$('#optDist').onchange=draw;$('#optVal').onchange=draw;
+const okT=(ta,la)=>Math.abs(Math.sin((ta-la)*D2R))>Math.sin(20*D2R);
+
+// ---------- แท็บสามเหลี่ยม ----------
+const TSTEP={sum:['สามเหลี่ยม ABC มีมุม ∠A, ∠B, ∠C','ลากเส้นตรง DE ผ่านจุด C ให้ขนานกับ AB','∠DCA = ∠A เพราะเป็นมุมแย้ง (AC เป็นเส้นตัดขวาง)','∠ECB = ∠B เพราะเป็นมุมแย้ง (BC เป็นเส้นตัดขวาง)','∠DCA + ∠ACB + ∠ECB = 180° (รวมกันเป็นมุมตรง) จึงได้ ∠A + ∠B + ∠C = 180°'],
+  ext:['สามเหลี่ยม ABC ต่อด้าน BC ออกไปถึงจุด D ได้มุมภายนอก ∠ACD','ลากเส้นตรง CE ผ่านจุด C ให้ขนานกับ BA','∠ACE = ∠A เพราะเป็นมุมแย้ง (AC เป็นเส้นตัดขวาง)','∠ECD = ∠B เพราะเป็นมุมภายนอกและมุมภายในที่อยู่ตรงข้ามบนข้างเดียวกัน (BD เป็นเส้นตัดขวาง)','∠ACD = ∠ACE + ∠ECD = ∠A + ∠B มุมภายนอกเท่ากับผลบวกของมุมภายในที่ไม่ใช่มุมประชิด']};
+function triAngles(A,B,C){const a=Math.round(mod(vAng(A,B,C)[1]-vAng(A,B,C)[0],360)),b=Math.round(mod(vAng(B,A,C)[1]-vAng(B,A,C)[0],360));return[a,b,180-a-b]}
+function drawTri(){const{A,B,C,mode,step}=S.T,ink=css('--lnc'),c0=css('--c0'),c1=css('--c1'),c2=css('--c2'),c4=css('--c4'),c5=css('--c5');
+  const [a,b,c]=triAngles(A,B,C),show=$('#optVal').checked,r=Math.max(26,44*sc),v=x=>show?x+'°':'';
+  const ab=ang(A,B),ba=ang(B,A);
+  if(mode=='ext'){const D=add(C,dir(ang(B,C)),150);seg(C,D,ink,3,[2,0]);halo('D',SX(add(D,dir(ang(B,C)),22)),SY(add(D,dir(ang(B,C)),22)),ink);
+    const s=vAng(C,A,D);sectorAt(C,s[0],s[1],c4,r*2.3,step>=4||step==0?v(180-c)+'':'',c4,r*2.3+FS()*1.4);
+    if(step>=1){const E=add(C,dir(ba),220);seg(C,E,c5,3);halo('E',SX(add(E,dir(ba),20)),SY(add(E,dir(ba),20)),c5);arrowMark(add(C,dir(ba),130),ba,c5);arrowMark(add(A,dir(ab),(Math.hypot(B[0]-A[0],B[1]-A[1]))/2),ba,c5);
+      if(step>=2){const s1=vAng(C,A,E);sectorAt(C,s1[0],s1[1],c1,r,v(a),c1)}
+      if(step>=3){const s2=vAng(C,E,D);sectorAt(C,s2[0],s2[1],c2,r*1.25,v(b),c2)}}}
+  else if(step>=1){const D=add(C,dir(ba),320),E=add(C,dir(ab),320);seg(D,E,c5,3);halo('D',SX(add(D,dir(ba),20)),SY(add(D,dir(ba),20)),c5);halo('E',SX(add(E,dir(ab),20)),SY(add(E,dir(ab),20)),c5);
+    arrowMark(add(C,dir(ab),200),ab,c5);arrowMark(add(A,dir(ab),Math.hypot(B[0]-A[0],B[1]-A[1])/2),ab,c5);
+    if(step>=2){const s=vAng(C,D,A);sectorAt(C,s[0],s[1],c1,r,v(a),c1)}
+    if(step>=3){const s=vAng(C,E,B);sectorAt(C,s[0],s[1],c2,r,v(b),c2)}}
+  // สามเหลี่ยม
+  ctx.save();ctx.beginPath();[A,B,C].forEach((p,i)=>i?ctx.lineTo(SX(p),SY(p)):ctx.moveTo(SX(p),SY(p)));ctx.closePath();ctx.globalAlpha=.08;ctx.fillStyle=c0;ctx.fill();ctx.globalAlpha=1;ctx.strokeStyle=ink;ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.stroke();ctx.restore();
+  let s=vAng(A,B,C);sectorAt(A,s[0],s[1],c1,r,v(a),c1);s=vAng(B,A,C);sectorAt(B,s[0],s[1],c2,r,v(b),c2);
+  if(mode=='sum'){s=vAng(C,A,B);sectorAt(C,s[0],s[1],c0,r*(step>=1?.8:1),step>=1?'':v(c),c0);if(step>=1&&show){const m=(s[0]+s[1])/2*D2R;halo(c+'°',SX(C)+Math.cos(m)*(r*.8+FS()*1.2),SY(C)-Math.sin(m)*(r*.8+FS()*1.2),c0)}}
+  else{s=vAng(C,A,B);sectorAt(C,s[0],s[1],c0,r*.7,'',c0)}
+  const cen=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];
+  [[A,'A'],[B,'B'],[C,'C']].forEach(([p,t])=>{const u=dir(ang(cen,p));halo(t,SX(add(p,u,30)),SY(add(p,u,30)),ink,'600 '+(FS()+3)+'px Mitr,sans-serif')});
+  hnd(A,'A',c0);hnd(B,'B',c0);hnd(C,'C',c0)}
+function triPanel(){const T=S.T,[a,b,c]=triAngles(T.A,T.B,T.C);$('#badge').hidden=true;
+  $$('#triSeg button').forEach(x=>x.classList.toggle('on',x.dataset.m==T.mode));
+  const st=TSTEP[T.mode];$('#triSteps').innerHTML=st.map((s,i)=>'<li class="'+(i==T.step?'cur':'')+'"'+(i>T.step?' style="opacity:.45"':'')+'>'+s+'</li>').join('');
+  $('#tPrev').disabled=T.step==0;$('#tNext').disabled=T.step==st.length-1;
+  $('#triEq').innerHTML=T.mode=='sum'?(T.step>=4?'∠A + ∠B + ∠C = '+a+'° + '+b+'° + '+c+'° = 180°':'∠A = '+a+'° , ∠B = '+b+'° , ∠C = '+c+'°'):(T.step>=4?'∠ACD = ∠A + ∠B = '+a+'° + '+b+'° = '+(a+b)+'°':'มุมภายนอก ∠ACD = '+(180-c)+'°')}
+$$('#triSeg button').forEach(b=>b.onclick=()=>{S.T.mode=b.dataset.m;S.T.step=0;sync()});
+$('#tPrev').onclick=()=>{S.T.step=Math.max(0,S.T.step-1);sync()};
+$('#tNext').onclick=()=>{S.T.step=Math.min(TSTEP[S.T.mode].length-1,S.T.step+1);sync()};
+
+// ---------- ภารกิจ ----------
+const QZ={q:null,ok:0,n:0,done:false,type:'mix'};
+function newQ(){const type=QZ.type=='mix'?pick(['find','find','alg','id','tri']):QZ.type;
+  const phi=ri(-8,8),th=pick([35,40,45,50,55,60,65,70,75,110,115,120,125,130,135,140,145]);
+  const L={l1:{p:[150,480],a:phi},l2:{p:[150,220],a:phi},t:{p:[500,350],a:phi+th},pair:'all',idx:0};
+  const C=config(L);const q={type,L,C,id:Math.random()};
+  if(type=='find'){let i,j;do{i=ri(1,8);j=ri(1,8)}while(i==j);q.i=i;q.j=j;q.ans=C.m(j);
+    q.text='กำหนด ℓ₁ ∥ ℓ₂ และ ∠'+i+' = '+C.m(i)+'° จงหาขนาดของ ∠'+j;q.lbl='∠'+j+' =';q.unit='องศา';q.exp=explainPair(C,i,j)}
+  if(type=='alg'){const k=pick(['alt','int','cor']),K=PAIRS[k],[i,j]=pick(K.p),x=ri(6,30);let p,r;do{p=ri(1,5);r=ri(1,5)}while(p==r);
+    const qa=C.m(i)-p*x,qb=C.m(j)-r*x;q.i=i;q.j=j;q.ex=[expr(p,qa),expr(r,qb)];q.ans=x;q.k=k;
+    q.text='กำหนด ℓ₁ ∥ ℓ₂ ถ้า ∠'+i+' = ('+q.ex[0]+')° และ ∠'+j+' = ('+q.ex[1]+')° จงหาค่า x';q.lbl='x =';q.unit='';
+    q.exp=K.n+' '+(K.rel=='eq'?'มีขนาดเท่ากัน: '+q.ex[0]+' = '+q.ex[1]:'รวมกันได้ 180°: ('+q.ex[0]+') + ('+q.ex[1]+') = 180')+' → x = '+x+' (∠'+i+' = '+C.m(i)+'°, ∠'+j+' = '+C.m(j)+'°)'}
+  if(type=='id'){const k=pick(['int','alt','cor','ver']);const[i,j]=pick(PAIRS[k].p);q.i=i;q.j=j;q.k=k;q.text='∠'+i+' กับ ∠'+j+' (สีแดง) เป็นมุมคู่ชนิดใด';
+    q.opts=['int','alt','cor','ver'];q.exp=PAIRS[k].n+(PAIRS[k].rel=='eq'?' → มีขนาดเท่ากันเมื่อ ℓ₁ ∥ ℓ₂':' → รวมกันได้ 180° เมื่อ ℓ₁ ∥ ℓ₂')+(k=='ver'?' (มุมตรงข้ามเท่ากันเสมอ)':'')}
+  if(type=='tri'){let a,b;do{a=ri(30,95);b=ri(30,95)}while(a+b>150);const A=[230,170],B=[770,170];
+    const Cp=inter(A,a,B,180-b);q.tri={A,B,C:Cp,a,b,c:180-a-b};q.ext=Math.random()<.5;
+    if(q.ext){q.text='จากรูป ∠A = '+a+'° และ ∠B = '+b+'° ต่อ BC ไปถึง D จงหาขนาดของมุมภายนอก ∠ACD';q.ans=a+b;q.lbl='∠ACD =';q.exp='มุมภายนอกเท่ากับผลบวกของมุมภายในที่ไม่ใช่มุมประชิด: ∠ACD = ∠A + ∠B = '+a+'° + '+b+'° = '+(a+b)+'°'}
+    else{q.text='จากรูป ∠A = '+a+'° และ ∠B = '+b+'° จงหาขนาดของ ∠C';q.ans=180-a-b;q.lbl='∠C =';q.exp='มุมภายในของสามเหลี่ยมรวมกัน 180°: ∠C = 180° − '+a+'° − '+b+'° = '+(180-a-b)+'°'}
+    q.unit='องศา'}
+  QZ.q=q;QZ.done=false;QZ.shown=false;$('#qIn').value='';msg('');sync();if(q.type!='id')setTimeout(()=>$('#qIn').focus({preventScroll:true}),0)}
+function expr(p,q){return(p==1?'':p)+'x'+(q?(q>0?' + ':' − ')+Math.abs(q):'')}
+function explainPair(C,i,j){
+  for(const k of ['alt','int','cor','ver','lin']){const K=PAIRS[k];if(K.p.some(([a,b])=>a==i&&b==j||a==j&&b==i))
+    return '∠'+i+' กับ ∠'+j+' เป็น'+K.n+' จึง'+(K.rel=='eq'?'มีขนาดเท่ากัน: ∠'+j+' = '+C.m(j)+'°':'รวมกันได้ 180°: ∠'+j+' = 180° − '+C.m(i)+'° = '+C.m(j)+'°')}
+  const g=n=>[2,3,6,7].includes(n);
+  return 'เมื่อ ℓ₁ ∥ ℓ₂ มุมทั้ง 8 มุมมีขนาด 2 แบบ: ∠2 = ∠3 = ∠6 = ∠7 และ ∠1 = ∠4 = ∠5 = ∠8 (สองแบบรวมกันได้ 180°) · ∠'+i+' กับ ∠'+j+(g(i)==g(j)?' อยู่กลุ่มเดียวกัน จึงเท่ากัน = '+C.m(j)+'°':' อยู่ต่างกลุ่ม จึงรวมกันได้ 180°: ∠'+j+' = 180° − '+C.m(i)+'° = '+C.m(j)+'°')}
+function msg(t,c){const m=$('#qMsg');m.textContent=t;m.className='msg '+(c||'')}
+function finish(ok){if(!QZ.done){QZ.done=true;QZ.n++;if(ok)QZ.ok++}$('#qExp').hidden=false;sync()}
+function drawQuiz(){const q=QZ.q;if(!q)return;$('#badge').hidden=true;const ink=css('--lnc'),c0=css('--c0'),c1=css('--c1'),c2=css('--c2'),c3=css('--c3'),mu=css('--mute');
+  if(q.type=='tri'){const{A,B,C,a,b,c}=q.tri,r=Math.max(26,44*sc);
+    if(q.ext){const D=add(C,dir(ang(B,C)),150);seg(C,D,ink,3);halo('D',SX(add(D,dir(ang(B,C)),22)),SY(add(D,dir(ang(B,C)),22)),ink);const s=vAng(C,A,D);sectorAt(C,s[0],s[1],c3,r*1.3,QZ.done?(a+b)+'°':'?',c3)}
+    ctx.save();ctx.beginPath();[A,B,C].forEach((p,i)=>i?ctx.lineTo(SX(p),SY(p)):ctx.moveTo(SX(p),SY(p)));ctx.closePath();ctx.strokeStyle=ink;ctx.lineWidth=3.5;ctx.lineJoin='round';ctx.stroke();ctx.restore();
+    let s=vAng(A,B,C);sectorAt(A,s[0],s[1],c1,r,a+'°',c1);s=vAng(B,A,C);sectorAt(B,s[0],s[1],c2,r,b+'°',c2);
+    if(!q.ext){s=vAng(C,A,B);sectorAt(C,s[0],s[1],c3,r,QZ.done?c+'°':'?',c3)}
+    const cen=[(A[0]+B[0]+C[0])/3,(A[1]+B[1]+C[1])/3];[[A,'A'],[B,'B'],[C,'C']].forEach(([p,t])=>{const u=dir(ang(cen,p));halo(t,SX(add(p,u,30)),SY(add(p,u,30)),ink,'600 '+(FS()+3)+'px Mitr,sans-serif')});return}
+  const L=q.L,C=q.C,r=Math.max(26,46*sc);
+  fullLine(L.l1.p,L.l1.a,c0,3.5);fullLine(L.l2.p,L.l2.a,c0,3.5);fullLine(L.t.p,L.t.a,c3,3);
+  arrowMark(add(L.l1.p,dir(L.l1.a),60),L.l1.a,c0);arrowMark(add(L.l2.p,dir(L.l2.a),60),L.l2.a,c0);
+  const lab=(l,t)=>{const p=add(l.p,dir(l.a),-40);halo(t,SX(p),SY(p)-FS()*1.1,c0)};lab(L.l1,'ℓ₁');lab(L.l2,'ℓ₂');
+  for(let n=1;n<=8;n++){const s=C.sec(n),X=C.at(n),m=(s[0]+s[1])/2*D2R;let txt='',col=null;
+    if(n==q.i){col=c1;txt=q.type=='find'?C.m(n)+'°':q.type=='alg'?'('+q.ex[0]+')°':''}
+    if(n==q.j){col=q.type=='id'?c1:c2;txt=q.type=='find'?(QZ.done?C.m(n)+'°':'?'):q.type=='alg'?'('+q.ex[1]+')°':''}
+    if(col)sectorAt(X,s[0],s[1],col,r,txt,col,r+FS()*(txt.length>6?2.6:1.3));
+    halo(String(n),SX(X)+Math.cos(m)*r*.58,SY(X)-Math.sin(m)*r*.58,col||mu,'600 '+Math.round(FS()*.82)+'px Mitr,sans-serif')}}
+function quizPanel(){const q=QZ.q;if(!q)return;
+  $$('#qType button').forEach(b=>b.classList.toggle('on',b.dataset.q==QZ.type));
+  $('#qScore').textContent='ทำได้ '+QZ.ok+' / '+QZ.n+' ข้อ';$('#qQ').textContent=q.text;
+  $('#qNum').hidden=q.type=='id';$('#qCh').hidden=q.type!='id';$('#qLbl').textContent=q.lbl||'';$('#qUnit').textContent=q.unit||'';
+  $('#qChk').disabled=QZ.done;$('#qShow').disabled=QZ.done;$('#qExp').textContent=q.exp;$('#qExp').hidden=!QZ.done;
+  if(q.type=='id'&&$('#qCh').dataset.k!=String(q.id)){$('#qCh').dataset.k=String(q.id);$('#qCh').innerHTML='';
+    q.opts.forEach(k=>{const b=document.createElement('button');b.textContent=PAIRS[k].n;b.dataset.k=k;b.onclick=()=>{if(QZ.done)return;const ok=k==q.k;b.classList.add(ok?'ok':'bad');
+      $('#qCh').querySelector('[data-k='+q.k+']').classList.add('ok');msg(ok?'ถูกต้อง เก่งมาก!':'ยังไม่ถูก',ok?'ok':'bad');finish(ok)};$('#qCh').appendChild(b)})}}
+$('#qChk').onclick=()=>{const q=QZ.q;if(!q||QZ.done||q.type=='id')return;const raw=$('#qIn').value.replace(/[−–°]/g,m=>m=='°'?'':'-').trim();const v=+raw;
+  if(raw===''||!isFinite(v)){msg('กรอกคำตอบเป็นตัวเลข','bad');return}const ok=Math.abs(v-q.ans)<1e-9;
+  msg(ok?'ถูกต้อง! '+q.lbl+' '+q.ans+(q.unit?'°':''):'ยังไม่ถูก คำตอบคือ '+q.ans+(q.unit?'°':''),ok?'ok':'bad');finish(ok)};
+$('#qIn').addEventListener('keydown',e=>{if(e.key=='Enter')$('#qChk').click()});
+$('#qShow').onclick=()=>{const q=QZ.q;if(!q||QZ.done)return;if(q.type=='id')$('#qCh').querySelector('[data-k='+q.k+']').classList.add('ok');
+  msg('เฉลย: '+(q.type=='id'?PAIRS[q.k].n:q.lbl+' '+q.ans+(q.unit?'°':'')));finish(false)};
+$('#qNext').onclick=newQ;
+$$('#qType button').forEach(b=>b.onclick=()=>{QZ.type=b.dataset.q;newQ()});
+
+// ---------- วาด/อัปเดต ----------
+function draw(){if(!W)return;CC={};ctx.setTransform(DPR,0,0,DPR,0,0);HND=[];ctx.fillStyle=css('--board');ctx.fillRect(0,0,W,H);
+  if(tab=='ang')drawAng();else if(tab=='tri')drawTri();else drawQuiz()}
+function sync(){if(tab=='ang')angPanel();else if(tab=='tri')triPanel();else quizPanel();draw();undoBtn()}
+
+// ---------- ลากจุด ----------
+let drag=null;
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+function hit(px,py){let b=null,bd=24;for(const h of HND){const d=Math.hypot(SX(h.p)-px,SY(h.p)-py);if(d<bd){bd=d;b=h}}return b}
+const clampW=p=>[Math.max(20,Math.min(BW-20,p[0])),Math.max(20,Math.min(BH-20,p[1]))];
+cv.addEventListener('pointerdown',e=>{const[px,py]=pos(e),h=hit(px,py);if(!h)return;cv.setPointerCapture(e.pointerId);drag=h;begin();cv.className='grab'});
+cv.addEventListener('pointermove',e=>{const[px,py]=pos(e);if(!drag){cv.className=hit(px,py)?'hand':'';return}
+  const w=clampW([WX(px),WY(py)]),L=S.L,id=drag.id;
+  if(tab=='ang'){
+    if(id=='m1'||id=='m2'){const l=id=='m1'?L.l1:L.l2,o=id=='m1'?L.l2:L.l1;const cand={p:[Math.round(w[0]),Math.round(w[1])],a:l.a};
+      // ต้องไม่ทับเส้นอีกเส้น และ ℓ₁ ต้องอยู่ฝั่งบน
+      const d=(cand.p[0]-o.p[0])*-Math.sin(o.a*D2R)+(cand.p[1]-o.p[1])*Math.cos(o.a*D2R);if((id=='m1'?d:-d)>60)l.p=cand.p}
+    else if(id=='r1'||id=='r2'){const l=id=='r1'?L.l1:L.l2;let a=Math.round(ang(l.p,w));a=mod(a+90,180)-90;
+      if(okT(L.t.a,a)&&(!L.lock||okT(L.t.a,a))){l.a=a;if(L.lock){(id=='r1'?L.l2:L.l1).a=a}}}
+    else if(id=='mt'){const off=add(w,dir(L.t.a),260);L.t.p=[Math.round(off[0]),Math.round(off[1])]}
+    else if(id=='rt'){let a=Math.round(ang(L.t.p,w));if(okT(a,L.l1.a)&&okT(a,L.l2.a))L.t.a=a}
+  }else if(tab=='tri'){const T=S.T,q=[Math.round(w[0]),Math.round(w[1])],o={A:T.A,B:T.B,C:T.C};o[id]=q;
+    const ar=Math.abs((o.B[0]-o.A[0])*(o.C[1]-o.A[1])-(o.C[0]-o.A[0])*(o.B[1]-o.A[1]));
+    const mn=Math.min(...triAngles(o.A,o.B,o.C));if(ar>8000&&mn>=8)T[id]=q}
+  sync()});
+function up(){if(drag){commit();drag=null;cv.className=''}}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+$('#fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(gwrap.requestFullscreen)gwrap.requestFullscreen().catch(()=>{})};
+
+// ---------- แท็บ ----------
+function go(v){if(!['ang','tri','qz'].includes(v))v='ang';tab=v;pending=null;
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v==v));$$('section[data-p]').forEach(s=>s.hidden=s.dataset.p!=v);
+  $('#optValW').hidden=v=='qz';$('#undo').hidden=v=='qz';
+  $('#hint').textContent={ang:'● หมุนเส้น · ■ เลื่อนเส้น',tri:'ลากจุด A, B, C ได้',qz:''}[v];
+  if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='qz'&&!QZ.q)newQ();sync()}
+$$('.tab').forEach(t=>t.onclick=()=>go(t.dataset.v));
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+new ResizeObserver(resize).observe(gwrap);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+document.fonts&&document.fonts.ready.then(draw);
+go(location.hash.slice(1)||'ang');
+}
+</script>
+<script>
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+</script>
+</body>
+</html>
