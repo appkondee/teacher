@@ -213,8 +213,11 @@ body.offline .off-note{display:block}
 @media(prefers-color-scheme:dark){.ncb{background:#7f1d1d;color:#fecaca}}
 .d6 .art{background:#ffe4e8}.d6 .go{background:#be123c}
 @media(prefers-color-scheme:dark){.d6 .art{background:#3b1220}}
-body.calmode>*:not(#calv):not(script){display:none!important}
-#calv{max-width:900px;margin:0 auto;padding:0 0 40px}
+body.vmode>*:not(.view):not(script){display:none!important}
+.view{max-width:900px;margin:0 auto;padding:0 0 40px}
+.tv-in.dash{margin:14px auto 0;max-width:900px;padding:0 max(3vw,10px)}
+.d0 .art{background:#e0f2fe}.d0 .go{background:#0369a1}
+@media(prefers-color-scheme:dark){.d0 .art{background:#0c2a3d}}
 .cv-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--band);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 12px}
 .cv-top h2{font-size:22px}
 .cv-top button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font:600 15px Sarabun,sans-serif;cursor:pointer;white-space:nowrap}
@@ -250,7 +253,11 @@ body.calmode>*:not(#calv):not(script){display:none!important}
 </div></details>
 </section>
 
-<section id="calv" hidden aria-label="ปฏิทินโรงเรียน">
+<section class="view" id="todayv" hidden aria-label="ภาพรวมวันนี้">
+<div class="cv-top"><button type="button" id="tv-back">← กลับหน้าแรก</button><h2>📋 ภาพรวมวันนี้</h2></div>
+<div class="dash tv-in" id="tv-in"></div>
+</section>
+<section class="view" id="calv" hidden aria-label="ปฏิทินโรงเรียน">
 <div class="cv-top"><button type="button" id="cv-back">← กลับหน้าแรก</button><h2>🗓️ ปฏิทินโรงเรียน</h2></div>
 <div class="cv-in">
   <div class="dh"><span class="cnav"><button type="button" id="c-prev" aria-label="เดือนก่อน">◀</button><b id="c-mon"></b><button type="button" id="c-next" aria-label="เดือนถัดไป">▶</button></span><span><button type="button" id="c-line">📤 ส่งเข้า LINE</button> <button type="button" id="c-add">＋ เพิ่มกิจกรรม</button></span></div>
@@ -260,6 +267,19 @@ body.calmode>*:not(#calv):not(script){display:none!important}
 </div>
 </section>
 <main class="doors">
+  <a class="door d0" id="door-today" href="#today">
+    <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
+      <rect x="22" y="14" width="64" height="86" rx="8" fill="#0369a1"/><rect x="30" y="24" width="48" height="68" rx="4" fill="#fff"/>
+      <rect x="40" y="8" width="28" height="14" rx="5" fill="#14231b"/>
+      <g stroke="#0369a1" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M36 40l4 4 7-8"/><path d="M36 58l4 4 7-8"/></g>
+      <g fill="#bae6fd"><rect x="52" y="38" width="20" height="5" rx="2.5"/><rect x="52" y="56" width="20" height="5" rx="2.5"/><rect x="36" y="74" width="36" height="5" rx="2.5"/></g>
+      <circle cx="90" cy="76" r="20" fill="#f2b705"/><circle cx="90" cy="76" r="15" fill="#fff"/><path d="M90 66v10l7 5" stroke="#14231b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    </svg></div>
+    <div class="t"><h2>ภาพรวมวันนี้</h2>
+    <p id="today-sum">คาบของฉันวันนี้ · การมาเรียนวันนี้</p></div>
+    <ul><li>คาบสอนของฉันวันนี้ เช็คแล้ว/ยังไม่เช็ค</li><li>ยอด มา/ขาด/ลา ทั้งโรงเรียน แยกชาย-หญิง</li><li>นักเรียนกลุ่มเสี่ยงเวลาเรียน</li></ul>
+    <span class="go">เปิดภาพรวมวันนี้ <span aria-hidden="true">→</span></span>
+  </a>
   <a class="door d2" id="door-check" href="#">
     <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
       <rect x="18" y="8" width="84" height="96" rx="10" fill="#1d4ed8"/><rect x="26" y="20" width="68" height="76" rx="6" fill="#fff"/>
@@ -457,7 +477,22 @@ body.calmode>*:not(#calv):not(script){display:none!important}
   const mine = t => { const n = String(t || '').replace(/^ครู/, '').replace(/\s/g, ''); return n && AUTH && AUTH.name.replace(/\s/g, '').includes(n); };
   const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
   const tMin = s => { const m = String(s || '').match(/(\d{1,2})[.:](\d{2})/g); return m ? m.map(x => { const [h, mm] = x.split(/[.:]/).map(Number); return h * 60 + mm; }) : null; };
+  // เข้าระบบแล้ว → "คาบของฉันวันนี้" อยู่ในหน้า "ภาพรวมวันนี้" · ยังไม่เข้าระบบ → ช่องใส่ PIN อยู่หน้าแรก
+  function placeMe() {
+    const me = document.getElementById('me-d'), tv = document.getElementById('tv-in'), dash = document.getElementById('dash');
+    if (AUTH) { if (me.parentNode !== tv) tv.insertBefore(me, tv.firstChild); }
+    else if (me.parentNode !== dash) dash.appendChild(me);
+  }
+  function todaySum() {
+    const t = id => { const e = document.getElementById(id); return e ? e.innerHTML.replace(/^\S+\s*/, '') : ''; };
+    const parts = [];
+    if (AUTH) parts.push(t('me-sum'));
+    parts.push(t('d-sum'));
+    const r = document.getElementById('r-d'); if (AUTH && r && !r.hidden && /เสี่ยง \d/.test(t('r-sum'))) parts.push(t('r-sum'));
+    const el = document.getElementById('today-sum'); if (el) el.innerHTML = parts.map(x => x.replace('คาบของฉันวันนี้', 'คาบของฉัน').replace('การมาเรียนวันนี้', 'การมาเรียน')).join('<br>');
+  }
   function renderMe() {
+    placeMe();
     const box = document.getElementById('me');
     if (!AUTH) {
       document.getElementById('me-sum').innerHTML = '🔑 เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ';
@@ -469,6 +504,7 @@ body.calmode>*:not(#calv):not(script){display:none!important}
         if (!pin) return; b.disabled = true; b.textContent = 'กำลังตรวจสอบ…';
         try { meErr = ''; meNote = ''; await homeLogin(pin); loadMine(); } catch (er) { meErr = er.message; renderMe(); }
       });
+      todaySum();
       return;
     }
     const d = new Date(), day = DAYS[d.getDay()], today = d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
@@ -501,6 +537,7 @@ body.calmode>*:not(#calv):not(script){display:none!important}
     const wk = d.getDay() === 0 || d.getDay() === 6;
     document.getElementById('me-sum').innerHTML = '📅 คาบของฉันวันนี้' + (wk ? ' · วันหยุด' : nc ? ' · 🚫 งดเช็คชื่อ (' + escH(nc.t) + ')' : !TTD ? '' : nMiss ? ' · <b class="bad">ยังไม่เช็ค ' + nMiss + '</b>' : nAll ? ' · ' + nAll + ' รายการ' : ' · ไม่มีคาบ');
     document.getElementById('me-out').addEventListener('click', homeLogout);
+    todaySum();
   }
   function loadMine() {
     if (!AUTH) return;
@@ -800,19 +837,36 @@ body.calmode>*:not(#calv):not(script){display:none!important}
     const txt = '📅 ปฏิทินโรงเรียนบ้านห้วยสะแก (30 วันข้างหน้า)\n' + (up.length ? up.map(e => '• ' + rangeTxt(e) + ' ' + e.t + (e.w ? ' (' + e.w + ')' : '') + (e.nc ? ' — งดเช็คชื่อ' : '')).join('\n') : 'ยังไม่มีกิจกรรม');
     window.open('https://line.me/R/share?text=' + encodeURIComponent(txt), '_blank');
   });
-  // ปุ่ม "ปฏิทินโรงเรียน" → เปิดเป็นหน้าแยก (#cal) ปุ่มย้อนกลับของมือถือพากลับหน้าแรก
-  let calPushed = false;
-  function routeCal() {
-    const on = location.hash === '#cal';
-    document.body.classList.toggle('calmode', on); $d('calv').hidden = !on;
-    if (on) { renderCal(); renderForm(); window.scrollTo(0, 0); loadCal(); }
+  // ปุ่มระบบที่เปิดเป็นหน้าแยกในไฟล์นี้: #today = ภาพรวมวันนี้, #cal = ปฏิทินโรงเรียน · ปุ่มย้อนกลับมือถือพากลับหน้าแรก
+  const VIEWS = { today: 'todayv', cal: 'calv' };
+  let viewPushed = false;
+  // ย้ายแถบ การมาเรียนวันนี้ + กลุ่มเสี่ยง เข้าหน้า "ภาพรวมวันนี้" (คาบของฉัน ย้ายตอน renderMe)
+  ['d-d', 'r-d'].forEach(id => $d('tv-in').appendChild($d(id)));
+  placeMe();
+  function routeView() {
+    const v = location.hash.slice(1), on = VIEWS[v] ? v : '';
+    document.body.classList.toggle('vmode', !!on);
+    Object.keys(VIEWS).forEach(k => { $d(VIEWS[k]).hidden = k !== on; });
+    if (on) window.scrollTo(0, 0);
+    if (on === 'cal') { renderCal(); renderForm(); loadCal(); }
+    if (on === 'today') {
+      $d('d-d').open = true; if (AUTH) $d('me-d').open = true;
+      renderMe(); loadMine(); loadDash(); riskShow();
+    }
   }
-  function openCal() { if (location.hash !== '#cal') { calPushed = true; location.hash = 'cal'; } else routeCal(); }
-  function closeCal() { if (calPushed) { calPushed = false; history.back(); } else { history.replaceState(null, '', location.pathname + location.search); routeCal(); } }
-  $d('door-cal').addEventListener('click', e => { e.preventDefault(); openCal(); });
-  $d('cv-back').addEventListener('click', closeCal);
-  window.addEventListener('hashchange', () => { if (location.hash !== '#cal') calPushed = false; routeCal(); });
-  routeCal();
+  function openView(v) { if (location.hash !== '#' + v) { viewPushed = true; location.hash = v; } else routeView(); }
+  function closeView() { if (viewPushed) { viewPushed = false; history.back(); } else { history.replaceState(null, '', location.pathname + location.search); routeView(); } }
+  function openCal() { openView('cal'); }
+  function closeCal() { closeView(); }
+  $d('door-cal').addEventListener('click', e => { e.preventDefault(); openView('cal'); });
+  $d('door-today').addEventListener('click', e => { e.preventDefault(); openView('today'); });
+  $d('cv-back').addEventListener('click', closeView);
+  $d('tv-back').addEventListener('click', closeView);
+  window.addEventListener('hashchange', () => { if (!VIEWS[location.hash.slice(1)]) viewPushed = false; routeView(); });
+  // สรุปบนการ์ด "ภาพรวมวันนี้" ตามตัวเลขล่าสุด
+  { const mo = new MutationObserver(todaySum); ['me-sum', 'd-sum', 'r-sum'].forEach(id => mo.observe($d(id), { childList: true, characterData: true, subtree: true })); mo.observe($d('r-d'), { attributes: true, attributeFilter: ['hidden'] }); }
+  todaySum();
+  routeView();
   if (CAL) { renderAlert(); renderCal(); }
   loadCal();
   setInterval(() => { if (!document.hidden) loadCal(); }, 600000);
