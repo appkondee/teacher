@@ -86,6 +86,7 @@ table.tv th{background:var(--soft);font:500 15px Mitr,sans-serif}
 .quiz .q{font:500 22px Mitr,sans-serif;margin:4px 0}
 .quiz .ans{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:500 22px Mitr,sans-serif}
 .quiz .ans input{width:4.2em;text-align:center}
+.quiz .ans .pm{min-width:44px;padding:6px 8px;font:600 18px Mitr,sans-serif}
 .score{font:500 16px Mitr,sans-serif;color:var(--mute)}
 details summary{cursor:pointer;min-height:40px;display:flex;align-items:center;color:var(--mute)}
 footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
@@ -150,7 +151,7 @@ footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
   <div class="card quiz" id="pQuiz" hidden>
     <div class="score" id="pScore">ทำได้ 0 / 0 ข้อ</div>
     <div class="q" id="pQ"></div>
-    <div class="ans" id="pAns" hidden>(<input id="pAx" inputmode="decimal" aria-label="ค่า x">,<input id="pAy" inputmode="decimal" aria-label="ค่า y">)<button class="pri" id="pChk">ตรวจ</button></div>
+    <div class="ans" id="pAns" hidden>(<input id="pAx" inputmode="decimal" aria-label="ค่า x"><button type="button" class="pm" data-for="pAx" aria-label="สลับเครื่องหมายบวก/ลบของ x">±</button>,<input id="pAy" inputmode="decimal" aria-label="ค่า y"><button type="button" class="pm" data-for="pAy" aria-label="สลับเครื่องหมายบวก/ลบของ y">±</button>)<button class="pri" id="pChk">ตรวจ</button></div>
     <div class="msg" id="pMsg" aria-live="polite"></div>
     <div class="seg"><button id="pNext">ข้อต่อไป →</button></div>
   </div>
@@ -338,6 +339,7 @@ function label(t,x,y,col,dx=10,dy=-10){ctx.font='500 '+(W<500?14:16)+'px Mitr,sa
   const r=[px-2,py-10,px+w+2,py+10];if(LB.some(q=>r[0]<q[2]&&r[2]>q[0]&&r[1]<q[3]&&r[3]>q[1]))return;LB.push(r);halo(t,px,py,col)}
 let LB=[];
 const pt=(x,y)=>'('+fmt(x)+', '+fmt(y)+')';
+const fp=v=>r2(v)<0?'('+fmt(v)+')':fmt(v); // ลบใส่วงเล็บ เช่น 3 − (−1)
 
 // ---------- ย้อนขั้น (undo) แยกตามแท็บ ----------
 const UNDO={pts:[],line:[],para:[],free:[]};let pending=null;
@@ -458,7 +460,7 @@ function linePanel(){
   let f='';
   if(v!=null)f=`<dt>ชนิด</dt><dd>เส้นตั้งฉากกับแกน X (ความชันหาค่าไม่ได้)</dd>`;
   else{const [x1,y1]=L.P,[x2,y2]=L.Q;
-    f+=`<dt>ความชัน m</dt><dd>${L.mode==1?`(${fmt(y2)} − ${fmt(y1)}) ÷ (${fmt(x2)} − ${fmt(x1)}) = ${frac(y2-y1,x2-x1)}`:nice(m)}</dd>`;
+    f+=`<dt>ความชัน m</dt><dd>${L.mode==1?`(${fmt(y2)} − ${fp(y1)}) ÷ (${fmt(x2)} − ${fp(x1)}) = ${frac(y2-y1,x2-x1)}`:nice(m)}</dd>`;
     f+=`<dt>ลักษณะเส้น</dt><dd>${Math.abs(m)<1e-12?'ขนานกับแกน X':m>0?'ขึ้นจากซ้ายไปขวา (m > 0)':'ลงจากซ้ายไปขวา (m < 0)'}</dd>`;
     f+=`<dt>ตัดแกน Y</dt><dd>${pt(0,c)} → c = ${nice(c)}</dd>`;
     f+=`<dt>ตัดแกน X</dt><dd>${Math.abs(m)<1e-12?(Math.abs(c)<1e-12?'ทับแกน X':'ไม่ตัด'):pt(-c/m,0)}</dd>`}
@@ -472,7 +474,7 @@ function linePanel(){
     const hit=p=>v!=null?Math.abs(p[0]-v)<1e-9:Math.abs(m*p[0]+c-p[1])<1e-9,hA=hit(Qz.A),hB=hit(Qz.B),msg=$('#lMsg');
     if(hA&&hB){msg.textContent='ถูกต้อง! สมการคือ '+lineEq(m,c,v)+' 🎉';msg.className='msg ok';if(!Qz.done){Qz.done=true;Qz.ok++}}
     else{msg.textContent=hA?'ผ่านจุด A แล้ว ยังไม่ผ่าน B':hB?'ผ่านจุด B แล้ว ยังไม่ผ่าน A':'เส้นยังไม่ผ่านจุด A และ B';msg.className='msg'}
-    $('#lHint').textContent=`ความชัน = (${fmt(by)} − ${fmt(ay)}) ÷ (${fmt(bx)} − ${fmt(ax)}) แล้วหาค่า c จาก y = mx + c โดยแทนจุด A`;
+    $('#lHint').textContent=`ความชัน = (${fmt(by)} − ${fp(ay)}) ÷ (${fmt(bx)} − ${fp(ax)}) แล้วหาค่า c จาก y = mx + c โดยแทนจุด A`;
     $('#lScore').textContent='ทำสำเร็จ '+Qz.ok+' โจทย์'}
 }
 function slBind(id,obj,key,lo,hi){const r=$('#'+id),n=$('#'+id+'N');
@@ -556,7 +558,7 @@ $('#qMode0').onclick=()=>{begin();S.para.mode=0;commit();sync()};$('#qMode1').on
 $('#qPin').onclick=()=>{begin();S.para.pins.push(pABC());if(S.para.pins.length>5)S.para.pins.shift();commit();sync()};
 $('#qUnpin').onclick=()=>{begin();S.para.pins=[];commit();sync()};
 function newQQ(){const Q=quiz.para,as=[1,-1,2,-2,.5,-.5];let a,h,k;do{a=as[rint(0,5)];h=rint(-4,4);k=rint(-5,5)}while(Q.on&&a==Q.a&&h==Q.h&&k==Q.k);
-  Object.assign(Q,{on:true,a,h,k,done:false});begin();Object.assign(S.para,{a:1,b:0,c:0});commit();
+  Object.assign(Q,{on:true,a,h,k,done:false});begin();Object.assign(S.para,{a:1,b:0,c:0,mode:1});commit();
   if(Math.min(W,H)/(2*V.s)<8||Math.abs(V.cx)>2||Math.abs(V.cy)>2){V.cx=0;V.cy=0;V.s=Math.min(W,H)/(2*9)}sync()}
 $('#qQgo').onclick=newQQ;$('#qQnext').onclick=newQQ;$('#qQstop').onclick=()=>{quiz.para.on=false;sync()};
 
@@ -621,12 +623,17 @@ $$('#fxChips button').forEach(b=>b.onclick=()=>{begin();const F=S.free.fx,empty=
 ['fCross','fInt'].forEach(i=>$('#'+i).onchange=()=>{draw();fxInfo()});
 function fxCompiled(){return S.free.fx.map((g,i)=>({i,g,c:compile(g.t)})).filter(o=>o.g.on&&o.g.t.trim()&&!o.c.err)}
 function zeros(d,x0,x1){ // หาจุดที่ d(x)=0 ในช่วงที่เห็น
-  const N=800,out=[];let px=x0,pv=d(x0);
+  const N=800,out=[];let px=x0,pv=d(x0),ppv=NaN;
   for(let k=1;k<=N;k++){const x=x0+(x1-x0)*k/N,v=d(x);
     if(isFinite(v)&&isFinite(pv)){
       if(v==0)out.push(x);
       else if(pv*v<0){let a=px,b=x,fa=pv;for(let t=0;t<60;t++){const m=(a+b)/2,fm=d(m);if(!isFinite(fm))break;if(fa*fm<=0)b=m;else{a=m;fa=fm}}const r=(a+b)/2;if(Math.abs(d(r))<1e-6*(1+Math.abs(d(px))))out.push(r)}}
-    px=x;pv=v}
+    // จุดสัมผัส (กราฟแตะแล้วไม่ข้าม เช่น y = (x − 1)²): |d| ต่ำสุดเฉพาะที่และใกล้ 0
+    if(k>1&&isFinite(v)&&isFinite(pv)&&isFinite(ppv)&&pv!=0&&Math.abs(pv)<=Math.abs(ppv)&&Math.abs(pv)<Math.abs(v)&&pv*v>0&&pv*ppv>0){
+      let a=x0+(x1-x0)*(k-2)/N,b=x;for(let t=0;t<80;t++){const m1=a+(b-a)/3,m2=b-(b-a)/3;if(Math.abs(d(m1))<Math.abs(d(m2)))b=m2;else a=m1}
+      const r=(a+b)/2,dr=d(r);if(isFinite(dr)&&Math.abs(dr)<1e-7)out.push(r)}
+    ppv=pv;px=x;pv=v}
+  out.sort((a,b)=>a-b);
   // ตัดค่าซ้ำ
   return out.filter((x,i)=>!i||Math.abs(x-out[i-1])>(x1-x0)/N*1.5).map(x=>Math.abs(x-Math.round(x))<1e-7?Math.round(x):x)}
 function fxPoints(){
@@ -665,7 +672,7 @@ function handles(){ // จุดที่ลากได้ของแท็บ
 function hit(px,py){const R=(matchMedia('(pointer:coarse)').matches?26:16);let best=null,bd=R*R;for(const h of handles()){const dx=X(h.x)-px,dy=Y(h.y)-py,d=dx*dx+dy*dy;if(d<=bd){bd=d;best=h}}return best}
 function rel(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const [px,py]=rel(e);ptrs.set(e.pointerId,[px,py]);
-  if(ptrs.size==2){drag=null;pending=null;const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};downAt=null;return}
+  if(ptrs.size==2){if(drag){commit();drag=null}pending=null;const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};downAt=null;return}
   downAt={px,py,t:Date.now(),moved:false,cx:V.cx,cy:V.cy};
   const h=hit(px,py);if(h){drag=h;begin();cv.classList.add('pan')}else{drag=null}});
 cv.addEventListener('pointermove',e=>{const [px,py]=rel(e);
@@ -709,6 +716,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 document.fonts&&document.fonts.ready.then(draw);
 go(location.hash.slice(1)||'pts');
 }
+// ปุ่ม ± สลับเครื่องหมาย (แป้นตัวเลขบนมือถือหลายรุ่นไม่มีเครื่องหมายลบ)
+document.querySelectorAll('.pm').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById(b.dataset.for);let v=i.value.trim();v=/^[-−–]/.test(v)?v.replace(/^[-−–]\s*/,''):'-'+v;i.value=v;i.focus()}));
+
 </script>
 <script>
 // ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน

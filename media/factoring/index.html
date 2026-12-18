@@ -180,18 +180,22 @@ function gen(lv){
   do{
     if(lv==1){const q=rnd(1,5),s=rnd(1,5);a=1;b=q+s;c=q*s}
     else if(lv==2){let m,n;do{m=rnd(-6,6);n=rnd(-6,6)}while(!m||!n||(m>0&&n>0)||!(m+n));a=1;b=m+n;c=m*n}
-    else{const r=rnd(2,3);let q=rnd(1,4),s=rnd(1,4);if(Math.random()<.5){Math.random()<.5?q=-q:s=-s}
-      if(!(r*q+s)){g++;continue}a=r;b=r*q+s;c=q*s}
+    else{const r=rnd(2,3);let q,s;do{q=rnd(1,4);s=rnd(1,4);if(Math.random()<.5){Math.random()<.5?q=-q:s=-s}}while(!(r*q+s));
+      a=r;b=r*q+s;c=q*s}
   }while((a==P.a&&b==P.b&&c==P.c)&&g++<20);
   return{a,b,c};
 }
-function factorAny(a,b,c){
-  if(!c)return null;
+function factorAll(a,b,c){
+  const R=[];if(!c)return R;
   for(let p=1;p<=a;p++){if(a%p)continue;const r=a/p;
-    for(let d=1;d<=Math.abs(c);d++){if(c%d)continue;for(const q of[d,-d]){const s=c/q;if(p*s+q*r==b)return{p,q,r,s}}}}
-  return null;
+    for(let d=1;d<=Math.abs(c);d++){if(c%d)continue;for(const q of[d,-d]){const s=c/q;if(p*s+q*r==b)R.push({p,q,r,s})}}}
+  return R;
 }
-function tileable(){const{a,b,c}=P;if(a<1||!c)return null;const f=factorAny(a,b,c);return f&&Math.max(f.p,f.r)<=3&&Math.max(Math.abs(f.q),Math.abs(f.s))<=8?f:null}
+// เลือกวิธีแยกที่แผ่นพอดีกระดาน (เช่น 3x²+12x+9 = (x+3)(3x+3) แทน (x+1)(3x+9))
+function tileable(){const{a,b,c}=P;if(a<1||!c)return null;
+  const fs=factorAll(a,b,c).filter(f=>Math.max(f.p,f.r)<=3&&Math.max(Math.abs(f.q),Math.abs(f.s))<=8);
+  fs.sort((f,g)=>(Math.max(f.p,f.r)*XV+Math.max(Math.abs(f.q),Math.abs(f.s))*UV)-(Math.max(g.p,g.r)*XV+Math.max(Math.abs(g.q),Math.abs(g.s))*UV));
+  return fs[0]||null}
 function needZp(f){const{p,q,r,s}=f;return(q>0?q*r:0)+(s>0?p*s:0)-Math.max(P.b,0)}
 function setProblem(p){P=p;$('#poly').innerHTML=poly(P.a,P.b,P.c);setupBoard();buildSteps()}
 

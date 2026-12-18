@@ -72,6 +72,7 @@ table.tv td:first-child{font:500 16px Mitr,sans-serif}
 .quiz .q{font:500 21px Mitr,sans-serif;margin:4px 0 8px;line-height:1.35}
 .quiz .ans{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:500 22px Mitr,sans-serif;margin-bottom:6px}
 .quiz .ans input{width:4.2em;text-align:center}
+.quiz .ans .pm{min-width:44px;padding:6px 8px;font:600 18px Mitr,sans-serif}
 .choices{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
 .choices button{text-align:left}
 .choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
@@ -203,7 +204,7 @@ footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
   <div class="card quiz">
     <div class="score" id="qScore">ทำได้ 0 / 0 ข้อ</div>
     <div class="q" id="qQ"></div>
-    <div class="ans" id="qPt" hidden>(<input id="qx" inputmode="numeric" aria-label="พิกัด x ของภาพ">,<input id="qy" inputmode="numeric" aria-label="พิกัด y ของภาพ">)<button class="pri" id="qPtChk">ตรวจ</button></div>
+    <div class="ans" id="qPt" hidden>(<input id="qx" inputmode="numeric" aria-label="พิกัด x ของภาพ"><button type="button" class="pm" data-for="qx" aria-label="สลับเครื่องหมายบวก/ลบของ x">±</button>,<input id="qy" inputmode="numeric" aria-label="พิกัด y ของภาพ"><button type="button" class="pm" data-for="qy" aria-label="สลับเครื่องหมายบวก/ลบของ y">±</button>)<button class="pri" id="qPtChk">ตรวจ</button></div>
     <div class="choices" id="qCh" hidden></div>
     <div id="qDraw" hidden>
       <p class="mute" style="margin:0 0 6px" id="qDrawTxt"></p>
@@ -514,6 +515,9 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
 document.fonts&&document.fonts.ready.then(draw);
 go(location.hash.slice(1)||'tr');
 }
+// ปุ่ม ± สลับเครื่องหมาย (แป้นตัวเลขบนมือถือหลายรุ่นไม่มีเครื่องหมายลบ)
+document.querySelectorAll('.pm').forEach(b=>b.addEventListener('click',()=>{const i=document.getElementById(b.dataset.for);let v=i.value.trim();v=/^[-−–]/.test(v)?v.replace(/^[-−–]\s*/,''):'-'+v;i.value=v;i.focus()}));
+
 </script>
 <script>
 // ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน

@@ -359,7 +359,7 @@ function labClick(p){
   begin();
   const id=getPoint(p,true);
   if(tool=='pt'){commit();draw();return}
-  if(pend.length&&pend[pend.length-1]==id&&tool!='cp'){commit();draw();return}
+  if(pend.length&&pend[pend.length-1]==id&&(tool!='cp'||pend.length==1)){commit();draw();return}
   pend.push(id);
   if(pend.length>=NEED[tool]){const [a,b,c]=pend;pend=[];
     if(tool=='seg'||tool=='ray'||tool=='line')addObj({t:'ln',kind:tool,p:a,q:b});
@@ -435,8 +435,8 @@ function lineMatch(tg){const [p0,u]=tg;for(const o of L.objs){if(o.t!='ln'||o.gi
 function check(){if(!TASK)return;const tg=TASK.target();let ok=false;
   if(tg.pt)ok=L.objs.some(o=>o.t=='pt'&&o.k=='x'&&POS[o.id]&&dist(POS[o.id],tg.pt)<1.2);
   if(tg.line){const a=tg.line;a.both=TASK.id=='bis'||TASK.id=='pon'||TASK.id=='pfrom';ok=lineMatch(a);if(!ok&&tg.alt)ok=lineMatch(tg.alt)}
-  const was=TASK.done;TASK.done=ok;
-  if(ok)say('✓ ถูกต้อง! '+(was?'':'สร้างสำเร็จแล้ว 🎉 ')+'ลองลากจุดที่วางเองดู ถ้าสร้างถูกวิธี ผลจะยังถูกต้องเสมอ','ok');
+  const was=TASK.done;TASK.done=ok;if(ok&&!was)TASK.at=Date.now();
+  if(ok)say('✓ ถูกต้อง! '+(Date.now()-(TASK.at||0)<1500?'สร้างสำเร็จแล้ว 🎉 ':'')+'ลองลากจุดที่วางเองดู ถ้าสร้างถูกวิธี ผลจะยังถูกต้องเสมอ','ok');
   else say('🎯 '+TASK.text,'')}
 function labUI(){if(mode!='lab')return;$('#undo').disabled=!UNDO.length&&!pend.length;check();if(!TASK)say('สร้างอะไรก็ได้ตามใจ ใช้วงเวียนและสันตรงเท่านั้น','');$('#tHow').disabled=!TASK}
 $('#clear').onclick=()=>{begin();L.objs=L.objs.filter(o=>o.given);compute();pend=[];commit();draw()};
@@ -448,7 +448,7 @@ let mode='demo',drag=null,down=null;const ptrs=new Map();let pinch=null;
 function rel(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
 function demoHandleAt(p){const R=(matchMedia('(pointer:coarse)').matches?26:16)/V.k;let best=null,bd=R;for(const h of demo.handles(demo.G)){const d=dist(h.p,p);if(d<bd){bd=d;best=h}}return best}
 cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const s=rel(e);ptrs.set(e.pointerId,s);
-  if(ptrs.size==2){drag=null;down=null;const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};return}
+  if(ptrs.size==2){if(drag&&drag.pt)commit();drag=null;down=null;const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};return}
   const p=LX(...s);down={s,ox:V.ox,oy:V.oy,moved:false};drag=null;
   if(mode=='demo'){const h=demoHandleAt(p);if(h){drag={demo:h};playing=false;anim=null}}
   else{const o=pointAt(p);if(o&&o.k=='free'&&!o.given&&(tool=='move'||!pend.length))drag={pt:o}}});
@@ -462,7 +462,7 @@ cv.addEventListener('pointermove',e=>{const s=rel(e);
   if(drag&&drag.pt){begin();drag.pt.x=p[0];drag.pt.y=p[1];compute();draw();return}
   V.ox=down.ox+s[0]-down.s[0];V.oy=down.oy+s[1]-down.s[1];draw()});
 function up(e){const had=ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!had||!down)return;const s=rel(e);
-  if(drag&&drag.pt)commit();
+  if(drag&&drag.pt&&down.moved)commit();
   else if(!down.moved&&e.type=='pointerup'&&mode=='lab'){mouse=LX(...s);labClick(mouse)}
   drag=null;down=null;if(mode=='lab')labUI();draw()}
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);

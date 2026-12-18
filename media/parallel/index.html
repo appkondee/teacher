@@ -34,7 +34,7 @@ main{padding:14px 16px}
 .play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
 @media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
 .gwrap{position:relative;height:min(72vh,720px);min-height:320px;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:var(--board)}
-@media(max-width:900px){.gwrap{height:auto;aspect-ratio:10/8;max-height:70vh}}
+@media(max-width:900px){.gwrap{height:auto;aspect-ratio:10/8;max-height:70vh;min-height:0}}
 canvas{display:block;width:100%;height:100%;touch-action:none}
 canvas.hand{cursor:grab}canvas.grab{cursor:grabbing}
 .tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
@@ -208,7 +208,7 @@ function hnd(p,id,col,shape){HND.push({p,id});const x=SX(p),y=SY(p),r=shape=='sq
 // ---------- มุม 8 มุม ----------
 // เลข 1–4 ที่ ℓ₁, 5–8 ที่ ℓ₂ : 1 บนซ้าย 2 บนขวา 3 ล่างซ้าย 4 ล่างขวา (บน = ฝั่งที่ ℓ₁ อยู่)
 function config(L){const X1=inter(L.l1.p,L.l1.a,L.t.p,L.t.a),X2=inter(L.l2.p,L.l2.a,L.t.p,L.t.a);if(!X1||!X2)return null;
-  const g=ang(X2,X1);const one=(X,a)=>{let al=mod(a+90,180)-90,th=mod(g-al,360);if(th>180){al+=180;th-=180}
+  const g=ang(X2,X1);const one=(X,a)=>{let al=mod(a+90,180)-90,th=mod(Math.round(g-al),360);if(th>180){al+=180;th-=180}
     return{X,al,g:al+th,th,m:[180-th,th,th,180-th],sec:[[al+th,al+180],[al,al+th],[al+180,al+180+th],[al+180+th,al+360]]}};
   const A=one(X1,L.l1.a),B=one(X2,L.l2.a);
   const m=n=>(n<=4?A:B).m[(n-1)%4], sec=n=>(n<=4?A:B).sec[(n-1)%4], at=n=>(n<=4?A:B).X;
