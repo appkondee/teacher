@@ -211,6 +211,14 @@ body.offline .off-note{display:block}
 .cf .bt button[type=submit]{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--band);color:#fff;font:600 16px Prompt,Sarabun,sans-serif;cursor:pointer}
 .cf .err{color:#dc2626;margin:0;font-size:14px}
 @media(prefers-color-scheme:dark){.ncb{background:#7f1d1d;color:#fecaca}}
+.d6 .art{background:#ffe4e8}.d6 .go{background:#be123c}
+@media(prefers-color-scheme:dark){.d6 .art{background:#3b1220}}
+body.calmode>*:not(#calv):not(script){display:none!important}
+#calv{max-width:900px;margin:0 auto;padding:0 0 40px}
+.cv-top{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;background:var(--band);color:#fff;padding:calc(10px + env(safe-area-inset-top)) max(4vw,14px) 12px}
+.cv-top h2{font-size:22px}
+.cv-top button{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.12);color:#fff;border-radius:10px;min-height:40px;padding:0 14px;font:600 15px Sarabun,sans-serif;cursor:pointer;white-space:nowrap}
+.cv-in{background:var(--card);border:1px solid var(--line);border-radius:22px;margin:14px max(3vw,10px);padding:14px 16px 18px}
 </style>
 </head>
 <body>
@@ -240,14 +248,17 @@ body.offline .off-note{display:block}
   <div class="dh"><small id="r-at">ข้อมูลจากระบบเช็คชื่อ</small><span><button type="button" id="r-copy">📋 คัดลอกรายชื่อ</button> <button type="button" id="r-re">รีเฟรช</button></span></div>
   <div id="r-body"><p class="dmsg">กำลังโหลด…</p></div>
 </div></details>
-<details id="c-d" hidden><summary><span id="c-sum">🗓️ ปฏิทินโรงเรียน · วันสำคัญ</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in">
+</section>
+
+<section id="calv" hidden aria-label="ปฏิทินโรงเรียน">
+<div class="cv-top"><button type="button" id="cv-back">← กลับหน้าแรก</button><h2>🗓️ ปฏิทินโรงเรียน</h2></div>
+<div class="cv-in">
   <div class="dh"><span class="cnav"><button type="button" id="c-prev" aria-label="เดือนก่อน">◀</button><b id="c-mon"></b><button type="button" id="c-next" aria-label="เดือนถัดไป">▶</button></span><span><button type="button" id="c-line">📤 ส่งเข้า LINE</button> <button type="button" id="c-add">＋ เพิ่มกิจกรรม</button></span></div>
   <div class="cg" id="c-grid"></div>
   <div id="c-form"></div>
   <div id="c-list"></div>
-</div></details>
+</div>
 </section>
-
 <main class="doors">
   <a class="door d2" id="door-check" href="#">
     <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
@@ -315,6 +326,19 @@ body.offline .off-note{display:block}
     <p>สั่งการบ้าน ตรวจอัตโนมัติ ดูว่าใครส่ง/ยังไม่ส่ง</p></div>
     <ul><li>ปรนัย เติมคำตอบ เขียนตอบ แนบรูปวิธีทำ</li><li>ใช้ได้ทุกวิชา ระบบตรวจคำตอบให้เอง</li><li>ส่งลิงก์และเตือนคนยังไม่ส่งเข้า LINE</li></ul>
     <span class="go">เข้าระบบการบ้าน <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="door d6" id="door-cal" href="#cal">
+    <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
+      <rect x="14" y="16" width="92" height="84" rx="10" fill="#fff" stroke="#be123c" stroke-width="4"/>
+      <path d="M14 26a10 10 0 0 1 10-10h72a10 10 0 0 1 10 10v12H14z" fill="#be123c"/>
+      <rect x="34" y="8" width="8" height="18" rx="4" fill="#14231b"/><rect x="78" y="8" width="8" height="18" rx="4" fill="#14231b"/>
+      <g fill="#fbd5dc"><rect x="24" y="48" width="14" height="12" rx="3"/><rect x="44" y="48" width="14" height="12" rx="3"/><rect x="64" y="48" width="14" height="12" rx="3"/><rect x="24" y="68" width="14" height="12" rx="3"/><rect x="64" y="68" width="14" height="12" rx="3"/><rect x="84" y="68" width="14" height="12" rx="3"/></g>
+      <rect x="84" y="48" width="14" height="12" rx="3" fill="#f2b705"/><rect x="44" y="68" width="14" height="12" rx="3" fill="#be123c"/>
+    </svg></div>
+    <div class="t"><h2>ปฏิทินโรงเรียน</h2>
+    <p id="cal-next">วันสำคัญ กิจกรรม วันงดเช็คชื่อ</p></div>
+    <ul><li>ลงกิจกรรม/วันสำคัญ เตือนครูล่วงหน้า</li><li>ติ๊ก "งดเช็คชื่อ" ระบบไม่เตือนยังไม่เช็ค</li><li>ส่งรายการกิจกรรมเข้า LINE</li></ul>
+    <span class="go">เปิดปฏิทิน <span aria-hidden="true">→</span></span>
   </a>
 </main>
 
@@ -682,14 +706,12 @@ body.offline .off-note{display:block}
         + (n > 0 ? ' <small>' + rangeTxt(e) + '</small>' : '') + (e.w ? ' <small>· ' + escH(e.w) + '</small>' : '') + (e.nc ? ' <span class="ncb">งดเช็คชื่อ</span>' : '') + '</span></div>';
     }).join('');
     box.querySelectorAll('.ai').forEach(a => a.addEventListener('click', () => {
-      calSel = a.dataset.d; calMon = calSel.slice(0, 7); $d('c-d').open = true; renderCal();
-      $d('c-d').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      calSel = a.dataset.d; calMon = calSel.slice(0, 7); openCal();
     }));
   }
   function renderCal() {
-    $d('c-d').hidden = calOff;
-    if (calOff) return;
     const t = todayISO();
+    if (calOff) { $d('c-list').innerHTML = '<p class="dmsg">ปฏิทินกำลังโหลด หรือยังเปิดใช้ไม่ได้ ลองใหม่อีกครั้ง</p>'; return; }
     if (!calMon) calMon = t.slice(0, 7);
     const [Y, M] = calMon.split('-').map(Number);
     $d('c-mon').textContent = new Date(Y, M - 1, 1).toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
@@ -722,19 +744,20 @@ body.offline .off-note{display:block}
       if (!await calPost('calDel', { id: e.id })) alert(calErr);
     });
     const nx = calEv().filter(e => e.b >= t)[0];
-    $d('c-sum').innerHTML = '🗓️ ปฏิทินโรงเรียน' + (nx ? ' · ' + (nx.a <= t ? 'วันนี้' : dShort(nx.a)) + ' ' + escH(nx.t) : ' · วันสำคัญ กิจกรรม');
+    $d('cal-next').innerHTML = nx ? '<b>' + (nx.a <= t ? 'วันนี้' : 'ถัดไป ' + dShort(nx.a)) + ':</b> ' + escH(nx.t) + (nx.nc ? ' (งดเช็คชื่อ)' : '') : 'วันสำคัญ กิจกรรม วันงดเช็คชื่อ';
   }
   function openForm(e) {
     calEdit = Object.assign({ a: calSel || todayISO(), k: 'กิจกรรม', rm: 3 }, e); calErr = ''; renderForm();
-    $d('c-d').open = true; setTimeout(() => { const i = $d('c-form').querySelector('input'); if (i) { i.focus(); $d('c-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 50);
+    openCal(); setTimeout(() => { const i = $d('c-form').querySelector('input'); if (i) { i.focus(); $d('c-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 50);
   }
   function renderForm() {
     const f = $d('c-form');
     if (!calEdit) { f.innerHTML = ''; return; }
     if (!AUTH) {
-      f.innerHTML = '<div class="cf"><p style="margin:0">เข้าสู่ระบบด้วย PIN ที่แถบ 🔑 ด้านบนก่อน จึงจะเพิ่มกิจกรรมได้</p><div class="bt"><button type="button" id="c-cancel">ปิด</button></div></div>';
+      f.innerHTML = '<div class="cf"><p style="margin:0">ต้องเข้าสู่ระบบด้วย PIN ก่อน จึงจะเพิ่มกิจกรรมได้</p><div class="bt"><button type="submit" id="c-login">🔑 ไปใส่ PIN</button><button type="button" id="c-cancel">ปิด</button></div></div>';
       f.querySelector('#c-cancel').onclick = () => { calEdit = null; renderForm(); };
-      const m = $d('me-d'); m.open = true; return;
+      f.querySelector('#c-login').onclick = () => { calEdit = null; renderForm(); closeCal(); const m = $d('me-d'); m.open = true; setTimeout(() => { m.scrollIntoView({ behavior: 'smooth', block: 'center' }); const i = $d('me-pin'); if (i) i.focus(); }, 80); };
+      return;
     }
     const e = calEdit, rm = e.rm == null ? 3 : +e.rm;
     f.innerHTML = '<form class="cf" id="c-f"><h3>' + (e.id ? '✏️ แก้ไขกิจกรรม' : '＋ เพิ่มกิจกรรม / วันสำคัญ') + '</h3>'
@@ -777,7 +800,19 @@ body.offline .off-note{display:block}
     const txt = '📅 ปฏิทินโรงเรียนบ้านห้วยสะแก (30 วันข้างหน้า)\n' + (up.length ? up.map(e => '• ' + rangeTxt(e) + ' ' + e.t + (e.w ? ' (' + e.w + ')' : '') + (e.nc ? ' — งดเช็คชื่อ' : '')).join('\n') : 'ยังไม่มีกิจกรรม');
     window.open('https://line.me/R/share?text=' + encodeURIComponent(txt), '_blank');
   });
-  { const el = $d('c-d'); if (LS.get('open_c-d')) el.open = true; el.addEventListener('toggle', () => LS.set('open_c-d', el.open ? 1 : null)); }
+  // ปุ่ม "ปฏิทินโรงเรียน" → เปิดเป็นหน้าแยก (#cal) ปุ่มย้อนกลับของมือถือพากลับหน้าแรก
+  let calPushed = false;
+  function routeCal() {
+    const on = location.hash === '#cal';
+    document.body.classList.toggle('calmode', on); $d('calv').hidden = !on;
+    if (on) { renderCal(); renderForm(); window.scrollTo(0, 0); loadCal(); }
+  }
+  function openCal() { if (location.hash !== '#cal') { calPushed = true; location.hash = 'cal'; } else routeCal(); }
+  function closeCal() { if (calPushed) { calPushed = false; history.back(); } else { history.replaceState(null, '', location.pathname + location.search); routeCal(); } }
+  $d('door-cal').addEventListener('click', e => { e.preventDefault(); openCal(); });
+  $d('cv-back').addEventListener('click', closeCal);
+  window.addEventListener('hashchange', () => { if (location.hash !== '#cal') calPushed = false; routeCal(); });
+  routeCal();
   if (CAL) { renderAlert(); renderCal(); }
   loadCal();
   setInterval(() => { if (!document.hidden) loadCal(); }, 600000);
