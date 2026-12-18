@@ -247,6 +247,22 @@ body.vmode>*:not(.view):not(script){display:none!important}
 .md-it .ac{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 .md-it .ac a.op{background:#a16207;color:#fff;border-color:#a16207}
 .md-it .ac .ln{background:#06c755;color:#fff;border-color:#06c755}
+.md-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;margin-top:12px}
+.md-grid .md-it{margin:0;padding:0;overflow:hidden;display:flex;flex-direction:column;background:var(--card)}
+.md-it .th{display:block;text-decoration:none;aspect-ratio:16/10;background:var(--bg);overflow:hidden;border-bottom:1px solid var(--line)}
+.md-it .th img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block;transition:transform .2s}
+.md-it .th:hover img{transform:scale(1.03)}
+.md-it .ph{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:linear-gradient(135deg,var(--k),color-mix(in srgb,var(--k) 55%,#fff));color:#fff}
+.md-it .ph[hidden]{display:none}
+.md-it .ph i{font-style:normal;font-size:44px;line-height:1}
+.md-it .ph small{font:600 13px Sarabun,sans-serif;opacity:.9}
+.md-it .bd{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.md-it .bd h3{font-size:16px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.md-it .bd .ds{font-size:13px;color:var(--mute);margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal}
+.md-it .bd .ac{margin-top:auto;padding-top:8px;gap:5px}
+.md-it .bd .ac a.op{flex:1;justify-content:center;white-space:nowrap;padding:0 8px;flex-shrink:0}
+.md-it .bd .ac button{min-width:34px;justify-content:center;padding:0 6px}
+.md-it .by{font-size:12px;color:var(--mute);margin-top:4px}
 </style>
 </head>
 <body>
@@ -930,6 +946,14 @@ body.vmode>*:not(.view):not(script){display:none!important}
     ['สุขศึกษาและพลศึกษา', '⚽', '#0891b2', /สุข|พละ|พลศึกษา/], ['ศิลปะ', '🎨', '#c026d3', /ศิลป|ดนตรี|นาฏ/],
     ['การงานอาชีพ', '🛠️', '#65a30d', /การงาน|อาชีพ|เกษตร|งานบ้าน/], ['ภาษาต่างประเทศ', '🔤', '#7c3aed', /อังกฤษ|english|ต่างประเทศ|จีน/i],
     ['กิจกรรมพัฒนาผู้เรียน', '🏕️', '#ea580c', /กิจกรรม|ลูกเสือ|แนะแนว|ชุมนุม/], ['อื่น ๆ', '📦', '#64748b', /.*/]];
+  // ภาพตัวอย่างสื่อ: สื่อของเรา (teacher/media/<ชื่อ>/) ใช้ thumb.jpg · YouTube ใช้ภาพปกคลิป · Google Drive/Slides ใช้ภาพย่อ (ต้องแชร์แบบมีลิงก์) · อื่น ๆ ใช้ไอคอนตามประเภท
+  function thumbOf(u) {
+    u = String(u || ''); let r;
+    if ((r = u.match(/^https:\/\/appkondee\.github\.io\/teacher\/media\/([\w-]+)\/?/))) return 'media/' + r[1] + '/thumb.jpg';
+    if ((r = u.match(/(?:youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([\w-]{11})/))) return 'https://i.ytimg.com/vi/' + r[1] + '/hqdefault.jpg';
+    if ((r = u.match(/(?:drive|docs)\.google\.com\/(?:file\/d\/|open\?id=|presentation\/d\/|document\/d\/|spreadsheets\/d\/)([\w-]{20,})/))) return 'https://drive.google.com/thumbnail?id=' + r[1] + '&sz=w480';
+    return '';
+  }
   const subjOf = m => (SUBJ.find(x => x[3].test(m.s || '')) || SUBJ[SUBJ.length - 1])[0];
   let mSub = '';
   let MEDIA = LS.get('home_media'), mediaOff = false, mFilter = '', mEdit = null, mErr = '', mSaving = false, mBusy = false;
@@ -955,17 +979,23 @@ body.vmode>*:not(.view):not(script){display:none!important}
     }
     const S = SUBJ.find(x => x[0] === mSub);
     const list = all.filter(m => (!mSub || subjOf(m) === mSub) && (!q || [m.t, m.s, m.g, m.k, m.d, m.by].join(' ').toLowerCase().includes(q)));
-    let h = list.map(m => '<div class="md-it"><h3>' + (MK[m.k] || '🔗') + ' ' + escH(m.t) + '</h3>'
-      + '<div class="mt">' + [m.s, m.g, m.k].filter(Boolean).map(x => '<span class="tg">' + escH(x) + '</span>').join('') + (m.by ? ' เพิ่มโดย ' + escH(m.by) : '') + '</div>'
+    const own = m => !mediaOff && AUTH && (AUTH.admin || !m.by || m.by === AUTH.name);
+    const ph = m => { const c = (SUBJ.find(x => x[0] === subjOf(m)) || SUBJ[SUBJ.length - 1]); return '<span class="ph" style="--k:' + c[2] + '"><i>' + (MK[m.k] || '🔗') + '</i><small>' + escH(m.k || '') + '</small></span>'; };
+    let h = '<div class="md-grid">' + list.map(m => { const th = thumbOf(m.u);
+      return '<div class="md-it"><a class="th" href="' + escH(m.u) + '" target="_blank" rel="noopener" aria-label="เปิดสื่อ ' + escH(m.t) + '">'
+      + (th ? '<img src="' + escH(th) + '" alt="" loading="lazy" referrerpolicy="no-referrer">' + ph(m).replace('class="ph"', 'class="ph" hidden') : ph(m)) + '</a>'
+      + '<div class="bd"><h3>' + escH(m.t) + '</h3>'
+      + '<div class="mt">' + [m.g, m.k].filter(Boolean).map(x => '<span class="tg">' + escH(x) + '</span>').join('') + '</div>'
       + (m.d ? '<p class="ds">' + escH(m.d) + '</p>' : '')
       + '<div class="ac"><a class="op" href="' + escH(m.u) + '" target="_blank" rel="noopener">เปิดสื่อ ↗</a>'
-      + '<button type="button" class="ln" data-l="' + escH(m.id) + '">ส่งให้นักเรียนทาง LINE</button><button type="button" data-c="' + escH(m.id) + '">คัดลอกลิงก์</button>'
-      + (!mediaOff && AUTH && (AUTH.admin || !m.by || m.by === AUTH.name) ? '<button type="button" data-e="' + escH(m.id) + '">แก้ไข</button><button type="button" data-x="' + escH(m.id) + '">ลบ</button>' : '')
-      + '</div></div>').join('');
+      + '<button type="button" class="ln" data-l="' + escH(m.id) + '" title="ส่งให้นักเรียนทาง LINE" aria-label="ส่งให้นักเรียนทาง LINE">LINE</button><button type="button" data-c="' + escH(m.id) + '" title="คัดลอกลิงก์" aria-label="คัดลอกลิงก์">🔗</button>'
+      + (own(m) ? '<button type="button" data-e="' + escH(m.id) + '" title="แก้ไข" aria-label="แก้ไข">✏️</button><button type="button" data-x="' + escH(m.id) + '" title="ลบ" aria-label="ลบ">🗑️</button>' : '')
+      + '</div>' + (m.by ? '<div class="by">เพิ่มโดย ' + escH(m.by) + '</div>' : '') + '</div></div>'; }).join('') + '</div>';
     if (!list.length) h = '<p class="dmsg">' + (q ? 'ไม่พบสื่อที่ค้นหา' : 'วิชานี้ยังไม่มีสื่อ กด "＋ เพิ่มสื่อ" เพื่อเพิ่มลิงก์แรก') + '</p>';
     const head = S ? '<div class="sh" style="--k:' + S[2] + '"><b>' + S[1] + ' ' + escH(S[0]) + ' <small style="font:400 14px Sarabun,sans-serif;color:var(--mute)">' + list.length + ' สื่อ</small></b><button type="button" id="md-allsub">← ทุกวิชา</button></div>'
       : '<div class="sh" style="--k:#64748b"><b>🔎 ผลการค้นหาทุกวิชา</b><button type="button" id="md-allsub">← ทุกวิชา</button></div>';
     const L = $d('md-list'); L.innerHTML = head + h;
+    L.querySelectorAll('.th img').forEach(im => im.addEventListener('error', () => { const a = im.parentNode; im.remove(); const p = a && a.querySelector('.ph'); if (p) p.hidden = false; }, { once: true }));
     L.querySelector('#md-allsub').onclick = () => { mSub = ''; $d('md-q').value = ''; renderMedia(); };
     const byId = id => all.find(m => m.id === id);
     L.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const m = byId(b.dataset.l); window.open('https://line.me/R/share?text=' + encodeURIComponent('📚 ' + m.t + (m.s ? ' (' + m.s + (m.g ? ' ' + m.g : '') + ')' : '') + '\n👉 ' + m.u), '_blank'); });
