@@ -23,6 +23,7 @@ header{background:var(--band);color:var(--bandink);padding:18px 16px 0}
 .wrap{max-width:1240px;margin:0 auto}
 h1{margin:0;font-size:clamp(24px,3.4vw,40px);line-height:1.1}
 header p{margin:4px 0 14px;opacity:.88;font-size:16px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:17px;padding:10px 16px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.8}
 .tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
@@ -103,6 +104,7 @@ footer{color:var(--mute);font-size:14px;padding:8px 16px 28px}
 </head>
 <body>
 <header><div class="wrap">
+<a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a>
 <h1>แยกตัวประกอบพหุนามดีกรีสอง</h1>
 <p>ต่อแผ่นให้เป็นสี่เหลี่ยมผืนผ้า แล้วอ่านคำตอบจากด้านกว้างกับด้านยาว ใช้ได้ทั้งโจทย์บวกและโจทย์ติดลบ</p>
 <div class="tabs" role="tablist">
@@ -389,6 +391,16 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h=='tiles'|
 setProblem({a:1,b:5,c:6});
 const h0=location.hash.slice(1);go(h0=='steps'?'steps':'tiles');
 }
+</script>
+<script>
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
 </script>
 </body>
 </html>
