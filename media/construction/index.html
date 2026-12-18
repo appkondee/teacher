@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การสร้างทางเรขาคณิต ม.1</title>
+<meta name="description" content="สื่อการสอนคณิตศาสตร์ ม.1 เรื่องการสร้างทางเรขาคณิต: ดูวิธีสร้างทีละขั้นด้วยวงเวียนและสันตรง แล้วลองสร้างเองพร้อมภารกิจตรวจงาน">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--band:light-dark(#0f7a6a,#0b5a4e);--bandink:#fff;
+--board:light-dark(#fffdf7,#151826);--dot:light-dark(#ece6d6,#252a3d);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--arc:light-dark(#5b7bd5,#8fa8ff);--pt:light-dark(#e07a10,#ffae4d);--res:light-dark(#d6332a,#ff6b5c);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--hand:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#0f7a6a,#4fd1bd);--comp:light-dark(#6b7280,#9ca3af)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:17px;padding:10px 16px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.82}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,select:focus-visible,.tab:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+.gwrap{position:relative;height:min(70vh,680px);min-height:300px;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:var(--board)}
+@media(max-width:900px){.gwrap{height:auto;min-height:0;aspect-ratio:4/3;max-height:70vh}}
+.gwrap:fullscreen{height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;border:0}
+canvas{display:block;width:100%;height:100%;touch-action:none}
+.tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.tools button{min-height:40px;min-width:44px;padding:4px 10px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.cap{position:absolute;left:8px;top:8px;right:64px;background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:10px;padding:6px 12px;font:500 clamp(15px,1.7vw,19px)/1.45 Mitr,Sarabun,sans-serif;pointer-events:none}
+.cap b{color:var(--res)}
+.gfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.gfoot .sp{flex:1}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--band);border-color:var(--band);color:#fff}
+button.on{border-color:var(--focus);background:color-mix(in srgb,var(--focus) 16%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.dlist{display:flex;flex-direction:column;gap:6px}
+.dlist button{text-align:left;display:flex;gap:10px;align-items:center}
+.dlist button i{font-style:normal;font:500 15px Mitr,sans-serif;width:26px;height:26px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.dlist button.on i{background:var(--focus);color:#fff}
+ol.steps{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:4px}
+ol.steps li{padding:4px 6px;border-radius:8px;color:var(--mute);cursor:pointer}
+ol.steps li.done{color:var(--ink)}
+ol.steps li.cur{color:var(--ink);background:color-mix(in srgb,var(--focus) 14%,transparent);font-weight:600}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.nav button{flex:1 1 auto}
+.chk{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--focus)}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:6px}
+.tgrid button{display:flex;flex-direction:column;align-items:center;gap:0;padding:6px 4px;font-size:14px;line-height:1.2}
+.tgrid button span{font-size:22px;line-height:1.1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
+.rot{display:none}
+.tbar{display:none;gap:4px;overflow-x:auto;max-width:100%;flex:1 1 100%;padding-bottom:2px}
+.tbar button{flex:none;min-width:48px;padding:4px 8px;font-size:20px}
+@media(max-width:900px){body.lab .tbar{display:flex}}
+@media(max-width:600px) and (orientation:portrait){.rot{display:block}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a>
+<h1>การสร้างทางเรขาคณิต</h1>
+<p>ใช้วงเวียนกับสันตรงเท่านั้น · ดูวิธีสร้างทีละขั้น แล้วลองสร้างเองพร้อมภารกิจตรวจงาน</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-v="demo" aria-selected="true">ดูวิธีสร้างทีละขั้น</button>
+<button class="tab" role="tab" data-v="lab" aria-selected="false">ลองสร้างเอง</button>
+</div>
+</div></header>
+
+<main class="wrap">
+<div class="play">
+<div>
+  <div class="gwrap" id="gwrap">
+    <canvas id="cv" aria-label="กระดานสร้างรูปเรขาคณิต"></canvas>
+    <div class="cap" id="cap"></div>
+    <div class="tools">
+      <button id="zin" title="ซูมเข้า" aria-label="ซูมเข้า">＋</button>
+      <button id="zout" title="ซูมออก" aria-label="ซูมออก">－</button>
+      <button id="home" title="พอดีจอ" aria-label="พอดีจอ">⌂</button>
+      <button id="fs" title="เต็มจอ (ฉายขึ้นทีวี)" aria-label="เต็มจอ">⛶</button>
+    </div>
+  </div>
+  <div class="gfoot">
+    <button id="undo" disabled title="ย้อนขั้นตอนล่าสุด (Ctrl+Z)">↶ ย้อนขั้น</button>
+    <span id="demoNav" class="nav"><button id="next" class="pri">ถัดไป ▶</button><button id="play">▶ เล่นทั้งหมด</button><button id="restart">↺ เริ่มใหม่</button></span>
+    <span id="tbar" class="tbar"></span>
+    <span class="sp"></span>
+    <span class="mute rot">หมุนจอแนวนอนจะเห็นชัดขึ้น</span>
+  </div>
+</div>
+
+<div class="panel">
+<section data-p="demo">
+  <div class="card">
+    <h3>เลือกเรื่อง</h3>
+    <div class="dlist" id="dlist"></div>
+  </div>
+  <div class="card">
+    <h3 id="dTitle"></h3>
+    <ol class="steps" id="steps"></ol>
+    <label class="chk"><input type="checkbox" id="optComp" checked> แสดงวงเวียน</label>
+    <label class="chk"><input type="checkbox" id="optSlow"> เล่นช้า</label>
+    <p class="mute" style="margin:4px 0 0">ลากจุดสีน้ำเงินเพื่อเปลี่ยนรูปโจทย์ได้ วิธีสร้างเดิมยังใช้ได้เสมอ</p>
+    <div class="nav" style="margin-top:8px"><button id="tryIt">✏️ ลองสร้างเรื่องนี้เอง</button></div>
+  </div>
+</section>
+
+<section data-p="lab" hidden>
+  <div class="card">
+    <h3>ภารกิจ</h3>
+    <select id="task"></select>
+    <div class="msg" id="tmsg" aria-live="polite"></div>
+    <div class="nav"><button id="tHow">💡 ดูวิธีสร้าง</button><button id="clear">ล้างกระดาน</button></div>
+  </div>
+  <div class="card">
+    <h3>เครื่องมือ</h3>
+    <div class="tgrid" id="tools"></div>
+    <p class="mute" id="thint" style="margin:8px 0 0"></p>
+  </div>
+  <div class="card">
+    <label class="chk"><input type="checkbox" id="optFull"> แสดงวงกลมเต็มวง (ไม่ติ๊ก = เห็นเฉพาะส่วนโค้ง)</label>
+    <label class="chk"><input type="checkbox" id="optName" checked> แสดงชื่อจุด</label>
+    <p class="mute" style="margin:4px 0 0">จุดตัดจะเกิดเมื่อแตะตรงที่เส้นหรือส่วนโค้งตัดกัน · จุดที่วางเองลากย้ายได้ ลองลากดูว่าสิ่งที่สร้างยังถูกต้องอยู่ไหม</p>
+  </div>
+</section>
+</div>
+</div>
+</main>
+<footer class="wrap">สื่อการสอนคณิตศาสตร์ ม.1 โรงเรียนบ้านห้วยสะแก · ใช้ได้บนมือถือ แท็บเล็ต และจอทีวี</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const cv=$('#cv'),ctx=cv.getContext('2d'),gwrap=$('#gwrap');
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);let CC={};
+const css=n=>CC[n]||(probe.style.color='var('+n+')',CC[n]=getComputedStyle(probe).color);
+// ---------- เรขาคณิต (พิกัดตรรกะ กว้าง 1000 สูง 640 แกน y ชี้ลง) ----------
+const BW=1000,BH=640,UNIT=50; // 50 หน่วย = 1 ซม.
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],add=(a,b)=>[a[0]+b[0],a[1]+b[1]],mul=(a,s)=>[a[0]*s,a[1]*s];
+const len=a=>Math.hypot(a[0],a[1]),dist=(a,b)=>len(sub(a,b)),unit=a=>mul(a,1/(len(a)||1)),dot=(a,b)=>a[0]*b[0]+a[1]*b[1],cross=(a,b)=>a[0]*b[1]-a[1]*b[0];
+const ang=(c,p)=>Math.atan2(p[1]-c[1],p[0]-c[0]),pol=(c,r,a)=>[c[0]+r*Math.cos(a),c[1]+r*Math.sin(a)],mid=(a,b)=>[(a[0]+b[0])/2,(a[1]+b[1])/2];
+const rot=(u,a)=>[u[0]*Math.cos(a)-u[1]*Math.sin(a),u[0]*Math.sin(a)+u[1]*Math.cos(a)],perp=u=>[-u[1],u[0]];
+const wrap=a=>((a+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;
+const foot=(p,a,b)=>{const u=unit(sub(b,a));return add(a,mul(u,dot(sub(p,a),u)))};
+const deg=r=>Math.round(Math.abs(r)*180/Math.PI);
+const cm=d=>(d/UNIT).toFixed(1)+' ซม.';
+function ccInt(c1,r1,c2,r2){const d=dist(c1,c2);if(d<1e-9||d>r1+r2+1e-7||d<Math.abs(r1-r2)-1e-7)return [];const u=unit(sub(c2,c1)),a=(r1*r1-r2*r2+d*d)/(2*d),h=Math.sqrt(Math.max(0,r1*r1-a*a)),m=add(c1,mul(u,a)),n=perp(u);return [add(m,mul(n,h)),add(m,mul(n,-h))]}
+function lcInt(p,q,c,r){const d=sub(q,p),f=sub(p,c),A=dot(d,d),B=2*dot(f,d),C=dot(f,f)-r*r,D=B*B-4*A*C;if(D<0||A<1e-12)return [];const s=Math.sqrt(D);return [(-B-s)/(2*A),(-B+s)/(2*A)].map(t=>({p:add(p,mul(d,t)),t}))}
+function llInt(p1,q1,p2,q2){const r=sub(q1,p1),s=sub(q2,p2),den=cross(r,s);if(Math.abs(den)<1e-9)return null;const w=sub(p2,p1);return {p:add(p1,mul(r,cross(w,s)/den)),t:cross(w,s)/den,u:cross(w,r)/den}}
+
+// ---------- มุมมอง ----------
+let W=0,H=0,DPR=1;const V={k:1,ox:0,oy:0};
+function fit(){V.k=Math.min(W/BW,H/BH);V.ox=(W-BW*V.k)/2;V.oy=(H-BH*V.k)/2;if(!$('#cap').hidden){const c=$('#cap').getBoundingClientRect();const top=c.height+12;if(V.oy<top){V.k=Math.min(W/BW,(H-top)/BH);V.ox=(W-BW*V.k)/2;V.oy=top+((H-top)-BH*V.k)/2}}}
+const SX=p=>[V.ox+p[0]*V.k,V.oy+p[1]*V.k],LX=(x,y)=>[(x-V.ox)/V.k,(y-V.oy)/V.k];
+function resize(){const r=gwrap.getBoundingClientRect();DPR=devicePixelRatio||1;W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);fit();draw()}
+function zoomAt(f,x,y){const p=LX(x,y);V.k=Math.min(12,Math.max(.15,V.k*f));V.ox=x-p[0]*V.k;V.oy=y-p[1]*V.k;draw()}
+
+// ---------- วาดพื้นฐาน ----------
+const FS=()=>W<520?14:17;
+function bg(){ctx.fillStyle=css('--board');ctx.fillRect(0,0,W,H);
+  const g=UNIT*V.k;if(g>9){ctx.fillStyle=css('--dot');const [x0,y0]=LX(0,0);for(let x=Math.floor(x0/UNIT)*UNIT;SX([x,0])[0]<W;x+=UNIT)for(let y=Math.floor(y0/UNIT)*UNIT;SX([0,y])[1]<H;y+=UNIT){const s=SX([x,y]);ctx.fillRect(s[0]-1.2,s[1]-1.2,2.4,2.4)}}}
+function stroke(col,w,dash){ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash(dash||[]);ctx.lineCap='round'}
+function lineS(a,b,col,w,dash){const A=SX(a),B=SX(b);stroke(col,w,dash);ctx.beginPath();ctx.moveTo(A[0],A[1]);ctx.lineTo(B[0],B[1]);ctx.stroke()}
+function arcS(c,r,a0,a1,col,w,dash){const C=SX(c);stroke(col,w,dash);ctx.beginPath();ctx.arc(C[0],C[1],r*V.k,a0,a1,a1<a0);ctx.stroke()}
+function halo(t,x,y,col,font){ctx.save();ctx.font=font||('500 '+FS()+'px Mitr,sans-serif');ctx.lineWidth=4;ctx.lineJoin='round';ctx.strokeStyle=css('--board');ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y);ctx.restore()}
+function dotS(p,col,r,ring){const s=SX(p);ctx.setLineDash([]);ctx.beginPath();ctx.arc(s[0],s[1],r,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=2;ctx.strokeStyle=ring||css('--board');ctx.stroke()}
+function nameS(p,n,col,away){ // วางชื่อจุดให้ห่างจากทิศ away
+  const s=SX(p);let d=away?unit(sub(p,away)):[-.7,-.7];if(!isFinite(d[0]))d=[-.7,-.7];
+  ctx.font='600 '+(FS()+2)+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';halo(n,s[0]+d[0]*18,s[1]+d[1]*18,col,ctx.font)}
+function rightS(v,u1,u2,col){const s=14/V.k,a=add(v,mul(u1,s)),b=add(a,mul(u2,s)),c=add(v,mul(u2,s));stroke(col,2);ctx.beginPath();[a,b,c].map(SX).forEach((q,i)=>i?ctx.lineTo(q[0],q[1]):ctx.moveTo(q[0],q[1]));ctx.stroke()}
+function angS(v,a,b,col,r,txt){const a0=ang(v,a),d=wrap(ang(v,b)-a0),rr=(r||40)/V.k;arcS(v,rr,a0,a0+d,col,2.5);
+  const m=pol(v,rr+20/V.k,a0+d/2),s=SX(m);ctx.font='600 '+FS()+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';halo(txt==null?deg(d)+'°':txt,s[0],s[1],col,ctx.font)}
+function tickS(a,b,n,col){const m=mid(a,b),u=unit(sub(b,a)),nn=perp(u),h=7/V.k,g=5/V.k;stroke(col,2.5);for(let i=0;i<n;i++){const c=add(m,mul(u,(i-(n-1)/2)*g));lineS(add(c,mul(nn,h)),add(c,mul(nn,-h)),col,2.5)}}
+function lenS(a,b,txt,col){const m=mid(a,b),n=perp(unit(sub(b,a)));let s=SX(add(m,mul(n,-24/V.k)));ctx.font='600 '+FS()+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';halo(txt,s[0],s[1],col,ctx.font)}
+function compass(c,p){ // วงเวียน: ปลายเหล็กที่ c ปลายดินสอที่ p
+  const C=SX(c),P=SX(p),d=Math.hypot(P[0]-C[0],P[1]-C[1]);if(d<4)return;const L=Math.max(d*.62,70),h=Math.sqrt(Math.max(L*L-d*d/4,400)),m=[(C[0]+P[0])/2,(C[1]+P[1])/2];
+  let n=[-(P[1]-C[1])/d,(P[0]-C[0])/d];if(n[1]>0)n=[-n[0],-n[1]];const A=[m[0]+n[0]*h,m[1]+n[1]*h],col=css('--comp');
+  ctx.save();ctx.globalAlpha=.85;ctx.setLineDash([]);ctx.lineCap='round';ctx.strokeStyle=col;ctx.lineWidth=6;ctx.beginPath();ctx.moveTo(C[0],C[1]);ctx.lineTo(A[0],A[1]);ctx.lineTo(P[0],P[1]);ctx.stroke();
+  ctx.fillStyle=col;ctx.beginPath();ctx.arc(A[0],A[1],7,0,7);ctx.fill();ctx.fillRect(A[0]-3,A[1]-22,6,16);
+  ctx.fillStyle=css('--pt');ctx.beginPath();ctx.arc(P[0],P[1],4.5,0,7);ctx.fill();ctx.fillStyle=css('--ink');ctx.beginPath();ctx.arc(C[0],C[1],3.5,0,7);ctx.fill();ctx.restore()}
+const FAR=4000;
+
+// ================= ส่วนที่ 1: ดูวิธีสร้าง =================
+const around=(c,p,da)=>({k:'arc',c,r:dist(c,p),a0:ang(c,p)-da,a1:ang(c,p)+da});
+function between(c,r,aS,aE,pad){const d=wrap(aE-aS),s=Math.sign(d)||1;return {k:'arc',c,r,a0:aS-s*pad,a1:aS+d+s*pad}}
+const P_=(p,n,s,away)=>({k:'pt',p,n,s:s||'c',away});
+const DEMOS=[
+{id:'seg',name:'สร้างส่วนของเส้นตรงให้ยาวเท่าที่กำหนด',G:{A:[140,190],B:[440,130],C:[140,450]},
+ build(G){const {A,B,C}=G,L=dist(A,B);if(L<30)throw 0;const D=add(C,[L,0]),F=add(C,[Math.max(L+160,460),0]);
+  return [{t:'กำหนด <b>AB</b> และจุด C มาให้ ต้องการสร้าง <b>CD</b> ให้ยาวเท่ากับ AB',p:[{k:'seg',a:A,b:B,s:'g'},P_(A,'A','g',B),P_(B,'B','g',A),P_(C,'C','g',F)]},
+   {t:'ใช้สันตรงลากรังสีจากจุด C ไปทางขวา',p:[{k:'ray',a:C,b:F,s:'k'}]},
+   {t:'วางปลายเหล็กวงเวียนที่ A กางวงเวียนให้ปลายดินสอแตะจุด B',p:[around(A,B,.28)]},
+   {t:'ใช้รัศมีเดิม ย้ายปลายเหล็กไปที่ C เขียนส่วนโค้งตัดรังสีที่จุด <b>D</b>',p:[around(C,D,.3),P_(D,'D','r',C)]},
+   {t:'จะได้ <b>CD = AB</b> เพราะใช้รัศมีวงเวียนเท่ากัน',p:[{k:'seg',a:C,b:D,s:'r'},{k:'tick',a:A,b:B,n:1},{k:'tick',a:C,b:D,n:1},{k:'len',a:A,b:B},{k:'len',a:C,b:D}]}]}},
+{id:'bis',name:'แบ่งครึ่งส่วนของเส้นตรง',G:{A:[250,340],B:[730,300]},
+ build(G){const {A,B}=G,L=dist(A,B);if(L<40)throw 0;const r=.72*L,X=ccInt(A,r,B,r).sort((p,q)=>p[1]-q[1]),[P,Q]=X,M=mid(A,B);
+  return [{t:'กำหนด <b>AB</b> มาให้ ต้องการหาจุดกึ่งกลางของ AB',p:[{k:'seg',a:A,b:B,s:'g'},P_(A,'A','g',B),P_(B,'B','g',A)]},
+   {t:'กางวงเวียนให้<b>กว้างกว่าครึ่งหนึ่ง</b>ของ AB วางปลายเหล็กที่ A เขียนส่วนโค้งทั้งด้านบนและด้านล่าง',p:[around(A,P,.3),around(A,Q,.3)]},
+   {t:'ใช้รัศมีเดิม วางปลายเหล็กที่ B เขียนส่วนโค้งตัดส่วนโค้งเดิมที่จุด <b>P</b> และ <b>Q</b>',p:[around(B,P,.3),around(B,Q,.3),P_(P,'P','c',M),P_(Q,'Q','c',M)]},
+   {t:'ลากเส้นตรงผ่านจุด P และ Q ตัด AB ที่จุด <b>M</b>',p:[{k:'line',a:P,b:Q,s:'r'},P_(M,'M','r',add(M,unit(sub(P,M))))]},
+   {t:'PQ แบ่งครึ่ง AB ที่ M (<b>AM = MB</b>) และตั้งฉากกับ AB จึงเรียกว่า <b>เส้นแบ่งครึ่งและตั้งฉาก</b>',p:[{k:'tick',a:A,b:M,n:2},{k:'tick',a:M,b:B,n:2},{k:'ra',v:M,u1:unit(sub(B,M)),u2:unit(sub(P,M))},{k:'len',a:A,b:M},{k:'len',a:M,b:B}]}]}},
+{id:'cang',name:'สร้างมุมให้เท่ากับมุมที่กำหนด',G:{B:[110,430],A:[400,450],C:[290,200],E:[560,450]},
+ build(G){const {A,B,C,E}=G,th=wrap(ang(B,C)-ang(B,A));if(Math.abs(th)<.15||Math.abs(th)>Math.PI-.1||dist(A,B)<60||dist(C,B)<60)throw 0;
+  const r=Math.min(100,.7*Math.min(dist(A,B),dist(C,B))),P=pol(B,r,ang(B,A)),Q=pol(B,r,ang(B,C)),F=add(E,[360,0]),R=add(E,[r,0]),S=pol(E,r,th);
+  return [{t:'กำหนด <b>∠ABC</b> และจุด E มาให้ ต้องการสร้างมุมที่ E ให้เท่ากับ ∠ABC',p:[{k:'seg',a:B,b:A,s:'g'},{k:'seg',a:B,b:C,s:'g'},P_(A,'A','g',B),P_(B,'B','g',mid(A,C)),P_(C,'C','g',B),P_(E,'E','g',add(E,[1,-1]))]},
+   {t:'ใช้สันตรงลากรังสี <b>EF</b>',p:[{k:'ray',a:E,b:F,s:'k'},P_(F,'F','k',E)]},
+   {t:'วางปลายเหล็กที่จุดยอดมุม B เขียนส่วนโค้งตัดแขนของมุมที่จุด <b>P</b> และ <b>Q</b>',p:[between(B,r,ang(B,A),ang(B,C),.25),P_(P,'P','c',B),P_(Q,'Q','c',B)]},
+   {t:'ใช้รัศมีเดิม วางปลายเหล็กที่ E เขียนส่วนโค้งยาว ๆ ตัด EF ที่จุด <b>R</b>',p:[between(E,r,0,th,.4),P_(R,'R','c',E)]},
+   {t:'กลับไปที่มุมเดิม กางวงเวียนจาก P ไปถึง Q (วัดระยะ PQ)',p:[around(P,Q,.3)]},
+   {t:'ใช้รัศมี PQ วางปลายเหล็กที่ R เขียนส่วนโค้งตัดส่วนโค้งเดิมที่จุด <b>S</b>',p:[around(R,S,.3),P_(S,'S','r',E)]},
+   {t:'ลากรังสี ES จะได้ <b>∠SER = ∠ABC</b>',p:[{k:'ray',a:E,b:S,s:'r'},{k:'ang',v:B,a:A,b:C},{k:'ang',v:E,a:R,b:S}]}]}},
+{id:'aang',name:'แบ่งครึ่งมุม',G:{B:[200,460],A:[740,470],C:[540,130]},
+ build(G){const {A,B,C}=G,th=wrap(ang(B,C)-ang(B,A));if(Math.abs(th)<.2||Math.abs(th)>Math.PI-.05||dist(A,B)<80||dist(C,B)<80)throw 0;
+  const r=Math.min(150,.6*Math.min(dist(A,B),dist(C,B))),P=pol(B,r,ang(B,A)),Q=pol(B,r,ang(B,C)),rho=Math.max(.8*dist(P,Q),70),X=ccInt(P,rho,Q,rho);if(!X.length)throw 0;
+  const R=X.sort((p,q)=>dist(q,B)-dist(p,B))[0];
+  return [{t:'กำหนด <b>∠ABC</b> มาให้ ต้องการแบ่งมุมนี้ออกเป็นสองส่วนเท่ากัน',p:[{k:'seg',a:B,b:A,s:'g'},{k:'seg',a:B,b:C,s:'g'},P_(A,'A','g',B),P_(B,'B','g',R),P_(C,'C','g',B)]},
+   {t:'วางปลายเหล็กที่จุดยอดมุม B เขียนส่วนโค้งตัดแขนของมุมที่จุด <b>P</b> และ <b>Q</b>',p:[between(B,r,ang(B,A),ang(B,C),.25),P_(P,'P','c',R),P_(Q,'Q','c',R)]},
+   {t:'วางปลายเหล็กที่ P กางวงเวียนให้กว้างพอ เขียนส่วนโค้งภายในมุม',p:[around(P,R,.3)]},
+   {t:'ใช้รัศมีเดิม วางปลายเหล็กที่ Q เขียนส่วนโค้งตัดส่วนโค้งเดิมที่จุด <b>R</b>',p:[around(Q,R,.3),P_(R,'R','r',B)]},
+   {t:'ลากรังสี <b>BR</b> จะได้ BR แบ่งครึ่ง ∠ABC คือ <b>∠ABR = ∠RBC</b>',p:[{k:'ray',a:B,b:R,s:'r'},{k:'ang',v:B,a:A,b:R,r:58},{k:'ang',v:B,a:R,b:C,r:80}]}]}},
+{id:'pon',name:'สร้างเส้นตั้งฉากที่จุดบนเส้นตรง',G:{L1:[80,450],L2:[920,420],t:.45},
+ handles:G=>[{n:'L1',p:G.L1,set:p=>G.L1=p},{n:'L2',p:G.L2,set:p=>G.L2=p},{n:'P',p:add(G.L1,mul(sub(G.L2,G.L1),G.t)),set:p=>{const d=sub(G.L2,G.L1);G.t=Math.max(.08,Math.min(.92,dot(sub(p,G.L1),d)/dot(d,d)))}}],
+ build(G){const {L1,L2,t}=G;if(dist(L1,L2)<150)throw 0;const u=unit(sub(L2,L1)),P=add(L1,mul(sub(L2,L1),t)),r=100,A=add(P,mul(u,-r)),B=add(P,mul(u,r)),rho=1.5*r,n=[u[1],-u[0]],Q=add(P,mul(n,Math.sqrt(rho*rho-r*r)));
+  return [{t:'กำหนดเส้นตรงและจุด <b>P</b> บนเส้นตรงมาให้ ต้องการสร้างเส้นตั้งฉากที่จุด P',p:[{k:'line',a:L1,b:L2,s:'g'},P_(P,'P','g',add(P,mul(n,-1)))]},
+   {t:'วางปลายเหล็กที่ P เขียนส่วนโค้งตัดเส้นตรงทั้งสองข้างที่จุด <b>A</b> และ <b>B</b>',p:[around(P,A,.3),around(P,B,.3),P_(A,'A','c',add(A,mul(n,-1))),P_(B,'B','c',add(B,mul(n,-1)))]},
+   {t:'กางวงเวียนให้<b>กว้างกว่า PA</b> วางปลายเหล็กที่ A เขียนส่วนโค้งเหนือจุด P',p:[around(A,Q,.25)]},
+   {t:'ใช้รัศมีเดิม วางปลายเหล็กที่ B เขียนส่วนโค้งตัดกันที่จุด <b>Q</b>',p:[around(B,Q,.25),P_(Q,'Q','r',P)]},
+   {t:'ลากเส้นตรง PQ จะได้ <b>PQ ตั้งฉากกับเส้นตรงที่จุด P</b> (มุม 90°)',p:[{k:'line',a:P,b:Q,s:'r'},{k:'ra',v:P,u1:u,u2:n},{k:'tick',a:A,b:P,n:1},{k:'tick',a:P,b:B,n:1}]}]}},
+{id:'pfrom',name:'สร้างเส้นตั้งฉากจากจุดภายนอกมายังเส้นตรง',G:{L1:[80,400],L2:[920,420],P:[470,150]},
+ build(G){const {L1,L2,P}=G;if(dist(L1,L2)<150)throw 0;const M=foot(P,L1,L2),d=dist(P,M);if(d<35)throw 0;
+  const r=d*1.18+20,X=lcInt(L1,L2,P,r).map(o=>o.p).sort((a,b)=>a[0]-b[0]);if(X.length<2)throw 0;const [A,B]=X,rho=.62*dist(A,B),Y=ccInt(A,rho,B,rho);if(!Y.length)throw 0;const Q=Y.sort((a,b)=>dist(b,P)-dist(a,P))[0];
+  const u=unit(sub(L2,L1)),n=unit(sub(P,M));
+  return [{t:'กำหนดเส้นตรงและจุด <b>P</b> ที่อยู่นอกเส้นตรงมาให้ ต้องการลากเส้นจาก P ไปตั้งฉากกับเส้นตรง',p:[{k:'line',a:L1,b:L2,s:'g'},P_(P,'P','g',M)]},
+   {t:'วางปลายเหล็กที่ P กางวงเวียนให้ยาวพอ เขียนส่วนโค้งตัดเส้นตรงที่จุด <b>A</b> และ <b>B</b>',p:[between(P,r,ang(P,A),ang(P,B),.15),P_(A,'A','c',add(A,n)),P_(B,'B','c',add(B,n))]},
+   {t:'วางปลายเหล็กที่ A เขียนส่วนโค้ง<b>อีกด้านหนึ่ง</b>ของเส้นตรง',p:[around(A,Q,.25)]},
+   {t:'ใช้รัศมีเดิม วางปลายเหล็กที่ B เขียนส่วนโค้งตัดกันที่จุด <b>Q</b>',p:[around(B,Q,.25),P_(Q,'Q','c',M)]},
+   {t:'ลากเส้นตรงจาก P ผ่าน Q ตัดเส้นตรงเดิมที่ <b>M</b> จะได้ <b>PM ตั้งฉากกับเส้นตรง</b>',p:[{k:'line',a:P,b:Q,s:'r'},P_(M,'M','r',add(add(M,u),n))]},
+   {t:'PM คือ<b>ระยะที่สั้นที่สุด</b>จากจุด P ถึงเส้นตรง',p:[{k:'ra',v:M,u1:u,u2:n},{k:'len',a:P,b:M}]}]}},
+{id:'a60',name:'สร้างมุม 60° (และ 30°)',G:{B:[220,470],A:[780,470]},
+ build(G){const {A,B}=G;if(dist(A,B)<200)throw 0;const u=unit(sub(A,B)),r=Math.min(220,.7*dist(A,B)),P=add(B,mul(u,r)),Q=add(B,mul(rot(u,-Math.PI/3),r)),a=ang(B,A);
+  return [{t:'กำหนดรังสี <b>BA</b> มาให้ ต้องการสร้างมุมขนาด 60° ที่จุด B',p:[{k:'ray',a:B,b:A,s:'g'},P_(B,'B','g',add(B,[1,-1])),P_(A,'A','g',add(A,[0,-1]))]},
+   {t:'วางปลายเหล็กที่ B เขียนส่วนโค้งยาว ๆ ตัด BA ที่จุด <b>P</b>',p:[{k:'arc',c:B,r,a0:a+.15,a1:a-1.4},P_(P,'P','c',add(P,[0,-1]))]},
+   {t:'ใช้รัศมีเดิม (= BP) วางปลายเหล็กที่ P เขียนส่วนโค้งตัดส่วนโค้งแรกที่จุด <b>Q</b>',p:[around(P,Q,.3),P_(Q,'Q','r',B)]},
+   {t:'ลากรังสี BQ จะได้ <b>∠QBA = 60°</b>',p:[{k:'ray',a:B,b:Q,s:'r'},{k:'ang',v:B,a:A,b:Q}]},
+   {t:'เพราะ BP = PQ = BQ สามเหลี่ยม BPQ เป็น<b>สามเหลี่ยมด้านเท่า</b> มุมทุกมุมจึงเท่ากับ 60° · ถ้าแบ่งครึ่งมุมนี้จะได้ <b>30°</b>',p:[{k:'seg',a:P,b:Q,s:'m',dash:[8,6]},{k:'tick',a:B,b:P,n:1},{k:'tick',a:P,b:Q,n:1},{k:'tick',a:B,b:Q,n:1}]}]}}
+];
+DEMOS.forEach(d=>{d.G0=JSON.parse(JSON.stringify(d.G));if(!d.handles)d.handles=G=>Object.keys(G).filter(k=>Array.isArray(G[k])).map(k=>({n:k,p:G[k],set:p=>G[k]=p}))});
+let demo=DEMOS[0],steps=[],si=0,anim=null,playing=false,derr=false;
+const DUR={arc:1000,seg:650,ray:650,line:700};
+function primDur(p){return (DUR[p.k]||(p.k=="pt"?200:120))*($('#optSlow').checked?1.8:1)}
+function rebuild(){try{steps=demo.build(demo.G);derr=false;if(steps.flat().some(s=>!s))throw 0}catch(e){derr=true}}
+function colOf(s){return s=='g'||s=='k'?css('--ink'):s=='r'?css('--res'):s=='m'?css('--ok'):s=='c'?css('--pt'):css('--arc')}
+function drawPrim(p,t,pass){
+  if(pass==0){
+    if(p.k=='seg')lineS(p.a,add(p.a,mul(sub(p.b,p.a),t)),colOf(p.s),p.s=='r'?4.5:3,p.dash);
+    else if(p.k=='ray'){const u=unit(sub(p.b,p.a));lineS(p.a,add(p.a,mul(u,FAR*t)),colOf(p.s),p.s=='r'?4:3)}
+    else if(p.k=='line'){const u=unit(sub(p.b,p.a)),e1=add(p.a,mul(u,-FAR)),e2=add(p.b,mul(u,FAR));lineS(e1,add(e1,mul(sub(e2,e1),t)),colOf(p.s),p.s=='r'?4:3)}
+    else if(p.k=='arc')arcS(p.c,p.r,p.a0,p.a0+(p.a1-p.a0)*t,css('--arc'),2.5);
+    else if(p.k=='ra')rightS(p.v,p.u1,p.u2,css('--ok'));
+    else if(p.k=='tick')tickS(p.a,p.b,p.n,css('--ok'));
+  }else{
+    if(p.k=='pt'){dotS(p.p,colOf(p.s),p.s=='g'?5:5.5);nameS(p.p,p.n,colOf(p.s),p.away)}
+    else if(p.k=='ang')angS(p.v,p.a,p.b,css('--ok'),p.r);
+    else if(p.k=='len')lenS(p.a,p.b,cm(dist(p.a,p.b)),css('--ok'));
+  }}
+function drawDemo(now){
+  if(derr){ctx.font='500 18px Mitr,sans-serif';ctx.textAlign='center';ctx.fillStyle=css('--bad');ctx.fillText('จุดอยู่ใกล้กันหรือเรียงกันเกินไป ลองลากจุดสีน้ำเงินออกห่างกันอีกนิด',W/2,H/2);drawHandles();return}
+  const list=[];for(let i=0;i<=si&&i<steps.length;i++)for(const p of steps[i].p)list.push([p,i]);
+  let tmap=new Map(),compAt=null;
+  if(anim&&anim.si==si){let e=(now||performance.now())-anim.t0,done=true;for(const p of steps[si].p){const d=primDur(p);const t=Math.max(0,Math.min(1,e/d));tmap.set(p,t);if(t<1){done=false;if(p.k=='arc'&&t>0)compAt=[p.c,pol(p.c,p.r,p.a0+(p.a1-p.a0)*t)];e=-1e9}else e-=d}
+    if(done){anim=null}}
+  if(!compAt&&!anim&&steps[si]){const arcs=steps[si].p.filter(p=>p.k=='arc');if(arcs.length){const p=arcs[arcs.length-1];compAt=[p.c,pol(p.c,p.r,p.a1)]}}
+  for(const pass of [0,1])for(const [p] of list){const t=tmap.has(p)?tmap.get(p):1;if(t>0)drawPrim(p,t,pass)}
+  if(compAt&&$('#optComp').checked)compass(compAt[0],compAt[1]);
+  drawHandles();
+  if(anim)requestAnimationFrame(t=>draw(t));
+  else if(playing){if(si<steps.length-1){if(!playing.wait)playing.wait=setTimeout(()=>{playing.wait=0;if(playing)goStep(si+1,true)},700)}else{playing=false;navUI()}}
+}
+function drawHandles(){for(const h of demo.handles(demo.G))dotS(h.p,css('--hand'),9,css('--board'))}
+function goStep(i,animate){si=Math.max(0,Math.min(steps.length-1,i));anim=animate?{si,t0:performance.now()}:null;stepsUI();draw()}
+function stepsUI(){const ol=$('#steps');ol.innerHTML=steps.map((s,i)=>`<li class="${i<si?'done':i==si?'cur':''}" data-i="${i}">${s.t}</li>`).join('');
+  $$('#steps li').forEach(li=>li.onclick=()=>{playing=false;goStep(+li.dataset.i,+li.dataset.i==si+1)});
+  if(mode=='demo')$('#cap').innerHTML=derr?'':'<span style="color:var(--mute)">ขั้นที่ '+(si+1)+'/'+steps.length+'</span> · '+(steps[si]?steps[si].t:'');navUI()}
+function navUI(){if(mode!='demo')return;$('#next').disabled=si>=steps.length-1;$('#undo').disabled=si<=0;$('#play').textContent=playing?'⏸ หยุด':'▶ เล่นทั้งหมด'}
+function pickDemo(d){demo=d;playing=false;anim=null;rebuild();si=0;$$('#dlist button').forEach(b=>b.classList.toggle('on',b.dataset.id==d.id));$('#dTitle').textContent=d.name;fit();goStep(0,false);requestAnimationFrame(()=>{fit();draw()})}
+$('#dlist').innerHTML=DEMOS.map((d,i)=>`<button data-id="${d.id}"><i>${i+1}</i>${d.name}</button>`).join('');
+$$('#dlist button').forEach(b=>b.onclick=()=>pickDemo(DEMOS.find(d=>d.id==b.dataset.id)));
+$('#next').onclick=()=>{playing=false;goStep(si+1,true)};
+$('#restart').onclick=()=>{playing=false;Object.assign(demo.G,JSON.parse(JSON.stringify(demo.G0)));rebuild();goStep(0,false)};
+$('#play').onclick=()=>{if(playing){clearTimeout(playing.wait);playing=false;navUI();return}playing={};if(si>=steps.length-1)goStep(0,false);setTimeout(()=>playing&&goStep(si+1,true),400);navUI()};
+$('#optComp').onchange=()=>draw();
+$('#tryIt').onclick=()=>{go('lab');setTask(demo.id)};
+
+// ================= ส่วนที่ 2: ลองสร้างเอง =================
+// วัตถุ: pt {k:'free',x,y} | pt {k:'x',a,b,near} · ln {kind:seg|line|ray,p,q} · ci {c,r1,r2} · ms {kind:len|ang,p,q,v}
+let L={objs:[],nid:1},tool='seg',pend=[],hov=null,mouse=null,POS={},GEO={};
+const TOOLS=[['move','✋','ลากจุด'],['pt','•','จุด'],['seg','／','ส่วนของเส้นตรง'],['ray','↗','รังสี'],['line','⟷','เส้นตรง'],['ci','◯','วงเวียน'],['cp','⊙','กางวงเวียน (ถ่ายรัศมี)'],['len','📏','วัดความยาว'],['ang','∠','วัดมุม'],['del','🗑','ลบ']];
+const THINT={move:'ลากจุดที่วางเองเพื่อย้าย (จุดตัดจะขยับตามเอง)',pt:'แตะเพื่อวางจุด หรือแตะตรงที่เส้นตัดกันเพื่อสร้างจุดตัด',seg:'แตะจุดเริ่มต้น แล้วแตะจุดปลาย',ray:'แตะจุดเริ่มต้น แล้วแตะจุดที่รังสีผ่าน',line:'แตะสองจุดที่เส้นตรงผ่าน',ci:'แตะจุดที่วางปลายเหล็ก แล้วแตะจุดที่ปลายดินสอแตะ',cp:'แตะสองจุดเพื่อกางวงเวียนให้ยาวเท่าระยะนั้น แล้วแตะจุดที่จะวางปลายเหล็ก',len:'แตะสองจุดเพื่อวัดระยะ',ang:'แตะจุดบนแขนที่หนึ่ง → จุดยอดมุม → จุดบนแขนที่สอง',del:'แตะสิ่งที่ต้องการลบ (สิ่งที่สร้างต่อจากนั้นจะถูกลบด้วย)'};
+const NEED={pt:1,seg:2,ray:2,line:2,ci:2,cp:3,len:2,ang:3};
+$('#tools').innerHTML=TOOLS.map(([k,i,n])=>`<button data-t="${k}" title="${n}"><span>${i}</span>${n}</button>`).join('');
+$('#tbar').innerHTML=TOOLS.map(([k,i,n])=>`<button data-t="${k}" title="${n}" aria-label="${n}">${i}</button>`).join('');
+$$('[data-t]').forEach(b=>b.onclick=()=>setTool(b.dataset.t));
+function setTool(t){tool=t;pend=[];$$('[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t==t));$('#thint').textContent=THINT[t];if(mode=='lab')$('#cap').textContent=THINT[t];draw()}
+const byId=id=>L.objs.find(o=>o.id==id);
+const refs=o=>o.t=='pt'?(o.k=='x'?[o.a,o.b]:[]):o.t=='ln'?[o.p,o.q]:o.t=='ci'?[o.c,o.r1,o.r2]:o.kind=='ang'?[o.p,o.v,o.q]:[o.p,o.q];
+function inRange(kind,t){return kind=='line'||(kind=='ray'?t>=-1e-6:t>=-1e-6&&t<=1+1e-6)}
+function inter(A,B){ // จุดตัดของวัตถุสองชิ้น (เรขาคณิตแล้ว)
+  if(A.t=='ln'&&B.t=='ln'){const r=llInt(A.p,A.q,B.p,B.q);return r&&inRange(A.kind,r.t)&&inRange(B.kind,r.u)?[r.p]:[]}
+  if(A.t=='ci'&&B.t=='ci')return ccInt(A.c,A.r,B.c,B.r);
+  const l=A.t=='ln'?A:B,c=A.t=='ln'?B:A;return lcInt(l.p,l.q,c.c,c.r).filter(o=>inRange(l.kind,o.t)).map(o=>o.p)}
+function compute(){POS={};GEO={};
+  for(const o of L.objs){
+    if(o.t=='pt'){if(o.k=='free')POS[o.id]=[o.x,o.y];else{const A=GEO[o.a],B=GEO[o.b];if(!A||!B)continue;const c=inter(A,B);if(!c.length)continue;let best=c[0];for(const p of c)if(dist(p,o.near)<dist(best,o.near))best=p;POS[o.id]=best;o.near=[best[0],best[1]]}}
+    else if(o.t=='ln'){const p=POS[o.p],q=POS[o.q];if(p&&q&&dist(p,q)>1e-6)GEO[o.id]={t:'ln',kind:o.kind,p,q}}
+    else if(o.t=='ci'){const c=POS[o.c],a=POS[o.r1],b=POS[o.r2];if(c&&a&&b&&dist(a,b)>1e-6)GEO[o.id]={t:'ci',c,r:dist(a,b)}}}}
+const UNDO=[];let pending=null;
+const snap=()=>JSON.stringify(L);
+function begin(){if(pending===null)pending=snap()}
+function commit(){if(pending!==null&&pending!==snap()){UNDO.push(pending);if(UNDO.length>150)UNDO.shift()}pending=null;labUI()}
+function labUndo(){if(pend.length){pend=[];draw();return}const s=UNDO.pop();if(!s)return;L=JSON.parse(s);compute();labUI();draw()}
+function nextName(){const used=new Set(L.objs.filter(o=>o.t=='pt').map(o=>o.n));for(const c of 'ABCDEFGHIJKLMNOPQRSTUVWXYZ')if(!used.has(c))return c;let i=1;while(used.has('P'+i))i++;return 'P'+i}
+function addObj(o){o.id=L.nid++;L.objs.push(o);compute();return o.id}
+const HR=()=>(matchMedia('(pointer:coarse)').matches?22:14)/V.k;
+function pointAt(p){let best=null,bd=HR();for(const o of L.objs)if(o.t=='pt'&&POS[o.id]&&!o.hide){const d=dist(POS[o.id],p);if(d<bd){bd=d;best=o}}return best}
+function candAt(p){ // จุดตัดที่ยังไม่มีจุด ใกล้ตำแหน่ง p
+  const g=Object.entries(GEO);let best=null,bd=HR();
+  for(let i=0;i<g.length;i++)for(let j=i+1;j<g.length;j++)for(const c of inter(g[i][1],g[j][1])){const d=dist(c,p);if(d<bd){bd=d;best={a:+g[i][0],b:+g[j][0],p:c}}}
+  return best}
+function getPoint(p,allowFree){const o=pointAt(p);if(o)return o.id;const c=candAt(p);if(c)return addObj({t:'pt',k:'x',a:c.a,b:c.b,near:c.p,n:nextName()});if(!allowFree)return null;return addObj({t:'pt',k:'free',x:p[0],y:p[1],n:nextName()})}
+function objAt(p){const pt=pointAt(p);if(pt)return pt;const R=HR()*.8;let best=null,bd=R;
+  for(const o of L.objs){let d=1e9;const g=GEO[o.id];
+    if(o.t=='ms'){const P=refs(o).map(i=>POS[i]);if(P.some(x=>!x))continue;d=o.kind=='len'?dist(p,mid(P[0],P[1])):dist(p,P[1])}
+    else if(g&&g.t=='ln'){const u=unit(sub(g.q,g.p)),t=dot(sub(p,g.p),u)/dist(g.p,g.q);if(!inRange(g.kind,t))continue;d=Math.abs(cross(sub(p,g.p),u))}
+    else if(g&&g.t=='ci')d=Math.abs(dist(p,g.c)-g.r);
+    if(d<bd){bd=d;best=o}}return best}
+function delObj(o){if(o.given)return false;const dead=new Set([o.id]);for(const x of L.objs)if(refs(x).some(r=>dead.has(r)))dead.add(x.id);L.objs=L.objs.filter(x=>!dead.has(x.id));compute();return true}
+function labClick(p){
+  if(tool=='move')return;
+  if(tool=='del'){const o=objAt(p);if(o){begin();if(!delObj(o))say('สิ่งที่โจทย์กำหนดลบไม่ได้','bad');commit();draw()}return}
+  begin();
+  const id=getPoint(p,true);
+  if(tool=='pt'){commit();draw();return}
+  if(pend.length&&pend[pend.length-1]==id&&tool!='cp'){commit();draw();return}
+  pend.push(id);
+  if(pend.length>=NEED[tool]){const [a,b,c]=pend;pend=[];
+    if(tool=='seg'||tool=='ray'||tool=='line')addObj({t:'ln',kind:tool,p:a,q:b});
+    else if(tool=='ci')addObj({t:'ci',c:a,r1:a,r2:b});
+    else if(tool=='cp')addObj({t:'ci',c:c,r1:a,r2:b});
+    else if(tool=='len')addObj({t:'ms',kind:'len',p:a,q:b});
+    else if(tool=='ang')addObj({t:'ms',kind:'ang',p:a,v:b,q:c})}
+  commit();draw()}
+function drawLab(){
+  const ink=css('--ink'),arc=css('--arc'),full=$('#optFull').checked;
+  // วงเวียน
+  for(const o of L.objs){if(o.t!='ci')continue;const g=GEO[o.id];if(!g)continue;
+    if(full){arcS(g.c,g.r,0,7,arc,2);continue}
+    const on=L.objs.filter(x=>x.t=='pt'&&POS[x.id]&&Math.abs(dist(POS[x.id],g.c)-g.r)<.5).map(x=>ang(g.c,POS[x.id]));
+    if(!on.length){arcS(g.c,g.r,0,7,arc,2);continue}
+    const da=Math.min(.5,28/(g.r*V.k)+.12);for(const a of on)arcS(g.c,g.r,a-da,a+da,arc,2.5);
+    arcS(g.c,g.r,0,7,arc,1,[3,7])}
+  for(const o of L.objs){if(o.t!='ln')continue;const g=GEO[o.id];if(!g)continue;const u=unit(sub(g.q,g.p));
+    const a=g.kind=='line'?add(g.p,mul(u,-FAR)):g.p,b=g.kind=='seg'?g.q:add(g.q,mul(u,FAR));lineS(a,b,o.given?ink:css('--res'),o.given?3:2.5)}
+  // ตัวอย่างระหว่างสร้าง
+  if(pend.length&&mouse){const m=hov?hov.p:mouse,P=pend.map(i=>POS[i]);const dash=[6,6],c=css('--mute');
+    if(tool=='seg'||tool=='len')lineS(P[0],m,c,2,dash);
+    else if(tool=='ray'||tool=='line'){const u=unit(sub(m,P[0]));if(isFinite(u[0]))lineS(tool=='line'?add(P[0],mul(u,-FAR)):P[0],add(P[0],mul(u,FAR)),c,2,dash)}
+    else if(tool=='ci')arcS(P[0],dist(P[0],m),0,7,c,2,dash);
+    else if(tool=='cp'){if(P.length==1)lineS(P[0],m,c,2,dash);else{const r=dist(P[0],P[1]);compass(P[0],P[1]);arcS(m,r,0,7,c,2,dash)}}
+    else if(tool=='ang'){lineS(P[0],P[1]||m,c,2,dash);if(P[1])lineS(P[1],m,c,2,dash)}}
+  // การวัด
+  for(const o of L.objs){if(o.t!='ms')continue;const P=refs(o).map(i=>POS[i]);if(P.some(x=>!x))continue;
+    if(o.kind=='len'){lineS(P[0],P[1],css('--ok'),1.5,[4,4]);lenS(P[0],P[1],cm(dist(P[0],P[1])),css('--ok'))}
+    else{lineS(P[1],P[0],css('--ok'),1.5,[4,4]);lineS(P[1],P[2],css('--ok'),1.5,[4,4]);angS(P[1],P[0],P[2],css('--ok'),44)}}
+  // จุด
+  for(const o of L.objs){if(o.t!='pt'||!POS[o.id]||o.hide)continue;const p=POS[o.id],sel=pend.includes(o.id);
+    dotS(p,o.given?ink:o.k=='x'?css('--pt'):css('--hand'),sel?8:5.5,sel?css('--res'):null);
+    if($('#optName').checked)nameS(p,o.n,o.given?ink:css('--mute'),centerOf(o))}
+  if(hov&&tool!='move'&&tool!='del'){const s=SX(hov.p);ctx.setLineDash([]);ctx.strokeStyle=css('--res');ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(s[0],s[1],11,0,7);ctx.stroke()}
+}
+function centerOf(o){ // ทิศวางชื่อ: ออกจากวัตถุที่เกี่ยวข้อง
+  if(o.k=='x'){const A=GEO[o.a];if(A&&A.t=='ci')return A.c;if(A&&A.t=='ln')return add(POS[o.id],[1,1])}
+  for(const x of L.objs)if(x.t=='ln'&&(x.p==o.id||x.q==o.id)){const q=POS[x.p==o.id?x.q:x.p];if(q)return q}
+  return null}
+function say(t,c){const m=$('#tmsg');m.textContent=t;m.className='msg'+(c?' '+c:'')}
+
+// ---------- ภารกิจ ----------
+const TASKS=[{id:'free',name:'สร้างอิสระ (ไม่มีภารกิจ)'}].concat(DEMOS.map((d,i)=>({id:d.id,name:(i+1)+'. '+d.name})));
+$('#task').innerHTML=TASKS.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+let TASK=null;
+function setTask(id){$('#task').value=id;L={objs:[],nid:1};UNDO.length=0;pend=[];TASK=null;
+  const gp=(n,p)=>addObj({t:'pt',k:'free',x:p[0],y:p[1],n,given:1});
+  const gl=(kind,a,b)=>addObj({t:'ln',kind,p:a,q:b,given:1});
+  if(id=='seg'){const A=gp('A',[140,190]),B=gp('B',[440,130]);gl('seg',A,B);const C=gp('C',[140,450]),F=gp('F',[640,450]);gl('ray',C,F);
+    TASK={text:'สร้างจุด D บนรังสี CF ที่ทำให้ CD = AB',target:()=>{const a=POS[A],b=POS[B],c=POS[C],f=POS[F];return {pt:add(c,mul(unit(sub(f,c)),dist(a,b)))}}}}
+  else if(id=='bis'){const A=gp('A',[250,340]),B=gp('B',[730,300]);gl('seg',A,B);
+    TASK={text:'สร้างเส้นแบ่งครึ่งและตั้งฉากกับ AB',target:()=>{const a=POS[A],b=POS[B];return {line:[mid(a,b),perp(unit(sub(b,a)))]}}}}
+  else if(id=='cang'){const B=gp('B',[110,430]),A=gp('A',[400,450]),C=gp('C',[290,200]);gl('seg',B,A);gl('seg',B,C);const E=gp('E',[560,450]),F=gp('F',[900,450]);gl('ray',E,F);
+    TASK={text:'สร้างรังสีจาก E ที่ทำให้มุมกับ EF เท่ากับ ∠ABC',target:()=>{const th=wrap(ang(POS[B],POS[C])-ang(POS[B],POS[A])),e=POS[E],base=ang(e,POS[F]);return {line:[e,[Math.cos(base+th),Math.sin(base+th)]],alt:[e,[Math.cos(base-th),Math.sin(base-th)]]}}}}
+  else if(id=='aang'){const B=gp('B',[200,460]),A=gp('A',[740,470]),C=gp('C',[540,130]);gl('seg',B,A);gl('seg',B,C);
+    TASK={text:'สร้างรังสีแบ่งครึ่ง ∠ABC',target:()=>{const b=POS[B],a1=ang(b,POS[A]),d=wrap(ang(b,POS[C])-a1),m=a1+d/2;return {line:[b,[Math.cos(m),Math.sin(m)]]}}}}
+  else if(id=='pon'){const L1=gp('',[80,450]),L2=gp(' ',[920,420]);gl('line',L1,L2);const P=gp('P',add([80,450],mul(sub([920,420],[80,450]),.45)));
+    byId(L1).hide=1;byId(L2).hide=1;
+    TASK={text:'สร้างเส้นตรงที่ตั้งฉากกับเส้นตรงที่จุด P',target:()=>({line:[POS[P],perp(unit(sub(POS[L2],POS[L1])))]})}}
+  else if(id=='pfrom'){const L1=gp('',[80,400]),L2=gp(' ',[920,420]);gl('line',L1,L2);const P=gp('P',[470,190]);byId(L1).hide=1;byId(L2).hide=1;
+    TASK={text:'สร้างเส้นตรงจาก P ที่ตั้งฉากกับเส้นตรง',target:()=>({line:[POS[P],perp(unit(sub(POS[L2],POS[L1])))]})}}
+  else if(id=='a60'){const B=gp('B',[220,470]),A=gp('A',[780,470]);gl('ray',B,A);
+    TASK={text:'สร้างรังสีจาก B ที่ทำมุม 60° กับรังสี BA',target:()=>{const b=POS[B],a=ang(b,POS[A]);return {line:[b,[Math.cos(a-Math.PI/3),Math.sin(a-Math.PI/3)]],alt:[b,[Math.cos(a+Math.PI/3),Math.sin(a+Math.PI/3)]]}}}}
+  if(TASK){TASK.id=id;TASK.done=false}
+  compute();labUI();setTool(id=='free'?'seg':'ci');fit();draw()}
+$('#task').onchange=e=>setTask(e.target.value);
+function lineMatch(tg){const [p0,u]=tg;for(const o of L.objs){if(o.t!='ln'||o.given)continue;const g=GEO[o.id];if(!g)continue;const v=unit(sub(g.q,g.p));
+  if(Math.abs(cross(u,v))>Math.sin(.4*Math.PI/180))continue;if(Math.abs(cross(sub(p0,g.p),v))>1.2)continue;
+  if(g.kind=='seg'){const t=dot(sub(p0,g.p),v)/dist(g.p,g.q);if(t<-.01||t>1.01){/* ส่วนของเส้นตรงต้องผ่านจุดสำคัญหรือแนวเดียวกันก็พอ */}}
+  if(g.kind=='ray'&&dot(sub(g.q,g.p),u)<0&&dist(g.p,p0)<1.2&&!tg.both)continue;
+  return true}return false}
+function check(){if(!TASK)return;const tg=TASK.target();let ok=false;
+  if(tg.pt)ok=L.objs.some(o=>o.t=='pt'&&o.k=='x'&&POS[o.id]&&dist(POS[o.id],tg.pt)<1.2);
+  if(tg.line){const a=tg.line;a.both=TASK.id=='bis'||TASK.id=='pon'||TASK.id=='pfrom';ok=lineMatch(a);if(!ok&&tg.alt)ok=lineMatch(tg.alt)}
+  const was=TASK.done;TASK.done=ok;
+  if(ok)say('✓ ถูกต้อง! '+(was?'':'สร้างสำเร็จแล้ว 🎉 ')+'ลองลากจุดที่วางเองดู ถ้าสร้างถูกวิธี ผลจะยังถูกต้องเสมอ','ok');
+  else say('🎯 '+TASK.text,'')}
+function labUI(){if(mode!='lab')return;$('#undo').disabled=!UNDO.length&&!pend.length;check();if(!TASK)say('สร้างอะไรก็ได้ตามใจ ใช้วงเวียนและสันตรงเท่านั้น','');$('#tHow').disabled=!TASK}
+$('#clear').onclick=()=>{begin();L.objs=L.objs.filter(o=>o.given);compute();pend=[];commit();draw()};
+$('#tHow').onclick=()=>{if(!TASK)return;go('demo');pickDemo(DEMOS.find(d=>d.id==TASK.id))};
+['optFull','optName'].forEach(i=>$('#'+i).onchange=()=>draw());
+
+// ---------- การแตะ / ลาก ----------
+let mode='demo',drag=null,down=null;const ptrs=new Map();let pinch=null;
+function rel(e){const r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function demoHandleAt(p){const R=(matchMedia('(pointer:coarse)').matches?26:16)/V.k;let best=null,bd=R;for(const h of demo.handles(demo.G)){const d=dist(h.p,p);if(d<bd){bd=d;best=h}}return best}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const s=rel(e);ptrs.set(e.pointerId,s);
+  if(ptrs.size==2){drag=null;down=null;const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1]),m:[(a[0]+b[0])/2,(a[1]+b[1])/2]};return}
+  const p=LX(...s);down={s,ox:V.ox,oy:V.oy,moved:false};drag=null;
+  if(mode=='demo'){const h=demoHandleAt(p);if(h){drag={demo:h};playing=false;anim=null}}
+  else{const o=pointAt(p);if(o&&o.k=='free'&&!o.given&&(tool=='move'||!pend.length))drag={pt:o}}});
+cv.addEventListener('pointermove',e=>{const s=rel(e);
+  if(mode=='lab'){mouse=LX(...s);if(!ptrs.size||drag){const o=pointAt(mouse);hov=o?{p:POS[o.id]}:(()=>{const c=candAt(mouse);return c?{p:c.p}:null})();if(!ptrs.size)draw()}}
+  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,s);
+  if(pinch&&ptrs.size==2){const [a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]),m=[(a[0]+b[0])/2,(a[1]+b[1])/2];V.ox+=m[0]-pinch.m[0];V.oy+=m[1]-pinch.m[1];zoomAt(d/pinch.d,m[0],m[1]);pinch={d,m};return}
+  if(!down)return;if(Math.hypot(s[0]-down.s[0],s[1]-down.s[1])>6)down.moved=true;if(!down.moved)return;
+  const p=LX(...s);
+  if(drag&&drag.demo){drag.demo.set([Math.max(10,Math.min(BW-10,p[0])),Math.max(10,Math.min(BH-10,p[1]))]);rebuild();stepsUI();draw();return}
+  if(drag&&drag.pt){begin();drag.pt.x=p[0];drag.pt.y=p[1];compute();draw();return}
+  V.ox=down.ox+s[0]-down.s[0];V.oy=down.oy+s[1]-down.s[1];draw()});
+function up(e){const had=ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!had||!down)return;const s=rel(e);
+  if(drag&&drag.pt)commit();
+  else if(!down.moved&&e.type=='pointerup'&&mode=='lab'){mouse=LX(...s);labClick(mouse)}
+  drag=null;down=null;if(mode=='lab')labUI();draw()}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('pointerleave',()=>{if(!ptrs.size){hov=null;mouse=null;draw()}});
+cv.addEventListener('wheel',e=>{e.preventDefault();const s=rel(e);zoomAt(Math.exp(-e.deltaY*.0015),s[0],s[1])},{passive:false});
+$('#zin').onclick=()=>zoomAt(1.3,W/2,H/2);$('#zout').onclick=()=>zoomAt(1/1.3,W/2,H/2);$('#home').onclick=()=>{fit();draw()};
+$('#fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(gwrap.requestFullscreen)gwrap.requestFullscreen().catch(()=>{})};
+function undo(){if(mode=='demo'){playing=false;if(si>0)goStep(si-1,false)}else labUndo()}
+$('#undo').onclick=undo;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()=='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}
+  if(e.key=='Escape'&&pend.length){pend=[];draw()}});
+
+// ---------- รวม ----------
+function draw(now){if(!W)return;CC={};ctx.setTransform(DPR,0,0,DPR,0,0);bg();if(mode=='demo')drawDemo(now);else drawLab()}
+function go(v){mode=v=='lab'?'lab':'demo';$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v==mode));$$('section[data-p]').forEach(s=>s.hidden=s.dataset.p!=mode);
+  $('#demoNav').hidden=mode!='demo';$('#cap').hidden=mode!='demo'&&W>=520;document.body.classList.toggle('lab',mode=='lab');if(location.hash!='#'+mode)history.replaceState(null,'','#'+mode);
+  playing=false;fit();if(mode=='demo')stepsUI();else{if(!$('#task').dataset.init){$('#task').dataset.init=1;setTask('free')}labUI()}draw()}
+$$('.tab').forEach(t=>t.onclick=()=>go(t.dataset.v));
+new ResizeObserver(resize).observe(gwrap);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw());
+document.fonts&&document.fonts.ready.then(()=>draw());
+pickDemo(DEMOS[0]);
+window.__c={SX:p=>SX(p),POS:()=>POS,GEO:()=>GEO};
+go(location.hash=='#lab'?'lab':'demo');
+}
+</script>
+<script>
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+</script>
+</body>
+</html>
