@@ -172,6 +172,45 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .rk .mu{color:var(--mute);font-size:13px}
 .off-note{display:none;text-align:center;background:#c2410c;color:#fff;padding:8px 16px;font-size:15px}
 body.offline .off-note{display:block}
+
+/* ---------- ปฏิทินโรงเรียน (18 ธ.ค. 2569) ---------- */
+.cal-al{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:18px;padding:10px 14px 8px;box-shadow:0 14px 34px -18px rgba(0,40,20,.45)}
+.cal-al.nc{border-left-color:#dc2626}
+.cal-al .ah{font:600 14px Prompt,Sarabun,sans-serif;color:var(--mute);margin-bottom:2px}
+.cal-al .ai{display:flex;gap:8px;align-items:baseline;padding:4px 0;font-size:16px;line-height:1.35;cursor:pointer}
+.cal-al .ai small{color:var(--mute)}
+.cal-al .wh{font:600 13px Prompt,Sarabun,sans-serif;white-space:nowrap;padding:1px 9px;border-radius:99px;background:var(--bg);color:var(--mute);flex:none}
+.cal-al .wh.t{background:var(--gold);color:#14231b}
+.ncb{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:#fee2e2;color:#b91c1c;white-space:nowrap}
+.cnav{display:flex;align-items:center;gap:6px}
+.cnav b{font:600 17px Prompt,Sarabun,sans-serif;min-width:9.5em;text-align:center}
+.cg{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;max-width:560px;margin:0 auto}
+.cg .h{font-size:13px;color:var(--mute);font-weight:600}
+.cg button{min-height:46px;border:1px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);font:600 15px Sarabun,sans-serif;cursor:pointer;padding:3px 0 2px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start}
+.cg button.hol{color:#dc2626}
+.cg button.td{border:2px solid var(--gold)}
+.cg button.sel{background:var(--band);color:#fff;border-color:var(--band)}
+.cg .dt{display:flex;gap:2px;justify-content:center;margin-top:3px;min-height:7px}
+.cg .dt i{width:7px;height:7px;border-radius:50%}
+.cl-h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 2px;font:600 15px Prompt,Sarabun,sans-serif;color:var(--mute)}
+.cl-h button,.ce .by button,.cf .bt button[type=button]{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:9px;min-height:30px;padding:0 10px;font:600 13px Sarabun,sans-serif;cursor:pointer}
+.ce{border:1px solid var(--line);border-left:5px solid var(--k,#64748b);border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15px;line-height:1.45}
+.ce .dd{font-size:13px;color:var(--mute)}
+.ce .kk{font-size:12px;border-radius:99px;padding:0 8px;background:var(--bg);color:var(--mute);white-space:nowrap}
+.ce .ds{margin-top:2px;white-space:pre-wrap}
+.ce .by{font-size:12px;color:var(--mute);margin-top:4px;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.cf{border:2px solid var(--gold);border-radius:14px;padding:12px 14px;margin-top:14px;display:grid;gap:8px}
+.cf h3{margin:0;font:600 17px Prompt,Sarabun,sans-serif}
+.cf label{display:grid;gap:3px;font-size:14px;font-weight:600;color:var(--mute)}
+.cf label small{font-weight:400}
+.cf input,.cf select,.cf textarea{min-height:42px;border:1px solid var(--line);border-radius:10px;padding:6px 10px;font:16px Sarabun,sans-serif;background:var(--bg);color:var(--ink);width:100%}
+.cf .r2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cf .ck{display:flex;gap:8px;align-items:center;color:var(--ink);font-weight:600}
+.cf .ck input{width:22px;min-height:22px;flex:none}
+.cf .bt{display:flex;gap:8px}
+.cf .bt button[type=submit]{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:var(--band);color:#fff;font:600 16px Prompt,Sarabun,sans-serif;cursor:pointer}
+.cf .err{color:#dc2626;margin:0;font-size:14px}
+@media(prefers-color-scheme:dark){.ncb{background:#7f1d1d;color:#fecaca}}
 </style>
 </head>
 <body>
@@ -190,6 +229,7 @@ body.offline .off-note{display:block}
 </header>
 
 <section class="dash" id="dash">
+<div class="cal-al" id="cal-al" hidden></div>
 <details class="me" id="me-d"><summary><span id="me-sum">🔑 เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in" id="me"></div></details>
 <details id="d-d"><summary><span id="d-sum">📊 การมาเรียนวันนี้</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in">
   <div class="dh"><h2 id="d-title">การมาเรียนวันนี้</h2><span><small id="d-at">กำลังโหลด…</small> <button type="button" id="d-hist">📅 ดูย้อนหลัง</button> <button type="button" id="d-re">รีเฟรช</button></span></div>
@@ -199,6 +239,12 @@ body.offline .off-note{display:block}
 <details id="r-d" hidden><summary><span id="r-sum">⚠️ นักเรียนกลุ่มเสี่ยง (เวลาเรียน)</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in">
   <div class="dh"><small id="r-at">ข้อมูลจากระบบเช็คชื่อ</small><span><button type="button" id="r-copy">📋 คัดลอกรายชื่อ</button> <button type="button" id="r-re">รีเฟรช</button></span></div>
   <div id="r-body"><p class="dmsg">กำลังโหลด…</p></div>
+</div></details>
+<details id="c-d" hidden><summary><span id="c-sum">🗓️ ปฏิทินโรงเรียน · วันสำคัญ</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in">
+  <div class="dh"><span class="cnav"><button type="button" id="c-prev" aria-label="เดือนก่อน">◀</button><b id="c-mon"></b><button type="button" id="c-next" aria-label="เดือนถัดไป">▶</button></span><span><button type="button" id="c-line">📤 ส่งเข้า LINE</button> <button type="button" id="c-add">＋ เพิ่มกิจกรรม</button></span></div>
+  <div class="cg" id="c-grid"></div>
+  <div id="c-form"></div>
+  <div id="c-list"></div>
 </div></details>
 </section>
 
@@ -333,6 +379,10 @@ body.offline .off-note{display:block}
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   let AUTH = LS.get('home_auth'), TTD = LS.get('home_tt'), LAST = null, meErr = '', meNote = '';
+  // ปฏิทินโรงเรียน: CAL = { events:[{id,a,b,t,k,nc,w,d,rm,by}] } จาก ?api=cal (ข้อมูลกลาง แท็บ "ปฏิทิน")
+  let CAL = LS.get('home_cal'), calOff = false, DLAST = null;
+  function evOn(iso) { return ((CAL && CAL.events) || []).filter(e => e.a <= iso && iso <= e.b); }
+  function ncOn(iso) { return evOn(iso).filter(e => e.nc)[0] || null; }
   const TICKET_MS = 8 * 60 * 1000;   // ตั๋วมีอายุ 10 นาที ต่ออายุทุก 8 นาที
   async function homeLogin(pin) {
     const r = await fetch(HOME_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'login', pin }) }).then(x => x.json());
@@ -405,10 +455,12 @@ body.offline .off-note{display:block}
     const who = escH(AUTH.name.replace(/^(นางสาว|นาง|นาย)/, 'ครู').split(' ')[0]);
     let h = '<div class="dh"><small style="color:var(--mute)">' + who + '</small><button class="out" type="button" id="me-out">ออกจากระบบ</button></div>';
     let nAll = 0, nMiss = 0;
+    const nc = ncOn(today);   // วันงดเช็คชื่อ (จากปฏิทินโรงเรียน) → ไม่เตือน "ยังไม่เช็ค"
+    if (nc && d.getDay() % 6) h += '<p class="hint" style="color:#b91c1c;font-weight:600">🚫 วันนี้งดเช็คชื่อ · ' + escH(nc.t) + ' (ไม่ต้องเช็คชื่อ)</p>';
     const item = (link, top, title, sub, ok, tm) => {
       const t = tMin(tm), past = t && nm > t[0] + 10, now = t && nm >= t[0] && nm < (t[1] || t[0] + 60);
-      const pl = ok ? '<span class="pl ok">✓ เช็คแล้ว</span>' : past ? '<span class="pl no">ยังไม่เช็ค</span>' : '<span class="pl wait">ยังไม่ถึงเวลา</span>';
-      nAll++; if (!ok && past) nMiss++;
+      const pl = ok ? '<span class="pl ok">✓ เช็คแล้ว</span>' : nc ? '<span class="pl wait">งดเช็คชื่อ</span>' : past ? '<span class="pl no">ยังไม่เช็ค</span>' : '<span class="pl wait">ยังไม่ถึงเวลา</span>';
+      nAll++; if (!ok && past && !nc) nMiss++;
       return '<a class="mp' + (now && !ok ? ' now' : '') + '" target="_blank" rel="noopener" data-sso="' + escH(link) + '" href="' + escH(ssoUrl(LINKS.check, link)) + '"><b>' + escH(top) + '</b><span class="tm">' + escH(tm || '') + '</span><span class="sb">' + escH(title) + '<small>' + escH(sub) + '</small></span>' + pl + '</a>';
     };
     if (AUTH.homeroom) AUTH.homeroom.split(/[,\s]+/).filter(Boolean).forEach(c => {
@@ -423,7 +475,7 @@ body.offline .off-note{display:block}
     });
     box.innerHTML = h;
     const wk = d.getDay() === 0 || d.getDay() === 6;
-    document.getElementById('me-sum').innerHTML = '📅 คาบของฉันวันนี้' + (wk ? ' · วันหยุด' : !TTD ? '' : nMiss ? ' · <b class="bad">ยังไม่เช็ค ' + nMiss + '</b>' : nAll ? ' · ' + nAll + ' รายการ' : ' · ไม่มีคาบ');
+    document.getElementById('me-sum').innerHTML = '📅 คาบของฉันวันนี้' + (wk ? ' · วันหยุด' : nc ? ' · 🚫 งดเช็คชื่อ (' + escH(nc.t) + ')' : !TTD ? '' : nMiss ? ' · <b class="bad">ยังไม่เช็ค ' + nMiss + '</b>' : nAll ? ' · ' + nAll + ' รายการ' : ' · ไม่มีคาบ');
     document.getElementById('me-out').addEventListener('click', homeLogout);
   }
   function loadMine() {
@@ -485,12 +537,15 @@ body.offline .off-note{display:block}
   $d('d-date').addEventListener('change', e => setDashDate(e.target.value));
   function renderDash(x) {
     const past = !!DASH_DATE;
+    DLAST = x;
     if (!past) { LAST = x; renderMe(); }
+    const ncd = ncOn(x.date || todayISO());
     const S = x.sum, pres = S.ma + S.sai;
     $d('d-title').textContent = past ? 'การมาเรียน · ' + thDate(x.date) : x.fallback ? 'การมาเรียนล่าสุด · ' + thDate(x.date) : 'การมาเรียนวันนี้';
     $d('d-at').textContent = past ? 'ข้อมูลย้อนหลัง' : 'ข้อมูล ณ ' + x.at + ' น.';
     const b = $d('d-body'); b.dataset.ok = 1;
-    $d('d-sum').innerHTML = '📊 ' + (past ? 'การมาเรียน ' + x.date.split('-').slice(1).reverse().map(Number).join('/') + ' (ย้อนหลัง)' : x.fallback ? 'การมาเรียนล่าสุด' : 'การมาเรียนวันนี้') + (S.done ? ' · มา ' + pct(pres, S.tot) + '%' + (S.khad ? ' · <b class="bad">ขาด ' + S.khad + '</b>' : '') : ' · ยังไม่มีห้องเช็คชื่อ');
+    $d('d-sum').innerHTML = '📊 ' + (past ? 'การมาเรียน ' + x.date.split('-').slice(1).reverse().map(Number).join('/') + ' (ย้อนหลัง)' : x.fallback ? 'การมาเรียนล่าสุด' : 'การมาเรียนวันนี้') + (S.done ? ' · มา ' + pct(pres, S.tot) + '%' + (S.khad ? ' · <b class="bad">ขาด ' + S.khad + '</b>' : '') : ncd ? ' · 🚫 งดเช็คชื่อ' : ' · ยังไม่มีห้องเช็คชื่อ');
+    if (!S.done && ncd) { b.innerHTML = '<p class="dmsg">🚫 ' + (past ? thDate(x.date) : 'วันนี้') + 'งดเช็คชื่อ · <b>' + escH(ncd.t) + '</b>' + (ncd.a !== ncd.b ? ' (' + [ncd.a, ncd.b].map(v => v.split('-').slice(1).reverse().map(Number).join('/')).join(' – ') + ')' : '') + '<br>ไม่ต้องเช็คชื่อ ไม่นับเป็นวันขาด</p>'; return; }
     if (!S.done) { b.innerHTML = '<p class="dmsg">' + (past ? thDate(x.date) + ' ไม่มีข้อมูลการเช็คชื่อ (อาจเป็นวันหยุด) ลองเลือกวันอื่น' : 'วันนี้ยังไม่มีห้องไหนเช็คชื่อ ตัวเลขจะขึ้นเมื่อครูประจำชั้นเช็คชื่อตอนเช้า') + '</p>'
       + (past ? '' : '<p><button type="button" class="dlast" onclick="document.getElementById(\'d-hist\').click()">📅 ดูข้อมูลวันทำการก่อนหน้า</button></p>'); return; }
     const cl = x.classes.map(c => {
@@ -596,6 +651,137 @@ body.offline .off-note{display:block}
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => { btn.textContent = 'คัดลอกแล้ว ✓'; setTimeout(() => { btn.textContent = '📋 คัดลอกรายชื่อ'; }, 2000); }, () => prompt('คัดลอกข้อความนี้', t));
   });
   riskShow();
+  /* ---------- ปฏิทินโรงเรียน / วันสำคัญ → เตือนครู (18 ธ.ค. 2569) ----------
+   * อ่าน ?api=cal (ข้อมูลกลาง แท็บ "ปฏิทิน") · เพิ่ม/แก้/ลบ POST calSave/calDel + ตั๋ว SSO
+   * วันที่ติ๊ก "งดเช็คชื่อ" → คาบของฉันไม่ขึ้น "ยังไม่เช็ค" และแดชบอร์ดบอกว่างดเช็คชื่อ */
+  const KC = { 'กิจกรรม': '#2563eb', 'วันสำคัญ': '#d99a00', 'วันหยุด': '#dc2626', 'ประชุม': '#7c3aed', 'ส่งงาน': '#ea580c' };
+  const KI = { 'กิจกรรม': '🏃', 'วันสำคัญ': '⭐', 'วันหยุด': '🏖️', 'ประชุม': '👥', 'ส่งงาน': '📝' };
+  let calMon = '', calSel = '', calEdit = null, calErr = '', calBusy = false, calSaving = false;
+  const calEv = () => (CAL && CAL.events) || [];
+  const dDiff = (a, b) => { const p = s => { const [Y, M, D] = s.split('-').map(Number); return Date.UTC(Y, M - 1, D); }; return Math.round((p(b) - p(a)) / 864e5); };
+  const rangeTxt = e => e.a === e.b ? thDate(e.a) : dShort(e.a) + ' – ' + dShort(e.b);
+  const canEdit = e => AUTH && (AUTH.admin || !e.by || e.by === AUTH.name);
+  function loadCal() {
+    if (calBusy) return; calBusy = true;
+    fetch(HOME_API + '?api=cal', { cache: 'no-store' }).then(r => r.json()).then(x => {
+      if (!x || !Array.isArray(x.events)) throw new Error('no cal');
+      CAL = x; calOff = false; LS.set('home_cal', x); calAll();
+    }).catch(() => { if (!CAL) { calOff = true; calAll(); } }).finally(() => { calBusy = false; });
+  }
+  function calAll() { renderAlert(); renderCal(); renderMe(); if (DLAST) renderDash(DLAST); }
+  // แถบเตือนบนสุด: กิจกรรมที่กำลังเกิด + ที่ถึงช่วงเตือนล่วงหน้า (ตั้งได้รายการละกี่วัน)
+  function renderAlert() {
+    const box = $d('cal-al'), t = todayISO();
+    const list = calEv().filter(e => e.b >= t && dDiff(t, e.a) <= e.rm).slice(0, 6);
+    box.hidden = calOff || !list.length;
+    if (box.hidden) return;
+    box.classList.toggle('nc', !!ncOn(t));
+    box.innerHTML = '<div class="ah">🔔 เตือนจากปฏิทินโรงเรียน</div>' + list.map(e => {
+      const n = dDiff(t, e.a), wh = n <= 0 ? 'วันนี้' + (e.b > t ? '–' + dShort(e.b) : '') : n === 1 ? 'พรุ่งนี้' : 'อีก ' + n + ' วัน';
+      return '<div class="ai" data-d="' + (n <= 0 ? t : e.a) + '"><span class="wh' + (n <= 0 ? ' t' : '') + '">' + wh + '</span><span>' + (KI[e.k] || '📌') + ' <b>' + escH(e.t) + '</b>'
+        + (n > 0 ? ' <small>' + rangeTxt(e) + '</small>' : '') + (e.w ? ' <small>· ' + escH(e.w) + '</small>' : '') + (e.nc ? ' <span class="ncb">งดเช็คชื่อ</span>' : '') + '</span></div>';
+    }).join('');
+    box.querySelectorAll('.ai').forEach(a => a.addEventListener('click', () => {
+      calSel = a.dataset.d; calMon = calSel.slice(0, 7); $d('c-d').open = true; renderCal();
+      $d('c-d').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }));
+  }
+  function renderCal() {
+    $d('c-d').hidden = calOff;
+    if (calOff) return;
+    const t = todayISO();
+    if (!calMon) calMon = t.slice(0, 7);
+    const [Y, M] = calMon.split('-').map(Number);
+    $d('c-mon').textContent = new Date(Y, M - 1, 1).toLocaleDateString('th-TH', { month: 'long', year: 'numeric' });
+    const off = (new Date(Y, M - 1, 1).getDay() + 6) % 7, nd = new Date(Y, M, 0).getDate();
+    let g = ['จ', 'อ', 'พ', 'พฤ', 'ศ', 'ส', 'อา'].map(x => '<span class="h">' + x + '</span>').join('');
+    for (let i = 0; i < off; i++) g += '<span></span>';
+    for (let d = 1; d <= nd; d++) {
+      const iso = calMon + '-' + String(d).padStart(2, '0'), ev = evOn(iso), wd = (off + d - 1) % 7;
+      const cls = [iso === t ? 'td' : '', iso === calSel ? 'sel' : '', (wd > 4 || ev.some(e => e.k === 'วันหยุด')) ? 'hol' : ''].join(' ').trim();
+      g += '<button type="button" class="' + cls + '" data-d="' + iso + '" aria-label="' + thDate(iso) + (ev.length ? ' ' + ev.length + ' รายการ' : '') + '">' + d
+        + '<span class="dt">' + ev.slice(0, 3).map(e => '<i style="background:' + (KC[e.k] || '#64748b') + '"></i>').join('') + '</span></button>';
+    }
+    $d('c-grid').innerHTML = g;
+    $d('c-grid').querySelectorAll('button').forEach(b => b.addEventListener('click', () => { calSel = calSel === b.dataset.d ? '' : b.dataset.d; renderCal(); }));
+    const list = calSel ? evOn(calSel) : calEv().filter(e => e.a.slice(0, 7) <= calMon && e.b.slice(0, 7) >= calMon);
+    let h = '<div class="cl-h">' + (calSel ? thDate(calSel) : 'ทั้งเดือน') + ' · ' + (list.length ? list.length + ' รายการ' : 'ไม่มีรายการ')
+      + (calSel ? ' <button type="button" id="c-all">ดูทั้งเดือน</button> <button type="button" id="c-addd">＋ เพิ่มวันนี้</button>' : '') + '</div>';
+    h += list.map(e => '<div class="ce" style="--k:' + (KC[e.k] || '#64748b') + '"><div class="dd">' + rangeTxt(e) + (e.w ? ' · ' + escH(e.w) : '') + '</div>'
+      + '<b>' + (KI[e.k] || '📌') + ' ' + escH(e.t) + '</b> <span class="kk">' + escH(e.k) + '</span>' + (e.nc ? ' <span class="ncb">งดเช็คชื่อ</span>' : '')
+      + (e.d ? '<div class="ds">' + escH(e.d) + '</div>' : '')
+      + '<div class="by">บันทึกโดย ' + escH(e.by || '-') + (canEdit(e) ? ' <button type="button" data-e="' + escH(e.id) + '">แก้ไข</button><button type="button" data-x="' + escH(e.id) + '">ลบ</button>' : '') + '</div></div>').join('');
+    $d('c-list').innerHTML = h;
+    const L = $d('c-list');
+    if (calSel) { L.querySelector('#c-all').onclick = () => { calSel = ''; renderCal(); }; L.querySelector('#c-addd').onclick = () => openForm({ a: calSel }); }
+    L.querySelectorAll('[data-e]').forEach(b => b.onclick = () => openForm(Object.assign({}, calEv().find(e => e.id === b.dataset.e))));
+    L.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => {
+      const e = calEv().find(x => x.id === b.dataset.x);
+      if (!e || !confirm('ลบ "' + e.t + '" (' + rangeTxt(e) + ') ออกจากปฏิทิน?')) return;
+      b.disabled = true; b.textContent = 'กำลังลบ…';
+      if (!await calPost('calDel', { id: e.id })) alert(calErr);
+    });
+    const nx = calEv().filter(e => e.b >= t)[0];
+    $d('c-sum').innerHTML = '🗓️ ปฏิทินโรงเรียน' + (nx ? ' · ' + (nx.a <= t ? 'วันนี้' : dShort(nx.a)) + ' ' + escH(nx.t) : ' · วันสำคัญ กิจกรรม');
+  }
+  function openForm(e) {
+    calEdit = Object.assign({ a: calSel || todayISO(), k: 'กิจกรรม', rm: 3 }, e); calErr = ''; renderForm();
+    $d('c-d').open = true; setTimeout(() => { const i = $d('c-form').querySelector('input'); if (i) { i.focus(); $d('c-form').scrollIntoView({ behavior: 'smooth', block: 'center' }); } }, 50);
+  }
+  function renderForm() {
+    const f = $d('c-form');
+    if (!calEdit) { f.innerHTML = ''; return; }
+    if (!AUTH) {
+      f.innerHTML = '<div class="cf"><p style="margin:0">เข้าสู่ระบบด้วย PIN ที่แถบ 🔑 ด้านบนก่อน จึงจะเพิ่มกิจกรรมได้</p><div class="bt"><button type="button" id="c-cancel">ปิด</button></div></div>';
+      f.querySelector('#c-cancel').onclick = () => { calEdit = null; renderForm(); };
+      const m = $d('me-d'); m.open = true; return;
+    }
+    const e = calEdit, rm = e.rm == null ? 3 : +e.rm;
+    f.innerHTML = '<form class="cf" id="c-f"><h3>' + (e.id ? '✏️ แก้ไขกิจกรรม' : '＋ เพิ่มกิจกรรม / วันสำคัญ') + '</h3>'
+      + '<label>เรื่อง<input name="t" required maxlength="120" value="' + escH(e.t || '') + '" placeholder="เช่น แข่งกีฬากลุ่ม, ประชุมผู้ปกครอง, ส่ง ปพ.5"></label>'
+      + '<div class="r2"><label>ตั้งแต่วันที่<input type="date" name="a" required value="' + escH(e.a || '') + '"></label><label>ถึงวันที่ <small>(ถ้าหลายวัน)</small><input type="date" name="b" value="' + escH(e.b && e.b !== e.a ? e.b : '') + '"></label></div>'
+      + '<div class="r2"><label>ประเภท<select name="k">' + Object.keys(KC).map(k => '<option' + (k === e.k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select></label>'
+      + '<label>เตือนล่วงหน้า<select name="rm">' + [0, 1, 3, 7, 14, 30].map(n => '<option value="' + n + '"' + (n === rm ? ' selected' : '') + '>' + (n ? n + ' วัน' : 'เฉพาะวันนั้น') + '</option>').join('') + '</select></label></div>'
+      + '<label>เวลา / สถานที่ <small>(ไม่บังคับ)</small><input name="w" maxlength="120" value="' + escH(e.w || '') + '" placeholder="เช่น 08.30 น. สนามโรงเรียน"></label>'
+      + '<label>รายละเอียด <small>(ไม่บังคับ)</small><textarea name="d" rows="2" maxlength="500">' + escH(e.d || '') + '</textarea></label>'
+      + '<label class="ck"><input type="checkbox" name="nc"' + (e.nc ? ' checked' : '') + '> 🚫 งดเช็คชื่อ (ทั้งโรงเรียน ช่วงวันนี้)</label>'
+      + (calErr ? '<p class="err">' + escH(calErr) + '</p>' : '')
+      + '<div class="bt"><button type="submit">' + (calSaving ? 'กำลังบันทึก…' : 'บันทึก') + '</button><button type="button" id="c-cancel">ยกเลิก</button></div></form>';
+    f.querySelector('#c-cancel').onclick = () => { calEdit = null; calErr = ''; renderForm(); };
+    f.querySelector('#c-f').addEventListener('submit', async ev => {
+      ev.preventDefault(); if (calSaving) return;
+      const F = ev.target, v = n => F.elements[n].value.trim();
+      calEdit = { id: e.id || '', t: v('t'), a: v('a'), b: v('b'), k: v('k'), rm: +v('rm'), w: v('w'), d: v('d'), nc: F.elements.nc.checked };
+      if (calEdit.b && calEdit.b < calEdit.a) { calErr = 'วันสิ้นสุดต้องไม่ก่อนวันเริ่ม'; renderForm(); return; }
+      calSaving = true; calErr = ''; renderForm();
+      const a = calEdit.a, ok = await calPost('calSave', calEdit);
+      if (ok) { calSel = a; calMon = a.slice(0, 7); renderCal(); }
+    });
+  }
+  async function calPost(fn, ev) {
+    try {
+      await renewTicket();
+      if (!AUTH) throw new Error('กรุณาเข้าสู่ระบบด้วย PIN ก่อน');
+      const r = await fetch(HOME_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, ticket: AUTH.ticket, ev }) }).then(x => x.json());
+      if (!r.ok) throw new Error(/ไม่รู้จักคำสั่ง/.test(r.error || '') ? 'ระบบปฏิทินยังบันทึกไม่ได้ (รอผู้ดูแลอัปเดตระบบหลังบ้าน)' : r.error || 'บันทึกไม่สำเร็จ');
+      CAL = r.data; calOff = false; LS.set('home_cal', CAL); calEdit = null; calErr = '';
+      return true;
+    } catch (er) { calErr = er.message || 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'; return false; }
+    finally { calSaving = false; calAll(); renderForm(); }
+  }
+  $d('c-prev').addEventListener('click', () => { const [Y, M] = calMon.split('-').map(Number); calMon = isoOf(new Date(Y, M - 2, 1)).slice(0, 7); calSel = ''; renderCal(); });
+  $d('c-next').addEventListener('click', () => { const [Y, M] = calMon.split('-').map(Number); calMon = isoOf(new Date(Y, M, 1)).slice(0, 7); calSel = ''; renderCal(); });
+  $d('c-add').addEventListener('click', () => openForm({}));
+  $d('c-line').addEventListener('click', () => {
+    const t = todayISO(), up = calEv().filter(e => e.b >= t && dDiff(t, e.a) <= 30);
+    const txt = '📅 ปฏิทินโรงเรียนบ้านห้วยสะแก (30 วันข้างหน้า)\n' + (up.length ? up.map(e => '• ' + rangeTxt(e) + ' ' + e.t + (e.w ? ' (' + e.w + ')' : '') + (e.nc ? ' — งดเช็คชื่อ' : '')).join('\n') : 'ยังไม่มีกิจกรรม');
+    window.open('https://line.me/R/share?text=' + encodeURIComponent(txt), '_blank');
+  });
+  { const el = $d('c-d'); if (LS.get('open_c-d')) el.open = true; el.addEventListener('toggle', () => LS.set('open_c-d', el.open ? 1 : null)); }
+  if (CAL) { renderAlert(); renderCal(); }
+  loadCal();
+  setInterval(() => { if (!document.hidden) loadCal(); }, 600000);
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderAlert(); loadCal(); } });
   /* ---------- PWA ---------- */
   if ('serviceWorker' in navigator) {
     let reg = null;
