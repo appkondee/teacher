@@ -469,7 +469,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
   // ภาค 1: 16 พ.ค.–9 ต.ค.  ภาค 2: ต.ค.–มี.ค.
   let t, ay;
   if (m >= 5 && m <= 10 && !(m === 10 && day > 9) && !(m === 5 && day < 16)) { t = 1; ay = y; }
-  else { t = 2; ay = m <= 4 ? y - 1 : y; }
+  else { t = 2; ay = m <= 5 ? y - 1 : y; }   // ม.ค.–15 พ.ค. ยังเป็นปีการศึกษาก่อน (เดิม 1–15 พ.ค. ขึ้นปีใหม่ผิด)
   document.getElementById('term').textContent = 'ภาคเรียนที่ ' + t + '/' + ay;
   document.getElementById('yr').textContent = ay;
   /* ---------- ลิงก์แอพนักเรียน ---------- */
