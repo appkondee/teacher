@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>การแปลงทางเรขาคณิต ม.2</title>
+<meta name="description" content="สื่อการสอนคณิตศาสตร์ ม.2: การเลื่อนขนาน การสะท้อน การหมุน บนระนาบพิกัดฉาก แบบโต้ตอบ พร้อมภารกิจฝึก">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--band:light-dark(#0f7a6c,#0b5148);--bandink:#fff;
+--board:light-dark(#fbfcff,#151826);--grid:light-dark(#e6e9f3,#22263a);--grid2:light-dark(#c9cfe2,#343a55);--axis:light-dark(#2a2f48,#c9cde0);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--c1:light-dark(#e8462a,#ff7a5c);--c2:light-dark(#0f8a5f,#3fd39a);--c3:light-dark(#8b3fd9,#c39bff);--c4:light-dark(#d1338a,#ff7fc4);
+--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab,.eq{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.88;font-size:16px}
+.back{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.82}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,.tab:focus-visible,.back:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,370px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+.gwrap{position:relative;height:min(74vh,780px);min-height:320px;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:var(--board)}
+@media(max-width:900px){.gwrap{height:auto;aspect-ratio:1/1;max-height:72vh}}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:crosshair}
+canvas.pan{cursor:grabbing}canvas.hand{cursor:grab}
+.tools{position:absolute;right:8px;top:8px;display:flex;flex-direction:column;gap:6px;z-index:2}
+.tools button{min-height:40px;min-width:44px;padding:4px 10px;font-size:18px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
+.readout{position:absolute;left:8px;bottom:8px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:2px 10px;font:500 15px Mitr,sans-serif;color:var(--mute);pointer-events:none}
+.gfoot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:8px}
+.gfoot .sp{flex:1}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.eq{font-size:clamp(21px,2.6vw,28px);line-height:1.25;margin:2px 0 6px;overflow-wrap:anywhere}
+.mute{color:var(--mute);font-size:15px}
+.sl{display:grid;grid-template-columns:2.2em minmax(0,1fr) 5em;gap:8px;align-items:center;margin:6px 0}
+.sl b{font:500 18px Mitr,sans-serif;text-align:center}
+.sl input[type=range]{width:100%;min-height:36px;padding:0;border:0;background:transparent;accent-color:var(--c0)}
+.sl input[type=number]{width:100%;text-align:center;padding:4px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.chk{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--c0)}
+table.tv{border-collapse:collapse;width:100%;font-size:16px;text-align:center}
+table.tv th,table.tv td{border:1px solid var(--line);padding:4px 2px}
+table.tv th{background:var(--soft);font:500 15px Mitr,sans-serif}
+table.tv td:first-child{font:500 16px Mitr,sans-serif}
+.props{margin:0;padding-left:1.2em;font-size:16px}
+.props li{margin:2px 0}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.quiz .q{font:500 21px Mitr,sans-serif;margin:4px 0 8px;line-height:1.35}
+.quiz .ans{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font:500 22px Mitr,sans-serif;margin-bottom:6px}
+.quiz .ans input{width:4.2em;text-align:center}
+.choices{display:flex;flex-direction:column;gap:6px;margin-bottom:6px}
+.choices button{text-align:left}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.score{font:500 16px Mitr,sans-serif;color:var(--mute)}
+.key{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-1px;margin-right:4px}
+footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
+.gwrap:fullscreen{height:100vh;max-height:none;aspect-ratio:auto;border-radius:0;border:0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a>
+<h1>การแปลงทางเรขาคณิต</h1>
+<p>ลากจุดของรูปเพื่อเปลี่ยนรูป · ลากพื้นที่ว่างเพื่อเลื่อน · หมุนล้อหรือถ่างสองนิ้วเพื่อซูม · กด ▶ เล่น เพื่อดูการแปลงทีละน้อย</p>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-v="tr" aria-selected="true">การเลื่อนขนาน<small>Translation</small></button>
+<button class="tab" role="tab" data-v="rf" aria-selected="false">การสะท้อน<small>Reflection</small></button>
+<button class="tab" role="tab" data-v="rt" aria-selected="false">การหมุน<small>Rotation</small></button>
+<button class="tab" role="tab" data-v="qz" aria-selected="false">ภารกิจฝึก<small>หาพิกัด · บอกการแปลง · วาดภาพ</small></button>
+</div>
+</div></header>
+
+<main class="wrap">
+<div class="play">
+<div>
+  <div class="gwrap" id="gwrap">
+    <canvas id="cv" aria-label="ระนาบพิกัดฉาก แสดงรูปต้นแบบและภาพที่ได้จากการแปลง"></canvas>
+    <div class="tools">
+      <button id="zin" title="ซูมเข้า" aria-label="ซูมเข้า">＋</button>
+      <button id="zout" title="ซูมออก" aria-label="ซูมออก">－</button>
+      <button id="home" title="กลับมุมมองเริ่มต้น" aria-label="กลับมุมมองเริ่มต้น">⌂</button>
+      <button id="fs" title="เต็มจอ (ฉายขึ้นทีวี)" aria-label="เต็มจอ">⛶</button>
+    </div>
+    <div class="readout" id="readout">แตะกราฟเพื่อดูพิกัด</div>
+  </div>
+  <div class="gfoot">
+    <button id="undo" disabled title="ย้อนขั้นตอนล่าสุด (Ctrl+Z)">↶ ย้อนขั้น</button>
+    <button id="playBtn" class="pri">▶ เล่นการแปลง</button>
+    <label class="chk"><input type="checkbox" id="optHide"> ซ่อนภาพ (ให้ทายก่อน)</label>
+    <label class="chk"><input type="checkbox" id="optGrid" checked> เส้นตาราง</label>
+    <span class="sp"></span>
+    <span class="mute" id="hint"></span>
+  </div>
+</div>
+
+<div class="panel">
+<!-- ===== รูปต้นแบบ (ใช้ร่วม 3 แท็บ) ===== -->
+<div class="card" id="shapeCard">
+  <h3>รูปต้นแบบ <span class="mute">(ลากจุดสีน้ำเงินบนกราฟได้)</span></h3>
+  <div class="seg sm" role="group" aria-label="เลือกรูป">
+    <button data-shape="tri">สามเหลี่ยม</button>
+    <button data-shape="quad">สี่เหลี่ยม</button>
+    <button data-shape="flag">รูปธง</button>
+    <button data-shape="L">ตัว L</button>
+  </div>
+  <div class="seg sm" style="margin-top:6px"><button id="chain" title="นำภาพที่ได้มาเป็นรูปต้นแบบ เพื่อแปลงต่ออีกครั้ง">ภาพ → รูปต้นแบบ (แปลงต่อ)</button></div>
+</div>
+
+<!-- ===== เลื่อนขนาน ===== -->
+<section data-p="tr">
+  <div class="card">
+    <h3>เลื่อนขนานตามเวกเตอร์</h3>
+    <div class="eq" id="trEq"></div>
+    <div class="sl"><b>a</b><input type="range" id="ta" min="-10" max="10" step="1" aria-label="เลื่อนแนวนอน a"><input type="number" id="taN" step="1" aria-label="ค่า a"></div>
+    <div class="sl"><b>b</b><input type="range" id="tb" min="-10" max="10" step="1" aria-label="เลื่อนแนวตั้ง b"><input type="number" id="tbN" step="1" aria-label="ค่า b"></div>
+    <p class="mute" style="margin:0" id="trTxt"></p>
+    <label class="chk"><input type="checkbox" id="trArr" checked> แสดงลูกศรจากจุดไปยังภาพ</label>
+  </div>
+</section>
+
+<!-- ===== สะท้อน ===== -->
+<section data-p="rf" hidden>
+  <div class="card">
+    <h3>เส้นสะท้อน</h3>
+    <div class="seg sm" role="group" aria-label="เลือกเส้นสะท้อน" id="rfSeg">
+      <button data-m="x">แกน X</button>
+      <button data-m="y">แกน Y</button>
+      <button data-m="xk">x = k</button>
+      <button data-m="yk">y = k</button>
+      <button data-m="d1">y = x</button>
+      <button data-m="d2">y = −x</button>
+    </div>
+    <div class="sl" id="rfK"><b>k</b><input type="range" id="rk" min="-8" max="8" step="1" aria-label="ค่า k"><input type="number" id="rkN" step="1" aria-label="ค่า k"></div>
+    <div class="eq" id="rfEq"></div>
+    <p class="mute" style="margin:0" id="rfTxt"></p>
+    <label class="chk"><input type="checkbox" id="rfPerp" checked> แสดงเส้นเชื่อมจุดคู่กัน (ตั้งฉากกับเส้นสะท้อน)</label>
+  </div>
+</section>
+
+<!-- ===== หมุน ===== -->
+<section data-p="rt" hidden>
+  <div class="card">
+    <h3>มุมและทิศการหมุน</h3>
+    <div class="seg sm" role="group" aria-label="มุมที่ใช้บ่อย" id="rtQuick">
+      <button data-a="90">90°</button><button data-a="180">180°</button><button data-a="270">270°</button>
+    </div>
+    <div class="sl"><b>θ</b><input type="range" id="ra" min="0" max="360" step="15" aria-label="ขนาดมุม"><input type="number" id="raN" step="15" min="0" max="360" aria-label="ขนาดมุม (องศา)"></div>
+    <div class="seg sm" role="group" aria-label="ทิศการหมุน">
+      <button id="rCcw">↺ ทวนเข็มนาฬิกา</button><button id="rCw">↻ ตามเข็มนาฬิกา</button>
+    </div>
+    <h3 style="margin-top:10px">จุดหมุน <span class="mute">(ลากจุดสีชมพูบนกราฟได้)</span></h3>
+    <div class="seg sm"><span id="rcTxt" style="font:500 18px Mitr,sans-serif;align-self:center;flex:1"></span><button id="rcO">ใช้จุดกำเนิด (0, 0)</button></div>
+    <div class="eq" id="rtEq"></div>
+    <p class="mute" style="margin:0" id="rtTxt"></p>
+    <label class="chk"><input type="checkbox" id="rtAll"> แสดงมุมหมุนของทุกจุด (ไม่ใช่แค่ A)</label>
+  </div>
+</section>
+
+<!-- ===== ตารางพิกัด + สมบัติ (ใช้ร่วม) ===== -->
+<div class="card" id="factCard">
+  <h3><span class="key" style="background:var(--c0)"></span>รูปต้นแบบ &nbsp; <span class="key" style="background:var(--c1)"></span>ภาพที่ได้</h3>
+  <table class="tv"><thead><tr><th>จุด</th><th>พิกัดเดิม</th><th>ภาพ</th><th>พิกัดภาพ</th></tr></thead><tbody id="tvBody"></tbody></table>
+  <h3 style="margin-top:12px">สังเกต</h3>
+  <ul class="props" id="props"></ul>
+</div>
+
+<!-- ===== ภารกิจ ===== -->
+<section data-p="qz" hidden>
+  <div class="card">
+    <div class="seg sm" role="group" aria-label="ชนิดภารกิจ" id="qType">
+      <button data-q="mix">คละ</button><button data-q="pt">หาพิกัดภาพ</button><button data-q="id">บอกการแปลง</button><button data-q="draw">วาดภาพ</button>
+    </div>
+    <div class="seg sm" role="group" aria-label="การแปลงที่ใช้" id="qKind" style="margin-top:6px">
+      <button data-k="all">ทุกแบบ</button><button data-k="tr">เลื่อนขนาน</button><button data-k="rf">สะท้อน</button><button data-k="rt">หมุน</button>
+    </div>
+  </div>
+  <div class="card quiz">
+    <div class="score" id="qScore">ทำได้ 0 / 0 ข้อ</div>
+    <div class="q" id="qQ"></div>
+    <div class="ans" id="qPt" hidden>(<input id="qx" inputmode="numeric" aria-label="พิกัด x ของภาพ">,<input id="qy" inputmode="numeric" aria-label="พิกัด y ของภาพ">)<button class="pri" id="qPtChk">ตรวจ</button></div>
+    <div class="choices" id="qCh" hidden></div>
+    <div id="qDraw" hidden>
+      <p class="mute" style="margin:0 0 6px" id="qDrawTxt"></p>
+      <div class="seg sm" style="margin-bottom:6px"><button class="pri" id="qDrawChk">ตรวจ</button><button id="qDrawClr">ล้างจุด</button></div>
+    </div>
+    <div class="msg" id="qMsg" aria-live="polite"></div>
+    <div class="seg"><button id="qShow">ดูเฉลย</button><button id="qNext">ข้อต่อไป →</button></div>
+  </div>
+</section>
+</div>
+</div>
+</main>
+<footer class="wrap">สื่อการสอนคณิตศาสตร์ ม.2 เรื่องการแปลงทางเรขาคณิต · โรงเรียนบ้านห้วยสะแก · ใช้ได้ทั้งคอมพิวเตอร์ ทีวี และมือถือ</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const cv=$('#cv'), ctx=cv.getContext('2d'), gwrap=$('#gwrap');
+// อ่านสีจากตัวแปร CSS (light-dark() ต้องให้เบราว์เซอร์แปลงก่อน canvas จึงใช้ได้)
+const probe=document.createElement('i');probe.style.display='none';document.body.appendChild(probe);let CC={};
+const css=n=>CC[n]||(probe.style.color='var('+n+')',CC[n]=getComputedStyle(probe).color);
+const MINUS='−', PR='′';
+const r2=v=>Math.round(v*100)/100;
+function fmt(v){if(!isFinite(v))return '—';v=r2(v);if(Object.is(v,-0)||Math.abs(v)<1e-9)v=0;return String(v).replace('-',MINUS)}
+const pt=p=>'('+fmt(p[0])+', '+fmt(p[1])+')';
+const NAMES='ABCDEFGH';
+const ri=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+// ---------- การแปลง ----------
+function rot(p,c,deg){const t=deg*Math.PI/180,co=Math.cos(t),si=Math.sin(t),dx=p[0]-c[0],dy=p[1]-c[1];
+  let x=c[0]+dx*co-dy*si,y=c[1]+dx*si+dy*co;x=Math.abs(x-Math.round(x))<1e-9?Math.round(x):x;y=Math.abs(y-Math.round(y))<1e-9?Math.round(y):y;return [x,y]}
+function refl(p,m,k){const[x,y]=p;switch(m){case'x':return[x,-y];case'y':return[-x,y];case'xk':return[2*k-x,y];case'yk':return[x,2*k-y];case'd1':return[y,x];default:return[-y,-x]}}
+// T = {k:'tr',v:[a,b]} | {k:'rf',m,kk} | {k:'rt',c:[h,k],a (องศา ทวนเข็มเป็นบวก)}
+function apply(T,p){return T.k=='tr'?[p[0]+T.v[0],p[1]+T.v[1]]:T.k=='rf'?refl(p,T.m,T.kk):rot(p,T.c,T.a)}
+function interp(T,p,t){if(T.k=='tr')return[p[0]+t*T.v[0],p[1]+t*T.v[1]];if(T.k=='rt')return rot(p,T.c,T.a*t);const q=refl(p,T.m,T.kk);return[p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])]}
+const normA=a=>((a%360)+360)%360;
+function lineName(m,k){return{x:'แกน X',y:'แกน Y',xk:'เส้น x = '+fmt(k),yk:'เส้น y = '+fmt(k),d1:'เส้น y = x',d2:'เส้น y = −x'}[m]}
+function moveTxt(v){const h=v[0]?(v[0]>0?'ขวา ':'ซ้าย ')+Math.abs(v[0])+' หน่วย':'',u=v[1]?(v[1]>0?'ขึ้น ':'ลง ')+Math.abs(v[1])+' หน่วย':'';return[h,u].filter(Boolean).join(' และ')||'ไม่เลื่อน'}
+function tName(T){if(T.k=='tr')return 'เลื่อนขนาน ไปทาง'+moveTxt(T.v);
+  if(T.k=='rf')return 'สะท้อนข้าม'+lineName(T.m,T.kk);
+  const a=normA(T.a),cw=a>180,deg=cw?360-a:a;
+  return 'หมุน '+deg+'° '+(a==180?'':cw?'ตามเข็มนาฬิกา ':'ทวนเข็มนาฬิกา ')+'รอบ'+(T.c[0]||T.c[1]?'จุด '+pt(T.c):'จุดกำเนิด')}
+function ruleTxt(T){
+  if(T.k=='tr'){const a=T.v[0],b=T.v[1],s=(n,v)=>v?n+(v>0?' + ':' '+MINUS+' ')+Math.abs(v):n;return '(x, y) → ('+s('x',a)+', '+s('y',b)+')'}
+  if(T.k=='rf'){const k=T.kk,K=v=>fmt(v);return '(x, y) → '+{x:'(x, −y)',y:'(−x, y)',xk:'('+(k?K(2*k)+' − x':'−x')+', y)',yk:'(x, '+(k?K(2*k)+' − y':'−y')+')',d1:'(y, x)',d2:'(−y, −x)'}[T.m]}
+  if(T.c[0]||T.c[1])return '';
+  const a=normA(T.a);return {0:'(x, y) → (x, y)',90:'(x, y) → (−y, x)',180:'(x, y) → (−x, −y)',270:'(x, y) → (y, −x)'}[a]||''}
+const area2=P=>{let s=0;for(let i=0;i<P.length;i++){const a=P[i],b=P[(i+1)%P.length];s+=a[0]*b[1]-b[0]*a[1]}return s};
+const orient=P=>area2(P)>0?'ทวนเข็มนาฬิกา':'ตามเข็มนาฬิกา';
+
+// ---------- มุมมอง ----------
+let W=0,H=0,DPR=1;const V={cx:0,cy:0,s:30};
+function fitHome(){V.cx=0;V.cy=0;V.s=Math.max(12,Math.min(W,H)/21)}
+const X=x=>W/2+(x-V.cx)*V.s, Y=y=>H/2-(y-V.cy)*V.s, IX=px=>(px-W/2)/V.s+V.cx, IY=py=>-(py-H/2)/V.s+V.cy;
+function tickStep(){const raw=40/V.s,p=10**Math.floor(Math.log10(raw));for(const m of [1,2,5,10])if(m*p>=raw)return Math.max(1,m*p);return 10*p}
+function resize(){const r=gwrap.getBoundingClientRect();DPR=devicePixelRatio||1;const first=!W;W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);if(first)fitHome();draw()}
+function zoomAt(f,px,py){const x=IX(px),y=IY(py);V.s=Math.min(200,Math.max(6,V.s*f));V.cx=x-(px-W/2)/V.s;V.cy=y+(py-H/2)/V.s;draw()}
+
+// ---------- วาดพื้นฐาน ----------
+function halo(t,x,y,col){ctx.save();ctx.lineWidth=4;ctx.strokeStyle=css('--board');ctx.lineJoin='round';ctx.strokeText(t,x,y);ctx.fillStyle=col||css('--mute');ctx.fillText(t,x,y);ctx.restore()}
+function drawGrid(){
+  ctx.fillStyle=css('--board');ctx.fillRect(0,0,W,H);
+  const st=tickStep(),x0=IX(0),x1=IX(W),y0=IY(H),y1=IY(0);
+  if($('#optGrid').checked&&V.s>=8){
+    ctx.lineWidth=1;ctx.strokeStyle=css('--grid');ctx.beginPath();
+    for(let x=Math.ceil(x0);x<=x1;x++){const p=Math.round(X(x))+.5;ctx.moveTo(p,0);ctx.lineTo(p,H)}
+    for(let y=Math.ceil(y0);y<=y1;y++){const p=Math.round(Y(y))+.5;ctx.moveTo(0,p);ctx.lineTo(W,p)}
+    ctx.stroke();
+    if(st>1){ctx.strokeStyle=css('--grid2');ctx.beginPath();
+      for(let x=Math.ceil(x0/st)*st;x<=x1;x+=st){const p=Math.round(X(x))+.5;ctx.moveTo(p,0);ctx.lineTo(p,H)}
+      for(let y=Math.ceil(y0/st)*st;y<=y1;y+=st){const p=Math.round(Y(y))+.5;ctx.moveTo(0,p);ctx.lineTo(W,p)}
+      ctx.stroke()}
+  }
+  const ax=Math.min(Math.max(X(0),0),W),ay=Math.min(Math.max(Y(0),0),H),axis=css('--axis');
+  ctx.strokeStyle=axis;ctx.fillStyle=axis;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(0,ay);ctx.lineTo(W,ay);ctx.moveTo(ax,0);ctx.lineTo(ax,H);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(W,ay);ctx.lineTo(W-11,ay-6);ctx.lineTo(W-11,ay+6);ctx.fill();
+  ctx.beginPath();ctx.moveTo(ax,0);ctx.lineTo(ax-6,11);ctx.lineTo(ax+6,11);ctx.fill();
+  ctx.font='600 '+(W<500?15:18)+'px Mitr,sans-serif';ctx.textAlign='right';ctx.textBaseline='top';
+  ctx.fillText('X',W-6,Math.min(ay+8,H-22));ctx.textAlign='left';ctx.fillText('Y',Math.min(ax+10,W-20),4);
+  const fs=W<500?12:14;ctx.font=fs+'px Mitr,sans-serif';
+  const lab=v=>String(Math.round(v)).replace('-',MINUS),ly=ay+5>H-fs-4?ay-fs-5:ay+5;
+  ctx.textAlign='center';ctx.textBaseline='top';
+  for(let x=Math.ceil(x0/st)*st;x<=x1;x+=st){if(!Math.round(x))continue;const p=X(x);if(p<14||p>W-24)continue;halo(lab(x),p,ly)}
+  ctx.textAlign='right';ctx.textBaseline='middle';const lx=ax-6<28?ax+8:ax-6;if(ax-6<28)ctx.textAlign='left';
+  for(let y=Math.ceil(y0/st)*st;y<=y1;y+=st){if(!Math.round(y))continue;const p=Y(y);if(p<20||p>H-10)continue;halo(lab(y),lx,p)}
+  if(X(0)>0&&X(0)<W&&Y(0)>0&&Y(0)<H){ctx.textAlign='right';ctx.textBaseline='top';halo('0',X(0)-5,Y(0)+4)}
+}
+function seg(a,b,col,w=2,dash){ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;if(dash)ctx.setLineDash(dash);ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]));ctx.stroke();ctx.restore()}
+function arrow(a,b,col,w=2.5,dash){const x1=X(a[0]),y1=Y(a[1]),x2=X(b[0]),y2=Y(b[1]),L=Math.hypot(x2-x1,y2-y1);if(L<4)return;
+  const ux=(x2-x1)/L,uy=(y2-y1)/L,h=Math.min(13,L*.45);ctx.save();ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=w;if(dash)ctx.setLineDash(dash);
+  ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2-ux*h*.8,y2-uy*h*.8);ctx.stroke();ctx.setLineDash([]);
+  ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-ux*h-uy*h*.5,y2-uy*h+ux*h*.5);ctx.lineTo(x2-ux*h+uy*h*.5,y2-uy*h-ux*h*.5);ctx.fill();ctx.restore()}
+function dot(p,col,r=6){ctx.save();ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),r,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=2.5;ctx.strokeStyle=css('--board');ctx.stroke();ctx.restore()}
+function poly(P,col,o={}){if(!P.length)return;ctx.save();ctx.beginPath();P.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));ctx.closePath();
+  if(o.fill!==false){ctx.globalAlpha=o.alpha??.18;ctx.fillStyle=col;ctx.fill();ctx.globalAlpha=1}
+  ctx.strokeStyle=col;ctx.lineWidth=o.w||3;ctx.lineJoin='round';if(o.dash)ctx.setLineDash(o.dash);ctx.stroke();ctx.restore()}
+function vlabels(P,col,suf){const n=P.length,cx=P.reduce((s,p)=>s+p[0],0)/n,cy=P.reduce((s,p)=>s+p[1],0)/n;
+  ctx.font='600 '+(W<500?15:18)+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+  P.forEach((p,i)=>{let dx=X(p[0])-X(cx),dy=Y(p[1])-Y(cy),L=Math.hypot(dx,dy)||1;halo(NAMES[i]+suf,X(p[0])+dx/L*17,Y(p[1])+dy/L*17,col)})}
+function textAt(t,px,py,col,al='left'){ctx.font='500 '+(W<500?14:16)+'px Mitr,sans-serif';ctx.textAlign=al;ctx.textBaseline='middle';halo(t,px,py,col)}
+function mirror(m,k,col,w=3){const big=1e4;let a,b;switch(m){case'x':a=[-big,0];b=[big,0];break;case'y':a=[0,-big];b=[0,big];break;case'xk':a=[k,-big];b=[k,big];break;case'yk':a=[-big,k];b=[big,k];break;case'd1':a=[-big,-big];b=[big,big];break;default:a=[-big,big];b=[big,-big]}
+  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=w;ctx.setLineDash([12,7]);ctx.beginPath();ctx.moveTo(X(a[0]),Y(a[1]));ctx.lineTo(X(b[0]),Y(b[1]));ctx.stroke();ctx.restore()}
+function angArc(c,p,deg,col){const r=Math.hypot(X(p[0])-X(c[0]),Y(p[1])-Y(c[1]));if(r<6)return;const rr=Math.min(r*.45,60),st=Math.atan2(-(p[1]-c[1]),p[0]-c[0]),en=st-deg*Math.PI/180;
+  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.arc(X(c[0]),Y(c[1]),rr,st,en,deg>0);ctx.stroke();
+  const x2=X(c[0])+rr*Math.cos(en),y2=Y(c[1])+rr*Math.sin(en),d=deg>0?-1:1,tx=-Math.sin(en)*d,ty=Math.cos(en)*d;
+  ctx.fillStyle=col;ctx.beginPath();ctx.moveTo(x2+tx*2,y2+ty*2);ctx.lineTo(x2-tx*9-Math.cos(en)*5,y2-ty*9-Math.sin(en)*5);ctx.lineTo(x2-tx*9+Math.cos(en)*5,y2-ty*9+Math.sin(en)*5);ctx.fill();
+  const mid=(st+en)/2;textAt(Math.abs(deg)+'°',X(c[0])+(rr+16)*Math.cos(mid),Y(c[1])+(rr+16)*Math.sin(mid),col,'center');ctx.restore()}
+function tickMark(a,b,col){const mx=(X(a[0])+X(b[0]))/2,my=(Y(a[1])+Y(b[1]))/2,dx=X(b[0])-X(a[0]),dy=Y(b[1])-Y(a[1]),L=Math.hypot(dx,dy)||1,nx=-dy/L*6,ny=dx/L*6;
+  ctx.save();ctx.strokeStyle=col;ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(mx+nx,my+ny);ctx.lineTo(mx-nx,my-ny);ctx.stroke();ctx.restore()}
+
+// ---------- ย้อนขั้น (undo) ----------
+const UNDO={main:[],qz:[]};let pending=null;
+const uk=()=>tab=='qz'?'qz':'main';
+function snapState(){return JSON.stringify(tab=='qz'?{pl:S.qz.pl}:{P:S.P,tr:S.tr,rf:S.rf,rt:S.rt})}
+function begin(){if(pending===null)pending=snapState()}
+function commit(){if(pending!==null&&pending!==snapState()){UNDO[uk()].push(pending);if(UNDO[uk()].length>100)UNDO[uk()].shift()}pending=null;undoBtn()}
+function act(fn){begin();fn();commit();sync()}
+function undoBtn(){$('#undo').disabled=!UNDO[uk()].length}
+function undo(){const s=UNDO[uk()].pop();if(!s)return;pending=null;const o=JSON.parse(s);if(tab=='qz')S.qz.pl=o.pl;else Object.assign(S,o);anim=null;sync()}
+$('#undo').onclick=undo;
+addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()=='z'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();undo()}});
+
+// ---------- สถานะ ----------
+const SHAPES={tri:[[2,2],[6,2],[2,5]],quad:[[2,1],[6,1],[7,4],[3,5]],flag:[[2,1],[2,7],[6,6],[3,5],[3,1]],L:[[2,1],[6,1],[6,2],[3,2],[3,6],[2,6]]};
+const S={P:SHAPES.tri.map(p=>[...p]),tr:{v:[-9,-6]},rf:{m:'y',k:2},rt:{c:[0,0],a:90,cw:false},qz:{type:'mix',kind:'all',pl:[]}};
+let tab='tr',anim=null;
+function curT(){if(tab=='tr')return{k:'tr',v:S.tr.v};if(tab=='rf')return{k:'rf',m:S.rf.m,kk:S.rf.k};return{k:'rt',c:S.rt.c,a:S.rt.cw?-S.rt.a:S.rt.a}}
+
+// ---------- จุดลากได้ ----------
+let HND=[];
+function hnd(p,id,col,r=8){HND.push({x:p[0],y:p[1],id});ctx.save();ctx.beginPath();ctx.arc(X(p[0]),Y(p[1]),r,0,7);ctx.fillStyle=col;ctx.fill();ctx.lineWidth=3;ctx.strokeStyle=css('--board');ctx.stroke();ctx.restore()}
+
+// ---------- วาดแต่ละแท็บ ----------
+function draw(){
+  if(!W)return;CC={};ctx.setTransform(DPR,0,0,DPR,0,0);HND=[];drawGrid();
+  if(tab=='qz')drawQuiz();else drawMain()}
+function drawMain(){
+  const T=curT(),P=S.P,Q=P.map(p=>apply(T,p)),c0=css('--c0'),c1=css('--c1'),c2=css('--c2'),c3=css('--c3'),c4=css('--c4');
+  const hide=$('#optHide').checked&&!anim,t=anim?anim.t:1,showImg=!hide;
+  // ตัวช่วย
+  if(T.k=='rf'){mirror(T.m,T.kk,c3);
+    const lt={x:'แกน X',y:'แกน Y',xk:'x = '+fmt(T.kk),yk:'y = '+fmt(T.kk),d1:'y = x',d2:'y = −x'}[T.m];
+    const lp=T.m=='xk'?[X(T.kk)+8,26]:T.m=='yk'?[16,Y(T.kk)-14]:T.m=='d1'?[X(IY(40))+8,40]:T.m=='d2'?[X(-IY(40))+8,40]:null;
+    if(lp&&lp[0]>0&&lp[0]<W-60)textAt(lt,lp[0],lp[1],c3);
+    if(showImg&&$('#rfPerp').checked)P.forEach((p,i)=>{const q=Q[i];if(Math.hypot(q[0]-p[0],q[1]-p[1])<1e-9)return;seg(p,q,c2,2,[5,5]);const m=[(p[0]+q[0])/2,(p[1]+q[1])/2];tickMark(p,m,c2);tickMark(m,q,c2)});
+    if(T.m=='xk'||T.m=='yk'){const hp=T.m=='xk'?[T.kk,Math.round(IY(H-40))]:[Math.round(IX(W-80)),T.kk];hnd(hp,'k',c3,9)}}
+  if(T.k=='tr'&&showImg&&$('#trArr').checked)P.forEach((p,i)=>arrow(p,Q[i],c2,i?2:3,i?[6,5]:null));
+  if(T.k=='rt'){const c=T.c;if(showImg)(($('#rtAll').checked)?P.map((p,i)=>i):[0]).forEach(i=>{seg(c,P[i],c4,2,[5,5]);seg(c,Q[i],c4,2,[5,5]);angArc(c,P[i],T.a,c4)})}
+  // รูป
+  poly(P,c0);
+  if(anim){const M=P.map(p=>interp(T,p,t));poly(Q,c1,{alpha:.06,dash:[6,6],w:2});poly(M,c1,{alpha:.25})}
+  else if(showImg)poly(Q,c1);
+  vlabels(P,c0,'');if(showImg&&!anim)vlabels(Q,c1,PR);
+  P.forEach((p,i)=>hnd(p,'v'+i,c0,7));
+  if(T.k=='tr'&&showImg&&!anim)hnd(Q[0],'img0',c1,8);
+  if(T.k=='rt'){hnd(T.c,'c',c4,9);textAt('O',X(T.c[0])-12,Y(T.c[1])+14,c4,'right')}
+}
+
+// ---------- แผงข้อมูล ----------
+function setPair(r,n,v){$(r).value=v;if(document.activeElement!==$(n))$(n).value=v}
+function sync(){
+  if(tab!='qz'){const T=curT(),P=S.P,Q=P.map(p=>apply(T,p)),hide=$('#optHide').checked;
+    $('#tvBody').innerHTML=P.map((p,i)=>'<tr><td style="color:var(--c0)">'+NAMES[i]+'</td><td>'+pt(p)+'</td><td style="color:var(--c1);font:500 16px Mitr,sans-serif">'+NAMES[i]+PR+'</td><td>'+(hide?'?':pt(Q[i]))+'</td></tr>').join('');
+    const pr=[];const same='รูปต้นแบบกับภาพ <b>เท่ากันทุกประการ</b> (ความยาวด้านและขนาดมุมเท่าเดิม)';
+    const o1=orient(P),o2=orient(Q);
+    if(tab=='tr'){setPair('#ta','#taN',S.tr.v[0]);setPair('#tb','#tbN',S.tr.v[1]);
+      $('#trEq').textContent=ruleTxt(T);$('#trTxt').textContent='เวกเตอร์ ('+fmt(S.tr.v[0])+', '+fmt(S.tr.v[1])+') = เลื่อนไปทาง'+moveTxt(S.tr.v);
+      pr.push(same,'ทุกจุดเลื่อนไป <b>ทิศเดียวกัน ระยะเท่ากัน</b> → เส้นที่เชื่อมจุดกับภาพยาวเท่ากันและขนานกัน','รูปไม่หมุนและไม่กลับด้าน (เรียง A→B→C '+o1+' ทั้งรูปและภาพ)')}
+    if(tab=='rf'){$$('#rfSeg button').forEach(b=>b.classList.toggle('on',b.dataset.m==S.rf.m));$('#rfK').hidden=!/k$/.test(S.rf.m);setPair('#rk','#rkN',S.rf.k);
+      $('#rfEq').textContent=ruleTxt(T);$('#rfTxt').textContent='สะท้อนข้าม'+lineName(S.rf.m,S.rf.k)+(/k$/.test(S.rf.m)?' · ลากเส้นสีม่วงบนกราฟเพื่อเปลี่ยน k ได้':'');
+      pr.push(same,'เส้นสะท้อน <b>แบ่งครึ่งและตั้งฉาก</b> กับส่วนของเส้นตรงที่เชื่อมจุดกับภาพของจุดนั้น (เช่น AA'+PR+')','จุดที่อยู่บนเส้นสะท้อน ภาพคือจุดเดิม','ภาพ <b>กลับด้าน</b>: รูปเรียง A→B→C '+o1+' แต่ภาพเรียง A'+PR+'→B'+PR+'→C'+PR+' '+o2)}
+    if(tab=='rt'){const a=S.rt.a;setPair('#ra','#raN',a);$$('#rtQuick button').forEach(b=>b.classList.toggle('on',+b.dataset.a==a));$('#rCcw').classList.toggle('on',!S.rt.cw);$('#rCw').classList.toggle('on',S.rt.cw);
+      $('#rcTxt').textContent='O'+pt(S.rt.c);const r=ruleTxt(T);$('#rtEq').textContent=r||'(x, y) → ?';
+      $('#rtTxt').textContent='หมุน '+a+'° '+(S.rt.cw?'ตามเข็มนาฬิกา':'ทวนเข็มนาฬิกา')+' รอบจุด O'+pt(S.rt.c)+(r?'':(S.rt.c[0]||S.rt.c[1])?' · จุดหมุนไม่ใช่จุดกำเนิด ใช้วงเวียนวัดระยะ OA = OA'+PR+' และไม้โปรแทรกเตอร์วัดมุม':' · มุมนี้ไม่มีสูตรลัด ดูพิกัดจากตาราง');
+      const dA=Math.hypot(P[0][0]-S.rt.c[0],P[0][1]-S.rt.c[1]);
+      pr.push(same,'ทุกจุดอยู่ห่างจุดหมุนเท่าเดิม: OA = OA'+PR+' = '+fmt(dA)+' หน่วย','มุม AOA'+PR+' = มุม BOB'+PR+' = '+a+'° ทุกจุดหมุนด้วยมุมเท่ากัน','หมุน 180° ทวนหรือตามเข็มได้ภาพเดียวกัน · หมุน 90° ตามเข็ม = หมุน 270° ทวนเข็ม','ภาพ <b>ไม่กลับด้าน</b> (เรียง A→B→C '+o1+' ทั้งรูปและภาพ)')}
+    $('#props').innerHTML=pr.map(s=>'<li>'+s+'</li>').join('')}
+  else quizPanel();
+  draw();undoBtn()}
+
+// ---------- ปุ่มและช่องกรอก ----------
+function bindPair(r,n,set,clamp){const f=v=>{v=Math.round(+v);if(!isFinite(v))return;v=Math.max(clamp[0],Math.min(clamp[1],v));act(()=>set(v))};
+  $(r).addEventListener('pointerdown',begin);$(r).oninput=()=>{begin();set(+$(r).value);anim=null;sync()};$(r).onchange=()=>commit();$(n).onchange=()=>f($(n).value)}
+bindPair('#ta','#taN',v=>S.tr.v=[v,S.tr.v[1]],[-20,20]);
+bindPair('#tb','#tbN',v=>S.tr.v=[S.tr.v[0],v],[-20,20]);
+bindPair('#rk','#rkN',v=>S.rf.k=v,[-20,20]);
+bindPair('#ra','#raN',v=>S.rt.a=v,[0,360]);
+$$('#rfSeg button').forEach(b=>b.onclick=()=>act(()=>S.rf.m=b.dataset.m));
+$$('#rtQuick button').forEach(b=>b.onclick=()=>act(()=>S.rt.a=+b.dataset.a));
+$('#rCcw').onclick=()=>act(()=>S.rt.cw=false);$('#rCw').onclick=()=>act(()=>S.rt.cw=true);
+$('#rcO').onclick=()=>act(()=>S.rt.c=[0,0]);
+$$('[data-shape]').forEach(b=>b.onclick=()=>act(()=>S.P=SHAPES[b.dataset.shape].map(p=>[...p])));
+$('#chain').onclick=()=>{const T=curT();act(()=>S.P=S.P.map(p=>apply(T,p).map(v=>Math.round(v*1e6)/1e6)))};
+['#optGrid','#trArr','#rfPerp','#rtAll'].forEach(s=>$(s).onchange=draw);
+$('#optHide').onchange=sync;
+// เล่นการแปลง
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+$('#playBtn').onclick=()=>{if(tab=='qz')return;const dur=RM.matches?1:1600,t0=performance.now();anim={t:0};
+  const step=now=>{if(!anim)return;anim.t=Math.min(1,(now-t0)/dur);anim.t=anim.t<.5?2*anim.t*anim.t:1-2*(1-anim.t)**2;draw();
+    if(now-t0<dur)requestAnimationFrame(step);else{anim=null;if($('#optHide').checked)$('#optHide').checked=false;sync()}};requestAnimationFrame(step)};
+
+// ---------- ภารกิจ ----------
+const QZ={q:null,ok:0,n:0,done:false,shown:false};
+function randT(kind){const k=kind=='all'?pick(['tr','rf','rt']):kind;
+  if(k=='tr'){let v;do v=[ri(-6,6),ri(-6,6)];while(!v[0]&&!v[1]||Math.abs(v[0])+Math.abs(v[1])<2);return{k,v}}
+  if(k=='rf'){const m=pick(['x','y','x','y','xk','yk','d1','d2']);return{k,m,kk:/k$/.test(m)?pick([-3,-2,-1,1,2,3]):0}}
+  return{k,c:[0,0],a:pick([90,180,-90,90,-90])}}
+const inView=p=>Math.abs(p[0])<=9&&Math.abs(p[1])<=9;
+const key=P=>P.map(p=>p.map(v=>Math.round(v*1e6)).join(',')).join(';');
+function randTri(T){for(let n=0;n<500;n++){const P=[[ri(-6,6),ri(-6,6)],[ri(-6,6),ri(-6,6)],[ri(-6,6),ri(-6,6)]];
+  const a=Math.abs(area2(P));if(a<8||a>36)continue;if(P.some((p,i)=>Math.hypot(p[0]-P[(i+1)%3][0],p[1]-P[(i+1)%3][1])<2.5))continue;if(P.some(p=>Math.max(Math.abs(p[0]-P[0][0]),Math.abs(p[1]-P[0][1]))>6))continue;
+  const Q=P.map(p=>apply(T,p));if(!Q.every(inView))continue;if(key(P)==key(Q))continue;
+  // ไม่ให้รูปกับภาพทับกันมาก (ดูยาก)
+  if(P.every((p,i)=>Math.hypot(p[0]-Q[i][0],p[1]-Q[i][1])<2))continue;return P}
+  return [[1,1],[4,1],[1,3]]}
+function newQ(){const type=S.qz.type=='mix'?pick(['pt','id','draw']):S.qz.type;
+  let T=randT(S.qz.kind),P;
+  if(type=='pt'){let p;do{T=randT(S.qz.kind);p=[ri(-7,7),ri(-7,7)]}while(!inView(apply(T,p))||key([p])==key([apply(T,p)]));P=[p]}
+  else P=randTri(T);
+  const q={type,T,P,Q:P.map(p=>apply(T,p)),id:Math.random()};
+  if(type=='id'){const opts=[T],seen=new Set([key(q.Q)]);let g=0;
+    while(opts.length<4&&g++<400){const D=randT(S.qz.kind=='all'?pick(['tr','rf','rt']):S.qz.kind),k=key(P.map(p=>apply(D,p)));if(seen.has(k))continue;seen.add(k);opts.push(D)}
+    q.opts=opts.sort(()=>Math.random()-.5)}
+  QZ.q=q;QZ.done=false;QZ.shown=false;S.qz.pl=[];UNDO.qz=[];pending=null;
+  $('#qx').value='';$('#qy').value='';msg('');sync();
+  if(type=='pt')setTimeout(()=>$('#qx').focus({preventScroll:true}),0)}
+function msg(t,c){const m=$('#qMsg');m.textContent=t;m.className='msg '+(c||'')}
+function score(ok){if(QZ.done)return;QZ.done=true;QZ.n++;if(ok)QZ.ok++}
+function quizPanel(){const q=QZ.q;if(!q)return;
+  $$('#qType button').forEach(b=>b.classList.toggle('on',b.dataset.q==S.qz.type));$$('#qKind button').forEach(b=>b.classList.toggle('on',b.dataset.k==S.qz.kind));
+  $('#qScore').textContent='ทำได้ '+QZ.ok+' / '+QZ.n+' ข้อ';
+  $('#qPt').hidden=q.type!='pt';$('#qCh').hidden=q.type!='id';$('#qDraw').hidden=q.type!='draw';
+  if(q.type=='pt')$('#qQ').textContent='จุด A'+pt(q.P[0])+' '+tName(q.T)+' ได้ภาพเป็นจุด A'+PR+' พิกัดใด';
+  if(q.type=='id'){$('#qQ').textContent='สามเหลี่ยม A'+PR+'B'+PR+'C'+PR+' (สีแดง) ได้จากการแปลงสามเหลี่ยม ABC แบบใด';
+    if($('#qCh').dataset.k!=String(q.id)){$('#qCh').dataset.k=String(q.id);
+      $('#qCh').innerHTML='';q.opts.forEach(o=>{const b=document.createElement('button');b.textContent=tName(o);b.onclick=()=>{if(QZ.done)return;const ok=o===q.T;b.classList.add(ok?'ok':'bad');if(!ok)[...$('#qCh').children][q.opts.indexOf(q.T)].classList.add('ok');score(ok);msg(ok?'ถูกต้อง เก่งมาก!':'ยังไม่ถูก คำตอบที่ถูกคือ '+tName(q.T),ok?'ok':'bad');quizPanel()};$('#qCh').appendChild(b)})}}
+  if(q.type=='draw'){$('#qQ').textContent='วาดภาพของสามเหลี่ยม ABC เมื่อ'+tName(q.T);
+    const n=S.qz.pl.length;$('#qDrawTxt').textContent=n<3?'แตะจุดบนกราฟเพื่อวาง '+NAMES[n]+PR+' (วางแล้วลากย้ายได้)':'วางครบ 3 จุดแล้ว กดตรวจ';$('#qDrawChk').disabled=n<3||QZ.shown}
+  $('#qShow').disabled=QZ.shown}
+function drawQuiz(){const q=QZ.q;if(!q)return;const T=q.T,c0=css('--c0'),c1=css('--c1'),c2=css('--c2'),c3=css('--c3'),c4=css('--c4');
+  if(T.k=='rf')mirror(T.m,T.kk,c3);
+  if(T.k=='rt'){dot(T.c,c4,7);textAt('O',X(T.c[0])-12,Y(T.c[1])+14,c4,'right')}
+  if(q.type=='pt'){dot(q.P[0],c0,8);textAt('A'+pt(q.P[0]),X(q.P[0][0])+12,Y(q.P[0][1])-14,c0);
+    if(QZ.shown||QZ.done){dot(q.Q[0],c1,8);textAt('A'+PR+pt(q.Q[0]),X(q.Q[0][0])+12,Y(q.Q[0][1])-14,c1);if(T.k=='tr')arrow(q.P[0],q.Q[0],c2,2.5,[6,5]);if(T.k=='rt')angArc(T.c,q.P[0],T.a,c4);if(T.k=='rf')seg(q.P[0],q.Q[0],c2,2,[5,5])}
+    if(q.mine)dot(q.mine,css('--mute'),6);return}
+  poly(q.P,c0);vlabels(q.P,c0,'');
+  if(q.type=='id'){poly(q.Q,c1);vlabels(q.Q,c1,PR);return}
+  // draw
+  if(QZ.shown){poly(q.Q,c1,{alpha:.1,dash:[6,6]});vlabels(q.Q,c1,PR)}
+  const pl=S.qz.pl;if(pl.length>1){ctx.save();ctx.strokeStyle=css('--c2');ctx.lineWidth=3;ctx.beginPath();pl.forEach((p,i)=>i?ctx.lineTo(X(p[0]),Y(p[1])):ctx.moveTo(X(p[0]),Y(p[1])));if(pl.length==3)ctx.closePath();ctx.stroke();ctx.restore()}
+  pl.forEach((p,i)=>{const ok=QZ.done?key([p])==key([q.Q[i]]):null;hnd(p,'q'+i,ok===null?c2:ok?css('--ok'):css('--bad'),8);textAt(NAMES[i]+PR,X(p[0])+12,Y(p[1])-14,c2)})}
+$('#qPtChk').onclick=()=>{const q=QZ.q;if(!q||q.type!='pt'||QZ.done)return;const p=v=>+String(v).replace(/[−–]/g,'-').trim();
+  const x=p($('#qx').value),y=p($('#qy').value);if($('#qx').value.trim()===''||$('#qy').value.trim()===''||!isFinite(x)||!isFinite(y)){msg('กรอกพิกัด x และ y ให้ครบ','bad');return}
+  const ok=Math.abs(x-q.Q[0][0])<1e-6&&Math.abs(y-q.Q[0][1])<1e-6;q.mine=ok?null:[x,y];score(ok);
+  msg(ok?'ถูกต้อง! A'+PR+pt(q.Q[0]):'ยังไม่ถูก คำตอบคือ A'+PR+pt(q.Q[0])+' (จุดสีเทาคือที่ตอบ)',ok?'ok':'bad');sync()};
+['#qx','#qy'].forEach(s=>$(s).addEventListener('keydown',e=>{if(e.key=='Enter')$('#qPtChk').click()}));
+$('#qDrawChk').onclick=()=>{const q=QZ.q;if(!q||S.qz.pl.length<3||QZ.done)return;const good=S.qz.pl.map((p,i)=>key([p])==key([q.Q[i]])),ok=good.every(Boolean);score(ok);
+  msg(ok?'ถูกต้องทั้ง 3 จุด เยี่ยมมาก!':'ถูก '+good.filter(Boolean).length+' จาก 3 จุด (จุดสีแดงยังไม่ถูก) กดดูเฉลยได้',ok?'ok':'bad');sync()};
+$('#qDrawClr').onclick=()=>{if(QZ.done)return;act(()=>S.qz.pl=[])};
+$('#qShow').onclick=()=>{const q=QZ.q;if(!q)return;if(!QZ.done){QZ.done=true;QZ.n++}QZ.shown=true;
+  msg('เฉลย: '+(q.type=='pt'?'A'+PR+pt(q.Q[0]):q.type=='id'?tName(q.T):q.Q.map((p,i)=>NAMES[i]+PR+pt(p)).join(' ')));
+  if(q.type=='id')[...$('#qCh').children][q.opts.indexOf(q.T)].classList.add('ok');sync()};
+$('#qNext').onclick=newQ;
+$$('#qType button').forEach(b=>b.onclick=()=>{S.qz.type=b.dataset.q;newQ()});
+$$('#qKind button').forEach(b=>b.onclick=()=>{S.qz.kind=b.dataset.k;newQ()});
+
+// ---------- เมาส์/นิ้ว ----------
+const ptrs=new Map();let drag=null,pinch=null;
+const pos=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+const snap=v=>Math.round(v);
+function hitH(px,py){let best=null,bd=22;for(const h of HND){const d=Math.hypot(X(h.x)-px,Y(h.y)-py);if(d<bd){bd=d;best=h}}return best}
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);const p=pos(e);ptrs.set(e.pointerId,p);
+  if(ptrs.size==2){const[a,b]=[...ptrs.values()];pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])};if(drag&&drag.h)commit();drag=null;return}
+  const h=hitH(p[0],p[1]);if(h){drag={h,id:h.id};begin();anim=null}else drag={pan:true,sx:p[0],sy:p[1],cx:V.cx,cy:V.cy,moved:false};});
+cv.addEventListener('pointermove',e=>{const p=pos(e);
+  if(ptrs.has(e.pointerId))ptrs.set(e.pointerId,p);
+  $('#readout').textContent='('+fmt(snap(IX(p[0])))+', '+fmt(snap(IY(p[1])))+')';
+  if(pinch&&ptrs.size==2){const[a,b]=[...ptrs.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);zoomAt(d/pinch.d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch.d=d;return}
+  if(!drag){cv.className=hitH(p[0],p[1])?'hand':'';return}
+  if(drag.h){const x=snap(IX(p[0])),y=snap(IY(p[1])),id=drag.id;
+    if(id[0]=='v')S.P[+id.slice(1)]=[x,y];
+    else if(id=='img0')S.tr.v=[x-S.P[0][0],y-S.P[0][1]];
+    else if(id=='k')S.rf.k=S.rf.m=='xk'?x:y;
+    else if(id=='c')S.rt.c=[x,y];
+    else if(id[0]=='q'&&!QZ.done)S.qz.pl[+id.slice(1)]=[x,y];
+    sync();return}
+  if(drag.pan){const dx=p[0]-drag.sx,dy=p[1]-drag.sy;if(Math.hypot(dx,dy)>6)drag.moved=true;if(drag.moved){cv.className='pan';V.cx=drag.cx-dx/V.s;V.cy=drag.cy+dy/V.s;draw()}}});
+function up(e){const p=pos(e);ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
+  if(drag&&drag.h)commit();
+  else if(drag&&drag.pan&&!drag.moved&&tab=='qz'&&QZ.q&&QZ.q.type=='draw'&&!QZ.done&&S.qz.pl.length<3){const x=snap(IX(p[0])),y=snap(IY(p[1]));act(()=>S.qz.pl.push([x,y]))}
+  drag=null;cv.className=''}
+cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+cv.addEventListener('wheel',e=>{e.preventDefault();const p=pos(e);zoomAt(Math.exp(-e.deltaY*.0015),p[0],p[1])},{passive:false});
+$('#zin').onclick=()=>zoomAt(1.25,W/2,H/2);$('#zout').onclick=()=>zoomAt(.8,W/2,H/2);$('#home').onclick=()=>{fitHome();draw()};
+$('#fs').onclick=()=>{if(document.fullscreenElement)document.exitFullscreen();else if(gwrap.requestFullscreen)gwrap.requestFullscreen().catch(()=>{})};
+
+// ---------- แท็บ ----------
+function hint(){$('#hint').textContent={tr:'ลากจุด A′ เพื่อเปลี่ยนการเลื่อน',rf:'ลองเปลี่ยนเส้นสะท้อน',rt:'ลากจุดหมุน O ได้',qz:''}[tab]}
+function go(v){if(!['tr','rf','rt','qz'].includes(v))v='tr';tab=v;pending=null;anim=null;
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v==v));$$('section[data-p]').forEach(s=>s.hidden=s.dataset.p!=v);
+  const q=v=='qz';$('#shapeCard').hidden=q;$('#factCard').hidden=q;$('#playBtn').hidden=q;$('#optHide').parentNode.hidden=q;
+  if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(q&&!QZ.q)newQ();hint();sync()}
+$$('.tab').forEach(t=>t.onclick=()=>go(t.dataset.v));
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+new ResizeObserver(resize).observe(gwrap);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change',draw);
+document.fonts&&document.fonts.ready.then(draw);
+go(location.hash.slice(1)||'tr');
+}
+</script>
+<script>
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+</script>
+</body>
+</html>
