@@ -231,6 +231,14 @@ body.vmode>*:not(.view):not(script){display:none!important}
 .md-ch{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 2px}
 .md-ch button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;min-height:32px;padding:0 12px;font:600 13px Sarabun,sans-serif;cursor:pointer}
 .md-ch button.on{background:var(--band);border-color:var(--band);color:#fff}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:12px}
+.sg button{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;border:1px solid var(--line);border-left:6px solid var(--k);border-radius:14px;background:var(--card);color:var(--ink);padding:12px 12px 10px;cursor:pointer;font:600 16px Prompt,Sarabun,sans-serif;min-height:92px}
+.sg button i{font-style:normal;font-size:26px;line-height:1}
+.sg button small{font:400 13px Sarabun,sans-serif;color:var(--mute)}
+.sg button.z{opacity:.6}
+.sh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--bg);border-left:6px solid var(--k)}
+.sh b{font:600 18px Prompt,Sarabun,sans-serif;flex:1}
+.sh button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;min-height:36px;padding:0 12px;font:600 14px Sarabun,sans-serif;cursor:pointer}
 .md-it{border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-top:10px;font-size:15px;line-height:1.45}
 .md-it h3{margin:0;font:600 17px Prompt,Sarabun,sans-serif}
 .md-it .mt{font-size:13px;color:var(--mute);margin:2px 0}
@@ -901,7 +909,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
   $d('cv-back').addEventListener('click', closeView);
   $d('tv-back').addEventListener('click', closeView);
   $d('mv-back').addEventListener('click', closeView);
-  $d('door-media').addEventListener('click', e => { e.preventDefault(); openView('media'); });
+  $d('door-media').addEventListener('click', e => { e.preventDefault(); mSub = ''; $d('md-q').value = ''; openView('media'); });
   window.addEventListener('hashchange', () => { if (!VIEWS[location.hash.slice(1)]) viewPushed = false; routeView(); });
   // สรุปบนการ์ด "ภาพรวมวันนี้" ตามตัวเลขล่าสุด
   { const mo = new MutationObserver(todaySum); ['me-sum', 'd-sum', 'r-sum'].forEach(id => mo.observe($d(id), { childList: true, characterData: true, subtree: true })); mo.observe($d('r-d'), { attributes: true, attributeFilter: ['hidden'] }); }
@@ -915,6 +923,15 @@ body.vmode>*:not(.view):not(script){display:none!important}
    * ถ้าหลังบ้านยังไม่มีคำสั่งนี้ ใช้รายการตั้งต้นในไฟล์ (MEDIA_SEED) */
   const MEDIA_SEED = [{ id: 'm1', t: 'แยกตัวประกอบพหุนามดีกรีสอง (Algebra Tiles)', s: 'คณิตศาสตร์', g: 'ม.2', u: 'https://appkondee.github.io/teacher/media/factoring/', k: 'สื่อโต้ตอบ', d: 'ลากแผ่นพีชคณิต x², x, 1 (มีแผ่นลบและคู่ศูนย์) ต่อเป็นสี่เหลี่ยม แล้วอ่านตัวประกอบ · โหมดหาคู่เลขทีละขั้น · ใช้บนมือถือ/จอทีวีได้', by: 'ผู้ดูแลระบบ' }, { id: 'm2', t: 'กราฟแบบโต้ตอบ (จุดบนระนาบ · เส้นตรง · พาราโบลา)', s: 'คณิตศาสตร์', g: 'ม.1–ม.3', u: 'https://appkondee.github.io/teacher/media/graphing/', k: 'สื่อโต้ตอบ', d: 'วางจุดคู่อันดับ+ภารกิจอ่าน/วางจุด (ม.1) · เส้นตรง y = mx + c ปรับ m, c หรือลากสองจุด ดูสามเหลี่ยมความชัน (ม.2) · พาราโบลา y = ax² + bx + c / รูปจุดยอด (ม.3) · พิมพ์สมการเองหลายกราฟพร้อมจุดตัด · ใช้บนมือถือ/จอทีวีได้', by: 'ผู้ดูแลระบบ' }];
   const MK = { 'สื่อโต้ตอบ': '🧩', 'วิดีโอ': '🎬', 'สไลด์': '📊', 'ใบงาน': '📝', 'เกม/แบบทดสอบ': '🎮', 'อื่น ๆ': '🔗' };
+  // หมวดวิชา (8 กลุ่มสาระ + กิจกรรม + อื่น ๆ) · สื่อที่ใส่วิชาแบบอื่นจะจัดเข้าหมวดด้วยคำในวงเล็บ m
+  const SUBJ = [
+    ['ภาษาไทย', '📖', '#dc2626', /ไทย/], ['คณิตศาสตร์', '➗', '#2563eb', /คณิต|math/i],
+    ['วิทยาศาสตร์และเทคโนโลยี', '🔬', '#059669', /วิทย|เทคโน|คอมพิว|วิทยาการคำนวณ|ฟิสิก|เคมี|ชีว/], ['สังคมศึกษา ศาสนาและวัฒนธรรม', '🌏', '#b45309', /สังคม|ประวัติ|ศาสนา|หน้าที่|ภูมิ/],
+    ['สุขศึกษาและพลศึกษา', '⚽', '#0891b2', /สุข|พละ|พลศึกษา/], ['ศิลปะ', '🎨', '#c026d3', /ศิลป|ดนตรี|นาฏ/],
+    ['การงานอาชีพ', '🛠️', '#65a30d', /การงาน|อาชีพ|เกษตร|งานบ้าน/], ['ภาษาต่างประเทศ', '🔤', '#7c3aed', /อังกฤษ|english|ต่างประเทศ|จีน/i],
+    ['กิจกรรมพัฒนาผู้เรียน', '🏕️', '#ea580c', /กิจกรรม|ลูกเสือ|แนะแนว|ชุมนุม/], ['อื่น ๆ', '📦', '#64748b', /.*/]];
+  const subjOf = m => (SUBJ.find(x => x[3].test(m.s || '')) || SUBJ[SUBJ.length - 1])[0];
+  let mSub = '';
   let MEDIA = LS.get('home_media'), mediaOff = false, mFilter = '', mEdit = null, mErr = '', mSaving = false, mBusy = false;
   const mItems = () => (MEDIA && MEDIA.items) || MEDIA_SEED;
   function loadMedia() {
@@ -927,11 +944,17 @@ body.vmode>*:not(.view):not(script){display:none!important}
   function renderMedia() {
     const all = mItems();
     $d('media-sum').textContent = all.length ? 'มี ' + all.length + ' สื่อ · ล่าสุด: ' + all[0].t : 'รวมลิงก์สื่อการสอนของครูทุกคน';
-    const subs = [...new Set(all.map(m => m.s).filter(Boolean))];
-    $d('md-ch').innerHTML = subs.length > 1 ? ['', ...subs].map(x => '<button type="button" data-f="' + escH(x) + '" class="' + (x === mFilter ? 'on' : '') + '">' + (x ? escH(x) : 'ทุกวิชา') + '</button>').join('') : '';
-    $d('md-ch').querySelectorAll('button').forEach(b => b.onclick = () => { mFilter = b.dataset.f; renderMedia(); });
     const q = $d('md-q').value.trim().toLowerCase();
-    const list = all.filter(m => (!mFilter || m.s === mFilter) && (!q || [m.t, m.s, m.g, m.k, m.d, m.by].join(' ').toLowerCase().includes(q)));
+    const cnt = {}; all.forEach(m => { const k = subjOf(m); cnt[k] = (cnt[k] || 0) + 1; });
+    $d('md-ch').innerHTML = '';
+    // ยังไม่เลือกวิชาและไม่ได้ค้นหา → แสดงปุ่มหมวดวิชา
+    if (!mSub && !q) {
+      $d('md-list').innerHTML = '<div class="sg">' + SUBJ.filter(x => x[0] !== 'อื่น ๆ' || cnt['อื่น ๆ']).map(([n, ic, c]) => '<button type="button" data-s="' + escH(n) + '" style="--k:' + c + '"' + (cnt[n] ? '' : ' class="z"') + '><i>' + ic + '</i>' + escH(n) + '<small>' + (cnt[n] ? cnt[n] + ' สื่อ' : 'ยังไม่มีสื่อ') + '</small></button>').join('') + '</div>';
+      $d('md-list').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { mSub = b.dataset.s; renderMedia(); $d('mediav').scrollIntoView({ block: 'start' }); });
+      return;
+    }
+    const S = SUBJ.find(x => x[0] === mSub);
+    const list = all.filter(m => (!mSub || subjOf(m) === mSub) && (!q || [m.t, m.s, m.g, m.k, m.d, m.by].join(' ').toLowerCase().includes(q)));
     let h = list.map(m => '<div class="md-it"><h3>' + (MK[m.k] || '🔗') + ' ' + escH(m.t) + '</h3>'
       + '<div class="mt">' + [m.s, m.g, m.k].filter(Boolean).map(x => '<span class="tg">' + escH(x) + '</span>').join('') + (m.by ? ' เพิ่มโดย ' + escH(m.by) : '') + '</div>'
       + (m.d ? '<p class="ds">' + escH(m.d) + '</p>' : '')
@@ -939,8 +962,11 @@ body.vmode>*:not(.view):not(script){display:none!important}
       + '<button type="button" class="ln" data-l="' + escH(m.id) + '">ส่งให้นักเรียนทาง LINE</button><button type="button" data-c="' + escH(m.id) + '">คัดลอกลิงก์</button>'
       + (!mediaOff && AUTH && (AUTH.admin || !m.by || m.by === AUTH.name) ? '<button type="button" data-e="' + escH(m.id) + '">แก้ไข</button><button type="button" data-x="' + escH(m.id) + '">ลบ</button>' : '')
       + '</div></div>').join('');
-    if (!list.length) h = '<p class="dmsg">' + (all.length ? 'ไม่พบสื่อที่ค้นหา' : 'ยังไม่มีสื่อ กด "＋ เพิ่มสื่อ" เพื่อเพิ่มลิงก์แรก') + '</p>';
-    const L = $d('md-list'); L.innerHTML = h;
+    if (!list.length) h = '<p class="dmsg">' + (q ? 'ไม่พบสื่อที่ค้นหา' : 'วิชานี้ยังไม่มีสื่อ กด "＋ เพิ่มสื่อ" เพื่อเพิ่มลิงก์แรก') + '</p>';
+    const head = S ? '<div class="sh" style="--k:' + S[2] + '"><b>' + S[1] + ' ' + escH(S[0]) + ' <small style="font:400 14px Sarabun,sans-serif;color:var(--mute)">' + list.length + ' สื่อ</small></b><button type="button" id="md-allsub">← ทุกวิชา</button></div>'
+      : '<div class="sh" style="--k:#64748b"><b>🔎 ผลการค้นหาทุกวิชา</b><button type="button" id="md-allsub">← ทุกวิชา</button></div>';
+    const L = $d('md-list'); L.innerHTML = head + h;
+    L.querySelector('#md-allsub').onclick = () => { mSub = ''; $d('md-q').value = ''; renderMedia(); };
     const byId = id => all.find(m => m.id === id);
     L.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const m = byId(b.dataset.l); window.open('https://line.me/R/share?text=' + encodeURIComponent('📚 ' + m.t + (m.s ? ' (' + m.s + (m.g ? ' ' + m.g : '') + ')' : '') + '\n👉 ' + m.u), '_blank'); });
     L.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const u = byId(b.dataset.c).u; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { b.textContent = 'คัดลอกแล้ว ✓'; }, () => prompt('คัดลอกลิงก์นี้', u)); });
@@ -969,8 +995,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     f.innerHTML = '<form class="cf" id="m-f"><h3>' + (m.id ? '✏️ แก้ไขสื่อ' : '＋ เพิ่มสื่อการสอน') + '</h3>'
       + '<label>ชื่อสื่อ<input name="t" required maxlength="120" value="' + escH(m.t || '') + '" placeholder="เช่น คลิปสอนเศษส่วน, สไลด์ระบบสุริยะ"></label>'
       + '<label>ลิงก์ <small>(วางลิงก์ YouTube, Canva, Google Slides/Drive, Wordwall ฯลฯ)</small><input name="u" required type="url" inputmode="url" maxlength="1000" value="' + escH(m.u || '') + '" placeholder="https://"></label>'
-      + '<div class="r2"><label>วิชา<input name="s" maxlength="60" list="md-subs" value="' + escH(m.s || '') + '" placeholder="เช่น คณิตศาสตร์"></label><label>ชั้น<input name="g" maxlength="60" value="' + escH(m.g || '') + '" placeholder="เช่น ม.2, ป.4–6"></label></div>'
-      + '<datalist id="md-subs">' + ['ภาษาไทย', 'คณิตศาสตร์', 'วิทยาศาสตร์และเทคโนโลยี', 'สังคมศึกษา', 'สุขศึกษาและพลศึกษา', 'ศิลปะ', 'การงานอาชีพ', 'ภาษาอังกฤษ', 'กิจกรรมพัฒนาผู้เรียน'].map(x => '<option value="' + x + '">').join('') + '</datalist>'
+      + '<div class="r2"><label>วิชา<select name="s">' + SUBJ.map(x => x[0]).map(n => '<option' + (n === (m.s ? subjOf(m) === 'อื่น ๆ' && m.s !== 'อื่น ๆ' ? '' : subjOf(m) : (mSub || 'คณิตศาสตร์')) ? ' selected' : '') + '>' + n + '</option>').join('') + (m.s && subjOf(m) === 'อื่น ๆ' && m.s !== 'อื่น ๆ' ? '<option selected>' + escH(m.s) + '</option>' : '') + '</select></label><label>ชั้น<input name="g" maxlength="60" value="' + escH(m.g || '') + '" placeholder="เช่น ม.2, ป.4–6"></label></div>'
       + '<label>ประเภท<select name="k">' + Object.keys(MK).map(k => '<option' + (k === m.k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select></label>'
       + '<label>คำอธิบาย <small>(ไม่บังคับ)</small><textarea name="d" rows="2" maxlength="500">' + escH(m.d || '') + '</textarea></label>'
       + (mErr ? '<p class="err">' + escH(mErr) + '</p>' : '')
@@ -982,7 +1007,8 @@ body.vmode>*:not(.view):not(script){display:none!important}
       mEdit = { id: m.id || '', t: v('t'), u: v('u'), s: v('s'), g: v('g'), k: v('k'), d: v('d') };
       if (!/^https:\/\//i.test(mEdit.u)) { mErr = 'ลิงก์ต้องขึ้นต้นด้วย https://'; renderMForm(); return; }
       mSaving = true; mErr = ''; renderMForm();
-      if (await mediaPost('mediaSave', mEdit)) { $d('md-q').value = ''; mFilter = ''; renderMedia(); }
+      const sv = subjOf(mEdit);
+      if (await mediaPost('mediaSave', mEdit)) { $d('md-q').value = ''; mSub = sv; renderMedia(); }
     });
   }
   async function mediaPost(fn, ev) {
