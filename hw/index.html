@@ -319,6 +319,7 @@ async function uploadFile(file) { const d = await compress(file); return await c
 
 /* หน้าต่าง */
 function topbar(title, back) {
+  S.onHome = false;
   $('#top').innerHTML = `<header>${back ? '<button class="ib" id="hb" aria-label="ย้อนกลับ">‹</button>' : (MODE === 'teacher' ? '<a class="ib" href="../" aria-label="หน้าหลักงานครู" title="หน้าหลักงานครู" style="text-decoration:none;display:inline-grid;place-items:center">⌂</a>' : '')}<div class="tt">${esc(title)}</div>${S.user ? '<button class="ib sm" id="ho">ออกจากระบบ</button>' : ''}</header>`;
   if (S.user && S.user.viewOnly) {
     $('#top').insertAdjacentHTML('beforeend', `<div class="vo">👁 กำลังดูแบบ <b>${esc(S.user.name)}</b> (${esc(S.user.cls)}) — อ่านอย่างเดียว <button id="vo-sw">เปลี่ยนคน</button></div>`);
@@ -423,15 +424,18 @@ async function adminPwDlg(cls) {
 async function doLogin(role, id, pin, rem, silent) {
   id = thaiDigits(id).trim(); pin = thaiDigits(pin).trim();
   if (!silent && (role === 'student' ? !id : !pin)) return toast(role === 'student' ? 'กรุณาใส่ PIN' : 'กรุณาใส่ PIN', true);
-  load(true);
+  const hc = silent && role === 'teacher' && LS.get(TH_KEY);
+  const early = !!(hc && hc.d && hc.d.user && hc.p === pin && !APP.aid);
+  if (early) { S.user = hc.d.user; tHomeDraw(hc.d); } else load(true);
   try {
     const r = await run('apiLogin', [role, id, pin]);
     S.token = r.token; S.user = r.user; LS.set('hw_role', role);
     if (rem) LS.set(CRED, { role, id, pin }); else LS.del(CRED);
-    load(false);
+    if (!early) load(false);
+    if (early && !S.onHome) return;   // ระหว่างรอ ครูกดเข้าการบ้านชิ้นอื่นไปแล้ว ไม่ดึงกลับหน้าหลัก
     await go(home);
   } catch (e) {
-    load(false);
+    if (!early) load(false);
     if (silent) { LS.del(CRED); viewLogin(); }
     toast(errMsg(e), true);
   }
@@ -699,11 +703,31 @@ function rBlock(q, i, a, r) {
 }
 
 /* ============ ครู: หน้าหลัก ============ */
-async function tHome() {
+// หน้าหลักครู: จำผลล่าสุดไว้ในเครื่อง (hw_th) เปิดมาเห็นทันที แล้วโหลดใหม่เบื้องหลัง ถ้าเปลี่ยนจะวาดใหม่เอง
+const TH_KEY = 'hw_th';
+async function tHome(fresh) {
+  const c = !fresh && LS.get(TH_KEY);
+  if (c && c.d && S.user && c.uid === S.user.id) {
+    const r = tHomeDraw(c.d); if (r) return r;   // เปิดลิงก์การบ้านตรง ๆ → ไปหน้านั้นเลย
+    const my = S.homeSeq = (S.homeSeq || 0) + 1;
+    run('apiTeacherHome', [S.token]).then(d => {
+      LS.set(TH_KEY, { uid: S.user.id, p: c.p, d });
+      if (S.homeSeq === my && S.onHome && JSON.stringify(d) !== JSON.stringify(c.d)) tHomeDraw(d);
+    }).catch(() => {});
+    return;
+  }
+  S.homeSeq = (S.homeSeq || 0) + 1;
   const d = await call('apiTeacherHome');
+  const cr = LS.get(CRED);
+  LS.set(TH_KEY, { uid: S.user.id, p: cr && cr.pin, d });
+  return tHomeDraw(d);
+}
+function tHomeDraw(d) {
+  S.lastHome = d;
   S.classes = d.classes; S.mySubjects = d.mySubjects || []; S.allSubjects = d.allSubjects || [];
   if (APP.aid && !S.deep) { S.deep = 1; if (d.list.some(x => x.id === APP.aid)) return tSubs(APP.aid); }
   topbar(d.user.admin ? 'การบ้านทั้งหมด (ผู้ดูแล)' : 'การบ้านที่สั่ง', MODE === 'teacher' ? () => { location.href = '../'; } : null);
+  S.onHome = true;
   const f = S.tcls || '', fs = S.tsubj || '';
   const subjs = [...new Set(d.list.map(x => x.subject).filter(Boolean))];
   const list = d.list.filter(x => (!f || x.classes.indexOf(f) >= 0) && (!fs || x.subject === fs));
@@ -715,24 +739,24 @@ async function tHome() {
     ${subjs.length > 1 ? `<div class="filters" id="fsubj"><button data-s="" class="${!fs ? 'on' : ''}">ทุกวิชา</button>${subjs.map(x => `<button data-s="${esc(x)}" class="${fs === x ? 'on' : ''}">${esc(x)}</button>`).join('')}</div>` : ''}
     <div class="filters" id="fcls"><button data-c="" class="${!f ? 'on' : ''}">ทุกชั้น</button>${d.classes.map(c => `<button data-c="${esc(c)}" class="${f === c ? 'on' : ''}">${esc(c)}</button>`).join('')}</div>
     ${list.map(tCard).join('') || empty('📝', 'ยังไม่มีการบ้าน กด “สั่งการบ้านใหม่” เพื่อเริ่ม')}`;
-  $('#new').onclick = () => go(() => tEdit());
+  $('#new').onclick = () => { S.onHome = false; go(() => tEdit()); };
   if (d.user.admin) {
     $('#a-view').onclick = () => {
       if (MODE === 'teacher') window.open((window.STUDENT_URL || '../student/') + '?admin=1', '_blank');
       else go(async () => { S.adminToken = S.token; S.admin = S.user; S.adminList = null; await adminPick(); });
     };
   }
-  document.querySelectorAll('#fcls button').forEach(b => b.onclick = () => { S.tcls = b.dataset.c; go(tHome); });
-  document.querySelectorAll('#fsubj button').forEach(b => b.onclick = () => { S.tsubj = b.dataset.s; go(tHome); });
+  document.querySelectorAll('#fcls button').forEach(b => b.onclick = () => { S.tcls = b.dataset.c; tHomeDraw(S.lastHome); });
+  document.querySelectorAll('#fsubj button').forEach(b => b.onclick = () => { S.tsubj = b.dataset.s; tHomeDraw(S.lastHome); });
   document.querySelectorAll('.item').forEach(c => c.onclick = e => {
     const id = c.dataset.id, act = e.target.dataset && e.target.dataset.act;
-    if (act === 'edit') return go(() => tEdit(id));
-    if (act === 'copy') return go(() => tEdit(id, true));
+    if (act === 'edit') { S.onHome = false; return go(() => tEdit(id)); }
+    if (act === 'copy') { S.onHome = false; return go(() => tEdit(id, true)); }
     if (act === 'del') return go(async () => {
       if (!await ask('ลบการบ้านนี้และงานที่นักเรียนส่งทั้งหมด?\n(กู้คืนไม่ได้)', 'ลบ', true)) return;
-      await call('apiDeleteAssignment', id); toast('ลบแล้ว'); await tHome();
+      await call('apiDeleteAssignment', id); toast('ลบแล้ว'); await tHome(true);
     });
-    go(() => tSubs(id));
+    S.onHome = false; go(() => tSubs(id));
   });
 }
 function tCard(x) {
@@ -1091,9 +1115,13 @@ async function tDetail(aid, sid) {
     if (p.admin === '1' && MODE !== 'teacher') S.adminLogin = true;
     const a = p.a;
     if (a && /^[\w-]{1,40}$/.test(a)) APP.aid = a;
-    const cfg = await Promise.race([run('apiConfig', []), new Promise(r => setTimeout(() => r(null), 8000))]);
-    if (cfg) { Object.assign(APP, cfg); if (APP.pub) APP.url = APP.pub; }
-    else toast('เชื่อมต่อเซิร์ฟเวอร์ช้า กำลังลองต่อ…', true);
+    const useCfg = cfg => { Object.assign(APP, cfg); if (APP.pub) APP.url = APP.pub; };
+    const cc = LS.get('hw_cfg_t'); if (cc) useCfg(cc);
+    const cfgP = run('apiConfig', []).then(cfg => { if (cfg) { LS.set('hw_cfg_t', cfg); useCfg(cfg); } return cfg; }).catch(() => null);
+    if (!cc) {
+      const cfg = await Promise.race([cfgP, new Promise(r => setTimeout(() => r(null), 8000))]);
+      if (!cfg) toast('เชื่อมต่อเซิร์ฟเวอร์ช้า กำลังลองต่อ…', true);
+    }
   } catch (e) { console.error(e); toast(errMsg(e), true); }
   load(false);
   const c = LS.get(CRED);
