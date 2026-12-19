@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ร้านค้าจำลอง รายรับรายจ่าย</title>
+<meta name="description" content="สื่อการสอนการงานอาชีพ ป.4–ม.3: จำลองเปิดร้านค้าเล็ก ๆ ตั้งราคา สั่งของ ขายของตามสภาพอากาศ คิดกำไรขาดทุน บันทึกบัญชีรายรับรายจ่าย และแบบฝึกคิดกำไร">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#4d7c0f,#365314)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--soft);border-radius:12px;padding:8px 10px}
+.stat small{display:block;color:var(--mute);font-size:13px}
+.stat b{font:500 24px Mitr,sans-serif}
+.prods{display:flex;flex-direction:column;gap:10px}
+.prod{display:grid;grid-template-columns:56px minmax(0,1fr);gap:10px;align-items:start;border:2px solid var(--line);border-radius:14px;padding:10px;background:var(--card)}
+.prod.off{opacity:.55}
+.prod .em{font-size:44px;line-height:1;text-align:center}
+.prod h3{margin:0;font-size:18px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.prod h3 small{font:400 14px Sarabun,sans-serif;color:var(--mute)}
+.ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:6px}
+.ctl label{font-size:14px;color:var(--mute)}
+.step{display:flex;align-items:center;gap:4px}
+.step button{min-width:40px;min-height:40px;padding:0;font-size:20px}
+.step input{width:100%;min-width:0;text-align:center;font:500 20px Mitr,sans-serif;padding:4px}
+.sw{display:flex;align-items:center;gap:6px;font-size:15px;cursor:pointer}
+.sw input{width:22px;height:22px;min-height:0;accent-color:var(--c0)}
+.wx{font:500 22px Mitr,sans-serif;display:flex;align-items:center;gap:10px}
+.wx span{font-size:44px}
+.street{font-size:30px;min-height:46px;letter-spacing:2px;overflow:hidden;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:6px 8px;border-bottom:1px solid var(--line);text-align:right}
+th:first-child,td:first-child,th:nth-child(2),td:nth-child(2){text-align:left}
+th{font:500 14px Mitr,sans-serif;color:var(--mute);background:var(--soft)}
+td.in{color:var(--ok)}td.out{color:var(--bad)}
+tr.sum td{font-weight:700;border-top:2px solid var(--ink)}
+.tscroll{overflow-x:auto}
+.rep li{margin:3px 0}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ans input{width:7em;text-align:center;font:500 22px Mitr,sans-serif}
+.qtext{font-size:20px;line-height:1.6}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ย้อนกลับไปก่อนเปิดร้านวันล่าสุด (Ctrl+Z)" disabled>↶ ย้อนวัน</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ร้านค้าจำลอง รายรับรายจ่าย</h1>
+<p>ตั้งราคา สั่งของ เปิดร้าน แล้วคิดกำไรขาดทุน · บันทึกบัญชีทุกวัน · ป.4–ม.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="shop" role="tab">เปิดร้าน<small>เล่น 7 วัน</small></button>
+<button class="tab" data-v="book" role="tab">บัญชีรายรับรายจ่าย<small>บันทึกอัตโนมัติ</small></button>
+<button class="tab" data-v="quiz" role="tab">ฝึกคิดกำไรขาดทุน<small>โจทย์ปัญหา</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-shop"><div class="play">
+<div class="panel">
+<div class="card"><div class="row"><div class="wx" id="wx"></div><span class="sp"></span><b class="big" id="dayLbl"></b></div><p class="mute" id="wxTxt" style="margin:4px 0 0"></p></div>
+<div class="prods" id="prods"></div>
+</div>
+<div class="panel">
+<div class="card"><div class="stats"><div class="stat"><small>เงินในกระเป๋า</small><b id="sMoney"></b></div><div class="stat"><small>ต้องจ่ายวันนี้</small><b id="sCost"></b></div><div class="stat"><small>กำไรสะสม</small><b id="sProfit"></b></div></div>
+<p class="mute" style="margin:8px 0">ค่าเช่าที่ขายของ <b id="rent"></b> บาทต่อวัน · ของสดขายไม่หมดต้องทิ้ง · เป้าหมาย: กำไรรวม 1,000 บาทใน 7 วัน (ดูพยากรณ์อากาศก่อนสั่งของ)</p>
+<button type="button" class="pri" id="open" style="width:100%;font-size:20px">🏪 เปิดร้าน!</button></div>
+<div class="card"><h3>หน้าร้าน</h3><div class="street" id="street" aria-hidden="true"></div><div id="report"><p class="mute" style="margin:0">ตั้งราคาและจำนวนของ แล้วกดเปิดร้าน</p></div></div>
+<div class="card"><button type="button" id="restart">เริ่มเกมใหม่</button></div>
+</div></div></section>
+
+<section class="view" id="v-book"><div class="panel">
+<div class="card"><h3>บัญชีรายรับรายจ่าย</h3><div class="tscroll"><table id="book"></table></div></div>
+<div class="card"><h3>กำไร/ขาดทุนแต่ละวัน</h3><div id="chart"></div></div>
+<div class="card mute">รายรับ คือเงินที่ได้จากการขาย · รายจ่าย คือเงินที่จ่ายซื้อของและค่าเช่า · กำไร = รายรับ − รายจ่าย ถ้าติดลบคือขาดทุน</div>
+</div></section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div class="card"><p class="qtext" id="qT"></p><div class="ans"><div class="seg sm" id="qPL"><button type="button" data-v="p">กำไร</button><button type="button" data-v="l">ขาดทุน</button></div><input id="qIn" inputmode="decimal" aria-label="จำนวนเงิน"><span id="qUnit">บาท</span><button type="button" class="pri" id="qChk">ตรวจ</button></div>
+<div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><ol class="rep" id="qSol"></ol><button type="button" id="qNext" hidden>ข้อต่อไป →</button></div>
+<div class="panel"><div class="card"><h3>ระดับ</h3><div class="seg sm" id="qLv"><button type="button" data-l="1">ประถม</button><button type="button" data-l="2">มัธยม (ร้อยละ)</button></div><p class="big" id="qScore" style="margin:10px 0 0">0 / 0</p></div>
+<div class="card mute">กำไร = ราคาขาย − ต้นทุน · ขาดทุน = ต้นทุน − ราคาขาย · ร้อยละของกำไร = กำไร ÷ ต้นทุน × 100</div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+const PRODUCTS = [
+  { id: 'drink', e: '🧃', n: 'น้ำหวาน', u: 'แก้ว', cost: 4, ref: 10, base: 24, wx: [1.5, 1, .6], fresh: true },
+  { id: 'ball', e: '🍢', n: 'ลูกชิ้นปิ้ง', u: 'ไม้', cost: 5, ref: 10, base: 21, wx: [.9, 1, 1.1], fresh: true },
+  { id: 'ice', e: '🍧', n: 'น้ำแข็งใส', u: 'ถ้วย', cost: 7, ref: 15, base: 18, wx: [1.8, 1, .35], fresh: true },
+  { id: 'banana', e: '🍌', n: 'กล้วยทอด', u: 'ถุง', cost: 10, ref: 20, base: 8, wx: [.9, 1, 1.2], fresh: true },
+  { id: 'pencil', e: '✏️', n: 'ดินสอ', u: 'แท่ง', cost: 3, ref: 5, base: 8, wx: [1, 1, 1], fresh: false }
+];
+const WX = [['☀️', 'ร้อนจัด', 'คนอยากกินของเย็น'], ['⛅', 'อากาศดี', 'คนเดินผ่านร้านตามปกติ'], ['🌧️', 'ฝนตก', 'คนน้อยลง ของเย็นขายยาก ของร้อนขายดี']];
+const RENT = 40, START = 300, DAYS = 7;
+let G;
+function newGame() {
+  G = { day: 1, money: START, profit: 0, wx: rollWx(), book: [], days: [], set: {}, stock: {}, last: null };
+  PRODUCTS.forEach((p, i) => { G.set[p.id] = { on: i < 2, price: p.ref, qty: i < 2 ? 20 : 10 }; G.stock[p.id] = 0; });
+  G.book.push({ d: 0, t: 'เงินทุนเริ่มต้น', in: START, out: 0 });
+  UNDO.clear(); draw();
+}
+function rollWx() { const r = Math.random(); return r < .35 ? 0 : r < .75 ? 1 : 2; }
+const buyCost = () => PRODUCTS.reduce((s, p) => { const c = G.set[p.id]; return s + (c.on ? Math.max(0, c.qty - (p.fresh ? 0 : G.stock[p.id])) * p.cost : 0); }, 0);
+const baht = n => (n < 0 ? '−' : '') + Math.abs(Math.round(n)).toLocaleString('th-TH');
+function draw() {
+  const w = WX[G.wx]; const over = G.day > DAYS;
+  $('wx').innerHTML = '<span>' + w[0] + '</span>' + (over ? 'จบเกม' : 'พยากรณ์: ' + w[1]);
+  $('wxTxt').textContent = over ? 'ครบ 7 วันแล้ว ดูสรุปในบัญชีรายรับรายจ่าย' : w[2];
+  $('dayLbl').textContent = over ? 'ครบ ' + DAYS + ' วัน' : 'วันที่ ' + G.day + '/' + DAYS;
+  $('rent').textContent = RENT;
+  $('prods').innerHTML = PRODUCTS.map(p => { const c = G.set[p.id], margin = c.price - p.cost;
+    return '<div class="prod' + (c.on ? '' : ' off') + '" data-id="' + p.id + '"><div class="em">' + p.e + '</div><div><h3>' + p.n + ' <small>ทุน ' + p.cost + ' บาท/' + p.u + (p.fresh ? ' · ของสด' : ' · เก็บไว้ขายต่อได้ มีอยู่ ' + G.stock[p.id]) + '</small></h3>'
+      + '<label class="sw"><input type="checkbox" data-a="on"' + (c.on ? ' checked' : '') + '> ขายวันนี้</label>'
+      + '<div class="ctl"><div><label>ราคาขาย (บาท/' + p.u + ')</label><div class="step"><button type="button" data-a="p-">−</button><input data-a="price" inputmode="numeric" value="' + c.price + '" aria-label="ราคาขาย ' + p.n + '"><button type="button" data-a="p+">+</button></div></div>'
+      + '<div><label>' + (p.fresh ? 'สั่งของ' : 'มีของทั้งหมด') + ' (' + p.u + ')</label><div class="step"><button type="button" data-a="q-">−</button><input data-a="qty" inputmode="numeric" value="' + c.qty + '" aria-label="จำนวน ' + p.n + '"><button type="button" data-a="q+">+</button></div></div></div>'
+      + '<div class="mute" style="font-size:14px;margin-top:4px">' + (margin > 0 ? 'ขายได้ 1 ' + p.u + ' กำไร ' + margin + ' บาท' : margin === 0 ? 'ขายเท่าทุน ไม่ได้กำไร' : 'ขายต่ำกว่าทุน ขาดทุน ' + (-margin) + ' บาท/' + p.u) + '</div></div></div>'; }).join('');
+  const bc = buyCost();
+  $('sMoney').textContent = baht(G.money); $('sCost').textContent = baht(bc + RENT); $('sCost').className = bc + RENT > G.money ? 'neg' : '';
+  $('sProfit').textContent = baht(G.profit); $('sProfit').className = G.profit >= 0 ? 'pos' : 'neg';
+  $('open').disabled = over; $('open').textContent = over ? (G.profit >= 1000 ? '🏆 ทำได้ตามเป้า!' : 'จบเกม ลองใหม่ได้') : '🏪 เปิดร้านวันที่ ' + G.day;
+  bookDraw();
+}
+$('prods').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const id = b.closest('.prod').dataset.id, c = G.set[id], a = b.dataset.a;
+  if (a === 'p-') c.price = Math.max(1, c.price - 1); if (a === 'p+') c.price = Math.min(99, c.price + 1); if (a === 'q-') c.qty = Math.max(0, c.qty - 5); if (a === 'q+') c.qty = Math.min(200, c.qty + 5); draw(); });
+$('prods').addEventListener('change', e => { const t = e.target, el = t.closest('.prod'); if (!el) return; const c = G.set[el.dataset.id];
+  if (t.dataset.a === 'on') c.on = t.checked; if (t.dataset.a === 'price') c.price = Math.max(1, Math.min(99, Math.round(+t.value) || 1)); if (t.dataset.a === 'qty') c.qty = Math.max(0, Math.min(200, Math.round(+t.value) || 0)); draw(); });
+$('open').onclick = () => {
+  if (G.day > DAYS) return;
+  const bc = buyCost(); if (bc + RENT > G.money) { toast('เงินไม่พอ ลดจำนวนของที่สั่ง'); return; }
+  if (!PRODUCTS.some(p => G.set[p.id].on && G.set[p.id].qty > 0)) { toast('ยังไม่ได้เลือกของขาย'); return; }
+  UNDO.push();
+  const rep = [], d = G.day; let inc = 0, out = RENT, cust = 0;
+  G.book.push({ d, t: 'ค่าเช่าที่', in: 0, out: RENT });
+  PRODUCTS.forEach(p => { const c = G.set[p.id]; if (!c.on || !c.qty) return;
+    const buy = Math.max(0, c.qty - (p.fresh ? 0 : G.stock[p.id])); if (buy) { out += buy * p.cost; G.book.push({ d, t: 'ซื้อ' + p.n + ' ' + buy + ' ' + p.u + ' × ' + p.cost, in: 0, out: buy * p.cost }); }
+    const pf = Math.min(2.2, Math.pow(p.ref / c.price, 1.6)), dem = Math.round(p.base * p.wx[G.wx] * pf * (.85 + Math.random() * .3));
+    const sold = Math.min(c.qty, dem); inc += sold * c.price; cust += sold;
+    if (sold) G.book.push({ d, t: 'ขาย' + p.n + ' ' + sold + ' ' + p.u + ' × ' + c.price, in: sold * c.price, out: 0 });
+    const left = c.qty - sold;
+    rep.push('<li>' + p.e + ' ' + p.n + ': ขายได้ ' + sold + '/' + c.qty + ' ' + p.u + (dem > c.qty ? ' <b class="pos">(ของหมด! มีคนอยากซื้ออีก ' + (dem - c.qty) + ')</b>' : left ? (p.fresh ? ' <span class="neg">(เหลือทิ้ง ' + left + ' ' + p.u + ' เสียทุน ' + left * p.cost + ' บาท)</span>' : ' (เหลือเก็บไว้ ' + left + ')') : '') + (c.price > p.ref * 1.3 ? ' · ราคาแพง คนซื้อน้อย' : '') + '</li>');
+    G.stock[p.id] = p.fresh ? 0 : left; if (!p.fresh) c.qty = left; });
+  const pr = inc - out; G.money += pr; G.profit += pr;
+  G.days.push({ d, inc, out, pr, wx: G.wx });
+  $('report').innerHTML = '<p style="margin:0 0 4px"><b>สรุปวันที่ ' + d + '</b> ' + WX[G.wx][0] + '</p><ul class="rep">' + rep.join('') + '</ul><p style="margin:6px 0 0">รายรับ <b class="pos">' + baht(inc) + '</b> − รายจ่าย <b class="neg">' + baht(out) + '</b> = <b class="' + (pr >= 0 ? 'pos">กำไร ' : 'neg">ขาดทุน ') + baht(Math.abs(pr)) + ' บาท</b></p>';
+  const people = ['🧑', '👧', '👦', '👩', '🧒', '👨', '👵', '👴'];
+  $('street').textContent = ''; let k = 0; const n = Math.min(24, Math.ceil(cust / 4)); clearInterval(G.anim);
+  G.anim = setInterval(() => { if (k >= n) { clearInterval(G.anim); return; } $('street').textContent += pick(people); k++; }, 60);
+  beep(pr >= 0);
+  G.day++; G.wx = rollWx(); draw();
+  if (G.day > DAYS) toast(G.profit >= 1000 ? '🏆 ยินดีด้วย! กำไรรวม ' + baht(G.profit) + ' บาท' : 'ครบ 7 วัน กำไรรวม ' + baht(G.profit) + ' บาท', 4000);
+};
+$('restart').onclick = () => { newGame(); $('report').innerHTML = '<p class="mute" style="margin:0">เริ่มเกมใหม่แล้ว</p>'; $('street').textContent = ''; };
+function bookDraw() {
+  let bal = 0, ti = 0, to = 0;
+  const rows = G.book.map(r => { bal += r.in - r.out; ti += r.in; to += r.out; return '<tr><td>' + (r.d || '–') + '</td><td>' + escH(r.t) + '</td><td class="in">' + (r.in ? baht(r.in) : '') + '</td><td class="out">' + (r.out ? baht(r.out) : '') + '</td><td>' + baht(bal) + '</td></tr>'; });
+  $('book').innerHTML = '<tr><th>วันที่</th><th>รายการ</th><th>รายรับ</th><th>รายจ่าย</th><th>คงเหลือ</th></tr>' + rows.join('') + '<tr class="sum"><td></td><td>รวม (ไม่นับเงินทุน)</td><td class="in">' + baht(ti - START) + '</td><td class="out">' + baht(to) + '</td><td>' + baht(bal) + '</td></tr>';
+  if (!G.days.length) { $('chart').innerHTML = '<p class="mute">ยังไม่มีข้อมูล เปิดร้านก่อนนะ</p>'; return; }
+  const mx = Math.max(50, ...G.days.map(x => Math.abs(x.pr))), W = 560, H = 220, bw = W / DAYS;
+  let s = '<svg viewBox="0 0 ' + W + ' ' + (H + 30) + '" style="width:100%;max-width:640px"><line x1="0" x2="' + W + '" y1="' + H / 2 + '" y2="' + H / 2 + '" stroke="var(--line)" stroke-width="2"/>';
+  G.days.forEach((x, i) => { const h = Math.abs(x.pr) / mx * (H / 2 - 20), y = x.pr >= 0 ? H / 2 - h : H / 2;
+    s += '<rect x="' + (i * bw + bw * .2) + '" y="' + y + '" width="' + bw * .6 + '" height="' + Math.max(1, h) + '" rx="4" fill="' + (x.pr >= 0 ? 'var(--ok)' : 'var(--bad)') + '"/>'
+      + '<text x="' + (i * bw + bw / 2) + '" y="' + (x.pr >= 0 ? y - 4 : y + h + 14) + '" text-anchor="middle" style="font:500 13px Mitr" fill="var(--ink)">' + baht(x.pr) + '</text>'
+      + '<text x="' + (i * bw + bw / 2) + '" y="' + (H + 22) + '" text-anchor="middle" style="font:13px Sarabun" fill="var(--mute)">วัน ' + x.d + ' ' + WX[x.wx][0] + '</text>'; });
+  $('chart').innerHTML = s + '</svg>';
+}
+UNDO.get = () => { const { anim, ...rest } = G; return rest; }; UNDO.set = s => { clearInterval(G.anim); G = s; $('report').innerHTML = '<p class="mute" style="margin:0">ย้อนกลับไปก่อนเปิดร้านวันที่ ' + G.day + ' แล้ว</p>'; $('street').textContent = ''; draw(); };
+$('undo').onclick = () => UNDO.pop();
+
+// ---------- ฝึกคิดกำไรขาดทุน ----------
+const Q = { lv: 1, ok: 0, n: 0, q: null, pl: '', done: false };
+const ITEMS = [['ไข่ไก่', 'ฟอง'], ['ส้ม', 'ผล'], ['สมุด', 'เล่ม'], ['ขนมครก', 'กล่อง'], ['ต้นกล้า', 'ต้น'], ['พวงกุญแจ', 'อัน'], ['ปากกา', 'ด้าม'], ['น้ำดื่ม', 'ขวด']];
+function qNew() {
+  const [it, u] = pick(ITEMS), n = 5 * (2 + rnd(9)), c = 2 + rnd(14), loss = rnd(4) === 0;
+  let sell = loss ? Math.max(1, c - 1 - rnd(Math.max(1, c - 2))) : c + 1 + rnd(8), sold = loss ? n : n - (rnd(2) ? 0 : 5 * rnd(2));
+  const cost = n * c, inc = sold * sell, diff = inc - cost;
+  Q.q = { pl: diff >= 0 ? 'p' : 'l', v: Math.abs(diff) }; Q.done = false; Q.pl = '';
+  let t = 'ร้านค้าซื้อ' + it + 'มา ' + n + ' ' + u + ' ราคา' + u + 'ละ ' + c + ' บาท แล้วขาย' + u + 'ละ ' + sell + ' บาท ' + (sold === n ? 'ขายได้หมด' : 'ขายได้ ' + sold + ' ' + u + ' ที่เหลือเสียทิ้ง') + ' ร้านค้า<b>กำไรหรือขาดทุน</b>เท่าไร';
+  const sol = ['ต้นทุน = ' + n + ' × ' + c + ' = ' + cost + ' บาท', 'ขายได้เงิน = ' + sold + ' × ' + sell + ' = ' + inc + ' บาท', (diff >= 0 ? 'กำไร = ' + inc + ' − ' + cost + ' = ' + diff : 'ขาดทุน = ' + cost + ' − ' + inc + ' = ' + (-diff)) + ' บาท'];
+  if (Q.lv === 2) { const pct = Math.round(Math.abs(diff) / cost * 1000) / 10; Q.q.v = pct; t += ' คิดเป็น<b>ร้อยละ</b>เท่าไรของต้นทุน (ทศนิยม 1 ตำแหน่ง)'; sol.push('ร้อยละ = ' + Math.abs(diff) + ' ÷ ' + cost + ' × 100 = ' + pct); }
+  Q.q.sol = sol; $('qT').innerHTML = t; $('qUnit').textContent = Q.lv === 2 ? '%' : 'บาท'; $('qIn').value = ''; $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qSol').innerHTML = ''; $('qNext').hidden = true;
+  document.querySelectorAll('#qPL button').forEach(b => b.classList.remove('on')); document.querySelectorAll('#qLv button').forEach(b => b.classList.toggle('on', +b.dataset.l === Q.lv)); $('qScore').textContent = Q.ok + ' / ' + Q.n;
+}
+$('qPL').onclick = e => { const b = e.target.closest('button'); if (!b || Q.done) return; Q.pl = b.dataset.v; document.querySelectorAll('#qPL button').forEach(x => x.classList.toggle('on', x === b)); };
+$('qChk').onclick = () => { if (Q.done) return; const v = parseFloat($('qIn').value.replace(',', '')); if (!Q.pl) { $('qMsg').textContent = 'เลือกก่อนว่ากำไรหรือขาดทุน'; $('qMsg').className = 'msg bad'; return; } if (isNaN(v)) { $('qIn').focus(); return; }
+  Q.done = true; Q.n++; const ok = Q.pl === Q.q.pl && Math.abs(v - Q.q.v) < (Q.lv === 2 ? .11 : .01); if (ok) Q.ok++; beep(ok);
+  $('qMsg').textContent = ok ? 'ถูกต้อง! 🎉' : 'ยังไม่ถูก คำตอบคือ ' + (Q.q.pl === 'p' ? 'กำไร ' : 'ขาดทุน ') + Q.q.v + (Q.lv === 2 ? '%' : ' บาท'); $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad');
+  $('qSol').innerHTML = Q.q.sol.map(s => '<li>' + s + '</li>').join(''); $('qNext').hidden = false; $('qScore').textContent = Q.ok + ' / ' + Q.n; };
+$('qIn').onkeydown = e => { if (e.key === 'Enter') $('qChk').click(); };
+$('qNext').onclick = qNew; $('qLv').onclick = e => { const b = e.target.closest('button'); if (b) { Q.lv = +b.dataset.l; qNew(); } };
+
+newGame(); qNew();
+initTabs(v => { $('undo').style.visibility = v === 'shop' ? '' : 'hidden'; });
+</script>
+</body>
+</html>

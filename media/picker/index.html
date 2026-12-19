@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จับฉลากสุ่มชื่อ แบ่งกลุ่ม จับเวลา</title>
+<meta name="description" content="เครื่องมือห้องเรียนสำหรับครูทุกวิชา: สุ่มชื่อนักเรียนหรือเลขที่แบบไม่ซ้ำ แบ่งกลุ่มอัตโนมัติ และนาฬิกาจับเวลาถอยหลังบนจอทีวี">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#c2410c,#7c2d12)}
+textarea{width:100%;min-height:180px;resize:vertical;line-height:1.5}
+.stage{min-height:min(46vh,380px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;border-radius:20px;background:color-mix(in srgb,var(--band) 8%,var(--card));border:3px solid var(--line);padding:16px}
+.name{font:500 clamp(44px,9vw,110px)/1.15 Mitr,sans-serif;overflow-wrap:anywhere;transition:transform .15s}
+.name.spin{color:var(--mute)}
+.name.pop{animation:pop .45s}
+@keyframes pop{0%{transform:scale(.6)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
+.go{font-size:24px;min-height:60px;padding:8px 30px;border-radius:16px}
+.hist{display:flex;flex-wrap:wrap;gap:6px}
+.hist span{background:var(--soft);border-radius:99px;padding:2px 12px;font-size:15px}
+.chk{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--c0)}
+.groups{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.grp{border-radius:14px;border:3px solid var(--k);background:color-mix(in srgb,var(--k) 9%,var(--card));padding:10px 12px}
+.grp h3{margin:0 0 6px;color:var(--k);font-size:19px}
+.grp ol{margin:0;padding-left:1.3em;font-size:18px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{min-width:44px;font-size:22px;padding:4px}
+.step b{min-width:2em;text-align:center;font:500 26px Mitr,sans-serif}
+.clock{font:500 clamp(80px,20vw,220px)/1 Mitr,sans-serif;font-variant-numeric:tabular-nums;text-align:center}
+.clock.end{color:var(--bad);animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.3}}
+.ring{width:100%;height:14px;border-radius:7px;background:var(--soft);overflow:hidden;margin:12px 0}
+.ring i{display:block;height:100%;background:var(--band);transition:width .3s linear}
+.pres{display:flex;gap:6px;flex-wrap:wrap;justify-content:center}
+.mute.c{text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="คืนชื่อล่าสุดกลับเข้ากล่อง (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>จับฉลาก สุ่มชื่อ แบ่งกลุ่ม</h1>
+<p>สุ่มชื่อหรือเลขที่แบบไม่ซ้ำ · แบ่งกลุ่มอัตโนมัติ · จับเวลาทำกิจกรรม · ใช้ได้ทุกวิชาทุกชั้น</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="pick" role="tab">สุ่มชื่อ<small>จับฉลาก</small></button>
+<button class="tab" data-v="group" role="tab">แบ่งกลุ่ม<small>สุ่มสมาชิก</small></button>
+<button class="tab" data-v="timer" role="tab">จับเวลา<small>นับถอยหลัง</small></button>
+<button class="tab" data-v="list" role="tab">รายชื่อ<small>ใส่ชื่อนักเรียน</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-pick"><div class="play">
+<div><div class="stage"><div class="mute" id="pLbl"></div><div class="name" id="pName" aria-live="polite">?</div><button type="button" class="pri go" id="pGo">🎲 สุ่มเลย!</button></div></div>
+<div class="panel">
+<div class="card"><label class="chk"><input type="checkbox" id="noRep" checked> ไม่ซ้ำคนเดิม (สุ่มจนครบทุกคน)</label><label class="chk"><input type="checkbox" id="pSay"> อ่านชื่อออกเสียง</label>
+<p class="score" id="pLeft" style="margin:6px 0"></p><button type="button" id="pReset">ใส่ทุกชื่อกลับเข้ากล่อง</button></div>
+<div class="card"><h3>สุ่มไปแล้ว</h3><div class="hist" id="pHist"><span class="mute">ยังไม่มี</span></div></div>
+</div></div></section>
+
+<section class="view" id="v-group"><div class="panel">
+<div class="card"><div class="row"><div class="seg sm" id="gMode"><button type="button" data-m="n">กำหนดจำนวนกลุ่ม</button><button type="button" data-m="s">กำหนดคนต่อกลุ่ม</button></div>
+<div class="step"><button type="button" id="gM">−</button><b id="gV">4</b><button type="button" id="gP">+</button></div><span class="mute" id="gInfo"></span><span class="sp"></span>
+<button type="button" class="pri" id="gGo">🔀 สุ่มแบ่งกลุ่ม</button><button type="button" id="gCopy">📋 คัดลอก</button></div></div>
+<div class="groups" id="groups"><p class="mute">กด "สุ่มแบ่งกลุ่ม"</p></div>
+</div></section>
+
+<section class="view" id="v-timer"><div class="card">
+<div class="clock" id="clock" aria-live="off">05:00</div><div class="ring"><i id="ring" style="width:100%"></i></div>
+<div class="pres" id="pres"></div>
+<div class="pres" style="margin-top:10px"><button type="button" id="tM">− 1 นาที</button><button type="button" class="pri go" id="tGo">▶ เริ่ม</button><button type="button" id="tP">+ 1 นาที</button><button type="button" id="tR">↺ ตั้งใหม่</button></div>
+<p class="mute c">หมดเวลาจะมีเสียงเตือน · กดเต็มจอเพื่อแสดงบนทีวี</p></div></section>
+
+<section class="view" id="v-list"><div class="play">
+<div class="card"><h3>รายชื่อ (บรรทัดละ 1 คน)</h3><textarea id="names" placeholder="พิมพ์หรือวางรายชื่อ บรรทัดละ 1 คน&#10;เช่น&#10;ด.ช.สมชาย&#10;ด.ญ.สมหญิง" aria-label="รายชื่อนักเรียน"></textarea>
+<div class="row" style="margin-top:8px"><span class="mute" id="nCount"></span><span class="sp"></span><button type="button" id="nSave" class="pri">บันทึกรายชื่อ</button></div></div>
+<div class="panel">
+<div class="card"><h3>หรือใช้เลขที่</h3><div class="row">เลขที่ 1 ถึง <input id="numN" type="number" min="2" max="60" value="30" style="width:5em" aria-label="จำนวนนักเรียน"><button type="button" id="useNum">ใช้เลขที่</button></div></div>
+<div class="card"><h3>ห้องที่บันทึกไว้</h3><div class="row"><select id="room" aria-label="เลือกห้อง" style="flex:1"></select><button type="button" id="roomNew">+ ห้องใหม่</button><button type="button" id="roomDel">ลบห้อง</button></div>
+<p class="mute" style="margin:8px 0 0">รายชื่อเก็บไว้ในเครื่องนี้เท่านั้น ไม่ส่งขึ้นอินเทอร์เน็ต</p></div>
+</div></div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// ---------- รายชื่อ (เก็บในเครื่อง) ----------
+const KEY = 'picker_rooms_v1';
+let DB = (() => { try { return JSON.parse(localStorage.getItem(KEY)) || null; } catch (e) { return null; } })() || { cur: 'ห้องของฉัน', rooms: { 'ห้องของฉัน': Array.from({ length: 30 }, (_, i) => 'เลขที่ ' + (i + 1)) } };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(DB)); } catch (e) {} };
+const names = () => DB.rooms[DB.cur] || [];
+let pool = [], hist = [];
+function roomDraw() { $('room').innerHTML = Object.keys(DB.rooms).map(r => '<option' + (r === DB.cur ? ' selected' : '') + '>' + escH(r) + '</option>').join(''); $('names').value = names().join('\n'); nCount(); }
+function nCount() { const n = $('names').value.split('\n').map(s => s.trim()).filter(Boolean).length; $('nCount').textContent = n + ' คน'; }
+function resetPool() { pool = names().slice(); hist = []; UNDO.clear(); pDraw(); }
+$('names').oninput = nCount;
+$('nSave').onclick = () => { const L = $('names').value.split('\n').map(s => s.trim()).filter(Boolean); if (L.length < 2) { toast('ใส่อย่างน้อย 2 ชื่อ'); return; } DB.rooms[DB.cur] = L; save(); resetPool(); toast('บันทึกแล้ว ' + L.length + ' คน'); };
+$('useNum').onclick = () => { const n = Math.max(2, Math.min(60, +$('numN').value || 30)); $('names').value = Array.from({ length: n }, (_, i) => 'เลขที่ ' + (i + 1)).join('\n'); $('nSave').click(); };
+$('room').onchange = () => { DB.cur = $('room').value; save(); roomDraw(); resetPool(); };
+$('roomNew').onclick = () => { let i = Object.keys(DB.rooms).length + 1, n; do { n = 'ห้อง ' + i++; } while (DB.rooms[n]); DB.rooms[n] = Array.from({ length: 30 }, (_, k) => 'เลขที่ ' + (k + 1)); DB.cur = n; save(); roomDraw(); resetPool(); toast('สร้าง ' + n + ' แล้ว ใส่รายชื่อแล้วกดบันทึก'); };
+$('roomDel').onclick = () => { if (Object.keys(DB.rooms).length < 2) { toast('ต้องมีอย่างน้อย 1 ห้อง'); return; } delete DB.rooms[DB.cur]; DB.cur = Object.keys(DB.rooms)[0]; save(); roomDraw(); resetPool(); };
+// ---------- สุ่มชื่อ ----------
+let spinning = false;
+function pDraw() { $('pLeft').textContent = $('noRep').checked ? 'เหลือในกล่อง ' + pool.length + ' / ' + names().length + ' คน' : 'ทั้งหมด ' + names().length + ' คน';
+  $('pLbl').textContent = DB.cur; $('pHist').innerHTML = hist.length ? hist.map((h, i) => '<span>' + (i + 1) + '. ' + escH(h) + '</span>').join('') : '<span class="mute">ยังไม่มี</span>'; }
+function tick(f) { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime; o.frequency.value = f; g.gain.setValueAtTime(.06, t); g.gain.exponentialRampToValueAtTime(.001, t + .05); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .06); } catch (e) {} }
+$('pGo').onclick = () => {
+  if (spinning) return; const rep = $('noRep').checked;
+  if (rep && !pool.length) { toast('สุ่มครบทุกคนแล้ว กด "ใส่ทุกชื่อกลับเข้ากล่อง"'); return; }
+  const src = rep ? pool : names(); if (!src.length) return;
+  const win = pick(src); spinning = true; $('pGo').disabled = true; const el = $('pName'); el.classList.remove('pop'); el.classList.add('spin');
+  let d = 40, t = 0; const all = names();
+  (function step() { el.textContent = pick(all); tick(500 + rnd(300)); t += d; d *= 1.12;
+    if (t < 1900) setTimeout(step, d); else { el.textContent = win; el.classList.remove('spin'); void el.offsetWidth; el.classList.add('pop'); beep(1);
+      UNDO.push(); if (rep) pool.splice(pool.indexOf(win), 1); hist.push(win); spinning = false; $('pGo').disabled = false; pDraw(); if ($('pSay').checked) speak(win); } })();
+};
+$('pReset').onclick = resetPool; $('noRep').onchange = pDraw;
+UNDO.get = () => ({ pool, hist }); UNDO.set = s => { pool = s.pool; hist = s.hist; $('pName').textContent = hist[hist.length - 1] || '?'; pDraw(); };
+$('undo').onclick = () => UNDO.pop();
+// ---------- แบ่งกลุ่ม ----------
+const GC = ['#dc2626', '#2563eb', '#059669', '#d97706', '#7c3aed', '#db2777', '#0891b2', '#65a30d', '#ea580c', '#4f46e5', '#be123c', '#0f766e'];
+const Gp = { m: 'n', v: 4, res: null };
+function gInfo() { const N = names().length, n = Gp.m === 'n' ? Gp.v : Math.ceil(N / Gp.v); $('gV').textContent = Gp.v; document.querySelectorAll('#gMode button').forEach(b => b.classList.toggle('on', b.dataset.m === Gp.m));
+  $('gInfo').textContent = Gp.m === 'n' ? '≈ ' + Math.floor(N / Gp.v) + (N % Gp.v ? '–' + Math.ceil(N / Gp.v) : '') + ' คนต่อกลุ่ม' : '= ' + n + ' กลุ่ม'; }
+function gGo() { const L = shuffle(names()), N = L.length, n = Math.max(1, Math.min(N, Gp.m === 'n' ? Gp.v : Math.ceil(N / Gp.v))); const G = Array.from({ length: n }, () => []); L.forEach((x, i) => G[i % n].push(x)); Gp.res = G;
+  $('groups').innerHTML = G.map((g, i) => '<div class="grp" style="--k:' + GC[i % GC.length] + '"><h3>กลุ่มที่ ' + (i + 1) + ' <small class="mute">(' + g.length + ' คน)</small></h3><ol>' + g.map(x => '<li>' + escH(x) + '</li>').join('') + '</ol></div>').join(''); beep(1); }
+$('gMode').onclick = e => { const b = e.target.closest('button'); if (!b) return; Gp.m = b.dataset.m; Gp.v = Gp.m === 'n' ? 4 : 5; gInfo(); };
+$('gM').onclick = () => { Gp.v = Math.max(Gp.m === 'n' ? 2 : 2, Gp.v - 1); gInfo(); }; $('gP').onclick = () => { Gp.v = Math.min(Gp.m === 'n' ? 12 : 20, Gp.v + 1); gInfo(); };
+$('gGo').onclick = gGo;
+$('gCopy').onclick = () => { if (!Gp.res) { toast('ยังไม่ได้แบ่งกลุ่ม'); return; } const t = Gp.res.map((g, i) => 'กลุ่มที่ ' + (i + 1) + ': ' + g.join(', ')).join('\n'); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('คัดลอกแล้ว วางใน LINE ได้เลย'), () => toast('คัดลอกไม่ได้ในเครื่องนี้')); };
+// ---------- จับเวลา ----------
+const T = { total: 300, left: 300, run: false, end: 0, id: 0 };
+const fmt = s => String(Math.floor(s / 60)).padStart(2, '0') + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+function tDraw() { $('clock').textContent = fmt(Math.ceil(T.left)); $('ring').style.width = (T.total ? T.left / T.total * 100 : 0) + '%'; $('tGo').textContent = T.run ? '⏸ หยุด' : T.left <= 0 ? '▶ เริ่มใหม่' : '▶ เริ่ม'; $('clock').classList.toggle('end', T.left <= 0 && T.total > 0);
+  $('pres').innerHTML = [1, 2, 3, 5, 10, 15].map(m => '<button type="button" data-m="' + m + '"' + (T.total === m * 60 ? ' class="on"' : '') + '>' + m + ' นาที</button>').join(''); }
+function tSet(sec) { clearInterval(T.id); T.run = false; T.total = T.left = Math.max(10, Math.min(5940, sec)); tDraw(); }
+function alarm() { let k = 0; const id = setInterval(() => { beep(1); if (++k >= 4) clearInterval(id); }, 450); }
+$('tGo').onclick = () => { if (T.run) { clearInterval(T.id); T.run = false; tDraw(); return; } if (T.left <= 0) T.left = T.total; T.run = true; T.end = Date.now() + T.left * 1000;
+  T.id = setInterval(() => { T.left = Math.max(0, (T.end - Date.now()) / 1000); if (T.left <= 0) { clearInterval(T.id); T.run = false; alarm(); toast('⏰ หมดเวลา!', 3500); } tDraw(); }, 200); tDraw(); };
+$('pres').onclick = e => { const b = e.target.closest('button'); if (b) tSet(+b.dataset.m * 60); };
+$('tM').onclick = () => tSet(T.total - 60); $('tP').onclick = () => tSet(T.total + 60); $('tR').onclick = () => tSet(T.total);
+
+roomDraw(); resetPool(); gInfo(); tDraw();
+initTabs(v => { $('undo').style.visibility = v === 'pick' ? '' : 'hidden'; if (v === 'group') gInfo(); });
+</script>
+</body>
+</html>

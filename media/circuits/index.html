@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ห้องทดลองวงจรไฟฟ้า</title>
+<meta name="description" content="สื่อการสอนวิทยาศาสตร์ ป.3–ม.3: ต่อถ่าน หลอดไฟ สวิตช์ บนกระดาน ดูไฟติดจริง เทียบวงจรอนุกรมกับขนาน ลัดวงจร และภารกิจต่อวงจรตรวจอัตโนมัติ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#047857,#064e3b);--board:light-dark(#f7fbf9,#121a17);--dot:light-dark(#b9c7c0,#36463f);--wire:light-dark(#c2410c,#fb923c);--metal:light-dark(#374151,#d1d5db);--batt:light-dark(#1f2937,#e5e7eb);--bulb:light-dark(#fde047,#fde047);--hot:light-dark(#dc2626,#f87171);--el:light-dark(#2563eb,#93c5fd)}
+.gwrap{position:relative;height:min(70vh,680px);min-height:340px;border-radius:12px;overflow:hidden;border:2px solid var(--line);background:var(--board)}
+@media(max-width:900px){.gwrap{height:auto;aspect-ratio:6/4.4;min-height:0}}
+canvas{display:block;width:100%;height:100%;touch-action:none;cursor:pointer}
+.badge{position:absolute;left:8px;top:8px;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:2px 12px;font:500 17px Mitr,sans-serif;pointer-events:none;max-width:calc(100% - 16px)}
+.badge.ok{border-color:var(--ok);color:var(--ok)}.badge.bad{border-color:var(--bad);color:var(--bad)}
+.toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.toolbar button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;font-size:15px}
+.toolbar button i{font-style:normal;font-size:24px;line-height:1}
+.chk{display:flex;align-items:center;gap:8px;min-height:40px;cursor:pointer}
+.chk input{width:22px;height:22px;min-height:0;accent-color:var(--c0)}
+.mis{display:flex;flex-direction:column;gap:6px}
+.mis button{text-align:left;display:flex;gap:8px;align-items:center}
+.mis button .st{margin-left:auto}
+.facts{margin:0;padding-left:1.2em}
+.facts li{margin:4px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ย้อนขั้น (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ห้องทดลองวงจรไฟฟ้า</h1>
+<p>ต่อถ่าน หลอดไฟ สวิตช์ แล้วดูไฟติดจริง · เทียบวงจรอนุกรมกับขนาน · ป.3–ม.3</p>
+<nav class="tabs" role="tablist"><button class="tab" data-v="lab" role="tab">ห้องทดลอง<small>ต่อวงจรอิสระ</small></button><button class="tab" data-v="mis" role="tab">ภารกิจ<small>ต่อวงจรตามโจทย์</small></button></nav>
+</div></header>
+<main class="wrap">
+<div class="play">
+<div>
+<div class="gwrap" id="gw"><canvas id="cv" aria-label="กระดานต่อวงจร แตะระหว่างจุดเพื่อวางอุปกรณ์"></canvas><div class="badge" id="badge" aria-live="polite"></div></div>
+<div class="row" style="margin-top:8px"><span class="mute" id="hint">เลือกอุปกรณ์ แล้วแตะช่องระหว่างจุดสองจุดบนกระดาน</span></div>
+</div>
+<div class="panel">
+<div class="card"><h3>อุปกรณ์</h3><div class="toolbar" id="tools">
+<button type="button" data-t="wire"><i>〰️</i>สายไฟ</button><button type="button" data-t="bulb"><i>💡</i>หลอดไฟ</button><button type="button" data-t="bat"><i>🔋</i>ถ่านไฟฉาย</button>
+<button type="button" data-t="sw"><i>🔘</i>สวิตช์</button><button type="button" data-t="hand"><i>👆</i>กด/ปิดเปิด</button><button type="button" data-t="erase"><i>🧽</i>ลบ</button></div>
+<p class="mute" style="margin:8px 0 0">โหมด "กด": แตะสวิตช์เพื่อเปิด/ปิด · แตะหลอดเพื่อหมุนออก/ใส่คืน · แตะถ่านเพื่อกลับขั้ว</p></div>
+<section class="view" id="v-lab"><div class="panel">
+<div class="card"><h3>วงจรตัวอย่าง</h3><div class="seg sm" id="pre">
+<button type="button" data-p="simple">หลอดเดียว+สวิตช์</button><button type="button" data-p="series">อนุกรม 2 หลอด</button><button type="button" data-p="parallel">ขนาน 2 หลอด</button><button type="button" data-p="bat2">ถ่าน 2 ก้อน</button><button type="button" data-p="short">ลัดวงจร</button><button type="button" data-p="empty">กระดานว่าง</button></div></div>
+<div class="card"><h3>สังเกต</h3><ul class="facts" id="obs"></ul>
+<label class="chk"><input type="checkbox" id="flow" checked> แสดงการไหลของกระแสไฟฟ้า</label>
+<label class="chk"><input type="checkbox" id="meter"> แสดงค่ากระแส (แอมแปร์) และความต่างศักย์ (ม.ต้น)</label></div>
+</div></section>
+<section class="view" id="v-mis"><div class="panel">
+<div class="card"><h3>เลือกภารกิจ</h3><div class="mis" id="misList"></div></div>
+<div class="card"><p class="big" id="misQ" style="margin:0 0 6px;font-size:21px"></p><p class="mute" id="misH" style="margin:0 0 8px"></p><div class="row"><button type="button" class="pri" id="misChk">✓ ตรวจวงจร</button><button type="button" id="misClr">ล้างกระดาน</button></div><div class="msg" id="misMsg" aria-live="polite"></div></div>
+</div></section>
+</div></div>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+const COLS = 7, ROWS = 5, EMF = 1.5, RINT = 0.2, RBULB = 6, P0 = (EMF / (RBULB + RINT)) ** 2 * RBULB;
+// ชิ้นส่วนอยู่บน "ขอบ" ระหว่างจุด: key "h,c,r" (แนวนอน c→c+1) หรือ "v,c,r" (แนวตั้ง r→r+1)
+let parts = {}; let tool = 'wire';
+const nid = (c, r) => r * COLS + c;
+function ends(k) { const [o, c, r] = k.split(','); return o === 'h' ? [nid(+c, +r), nid(+c + 1, +r)] : [nid(+c, +r), nid(+c, +r + 1)]; }
+// ---------- คำนวณวงจร (วิเคราะห์โนด) ----------
+function solve(P) {
+  const N = COLS * ROWS, G = Array.from({ length: N }, () => new Float64Array(N + 1));
+  const addG = (a, b, g) => { G[a][a] += g; G[b][b] += g; G[a][b] -= g; G[b][a] -= g; };
+  for (let i = 0; i < N; i++) G[i][i] += 1e-9;
+  for (const k in P) { const p = P[k], [a, b] = ends(k);
+    if (p.t === 'wire' || (p.t === 'sw' && p.on)) addG(a, b, 1000);
+    else if (p.t === 'bulb' && !p.out) addG(a, b, 1 / RBULB);
+    else if (p.t === 'bat') { const n = p.n || 1, g = 1 / (RINT * n), I = EMF * n * g, [m, pl] = p.d > 0 ? [a, b] : [b, a]; addG(a, b, g); G[pl][N] += I; G[m][N] -= I; } }
+  // Gaussian elimination
+  for (let i = 0; i < N; i++) { let mx = i; for (let j = i + 1; j < N; j++) if (Math.abs(G[j][i]) > Math.abs(G[mx][i])) mx = j; [G[i], G[mx]] = [G[mx], G[i]];
+    const d = G[i][i]; if (Math.abs(d) < 1e-15) continue; for (let j = i + 1; j < N; j++) { const f = G[j][i] / d; if (f) for (let k = i; k <= N; k++) G[j][k] -= f * G[i][k]; } }
+  const V = new Float64Array(N); for (let i = N - 1; i >= 0; i--) { let s = G[i][N]; for (let k = i + 1; k < N; k++) s -= G[i][k] * V[k]; V[i] = Math.abs(G[i][i]) < 1e-15 ? 0 : s / G[i][i]; }
+  const out = {}; let short = false;
+  for (const k in P) { const p = P[k], [a, b] = ends(k); let I = 0;
+    if (p.t === 'wire' || (p.t === 'sw' && p.on)) I = (V[a] - V[b]) * 1000;
+    else if (p.t === 'bulb' && !p.out) I = (V[a] - V[b]) / RBULB;
+    else if (p.t === 'bat') { const n = p.n || 1, [m, pl] = p.d > 0 ? [a, b] : [b, a]; I = (V[a] - V[b]) / (RINT * n) + (p.d > 0 ? 1 : -1) * EMF * n / (RINT * n); if (Math.abs(I) > 2.5) short = true; }
+    out[k] = { I, dV: Math.abs(V[a] - V[b]), bright: p.t === 'bulb' && !p.out ? Math.min(2, I * I * RBULB / P0) : 0 }; }
+  return { out, short, V };
+}
+let SOL = solve(parts);
+// ---------- วาด ----------
+const cv = $('cv'), ctx = cv.getContext('2d'); let W = 0, H = 0, S = 60, OX = 0, OY = 0, DPR = 1;
+const probe = document.createElement('span'); document.body.appendChild(probe);
+const col = v => { probe.style.color = 'var(' + v + ')'; return getComputedStyle(probe).color; };
+let C = {};
+function colors() { ['--board', '--dot', '--wire', '--metal', '--batt', '--bulb', '--hot', '--el', '--ink', '--mute', '--card', '--ok', '--c0'].forEach(v => C[v] = col(v)); }
+function fit() { const r = cv.getBoundingClientRect(); DPR = devicePixelRatio || 1; W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR;
+  S = Math.min((W - 40) / (COLS - 1), (H - 50) / (ROWS - 1)); OX = (W - S * (COLS - 1)) / 2; OY = (H - S * (ROWS - 1)) / 2 + 14; colors(); }
+const XY = n => [OX + (n % COLS) * S, OY + Math.floor(n / COLS) * S];
+let phase = 0;
+function draw() {
+  ctx.setTransform(DPR, 0, 0, DPR, 0, 0); ctx.clearRect(0, 0, W, H);
+  const showM = $('meter').checked, showF = $('flow').checked;
+  for (const k in parts) { const p = parts[k], [a, b] = ends(k), [x1, y1] = XY(a), [x2, y2] = XY(b), s = SOL.out[k] || { I: 0 };
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, ang = Math.atan2(y2 - y1, x2 - x1), L = S;
+    ctx.save(); ctx.translate(mx, my); ctx.rotate(ang);
+    const wireTo = (g) => { ctx.strokeStyle = C['--wire']; ctx.lineWidth = Math.max(4, S * .07); ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-L / 2, 0); ctx.lineTo(-g, 0); ctx.moveTo(g, 0); ctx.lineTo(L / 2, 0); ctx.stroke(); };
+    if (p.t === 'wire') wireTo(0);
+    else if (p.t === 'bulb') { const r = S * .2; wireTo(r);
+      const br = (SOL.out[k] || {}).bright || 0;
+      if (br > .02) { const g = ctx.createRadialGradient(0, 0, r * .3, 0, 0, r * (1.6 + br * 1.6)); g.addColorStop(0, 'rgba(255,230,80,' + Math.min(.95, .35 + br * .6) + ')'); g.addColorStop(1, 'rgba(255,230,80,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, r * (1.6 + br * 1.6), 0, 7); ctx.fill(); }
+      ctx.rotate(-ang);
+      ctx.fillStyle = p.out ? 'rgba(128,128,128,.15)' : br > .02 ? 'rgb(255,' + Math.round(235 - 40 * Math.min(1, br)) + ',90)' : C['--card']; ctx.strokeStyle = C['--metal']; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(0, -r * .2, r, 0, 7); ctx.fill(); if (p.out) ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
+      ctx.fillStyle = C['--metal']; ctx.fillRect(-r * .5, r * .7, r, r * .45);
+      ctx.strokeStyle = br > .02 ? '#b45309' : C['--mute']; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.moveTo(-r * .35, r * .7); ctx.lineTo(-r * .2, -r * .35); for (let i = 0; i < 4; i++) ctx.lineTo(-r * .2 + i * r * .13 + r * .065, -r * (i % 2 ? .35 : .5)); ctx.lineTo(r * .35, r * .7); ctx.stroke();
+      if (p.out) { ctx.fillStyle = C['--mute']; ctx.font = '500 ' + Math.round(S * .16) + 'px Mitr'; ctx.textAlign = 'center'; ctx.fillText('ถอดออก', 0, -r * 1.4); }
+      if (showM && !p.out) { ctx.fillStyle = C['--ink']; ctx.font = '500 ' + Math.round(S * .16) + 'px Mitr'; ctx.textAlign = 'center'; ctx.fillText(Math.abs(s.I).toFixed(2) + ' A · ' + s.dV.toFixed(2) + ' V', 0, -r * 1.5); }
+    } else if (p.t === 'bat') { const w = S * .42, h = S * .3, n = p.n || 1; wireTo(w / 2);
+      ctx.fillStyle = C['--batt']; ctx.fillRect(-w / 2, -h / 2, w, h); ctx.fillStyle = '#16a34a';
+      const plus = p.d > 0 ? 1 : -1; ctx.fillRect(plus > 0 ? w / 2 - w * .3 : -w / 2, -h / 2, w * .3, h); ctx.fillStyle = C['--metal']; ctx.fillRect(plus > 0 ? w / 2 : -w / 2 - 5, -h * .22, 5, h * .44);
+      ctx.rotate(-ang); ctx.fillStyle = C['--ink']; ctx.font = '600 ' + Math.round(S * .2) + 'px Mitr'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      const ox = Math.cos(ang) * w * .62 * plus, oy = Math.sin(ang) * w * .62 * plus; ctx.fillText('+', ox + (Math.abs(Math.sin(ang)) > .5 ? 16 : 0), oy - (Math.abs(Math.sin(ang)) > .5 ? 0 : 16)); ctx.fillText('−', -ox + (Math.abs(Math.sin(ang)) > .5 ? 16 : 0), -oy - (Math.abs(Math.sin(ang)) > .5 ? 0 : 16));
+      ctx.font = '500 ' + Math.round(S * .13) + 'px Mitr'; ctx.fillText('1.5 V', -Math.sin(ang) * h, Math.cos(ang) * h * 1.2 + (Math.abs(Math.sin(ang)) > .5 ? 0 : 6)); ctx.textBaseline = 'alphabetic';
+    } else if (p.t === 'sw') { const g = S * .22; wireTo(g);
+      ctx.fillStyle = C['--metal']; ctx.beginPath(); ctx.arc(-g, 0, 5, 0, 7); ctx.arc(g, 0, 5, 0, 7); ctx.fill();
+      ctx.strokeStyle = p.on ? C['--ok'] : C['--hot']; ctx.lineWidth = 5; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-g, 0); const a = p.on ? 0 : -0.6; ctx.lineTo(-g + Math.cos(a) * 2 * g, Math.sin(a) * 2 * g); ctx.stroke();
+      ctx.rotate(-ang); ctx.fillStyle = p.on ? C['--ok'] : C['--hot']; ctx.font = '500 ' + Math.round(S * .15) + 'px Mitr'; ctx.textAlign = 'center'; ctx.fillText(p.on ? 'ปิดสวิตช์' : 'เปิดสวิตช์', 0, -g * 1.2); }
+    ctx.restore();
+    // การไหลของกระแส (ทิศกระแสสมมติ จาก + ไป −)
+    if (showF && Math.abs(s.I) > 0.005) { const dir = s.I > 0 ? 1 : -1, sp = Math.min(1, Math.abs(s.I) / .25), n = 3;
+      ctx.fillStyle = C['--el']; for (let i = 0; i < n; i++) { let t = ((phase * (0.4 + sp) + i / n) % 1); if (dir < 0) t = 1 - t; const x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t; ctx.beginPath(); ctx.arc(x, y, Math.max(3, S * .05), 0, 7); ctx.fill(); } }
+  }
+  ctx.fillStyle = C['--dot']; for (let n = 0; n < COLS * ROWS; n++) { const [x, y] = XY(n); ctx.beginPath(); ctx.arc(x, y, Math.max(4, S * .06), 0, 7); ctx.fill(); }
+  if (hover) { const [a, b] = ends(hover), [x1, y1] = XY(a), [x2, y2] = XY(b); ctx.strokeStyle = C['--c0']; ctx.globalAlpha = .35; ctx.lineWidth = S * .2; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.globalAlpha = 1; }
+}
+let hover = null, last = performance.now();
+function loop(t) { phase += (t - last) / 1000 * .6; last = t; draw(); requestAnimationFrame(loop); }
+function edgeAt(px, py) {
+  let best = null, bd = S * .38;
+  for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) {
+    if (c < COLS - 1) { const d = Math.hypot(px - (OX + (c + .5) * S), py - (OY + r * S)); if (d < bd) { bd = d; best = 'h,' + c + ',' + r; } }
+    if (r < ROWS - 1) { const d = Math.hypot(px - (OX + c * S), py - (OY + (r + .5) * S)); if (d < bd) { bd = d; best = 'v,' + c + ',' + r; } } }
+  return best;
+}
+cv.addEventListener('pointermove', e => { const r = cv.getBoundingClientRect(); hover = e.pointerType === 'mouse' ? edgeAt(e.clientX - r.left, e.clientY - r.top) : null; });
+cv.addEventListener('pointerleave', () => hover = null);
+cv.addEventListener('pointerdown', e => {
+  const r = cv.getBoundingClientRect(), k = edgeAt(e.clientX - r.left, e.clientY - r.top); if (!k) return;
+  const p = parts[k]; UNDO.push();
+  if (tool === 'erase') { if (!p) { UNDO.st.pop(); UNDO.ui(); return; } delete parts[k]; }
+  else if (tool === 'hand') { if (!p) { UNDO.st.pop(); UNDO.ui(); toast('ตรงนี้ยังไม่มีอุปกรณ์'); return; }
+    if (p.t === 'sw') p.on = !p.on; else if (p.t === 'bulb') p.out = !p.out; else if (p.t === 'bat') p.d = -p.d; else { UNDO.st.pop(); UNDO.ui(); return; } }
+  else if (p && p.t === tool) { if (tool === 'sw') p.on = !p.on; else if (tool === 'bat') p.d = -p.d; else if (tool === 'bulb') p.out = !p.out; else delete parts[k]; }
+  else parts[k] = tool === 'bat' ? { t: 'bat', d: 1 } : tool === 'sw' ? { t: 'sw', on: false } : { t: tool };
+  update();
+});
+function update() {
+  SOL = solve(parts);
+  const bulbs = Object.keys(parts).filter(k => parts[k].t === 'bulb'), lit = bulbs.filter(k => SOL.out[k].bright > .02);
+  const b = $('badge');
+  if (SOL.short) { b.textContent = '⚠️ ลัดวงจร! กระแสไหลมาก ถ่านร้อนและหมดเร็ว'; b.className = 'badge bad'; }
+  else if (!bulbs.length) { b.textContent = 'ยังไม่มีหลอดไฟ'; b.className = 'badge'; }
+  else { b.textContent = '💡 ติด ' + lit.length + ' / ' + bulbs.length + ' ดวง'; b.className = 'badge' + (lit.length ? ' ok' : ''); }
+  // ข้อสังเกต
+  const obs = [], br = lit.map(k => SOL.out[k].bright);
+  if (SOL.short) obs.push('กระแสไฟฟ้าไหลผ่านสายไฟโดยไม่ผ่านหลอด (ทางที่ความต้านทานน้อย) หลอดจึงดับ และอันตราย');
+  if (bulbs.length && !lit.length && !SOL.short) obs.push('หลอดไม่ติด ตรวจว่าเป็นวงจรปิดครบรอบหรือยัง สวิตช์ปิดหรือเปิดอยู่');
+  if (lit.length) { const mx = Math.max(...br), mn = Math.min(...br);
+    if (lit.length > 1) obs.push(mx - mn < .05 ? 'หลอดที่ติดสว่างเท่ากัน' : 'หลอดสว่างไม่เท่ากัน (หลอดที่ได้กระแสมากกว่าจะสว่างกว่า)');
+    obs.push(mx > 1.3 ? 'สว่างกว่าหลอดเดียวกับถ่านก้อนเดียว เพราะความต่างศักย์มากขึ้น' : mx < .5 ? 'สว่างน้อยกว่าหลอดเดียว เพราะกระแสต้องผ่านหลายหลอดต่อกัน (อนุกรม)' : 'สว่างเท่ากับหลอดเดียวต่อกับถ่านก้อนเดียว'); }
+  if (Object.values(parts).some(p => p.t === 'bulb' && p.out)) obs.push('มีหลอดถูกถอดออก ดูว่าหลอดอื่นยังติดไหม: ถ้าดับหมดคืออนุกรม ถ้ายังติดคือขนาน');
+  if (!obs.length) obs.push('ลองวางถ่าน สายไฟ และหลอดไฟให้เป็นวงรอบ');
+  $('obs').innerHTML = obs.map(o => '<li>' + o + '</li>').join('');
+}
+// ---------- วงจรตัวอย่าง ----------
+function loop4(c0, r0, c1, r1, items) { // วงสี่เหลี่ยม: items = {key: part}
+  const P = {}; for (let c = c0; c < c1; c++) { P['h,' + c + ',' + r0] = { t: 'wire' }; P['h,' + c + ',' + r1] = { t: 'wire' }; }
+  for (let r = r0; r < r1; r++) { P['v,' + c0 + ',' + r] = { t: 'wire' }; P['v,' + c1 + ',' + r] = { t: 'wire' }; }
+  return Object.assign(P, items);
+}
+const PRE = {
+  simple: () => loop4(1, 1, 5, 3, { 'v,1,1': { t: 'bat', d: -1 }, 'h,3,1': { t: 'bulb' }, 'h,2,3': { t: 'sw', on: true } }),
+  series: () => loop4(1, 1, 5, 3, { 'v,1,1': { t: 'bat', d: -1 }, 'h,2,1': { t: 'bulb' }, 'h,3,1': { t: 'bulb' } }),
+  parallel: () => { const P = { 'v,1,1': { t: 'bat', d: -1 }, 'v,1,2': { t: 'wire' }, 'v,3,1': { t: 'bulb' }, 'v,3,2': { t: 'wire' }, 'v,4,1': { t: 'bulb' }, 'v,4,2': { t: 'wire' } };
+    for (let c = 1; c < 4; c++) { P['h,' + c + ',1'] = { t: 'wire' }; P['h,' + c + ',3'] = { t: 'wire' }; } return P; },
+  bat2: () => loop4(1, 1, 5, 3, { 'v,1,1': { t: 'bat', d: -1 }, 'v,1,2': { t: 'bat', d: -1 }, 'h,3,1': { t: 'bulb' } }),
+  short: () => Object.assign(loop4(1, 1, 5, 3, { 'v,1,1': { t: 'bat', d: -1 }, 'h,3,1': { t: 'bulb' } }), { 'v,3,1': { t: 'wire' }, 'v,3,2': { t: 'wire' } }),
+  empty: () => ({})
+};
+$('pre').onclick = e => { const b = e.target.closest('button'); if (!b) return; UNDO.push(); parts = PRE[b.dataset.p](); update(); };
+// ---------- ภารกิจ ----------
+const clone = o => JSON.parse(JSON.stringify(o));
+const bulbsOf = P => Object.keys(P).filter(k => P[k].t === 'bulb' && !P[k].out);
+const litOf = (P, s) => bulbsOf(P).filter(k => s.out[k].bright > .02);
+function removeTest(P) { // ถอดหลอดทีละดวง แล้วดูว่าที่เหลือยังติดไหม
+  return bulbsOf(P).map(k => { const Q = clone(P); Q[k].out = true; const s = solve(Q); return litOf(Q, s).length; });
+}
+const MIS = [
+  { q: 'ทำให้หลอดไฟ 1 ดวงติด', h: 'ใช้ถ่าน 1 ก้อน หลอด 1 ดวง และสายไฟต่อให้ครบรอบ', chk: (P, s) => bulbsOf(P).length >= 1 && litOf(P, s).length >= 1 && !s.short || 'ยังไม่มีหลอดที่ติด' + (s.short ? ' (และมีลัดวงจร)' : '') },
+  { q: 'ใช้สวิตช์ควบคุมหลอดไฟ: ปิดสวิตช์ไฟติด เปิดสวิตช์ไฟดับ', h: 'วางสวิตช์ไว้ในวงรอบเดียวกับหลอด', chk: (P, s) => { const sw = Object.keys(P).filter(k => P[k].t === 'sw'); if (!sw.length) return 'ยังไม่มีสวิตช์';
+      const on = clone(P), off = clone(P); sw.forEach(k => { on[k].on = true; off[k].on = false; }); const so = solve(on), sf = solve(off);
+      return litOf(on, so).length > 0 && litOf(off, sf).length === 0 && !so.short || 'ลองกดสวิตช์ดู: ตอนนี้สวิตช์ยังควบคุมหลอดไม่ได้'; } },
+  { q: 'ต่อหลอด 2 ดวงแบบอนุกรมให้ติดทั้งคู่', h: 'หลอดเรียงต่อกันเป็นทางเดียว ถอดหลอดหนึ่งแล้วอีกหลอดต้องดับ', chk: (P, s) => { const b = bulbsOf(P); if (b.length !== 2) return 'ต้องมีหลอด 2 ดวงพอดี'; if (litOf(P, s).length !== 2) return 'หลอดยังติดไม่ครบ 2 ดวง';
+      return removeTest(P).every(n => n === 0) || 'ถอดหลอดหนึ่งแล้วอีกหลอดยังติด แปลว่ายังไม่ใช่อนุกรม'; } },
+  { q: 'ต่อหลอด 2 ดวงแบบขนานให้ติดทั้งคู่', h: 'แยกเป็น 2 ทาง แต่ละทางมีหลอด 1 ดวง ถอดหลอดหนึ่งแล้วอีกหลอดยังติด', chk: (P, s) => { const b = bulbsOf(P); if (b.length !== 2) return 'ต้องมีหลอด 2 ดวงพอดี'; if (litOf(P, s).length !== 2) return 'หลอดยังติดไม่ครบ 2 ดวง';
+      return removeTest(P).every(n => n === 1) || 'ถอดหลอดหนึ่งแล้วอีกหลอดดับด้วย แปลว่ายังไม่ใช่ขนาน'; } },
+  { q: 'ทำให้หลอด 1 ดวงสว่างกว่าปกติ', h: 'ลองเพิ่มถ่านต่อแบบอนุกรม (หันขั้วไปทางเดียวกัน)', chk: (P, s) => { const l = litOf(P, s); return l.some(k => s.out[k].bright > 1.5) && !s.short || 'ยังไม่มีหลอดที่สว่างกว่าหลอดเดียวกับถ่านก้อนเดียว'; } },
+  { q: 'ต่อหลอด 3 ดวงให้สว่างเท่ากับหลอดเดียวทุกดวง', h: 'ต่อแบบขนาน 3 ทาง', chk: (P, s) => { const b = bulbsOf(P); if (b.length !== 3) return 'ต้องมีหลอด 3 ดวงพอดี'; const l = litOf(P, s); return l.length === 3 && l.every(k => s.out[k].bright > .75) || 'ยังมีหลอดที่ไม่ติดหรือสว่างน้อย'; } },
+  { q: 'ใช้สวิตช์ 2 ตัว ควบคุมหลอด 2 ดวงแยกกัน', h: 'วงจรขนาน วางสวิตช์ไว้ในแต่ละทางย่อย', chk: (P, s) => { const sw = Object.keys(P).filter(k => P[k].t === 'sw'), b = bulbsOf(P); if (sw.length !== 2 || b.length !== 2) return 'ต้องมีสวิตช์ 2 ตัว และหลอด 2 ดวง';
+      const st = (x, y) => { const Q = clone(P); Q[sw[0]].on = x; Q[sw[1]].on = y; const so = solve(Q); return b.map(k => so.out[k].bright > .02 ? 1 : 0).join(''); };
+      const a = st(true, false), c = st(false, true), d = st(true, true), z = st(false, false);
+      return z === '00' && d === '11' && a !== c && (a === '10' || a === '01') && (c === '10' || c === '01') || 'ลองกดสวิตช์แต่ละตัว: แต่ละตัวต้องเปิดปิดหลอดได้ดวงเดียว'; } }
+];
+let mi = 0; const done = {};
+function misDraw() { $('misList').innerHTML = MIS.map((m, i) => '<button type="button" data-i="' + i + '"' + (i === mi ? ' class="on"' : '') + '><b>' + (i + 1) + '.</b> ' + m.q + '<span class="st">' + (done[i] ? '✅' : '') + '</span></button>').join(''); $('misQ').textContent = (mi + 1) + '. ' + MIS[mi].q; $('misH').textContent = '💡 ' + MIS[mi].h; }
+$('misList').onclick = e => { const b = e.target.closest('button'); if (b) { mi = +b.dataset.i; $('misMsg').textContent = ''; misDraw(); } };
+$('misChk').onclick = () => { const r = MIS[mi].chk(parts, SOL); const ok = r === true; beep(ok); $('misMsg').textContent = ok ? 'สำเร็จ! เก่งมาก 🎉' : r; $('misMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); if (ok) { done[mi] = 1; misDraw(); } };
+$('misClr').onclick = () => { UNDO.push(); parts = {}; update(); };
+// ---------- เครื่องมือ ----------
+function setTool(t) { tool = t; document.querySelectorAll('#tools button').forEach(b => b.classList.toggle('on', b.dataset.t === t)); }
+$('tools').onclick = e => { const b = e.target.closest('button'); if (b) setTool(b.dataset.t); };
+UNDO.get = () => parts; UNDO.set = s => { parts = s; update(); };
+$('undo').onclick = () => UNDO.pop();
+new ResizeObserver(fit).observe(cv);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', colors);
+setTool('wire'); parts = PRE.simple(); update(); misDraw();
+initTabs(); fit(); requestAnimationFrame(loop);
+</script>
+</body>
+</html>

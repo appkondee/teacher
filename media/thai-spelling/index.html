@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>สะกดคำ แจกลูก ภาษาไทย</title>
+<meta name="description" content="สื่อการสอนภาษาไทย ป.1–ป.3: ประกอบคำจากพยัญชนะ สระ ตัวสะกด วรรณยุกต์ พร้อมเสียงอ่านสะกดคำ ตารางแจกลูก ผันวรรณยุกต์ และเกมทายคำจากภาพ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#c81e1e,#7f1d1d);--k1:light-dark(#2f5fe8,#7da2ff);--k2:light-dark(#d1338a,#ff7fc4);--k3:light-dark(#0f8a5f,#3fd39a);--k4:light-dark(#b8860b,#ffcf4a)}
+.target{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:16px}
+.pic{font-size:clamp(72px,12vw,120px);line-height:1;width:1.3em;text-align:center}
+.word{font:500 clamp(48px,9vw,96px)/1.25 Sarabun,Mitr,sans-serif;min-height:1.3em;letter-spacing:.02em}
+.word.ok{color:var(--ok)}.word.bad{color:var(--bad)}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:10px 0}
+.slot{border:3px dashed var(--line);border-radius:14px;padding:6px;text-align:center;min-height:96px;background:var(--soft);cursor:pointer}
+.slot b{display:block;font:500 13px Mitr,sans-serif;color:var(--k);margin-bottom:2px}
+.slot span{font:600 40px/1.3 Sarabun,sans-serif}
+.slot.full{border-style:solid;border-color:var(--k);background:color-mix(in srgb,var(--k) 10%,var(--card))}
+.slot.bad{border-color:var(--bad);animation:shake .3s}
+.slot.ok{border-color:var(--ok)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pal h3{color:var(--k)}
+.tiles{display:flex;flex-wrap:wrap;gap:8px}
+.tiles button{min-width:64px;min-height:64px;font:600 32px/1 Sarabun,sans-serif;padding:4px 10px;border-color:color-mix(in srgb,var(--k) 45%,var(--line))}
+.tiles button small{display:block;font:400 12px Sarabun,sans-serif;color:var(--mute);margin-top:2px}
+.tiles button.sel{background:var(--k);border-color:var(--k);color:#fff}.tiles button.sel small{color:#fff}
+.k1{--k:var(--k1)}.k2{--k:var(--k2)}.k3{--k:var(--k3)}.k4{--k:var(--k4)}
+.spell{font:500 20px Mitr,sans-serif;color:var(--mute);min-height:1.6em}
+.cgrid{display:flex;flex-wrap:wrap;gap:6px}
+.cgrid button{min-width:52px;font:600 26px/1 Sarabun,sans-serif;padding:6px 8px}
+.cgrid button small{display:block;font:400 11px Sarabun,sans-serif;color:var(--mute)}
+.table{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;margin-top:10px}
+.table button{min-height:96px;font:600 40px/1.2 Sarabun,sans-serif}
+.table button small{display:block;font:400 14px Sarabun,sans-serif;color:var(--mute)}
+.table button.say{border-color:var(--k1);background:color-mix(in srgb,var(--k1) 12%,var(--card))}
+.qpic{font-size:clamp(90px,16vw,150px);line-height:1.1;text-align:center}
+.choices button{font:600 40px/1.3 Sarabun,sans-serif;min-height:80px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ย้อนขั้น (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>สะกดคำ แจกลูก ภาษาไทย</h1>
+<p>ประกอบคำจากพยัญชนะ สระ ตัวสะกด วรรณยุกต์ แล้วฟังเสียงอ่านสะกดคำ · ป.1–ป.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="build" role="tab">ประกอบคำ<small>ดูภาพ เลือกตัวอักษร</small></button>
+<button class="tab" data-v="drill" role="tab">แจกลูก<small>สระ · วรรณยุกต์ · ตัวสะกด</small></button>
+<button class="tab" data-v="quiz" role="tab">ทายคำจากภาพ<small>เกมเก็บคะแนน</small></button>
+</nav></div></header>
+<main class="wrap">
+
+<section class="view" id="v-build">
+<div class="play">
+<div>
+<div class="card">
+<div class="target"><div class="pic" id="bPic" aria-hidden="true"></div>
+<div><div class="mute">ภาพนี้คือคำว่าอะไร ลองประกอบคำดู</div><div class="word" id="bWord" aria-live="polite">&nbsp;</div><div class="spell" id="bSpell"></div></div></div>
+<div class="slots" id="bSlots"></div>
+<div class="row"><button class="pri" id="bCheck" type="button">✓ ตรวจคำตอบ</button><button id="bHear" type="button">🔊 ฟังคำ</button><button id="bHint" type="button">💡 ใบ้</button><button id="bClear" type="button">ล้าง</button><span class="sp"></span><button id="bNext" type="button">คำถัดไป →</button></div>
+<div class="msg" id="bMsg" aria-live="polite"></div>
+</div>
+<div class="card pal k1" style="margin-top:12px"><h3>พยัญชนะต้น</h3><div class="tiles" id="pc"></div></div>
+<div class="card pal k2" style="margin-top:12px"><h3>สระ</h3><div class="tiles" id="pv"></div></div>
+</div>
+<div class="panel">
+<div class="card pal k3"><h3>ตัวสะกด</h3><div class="tiles" id="pf"></div></div>
+<div class="card pal k4"><h3>วรรณยุกต์</h3><div class="tiles" id="pt"></div></div>
+<div class="card"><h3>ระดับ</h3><div class="seg sm" id="bLv">
+<button type="button" data-l="1">ง่าย<br><small>ไม่มีตัวสะกด</small></button><button type="button" data-l="2">กลาง<br><small>มีตัวสะกด</small></button><button type="button" data-l="3">ยาก<br><small>มีวรรณยุกต์</small></button><button type="button" data-l="0">ทุกคำ</button></div>
+<p class="score" id="bScore" style="margin:10px 0 0"></p></div>
+<div class="card mute">แตะตัวอักษรเพื่อใส่ช่อง แตะช่องเพื่อเอาออก · กด "ตรวจ" แล้วเครื่องจะอ่านสะกดคำให้ฟัง เช่น ชอ-อา-งอ ชาง ไม้โท ช้าง</div>
+</div></div>
+</section>
+
+<section class="view" id="v-drill">
+<div class="card">
+<div class="row"><b>แบบฝึก</b><div class="seg sm" id="dMode" style="flex:1">
+<button type="button" data-m="v">แจกลูกสระ</button><button type="button" data-m="t">ผันวรรณยุกต์</button><button type="button" data-m="f">มาตราตัวสะกด</button></div>
+<button id="dAll" type="button">▶ อ่านทั้งแถว</button></div>
+<p class="mute" style="margin:8px 0 4px">เลือกพยัญชนะ</p>
+<div class="cgrid" id="dCons"></div>
+<div id="dInfo" class="mute" style="margin-top:10px"></div>
+<div class="table" id="dTable"></div>
+</div>
+</section>
+
+<section class="view" id="v-quiz">
+<div class="play">
+<div class="card" style="text-align:center">
+<div class="qpic" id="qPic" aria-hidden="true"></div>
+<div class="row" style="justify-content:center;margin-bottom:10px"><button id="qHear" type="button">🔊 ฟังเสียง</button></div>
+<div class="choices" id="qCh"></div>
+<div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div>
+<button id="qNext" type="button" class="pri" hidden>ข้อต่อไป →</button>
+</div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="qScore">0 / 0</p><p class="mute" id="qStreak"></p><button id="qReset" type="button">เริ่มใหม่</button></div>
+<div class="card mute">ดูภาพ แล้วเลือกคำที่สะกดถูกต้อง ระวังคำที่วรรณยุกต์หรือตัวสะกดต่างกันนิดเดียว</div></div>
+</div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// ---------- ข้อมูล ----------
+const CN = {ก:'กอ',ข:'ขอ',ค:'คอ',ฆ:'คอ',ง:'งอ',จ:'จอ',ฉ:'ฉอ',ช:'ชอ',ซ:'ซอ',ญ:'ยอ',ด:'ดอ',ต:'ตอ',ถ:'ถอ',ท:'ทอ',ธ:'ทอ',น:'นอ',บ:'บอ',ป:'ปอ',ผ:'ผอ',ฝ:'ฝอ',พ:'พอ',ฟ:'ฟอ',ภ:'พอ',ม:'มอ',ย:'ยอ',ร:'รอ',ล:'ลอ',ว:'วอ',ศ:'สอ',ษ:'สอ',ส:'สอ',ห:'หอ',อ:'ออ',ฮ:'ฮอ'};
+const CLS = {กลาง:'กจดตบปอ', สูง:'ขฉถผฝศษสห', ต่ำ:'คฆงชซญทธนพฟภมยรลวฮ'};
+const clsOf = c => Object.keys(CLS).find(k => CLS[k].includes(c));
+// สระ: o = รูปเมื่อไม่มีตัวสะกด, c = รูปเมื่อมีตัวสะกด, n = ชื่อเรียก
+const V = {
+ 'ะ':{o:'-ะ',c:'-ั',n:'อะ'},'า':{o:'-า',c:'-า',n:'อา'},'ิ':{o:'-ิ',c:'-ิ',n:'อิ'},'ี':{o:'-ี',c:'-ี',n:'อี'},'ึ':{o:'-ึ',c:'-ึ',n:'อึ'},'ื':{o:'-ือ',c:'-ื',n:'อือ'},
+ 'ุ':{o:'-ุ',c:'-ุ',n:'อุ'},'ู':{o:'-ู',c:'-ู',n:'อู'},'เ-ะ':{o:'เ-ะ',c:'เ-็',n:'เอะ'},'เ':{o:'เ-',c:'เ-',n:'เอ'},'แ-ะ':{o:'แ-ะ',c:'แ-็',n:'แอะ'},'แ':{o:'แ-',c:'แ-',n:'แอ'},
+ 'โ-ะ':{o:'โ-ะ',c:'-',n:'โอะ'},'โ':{o:'โ-',c:'โ-',n:'โอ'},'อ':{o:'-อ',c:'-อ',n:'ออ'},'เ-ีย':{o:'เ-ีย',c:'เ-ีย',n:'เอีย'},'เ-ือ':{o:'เ-ือ',c:'เ-ือ',n:'เอือ'},
+ '-ัว':{o:'-ัว',c:'-ว',n:'อัว'},'เ-อ':{o:'เ-อ',c:'เ-ิ',n:'เออ'},'ำ':{o:'-ำ',c:'-ำ',n:'อำ'},'ใ':{o:'ใ-',c:'ใ-',n:'ไอ ไม้ม้วน'},'ไ':{o:'ไ-',c:'ไ-',n:'ไอ ไม้มลาย'},'เ-า':{o:'เ-า',c:'เ-า',n:'เอา'}};
+const TN = {'่':'ไม้เอก','้':'ไม้โท','๊':'ไม้ตรี','๋':'ไม้จัตวา'};
+const vShow = k => V[k].o.replace('-', 'อ');
+function compose(c, v, f, t) {
+  const pat = f ? V[v].c : V[v].o;
+  let s = pat.replace('-', c + '\u0001');
+  if (t) s = s.replace(/\u0001([\u0e31\u0e34-\u0e37\u0e38\u0e39]?)/, (m, a) => a + t);
+  return s.replace('\u0001', '') + (f || '');
+}
+const W = [
+ ['ตา','ต','า','','','👁️'],['ปู','ป','ู','','','🦀'],['งู','ง','ู','','','🐍'],['หู','ห','ู','','','👂'],['มือ','ม','ื','','','✋'],['ขา','ข','า','','','🦵'],
+ ['ยา','ย','า','','','💊'],['ผี','ผ','ี','','','👻'],['ไฟ','ฟ','ไ','','','🔥'],['ใบ','บ','ใ','','','🍃'],['เสือ','ส','เ-ือ','','','🐯'],['เรือ','ร','เ-ือ','','','⛵'],
+ ['วัว','ว','-ัว','','','🐮'],['แพะ','พ','แ-ะ','','','🐐'],
+ ['แมว','ม','แ','ว','','🐱'],['เป็ด','ป','เ-ะ','ด','','🦆'],['รถ','ร','โ-ะ','ถ','','🚗'],['นก','น','โ-ะ','ก','','🐦'],['ดาว','ด','า','ว','','⭐'],
+ ['ฝน','ฝ','โ-ะ','น','','🌧️'],['ลิง','ล','ิ','ง','','🐒'],['กบ','ก','โ-ะ','บ','','🐸'],['ฟัน','ฟ','ะ','น','','🦷'],['ปาก','ป','า','ก','','👄'],['มด','ม','โ-ะ','ด','','🐜'],
+ ['เตียง','ต','เ-ีย','ง','','🛏️'],['เงิน','ง','เ-อ','น','','💰'],['จาน','จ','า','น','','🍽️'],['ถุง','ถ','ุ','ง','','🛍️'],
+ ['ไก่','ก','ไ','','่','🐔'],['ม้า','ม','า','','้','🐴'],['ไข่','ข','ไ','','่','🥚'],['น้ำ','น','ำ','','้','💧'],['เต่า','ต','เ-า','','่','🐢'],['ผ้า','ผ','า','','้','👕'],['โต๊ะ','ต','โ-ะ','','๊','🪑'],
+ ['ช้าง','ช','า','ง','้','🐘'],['ผึ้ง','ผ','ึ','ง','้','🐝'],['บ้าน','บ','า','น','้','🏠'],['ส้ม','ส','โ-ะ','ม','้','🍊'],['ข้าว','ข','า','ว','้','🍚'],['ช้อน','ช','อ','น','้','🥄'],['กุ้ง','ก','ุ','ง','้','🦐']
+].map(([w,c,v,f,t,p]) => ({w,c,v,f,t,p,lv:t?3:f?2:1}));
+W.forEach(x => { if (compose(x.c,x.v,x.f,x.t) !== x.w) console.warn('compose', x.w, compose(x.c,x.v,x.f,x.t)); });
+function spellText(x) {
+  let s = CN[x.c] + ' ' + V[x.v].n;
+  if (x.f) s += ' ' + CN[x.f];
+  if (x.t) s += ' ' + compose(x.c, x.v, x.f, '') + ' ' + TN[x.t];
+  return s + ' ' + x.w;
+}
+
+// ---------- ประกอบคำ ----------
+const B = { lv: 1, i: -1, c: '', v: '', f: '', t: '', done: false, ok: 0, n: 0, pool: null, hint: 0 };
+const SLOT = [['c','พยัญชนะต้น','k1'],['v','สระ','k2'],['f','ตัวสะกด','k3'],['t','วรรณยุกต์','k4']];
+function bList() { return W.filter(x => !B.lv || x.lv === B.lv); }
+function bNew() {
+  const L = bList(); let x; do { x = pick(L); } while (L.length > 1 && W.indexOf(x) === B.i);
+  B.i = W.indexOf(x); B.c = B.v = B.f = B.t = ''; B.done = false; B.hint = 0;
+  const cons = shuffle([x.c, ...shuffle(Object.keys(CN).filter(c => c !== x.c && 'ฆญธภศษฮ'.indexOf(c) < 0)).slice(0, 7)]);
+  const vow = shuffle([x.v, ...shuffle(Object.keys(V).filter(v => v !== x.v)).slice(0, 5)]);
+  const fin = ['', ...shuffle([x.f || 'ง', ...shuffle('กงดนบมวย'.split('').filter(c => c !== x.f)).slice(0, 4)])];
+  const ton = ['', '่', '้', '๊', '๋'];
+  B.pool = { c: cons, v: vow, f: [...new Set(fin)], t: ton };
+  UNDO.clear(); bDraw(); $('bMsg').textContent = ''; $('bMsg').className = 'msg';
+}
+function bDraw() {
+  const x = W[B.i];
+  $('bPic').textContent = x.p;
+  const w = B.c && B.v ? compose(B.c, B.v, B.f, B.t) : (B.c || '') + (B.v ? vShow(B.v) : '');
+  $('bWord').textContent = w || '\u00a0';
+  $('bWord').className = 'word' + (B.done ? ' ok' : '');
+  $('bSpell').textContent = B.done ? spellText(x).replace(/ /g, ' - ').replace(/ - (\S+)$/, ' → $1') : '';
+  $('bSlots').innerHTML = SLOT.map(([k, n, cl]) => {
+    const val = B[k], show = k === 'v' && val ? vShow(val) : k === 't' && val ? 'อ' + val : val;
+    const need = k === 'f' && B.lv === 1 || k === 't' && B.lv && B.lv < 3;
+    return '<div class="slot ' + cl + (val ? ' full' : '') + '" data-k="' + k + '" role="button" tabindex="0" aria-label="' + n + '"><b>' + n + '</b><span>' + (show ? escH(show) : need ? '<small class="mute" style="font-size:14px">ไม่มี</small>' : '') + '</span></div>';
+  }).join('');
+  const tile = (k, val, lab, sub) => '<button type="button" data-k="' + k + '" data-x="' + escH(val) + '"' + (B[k] === val && (val || k === 'f' || k === 't') ? ' class="sel"' : '') + '>' + lab + (sub ? '<small>' + sub + '</small>' : '') + '</button>';
+  $('pc').innerHTML = B.pool.c.map(c => tile('c', c, c, CN[c])).join('');
+  $('pv').innerHTML = B.pool.v.map(v => tile('v', v, escH(vShow(v)), V[v].n.split(' ')[0])).join('');
+  $('pf').innerHTML = B.pool.f.map(f => tile('f', f, f || '–', f ? 'สะกด ' + CN[f] : 'ไม่มี')).join('');
+  $('pt').innerHTML = B.pool.t.map(t => tile('t', t, t ? 'อ' + t : '–', t ? TN[t] : 'ไม่มี')).join('');
+  document.querySelectorAll('#bLv button').forEach(b => b.classList.toggle('on', +b.dataset.l === B.lv));
+  $('bScore').textContent = 'ถูก ' + B.ok + ' จาก ' + B.n + ' คำ';
+}
+function bSet(k, val) { if (B.done) return; UNDO.push(); B[k] = B[k] === val && k !== 'c' && k !== 'v' ? '' : val; $('bMsg').textContent = ''; bDraw(); if (k === 'c') speak(CN[val]); }
+document.querySelector('#v-build').addEventListener('click', e => {
+  const t = e.target.closest('.tiles button'); if (t) { bSet(t.dataset.k, t.dataset.x); return; }
+  const s = e.target.closest('.slot'); if (s && B[s.dataset.k] && !B.done) { UNDO.push(); B[s.dataset.k] = ''; bDraw(); }
+});
+$('bSlots').addEventListener('keydown', e => { if ((e.key === 'Enter' || e.key === ' ') && e.target.classList.contains('slot')) { e.preventDefault(); e.target.click(); } });
+$('bCheck').onclick = () => {
+  const x = W[B.i]; if (B.done) { speak(spellText(x)); return; }
+  if (!B.c || !B.v) { $('bMsg').textContent = 'เลือกพยัญชนะต้นและสระก่อนนะ'; $('bMsg').className = 'msg bad'; return; }
+  const wrong = SLOT.map(s => s[0]).filter(k => (B[k] || '') !== (x[k] || ''));
+  B.n++;
+  if (!wrong.length || compose(B.c, B.v, B.f, B.t) === x.w) {
+    B.done = true; B.ok++; beep(1); bDraw(); $('bMsg').textContent = 'เก่งมาก! ถูกต้อง 🎉'; $('bMsg').className = 'msg ok';
+    document.querySelectorAll('.slot').forEach(s => s.classList.add('ok')); speak(spellText(x));
+  } else {
+    beep(0); bDraw(); $('bMsg').textContent = 'ยังไม่ถูก ลองดูช่องที่เป็นสีแดง (' + wrong.map(k => SLOT.find(s => s[0] === k)[1]).join(', ') + ')'; $('bMsg').className = 'msg bad';
+    wrong.forEach(k => document.querySelector('.slot[data-k="' + k + '"]').classList.add('bad'));
+  }
+};
+$('bHear').onclick = () => speak(W[B.i].w);
+$('bHint').onclick = () => { if (B.done) return; const x = W[B.i]; const k = SLOT.map(s => s[0]).find(k => (B[k] || '') !== (x[k] || '')); if (!k) return; UNDO.push(); B[k] = x[k]; bDraw(); toast('ใบ้: ' + SLOT.find(s => s[0] === k)[1]); };
+$('bClear').onclick = () => { if (B.done) return; UNDO.push(); B.c = B.v = B.f = B.t = ''; bDraw(); };
+$('bNext').onclick = bNew;
+document.querySelectorAll('#bLv button').forEach(b => b.onclick = () => { B.lv = +b.dataset.l; bNew(); });
+UNDO.get = () => ({ c: B.c, v: B.v, f: B.f, t: B.t, done: B.done });
+UNDO.set = s => { Object.assign(B, s); $('bMsg').textContent = ''; bDraw(); };
+
+// ---------- แจกลูก ----------
+const D = { m: 'v', c: 'ก' };
+const DCONS = 'กขคงจฉชซดตถทนบปผฝพฟมยรลวสหอฮ'.split('');
+const TONE_NAME = { กลาง: ['สามัญ','เอก','โท','ตรี','จัตวา'], สูง: ['จัตวา','เอก','โท'], ต่ำ: ['สามัญ','โท','ตรี'] };
+const MAT = [['ง','แม่กง'],['น','แม่กน'],['ม','แม่กม'],['ย','แม่เกย'],['ว','แม่เกอว'],['ก','แม่กก'],['ด','แม่กด'],['บ','แม่กบ']];
+function dCells() {
+  const c = D.c, cl = clsOf(c);
+  if (D.m === 'v') return ['า','ิ','ี','ึ','ื','ุ','ู','เ','แ','โ','อ','ำ','ใ','ไ','เ-า','เ-ีย','เ-ือ','-ัว'].map(v => [compose(c, v, '', ''), 'สระ' + V[v].n.split(' ')[0]]);
+  if (D.m === 't') { const ts = cl === 'กลาง' ? ['', '่', '้', '๊', '๋'] : ['', '่', '้']; return ts.map((t, i) => [compose(c, 'า', '', t), (t ? TN[t] : 'ไม่มีรูป') + ' · เสียง' + TONE_NAME[cl][i]]); }
+  return MAT.map(([f, n]) => [compose(c, 'า', f, ''), n]);
+}
+function dDraw() {
+  $('dCons').innerHTML = DCONS.map(c => '<button type="button" data-c="' + c + '"' + (c === D.c ? ' class="on"' : '') + '>' + c + '<small>' + CN[c] + '</small></button>').join('');
+  document.querySelectorAll('#dMode button').forEach(b => b.classList.toggle('on', b.dataset.m === D.m));
+  const cl = clsOf(D.c);
+  $('dInfo').textContent = D.m === 't' ? D.c + ' เป็นอักษร' + cl + (cl === 'กลาง' ? ' ผันได้ครบ 5 เสียง' : cl === 'สูง' ? ' พื้นเสียงเป็นเสียงจัตวา ใช้ไม้เอก ไม้โท' : ' พื้นเสียงเป็นเสียงสามัญ ใช้ไม้เอก ไม้โท') : D.m === 'f' ? 'ประสมกับสระอา แล้วเติมตัวสะกด 8 มาตรา' : 'แตะช่องเพื่อฟังเสียง';
+  $('dTable').innerHTML = dCells().map(([w, s], i) => '<button type="button" data-i="' + i + '">' + escH(w) + '<small>' + escH(s) + '</small></button>').join('');
+}
+$('dCons').onclick = e => { const b = e.target.closest('button'); if (!b) return; D.c = b.dataset.c; dDraw(); speak(CN[D.c]); };
+$('dMode').onclick = e => { const b = e.target.closest('button'); if (!b) return; D.m = b.dataset.m; dDraw(); };
+$('dTable').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#dTable button').forEach(x => x.classList.toggle('say', x === b)); speak(dCells()[+b.dataset.i][0]); };
+let dTimer;
+$('dAll').onclick = () => {
+  clearTimeout(dTimer); const cells = [...document.querySelectorAll('#dTable button')]; let i = 0;
+  (function step() { if (i >= cells.length) { cells.forEach(x => x.classList.remove('say')); return; } cells.forEach(x => x.classList.toggle('say', x === cells[i])); speak(dCells()[i][0]); i++; dTimer = setTimeout(step, 1300); })();
+};
+
+// ---------- ทายคำ ----------
+const Q = { x: null, ok: 0, n: 0, st: 0, done: false };
+function variants(x) {
+  const out = new Set(), tones = ['', '่', '้'], fins = 'กงดนบมว'.split('');
+  for (let k = 0; k < 40 && out.size < 6; k++) {
+    const y = { ...x }, r = rnd(4);
+    if (r === 0) y.t = pick(tones.filter(t => t !== x.t));
+    else if (r === 1 && x.f) y.f = pick(fins.filter(f => f !== x.f));
+    else if (r === 2) y.v = pick(['า','ะ','ิ','ี','ุ','ู','เ','แ','โ','อ'].filter(v => v !== x.v));
+    else y.c = pick({ ด:'ต', ต:'ด', บ:'ป', ป:'บ', ข:'ค', ค:'ข', ส:'ซ', ซ:'ส', ช:'ฉ', ผ:'พ', พ:'ผ', ฝ:'ฟ', ฟ:'ฝ' }[x.c] ? [{ ด:'ต', ต:'ด', บ:'ป', ป:'บ', ข:'ค', ค:'ข', ส:'ซ', ซ:'ส', ช:'ฉ', ผ:'พ', พ:'ผ', ฝ:'ฟ', ฟ:'ฝ' }[x.c]] : ['ก','ด','บ','ม','น']);
+    const w = compose(y.c, y.v, y.f, y.t); if (w !== x.w) out.add(w);
+  }
+  return [...out];
+}
+function qNew() {
+  let x; do { x = pick(W); } while (Q.x && x === Q.x);
+  Q.x = x; Q.done = false;
+  $('qPic').textContent = x.p;
+  $('qCh').innerHTML = shuffle([x.w, ...shuffle(variants(x)).slice(0, 2)]).map(w => '<button type="button">' + escH(w) + '</button>').join('');
+  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; qScore();
+}
+function qScore() { $('qScore').textContent = Q.ok + ' / ' + Q.n; $('qStreak').textContent = Q.st >= 2 ? 'ถูกติดกัน ' + Q.st + ' ข้อ 🔥' : ''; }
+$('qCh').onclick = e => {
+  const b = e.target.closest('button'); if (!b || Q.done) return;
+  Q.done = true; Q.n++; const ok = b.textContent === Q.x.w;
+  if (ok) { Q.ok++; Q.st++; b.classList.add('ok'); beep(1); $('qMsg').textContent = 'ถูกต้อง! ' + spellText(Q.x); $('qMsg').className = 'msg ok'; speak(spellText(Q.x)); }
+  else { Q.st = 0; b.classList.add('bad'); beep(0); [...$('qCh').children].find(x => x.textContent === Q.x.w).classList.add('ok'); $('qMsg').textContent = 'คำที่ถูกคือ "' + Q.x.w + '" (' + spellText(Q.x) + ')'; $('qMsg').className = 'msg bad'; speak(Q.x.w); }
+  $('qNext').hidden = false; qScore();
+};
+$('qHear').onclick = () => speak(Q.x.w);
+$('qNext').onclick = qNew;
+$('qReset').onclick = () => { Q.ok = Q.n = Q.st = 0; qNew(); };
+$('undo').onclick = () => UNDO.pop();
+
+bNew(); dDraw(); qNew();
+initTabs(v => { $('undo').style.visibility = v === 'build' ? '' : 'hidden'; });
+</script>
+</body>
+</html>

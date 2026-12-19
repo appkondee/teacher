@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วงล้อสีและการผสมสี</title>
+<meta name="description" content="สื่อการสอนศิลปะ ป.1–ม.3: ผสมแม่สีดูผลลัพธ์ วงล้อสี 12 สี สีขั้นที่ 1–3 สีตรงข้าม สีข้างเคียง วรรณะสีร้อนเย็น และเกมทายสี">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#a21caf,#701a75)}
+.mixer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+@media(max-width:600px){.mixer{grid-template-columns:minmax(0,1fr)}}
+.pots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pot{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;font-size:14px}
+.pot i{width:52px;height:52px;border-radius:50% 50% 46% 46%;display:block;border:3px solid rgba(0,0,0,.15);box-shadow:inset -6px -8px 0 rgba(0,0,0,.12)}
+.pot b{font:500 18px Mitr,sans-serif}
+.palette{position:relative;aspect-ratio:1;max-width:min(340px,58vw,40vh);width:100%;margin:0 auto;border-radius:50% 46% 52% 44%;background:light-dark(#f5efe6,#2b2620);display:grid;place-items:center;box-shadow:0 4px 18px rgba(0,0,0,.15)}
+.blob{width:62%;aspect-ratio:1;border-radius:47% 53% 44% 56%/52% 45% 55% 48%;transition:background .35s;box-shadow:inset -10px -12px 0 rgba(0,0,0,.12),0 2px 6px rgba(0,0,0,.2)}
+.drops{display:flex;flex-wrap:wrap;gap:4px;justify-content:center;min-height:28px;margin-top:8px}
+.drops span{width:18px;height:18px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);border:1px solid rgba(0,0,0,.2)}
+.res{font:500 26px Mitr,sans-serif;text-align:center;margin-top:8px}
+.target{display:flex;align-items:center;gap:12px}
+.sw{width:56px;height:56px;border-radius:14px;border:3px solid rgba(0,0,0,.12);flex:none}
+.wheel{width:100%;max-width:560px;display:block;margin:0 auto}
+.wheel path{cursor:pointer;stroke:var(--bg);stroke-width:3;transition:opacity .2s,transform .2s;transform-origin:center}
+.wheel path.dim{opacity:.18}
+.wheel path.sel{stroke:var(--ink);stroke-width:5}
+.wheel text{font:500 13px Mitr,sans-serif;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+.cinfo h2{margin:0;display:flex;align-items:center;gap:10px}
+.cinfo p{margin:6px 0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:99px;padding:2px 10px 2px 4px;font-size:15px}
+.chip i{width:22px;height:22px;border-radius:50%;display:inline-block}
+.choices button{display:flex;align-items:center;gap:10px;justify-content:flex-start}
+.choices button i{width:34px;height:34px;border-radius:50%;flex:none;border:2px solid rgba(0,0,0,.12)}
+.qsw{display:flex;gap:10px;align-items:center;justify-content:center;font:500 28px Mitr,sans-serif;margin:8px 0 14px;flex-wrap:wrap}
+.qsw i{width:70px;height:70px;border-radius:50%;display:inline-block;border:3px solid rgba(0,0,0,.12)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ย้อนขั้น (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>วงล้อสีและการผสมสี</h1>
+<p>ผสมแม่สีดูผลลัพธ์ · วงล้อสี 12 สี สีตรงข้าม วรรณะสี · ป.1–ม.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="mix" role="tab">ผสมสี<small>หยดสีลงจานสี</small></button>
+<button class="tab" data-v="wheel" role="tab">วงล้อสี<small>12 สี · สีตรงข้าม · วรรณะ</small></button>
+<button class="tab" data-v="quiz" role="tab">เกมทายสี<small>เก็บคะแนน</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-mix"><div class="play">
+<div class="card"><div class="mixer">
+<div><div class="palette"><div class="blob" id="blob"></div></div><div class="drops" id="drops"></div><div class="res" id="res"></div></div>
+<div><h3>แตะหลอดสีเพื่อหยดสี</h3><div class="pots" id="pots"></div>
+<div class="row" style="margin-top:12px"><button type="button" id="wash">🧽 ล้างจานสี</button><button type="button" id="mSay">🔊 อ่าน</button></div>
+<p class="mute" id="recipe" style="margin:10px 0 0"></p></div></div></div>
+<div class="panel">
+<div class="card"><h3>ภารกิจผสมสี</h3><div class="target"><span class="sw" id="tSw"></span><div><div class="big" id="tName" style="font-size:24px"></div><div class="mute" id="tHint"></div></div></div>
+<div class="row" style="margin-top:10px"><button type="button" class="pri" id="tChk">✓ ตรวจ</button><button type="button" id="tHintB">💡 ใบ้</button><button type="button" id="tNext">ภารกิจใหม่</button></div>
+<div class="msg" id="tMsg" aria-live="polite"></div><p class="score" id="tScore" style="margin:4px 0 0"></p></div>
+<div class="card mute">แม่สี (สีขั้นที่ 1) มี 3 สี คือ แดง เหลือง น้ำเงิน · ผสมแม่สี 2 สีเท่ากันได้สีขั้นที่ 2 · ผสมสีขาวทำให้สีอ่อนลง ผสมสีดำทำให้สีเข้มขึ้น</div>
+</div></div></section>
+
+<section class="view" id="v-wheel"><div class="play">
+<div class="card"><svg class="wheel" id="wheel" viewBox="-260 -260 520 520" role="img" aria-label="วงล้อสี 12 สี"></svg></div>
+<div class="panel">
+<div class="card cinfo" id="cinfo"></div>
+<div class="card"><h3>แสดง</h3><div class="seg sm" id="show" style="flex-direction:column">
+<button type="button" data-s="none">ทุกสี</button><button type="button" data-s="lv">สีขั้นที่ 1 / 2 / 3</button><button type="button" data-s="comp">สีตรงข้าม (คู่สีตัดกัน)</button><button type="button" data-s="ana">สีข้างเคียง (กลมกลืน)</button><button type="button" data-s="warm">วรรณะร้อน</button><button type="button" data-s="cool">วรรณะเย็น</button></div></div>
+</div></div></section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div class="card"><p class="big" id="qQ" style="margin:0;text-align:center"></p><div class="qsw" id="qSw"></div><div class="choices" id="qCh"></div><div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0">0 / 0</p><button type="button" id="qReset" style="margin-top:8px">เริ่มใหม่</button></div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// วงล้อสี 12 สี (เรียงตามเข็มนาฬิกาจากสีเหลือง) · lv = ขั้นที่ · mk = ผสมจาก
+const WH = [
+ ['เหลือง', '#FFE100', 1, ''], ['ส้มเหลือง', '#FFB000', 3, 'เหลือง + ส้ม'], ['ส้ม', '#FF7F00', 2, 'แดง + เหลือง'], ['ส้มแดง', '#F2501F', 3, 'แดง + ส้ม'],
+ ['แดง', '#E2141E', 1, ''], ['ม่วงแดง', '#B3156F', 3, 'แดง + ม่วง'], ['ม่วง', '#7A2C8C', 2, 'แดง + น้ำเงิน'], ['ม่วงน้ำเงิน', '#4B3A9A', 3, 'น้ำเงิน + ม่วง'],
+ ['น้ำเงิน', '#1E4FB4', 1, ''], ['เขียวน้ำเงิน', '#0E8693', 3, 'น้ำเงิน + เขียว'], ['เขียว', '#1E9B3C', 2, 'เหลือง + น้ำเงิน'], ['เขียวเหลือง', '#9BCB2C', 3, 'เหลือง + เขียว']
+].map(([n, c, lv, mk], i) => ({ n, c, lv, mk, i }));
+const WARM = [0, 1, 2, 3, 4, 5, 6], COOL = [6, 7, 8, 9, 10, 11, 0];
+const tone = i => WARM.includes(i) && COOL.includes(i) ? 'เป็นได้ทั้งวรรณะร้อนและวรรณะเย็น' : WARM.includes(i) ? 'วรรณะร้อน' : 'วรรณะเย็น';
+const ink = hex => { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = n >> 8 & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 150 ? '#1f2937' : '#fff'; };
+
+// ---------- ผสมสี (แบบจำลอง RYB) ----------
+const POTS = [['r', 'แดง', '#E2141E'], ['y', 'เหลือง', '#FFE100'], ['b', 'น้ำเงิน', '#1E4FB4'], ['w', 'ขาว', '#FFFFFF'], ['k', 'ดำ', '#1A1A1A']];
+let mix = { r: 0, y: 0, b: 0, w: 0, k: 0 };
+const C8 = { '000': [1, 1, 1], '100': [.89, .08, .12], '010': [1, .88, 0], '001': [.12, .31, .71], '110': [1, .5, 0], '101': [.48, .17, .55], '011': [.12, .61, .24], '111': [.24, .13, .06] };
+function ryb2rgb(r, y, b) {
+  const out = [0, 0, 0];
+  for (const k in C8) { const [a, c, d] = k.split('').map(Number); const w = (a ? r : 1 - r) * (c ? y : 1 - y) * (d ? b : 1 - b); for (let i = 0; i < 3; i++) out[i] += w * C8[k][i]; }
+  return out;
+}
+function mixRGB(m) {
+  const t = m.r + m.y + m.b, all = t + m.w + m.k; if (!all) return null;
+  let rgb;
+  if (t) { const mx = Math.max(m.r, m.y, m.b); rgb = ryb2rgb(m.r / mx, m.y / mx, m.b / mx); }
+  else rgb = m.w && m.k ? [.5, .5, .5] : m.w ? [1, 1, 1] : [.1, .1, .1];
+  if (t) { const fw = m.w / all, fk = m.k / all; rgb = rgb.map(v => v * (1 - fw - fk) + 1 * fw + .08 * fk); }
+  else if (m.w && m.k) { const fw = m.w / all; rgb = [1, 1, 1].map(() => fw * 1 + (1 - fw) * .08); }
+  return rgb.map(v => Math.round(Math.max(0, Math.min(1, v)) * 255));
+}
+const hex = rgb => '#' + rgb.map(v => v.toString(16).padStart(2, '0')).join('');
+const h2rgb = h => { const n = parseInt(h.slice(1), 16); return [n >> 16, n >> 8 & 255, n & 255]; };
+const dist = (a, b) => Math.hypot(a[0] - b[0], (a[1] - b[1]) * 1.2, a[2] - b[2]);
+function nameOf(m) {
+  const t = m.r + m.y + m.b, all = t + m.w + m.k;
+  if (!all) return '';
+  if (!t) return m.w && m.k ? 'สีเทา' : m.w ? 'สีขาว' : 'สีดำ';
+  let base;
+  if (m.r && m.y && m.b) base = 'สีน้ำตาล (สีกลาง)';
+  else { const rgb = mixRGB({ r: m.r, y: m.y, b: m.b, w: 0, k: 0 }); base = 'สี' + WH.slice().sort((a, b) => dist(h2rgb(a.c), rgb) - dist(h2rgb(b.c), rgb))[0].n; }
+  if (base === 'สีแดง' && m.w > 0 && m.w >= t) return 'สีชมพู';
+  if (base === 'สีน้ำเงิน' && m.w > 0 && m.w >= t) return 'สีฟ้า';
+  const fw = m.w / all, fk = m.k / all;
+  return base + (fw >= .5 ? 'อ่อนมาก' : fw >= .25 ? 'อ่อน' : '') + (fk >= .4 ? 'เข้มมาก' : fk >= .15 ? 'เข้ม' : '');
+}
+function mixDraw() {
+  const rgb = mixRGB(mix), all = Object.values(mix).reduce((a, b) => a + b, 0);
+  $('blob').style.background = rgb ? hex(rgb) : 'transparent'; $('blob').style.boxShadow = rgb ? '' : 'none';
+  $('res').textContent = rgb ? nameOf(mix) : 'จานสียังว่าง';
+  $('drops').innerHTML = POTS.flatMap(([k, n, c]) => Array(Math.min(mix[k], 12)).fill('<span style="background:' + c + '" title="' + n + '"></span>')).join('');
+  $('pots').innerHTML = POTS.map(([k, n, c]) => '<button type="button" class="pot" data-k="' + k + '"><i style="background:' + c + '"></i>' + n + '<b>' + mix[k] + '</b></button>').join('');
+  $('recipe').textContent = all ? 'สูตร: ' + POTS.filter(([k]) => mix[k]).map(([k, n]) => n + ' ' + mix[k] + ' หยด').join(' + ') : '';
+}
+$('pots').onclick = e => { const b = e.target.closest('.pot'); if (!b) return; if (Object.values(mix).reduce((a, c) => a + c, 0) >= 30) { toast('จานสีเต็มแล้ว ล้างก่อนนะ'); return; } UNDO.push(); mix[b.dataset.k]++; mixDraw(); };
+$('wash').onclick = () => { UNDO.push(); mix = { r: 0, y: 0, b: 0, w: 0, k: 0 }; mixDraw(); $('tMsg').textContent = ''; };
+$('mSay').onclick = () => speak($('res').textContent);
+const TG = [['ส้ม', { r: 1, y: 1 }], ['เขียว', { y: 1, b: 1 }], ['ม่วง', { r: 1, b: 1 }], ['ส้มแดง', { r: 2, y: 1 }], ['ส้มเหลือง', { r: 1, y: 2 }], ['เขียวเหลือง', { y: 2, b: 1 }], ['เขียวน้ำเงิน', { y: 1, b: 2 }], ['ม่วงแดง', { r: 2, b: 1 }], ['ม่วงน้ำเงิน', { r: 1, b: 2 }],
+  ['ชมพู', { r: 1, w: 2 }], ['ฟ้า', { b: 1, w: 2 }], ['น้ำตาล', { r: 1, y: 1, b: 1 }], ['เทา', { w: 1, k: 1 }], ['เขียวเข้ม', { y: 1, b: 1, k: 1 }], ['ส้มอ่อน (สีพีช)', { r: 1, y: 1, w: 2 }]]
+  .map(([n, m]) => ({ n, m: Object.assign({ r: 0, y: 0, b: 0, w: 0, k: 0 }, m) }));
+const T = { i: -1, ok: 0, n: 0, hint: 0 };
+function tNew() { let i; do { i = rnd(T.i < 0 ? 3 : TG.length); } while (i === T.i); T.i = i; T.hint = 0; const t = TG[i];
+  $('tSw').style.background = hex(mixRGB(t.m)); $('tName').textContent = 'ผสมให้ได้สี' + t.n; $('tHint').textContent = 'ดูสีตัวอย่าง แล้วหยดสีให้ใกล้ที่สุด'; $('tMsg').textContent = ''; $('tMsg').className = 'msg'; tScore(); }
+function tScore() { $('tScore').textContent = 'ทำสำเร็จ ' + T.ok + ' ภารกิจ'; }
+$('tChk').onclick = () => { const cur = mixRGB(mix); if (!cur) { $('tMsg').textContent = 'ยังไม่ได้หยดสี'; $('tMsg').className = 'msg bad'; return; }
+  const d = dist(cur, mixRGB(TG[T.i].m)); const ok = d < 34; beep(ok);
+  if (ok) { T.ok++; tScore(); $('tMsg').textContent = 'เยี่ยม! ได้สี' + TG[T.i].n + ' แล้ว 🎨'; $('tMsg').className = 'msg ok'; }
+  else { $('tMsg').textContent = d < 80 ? 'ใกล้แล้ว! ลองปรับอีกนิด' : 'ยังห่างอยู่ ลองล้างจานสีแล้วเริ่มใหม่'; $('tMsg').className = 'msg bad'; } };
+$('tHintB').onclick = () => { const m = TG[T.i].m; T.hint++; $('tHint').textContent = 'ใบ้: ' + POTS.filter(([k]) => m[k]).map(([k, n]) => T.hint > 1 ? n + ' ' + m[k] + ' หยด' : n).join(' + '); };
+$('tNext').onclick = tNew;
+UNDO.get = () => mix; UNDO.set = s => { mix = s; mixDraw(); };
+$('undo').onclick = () => UNDO.pop();
+
+// ---------- วงล้อสี ----------
+const WV = { sel: 2, show: 'none' };
+function arc(i, r0, r1) { const a0 = (-90 - 15 + i * 30) * Math.PI / 180, a1 = a0 + 30 * Math.PI / 180, P = (r, a) => (r * Math.cos(a)).toFixed(1) + ' ' + (r * Math.sin(a)).toFixed(1);
+  return 'M' + P(r1, a0) + ' A' + r1 + ' ' + r1 + ' 0 0 1 ' + P(r1, a1) + ' L' + P(r0, a1) + ' A' + r0 + ' ' + r0 + ' 0 0 0 ' + P(r0, a0) + 'Z'; }
+function wheelDraw() {
+  const s = WV.sel, sh = WV.show;
+  const hl = i => sh === 'comp' ? i === s || i === (s + 6) % 12 : sh === 'ana' ? [s, (s + 1) % 12, (s + 11) % 12].includes(i) : sh === 'warm' ? WARM.includes(i) : sh === 'cool' ? COOL.includes(i) : true;
+  let g = '';
+  WH.forEach(c => { const r0 = sh === 'lv' ? [0, 70, 140, 190][c.lv] : 120, r1 = sh === 'lv' ? [0, 140, 190, 250][c.lv] : 250;
+    g += '<path d="' + arc(c.i, r0, r1) + '" fill="' + c.c + '" data-i="' + c.i + '" class="' + (hl(c.i) ? '' : 'dim') + (c.i === s ? ' sel' : '') + '"><title>สี' + c.n + '</title></path>';
+    const a = (-90 + c.i * 30) * Math.PI / 180, rr = (r0 + r1) / 2;
+    if (hl(c.i)) g += '<text x="' + (rr * Math.cos(a)).toFixed(1) + '" y="' + (rr * Math.sin(a)).toFixed(1) + '" fill="' + ink(c.c) + '" style="font-size:' + (c.n.length > 6 ? 11 : 14) + 'px">' + c.n + '</text>'; });
+  if (sh === 'lv') g += '<text y="0" fill="var(--mute)" style="font-size:13px">ใน: ขั้น 1</text>';
+  else g += '<circle r="100" fill="var(--card)" stroke="var(--line)" stroke-width="2"/><circle r="56" fill="' + WH[s].c + '"/><text y="76" fill="var(--ink)" style="font-size:16px">สี' + WH[s].n + '</text>';
+  if (sh === 'comp') { const op = WH[(s + 6) % 12]; g = g.replace(/<circle r="56"[^>]*\/><text[^<]*<\/text>/, '<circle cx="-28" r="40" fill="' + WH[s].c + '"/><circle cx="28" r="40" fill="' + op.c + '"/><text y="68" fill="var(--ink)" style="font-size:14px">' + WH[s].n + ' ↔ ' + op.n + '</text>'); }
+  $('wheel').innerHTML = g;
+  const c = WH[s], op = WH[(s + 6) % 12], nb = [WH[(s + 11) % 12], WH[(s + 1) % 12]];
+  const chip = x => '<span class="chip"><i style="background:' + x.c + '"></i>' + x.n + '</span>';
+  $('cinfo').innerHTML = '<h2><span class="sw" style="background:' + c.c + ';width:44px;height:44px"></span>สี' + c.n + '</h2>'
+    + '<p><b>สีขั้นที่ ' + c.lv + '</b>' + (c.lv === 1 ? ' (แม่สี ผสมจากสีอื่นไม่ได้)' : ' · ผสมจาก ' + c.mk) + '</p>'
+    + '<p><b>' + tone(s) + '</b></p><p style="margin-bottom:4px"><b>สีตรงข้าม (คู่สีตัดกัน):</b></p><div class="chips">' + chip(op) + '</div>'
+    + '<p style="margin-bottom:4px"><b>สีข้างเคียง:</b></p><div class="chips">' + nb.map(chip).join('') + '</div>'
+    + '<div class="row" style="margin-top:10px"><button type="button" id="wSay">🔊 อ่าน</button></div>';
+  $('wSay').onclick = () => speak('สี' + c.n + ' สีขั้นที่ ' + c.lv + ' ' + tone(s) + ' สีตรงข้ามคือสี' + op.n);
+  document.querySelectorAll('#show button').forEach(b => b.classList.toggle('on', b.dataset.s === sh));
+}
+$('wheel').onclick = e => { const t = e.target.closest('path'); if (t) { WV.sel = +t.dataset.i; wheelDraw(); } };
+$('show').onclick = e => { const b = e.target.closest('button'); if (b) { WV.show = b.dataset.s; wheelDraw(); } };
+
+// ---------- เกม ----------
+const Q = { ok: 0, n: 0, q: null, done: false };
+const sw = c => '<i style="background:' + c.c + '"></i>';
+function qNew() {
+  const k = rnd(4); let q;
+  if (k === 0) { const pair = pick([[4, 0, 2], [0, 8, 10], [4, 8, 6]]); q = { t: 'สีแดง + สีเหลือง ได้สีอะไร', sw: sw(WH[pair[0]]) + ' + ' + sw(WH[pair[1]]) + ' = ?', ans: pair[2], opts: shuffle([pair[2], ...shuffle([2, 6, 10, 9, 3, 5].filter(x => x !== pair[2])).slice(0, 3)]) }; q.t = 'สี' + WH[pair[0]].n + ' + สี' + WH[pair[1]].n + ' ได้สีอะไร'; }
+  else if (k === 1) { const i = rnd(12); q = { t: 'สีตรงข้ามของสี' + WH[i].n + ' คือสีอะไร', sw: sw(WH[i]) + ' ↔ ?', ans: (i + 6) % 12, opts: shuffle([(i + 6) % 12, (i + 1) % 12, (i + 11) % 12, (i + 4) % 12]) }; }
+  else if (k === 2) { const i = pick([1, 2, 3, 4, 5, 7, 8, 9, 10, 11, 0, 6]); const a = WARM.includes(i) && COOL.includes(i) ? 2 : WARM.includes(i) ? 0 : 1; q = { t: 'สี' + WH[i].n + ' อยู่ในวรรณะใด', sw: sw(WH[i]), ans: a, txt: ['วรรณะร้อน', 'วรรณะเย็น', 'ได้ทั้งสองวรรณะ'], opts: [0, 1, 2] }; }
+  else { const i = rnd(12); q = { t: 'สี' + WH[i].n + ' เป็นสีขั้นที่เท่าไร', sw: sw(WH[i]), ans: WH[i].lv, txt: ['', 'ขั้นที่ 1 (แม่สี)', 'ขั้นที่ 2', 'ขั้นที่ 3'], opts: [1, 2, 3] }; }
+  Q.q = q; Q.done = false;
+  $('qQ').textContent = q.t; $('qSw').innerHTML = q.sw;
+  $('qCh').innerHTML = q.opts.map(o => '<button type="button" data-v="' + o + '">' + (q.txt ? q.txt[o] : sw(WH[o]) + 'สี' + WH[o].n) + '</button>').join('');
+  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qScore').textContent = Q.ok + ' / ' + Q.n;
+}
+$('qCh').onclick = e => { const b = e.target.closest('button'); if (!b || Q.done) return; Q.done = true; Q.n++; const ok = +b.dataset.v === Q.q.ans; if (ok) Q.ok++; beep(ok);
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('qCh').querySelector('[data-v="' + Q.q.ans + '"]').classList.add('ok');
+  $('qMsg').textContent = ok ? 'ถูกต้อง! 🎨' : 'คำตอบที่ถูกเป็นสีเขียวกรอบ'; $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('qNext').hidden = false; $('qScore').textContent = Q.ok + ' / ' + Q.n; };
+$('qNext').onclick = qNew; $('qReset').onclick = () => { Q.ok = Q.n = 0; qNew(); };
+
+mixDraw(); tNew(); wheelDraw(); qNew();
+initTabs(v => { $('undo').style.visibility = v === 'mix' ? '' : 'hidden'; });
+</script>
+</body>
+</html>

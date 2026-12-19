@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จัดจานอาหารตามธงโภชนาการ</title>
+<meta name="description" content="สื่อการสอนสุขศึกษา ป.1–ม.3: จัดจานอาหารสุขภาพ 2:1:1 แล้วระบบบอกว่าสมดุลไหม ธงโภชนาการแตะดูปริมาณต่อวัน และเกมอาหารหลัก 5 หมู่">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#0e7490,#164e63);--veg:light-dark(#16a34a,#4ade80);--carb:light-dark(#d97706,#fbbf24);--pro:light-dark(#dc2626,#f87171);--fruit:light-dark(#db2777,#f472b6);--milk:light-dark(#2563eb,#93c5fd);--junk:light-dark(#6b7280,#9ca3af);--plate:light-dark(#ffffff,#1e2233)}
+.shelf{display:flex;flex-direction:column;gap:10px}
+.shelf h3{margin:0 0 6px;font-size:16px;color:var(--k)}
+.foods{display:flex;flex-wrap:wrap;gap:6px}
+.foods button{display:flex;flex-direction:column;align-items:center;min-width:76px;padding:4px 6px;font-size:13px;line-height:1.2;border-color:color-mix(in srgb,var(--k) 40%,var(--line))}
+.foods button i{font-style:normal;font-size:32px;line-height:1.15}
+.table{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+.side{display:flex;flex-direction:column;gap:10px;align-items:center}
+.bowl{width:110px;min-height:84px;border:3px solid var(--line);border-radius:0 0 60px 60px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-start;padding:6px;font-size:24px;background:var(--plate)}
+.glass{width:70px;min-height:96px;border:3px solid var(--line);border-top:0;border-radius:0 0 12px 12px;display:flex;flex-wrap:wrap;justify-content:center;align-content:flex-end;padding:4px;font-size:24px;background:var(--plate)}
+.side small{font:500 13px Mitr,sans-serif;color:var(--mute)}
+#plate{width:100%;max-width:min(420px,52vh);margin:0 auto;display:block}
+#plate text.it{font-size:40px;cursor:pointer;text-anchor:middle;dominant-baseline:central}
+.meter{display:grid;grid-template-columns:5.5em minmax(0,1fr) 3.6em;gap:6px;align-items:center;font-size:15px;margin:4px 0}
+.meter .bar{height:16px;border-radius:8px;background:var(--soft);position:relative;overflow:hidden}
+.meter .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:8px;background:var(--k)}
+.meter .bar b{position:absolute;top:-2px;bottom:-2px;width:3px;background:var(--ink);opacity:.5}
+.verdict{font:500 22px Mitr,sans-serif}
+.tips{margin:6px 0 0;padding-left:1.2em}
+.flag{display:block;width:100%;max-width:460px;margin:0 auto}
+.flag path{cursor:pointer;stroke:var(--bg);stroke-width:3}
+.flag path:hover,.flag path.on{filter:brightness(1.1);stroke:var(--ink)}
+.flag text{font:500 15px Mitr,sans-serif;fill:#1f2937;text-anchor:middle;pointer-events:none}
+.qfood{font-size:clamp(80px,14vw,130px);text-align:center;line-height:1.1}
+.qname{text-align:center;font:500 26px Mitr,sans-serif;margin-bottom:10px}
+.choices button small{display:block;font-size:13px;color:var(--mute)}
+.k-veg{--k:var(--veg)}.k-carb{--k:var(--carb)}.k-pro{--k:var(--pro)}.k-fruit{--k:var(--fruit)}.k-milk{--k:var(--milk)}.k-junk{--k:var(--junk)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ย้อนขั้น (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>จัดจานอาหารตามธงโภชนาการ</h1>
+<p>จัดจานสุขภาพ 2:1:1 (ผัก 2 ส่วน ข้าว-แป้ง 1 ส่วน เนื้อสัตว์ 1 ส่วน) แล้วดูว่าสมดุลไหม · ป.1–ม.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="plate" role="tab">จัดจานอาหาร<small>สมดุลไหม?</small></button>
+<button class="tab" data-v="flag" role="tab">ธงโภชนาการ<small>กินแค่ไหนต่อวัน</small></button>
+<button class="tab" data-v="quiz" role="tab">อาหาร 5 หมู่<small>เกมทายหมู่อาหาร</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-plate"><div class="play">
+<div class="panel">
+<div class="card"><div class="table"><svg id="plate" viewBox="-210 -210 420 420" role="img" aria-label="จานอาหาร"></svg>
+<div class="side"><div class="bowl" id="bowl"></div><small>ผลไม้</small><div class="glass" id="glass"></div><small>เครื่องดื่ม</small></div></div>
+<p class="mute" style="text-align:center;margin:6px 0 0">แตะอาหารบนจานเพื่อเอาออก</p></div>
+<div class="card shelf" id="shelf"></div>
+</div>
+<div class="panel">
+<div class="card"><div class="verdict" id="verdict"></div><ul class="tips" id="tips"></ul></div>
+<div class="card"><h3>สัดส่วนในจาน (เส้นดำ = สัดส่วนที่ควรเป็น)</h3><div id="meters"></div></div>
+<div class="card"><h3>โจทย์มื้ออาหาร</h3><div class="seg sm" id="sc"><button type="button" data-s="free">จัดอิสระ</button><button type="button" data-s="breakfast">มื้อเช้าก่อนไปเรียน</button><button type="button" data-s="lunch">มื้อกลางวันที่โรงเรียน</button><button type="button" data-s="sport">หลังเล่นกีฬา</button></div><p class="mute" id="scTxt" style="margin:8px 0 0"></p>
+<div class="row" style="margin-top:8px"><button type="button" id="clear">ล้างจาน</button><button type="button" id="sample">ตัวอย่างจานสมดุล</button></div></div>
+</div></div></section>
+
+<section class="view" id="v-flag"><div class="play">
+<div class="card"><svg class="flag" id="flag" viewBox="0 0 460 520" role="img" aria-label="ธงโภชนาการ"></svg></div>
+<div class="panel"><div class="card" id="flagInfo"></div>
+<div class="card mute">ธงโภชนาการ (กรมอนามัย) บอกว่าวันหนึ่งควรกินอาหารแต่ละกลุ่มมากน้อยแค่ไหน ส่วนกว้างด้านบนให้กินมาก ปลายธงด้านล่างให้กินน้อยเท่าที่จำเป็น · ปริมาณนี้สำหรับเด็กอายุ 6–13 ปี และวัยรุ่น</div></div>
+</div></section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div class="card"><div class="qfood" id="qF" aria-hidden="true"></div><div class="qname" id="qN"></div><div class="choices" id="qCh"></div><div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0">0 / 0</p><button type="button" id="qReset" style="margin-top:8px">เริ่มใหม่</button></div>
+<div class="card"><h3>อาหารหลัก 5 หมู่</h3><ol class="tips" id="five"></ol></div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// g: veg ผัก · carb ข้าว-แป้ง · pro เนื้อสัตว์/ไข่/ถั่ว · fruit ผลไม้ · milk นม · junk ของหวาน/ของทอด/น้ำหวาน ; m = หมู่ที่ (1–5)
+const FOODS = [
+ ['🍚','ข้าวสวย','carb',2],['🍙','ข้าวเหนียว','carb',2],['🍞','ขนมปัง','carb',2],['🍜','ก๋วยเตี๋ยว','carb',2],['🥔','มันฝรั่งต้ม','carb',2],['🌽','ข้าวโพด','carb',2],
+ ['🥦','บรอกโคลี','veg',3],['🥬','ผักกาด','veg',3],['🥕','แครอท','veg',3],['🥒','แตงกวา','veg',3],['🍅','มะเขือเทศ','veg',3],['🍆','มะเขือ','veg',3],['🍄','เห็ด','veg',3],['🥗','สลัดผัก','veg',3],
+ ['🐟','ปลา','pro',1],['🍗','ไก่ต้ม/ย่าง','pro',1],['🥚','ไข่ต้ม','pro',1],['🦐','กุ้ง','pro',1],['🫘','ถั่ว/เต้าหู้','pro',1],['🥩','หมูต้ม','pro',1],
+ ['🍌','กล้วย','fruit',4],['🍉','แตงโม','fruit',4],['🥭','มะม่วง','fruit',4],['🍊','ส้ม','fruit',4],['🍎','แอปเปิ้ล','fruit',4],['🍍','สับปะรด','fruit',4],
+ ['🥛','นมจืด','milk',1],['💧','น้ำเปล่า','water',0],
+ ['🥤','น้ำอัดลม','junk',2],['🍟','มันทอด','junk',5],['🍩','โดนัท','junk',5],['🍬','ลูกอม','junk',2],['🍦','ไอศกรีม','junk',5],['🌭','ไส้กรอกทอด','junk',5]
+].map(([e, n, g, m], i) => ({ e, n, g, m, i }));
+const GN = { carb: 'ข้าว-แป้ง', veg: 'ผัก', pro: 'เนื้อสัตว์ ไข่ ถั่ว', fruit: 'ผลไม้', milk: 'นมและเครื่องดื่ม', water: 'นมและเครื่องดื่ม', junk: 'ขนม ของทอด น้ำหวาน (กินน้อย ๆ)' };
+const SHELF = [['carb', 'k-carb'], ['veg', 'k-veg'], ['pro', 'k-pro'], ['fruit', 'k-fruit'], ['milk', 'k-milk'], ['junk', 'k-junk']];
+let plate = [];
+const SC = {
+  free: 'จัดจานตามใจ แล้วดูว่าสมดุลไหม',
+  breakfast: 'มื้อเช้าสำคัญที่สุด ต้องมีข้าว-แป้งให้พลังงาน มีโปรตีน และดื่มนม',
+  lunch: 'มื้อกลางวันที่โรงเรียน จัดให้ได้ 2:1:1 และมีผลไม้ตบท้าย',
+  sport: 'หลังเล่นกีฬา ควรดื่มน้ำเปล่า มีโปรตีนซ่อมกล้ามเนื้อ และข้าว-แป้ง ไม่ดื่มน้ำอัดลม'
+};
+let sc = 'free';
+function shelfDraw() {
+  $('shelf').innerHTML = SHELF.map(([g, k]) => '<div class="' + k + '"><h3>' + GN[g] + '</h3><div class="foods">' + FOODS.filter(f => f.g === g || (g === 'milk' && f.g === 'water')).map(f => '<button type="button" data-i="' + f.i + '"><i>' + f.e + '</i>' + f.n + '</button>').join('') + '</div></div>').join('');
+}
+// โซนในจาน: ผักครึ่งซ้าย ข้าว-แป้งขวาบน เนื้อสัตว์ขวาล่าง ส่วนของทอด/ขนมวางกลางทับ
+const ZONE = { veg: [-110, 0], carb: [85, -85], pro: [85, 85], junk: [0, 0] };
+function plateDraw() {
+  let s = '<circle r="200" fill="var(--plate)" stroke="var(--line)" stroke-width="6"/><circle r="178" fill="none" stroke="var(--line)" stroke-width="2"/>'
+    + '<line x1="0" y1="-178" x2="0" y2="178" stroke="var(--line)" stroke-width="3" stroke-dasharray="8 6"/><line x1="0" y1="0" x2="178" y2="0" stroke="var(--line)" stroke-width="3" stroke-dasharray="8 6"/>'
+    + '<text x="-95" y="-140" text-anchor="middle" fill="var(--veg)" style="font:500 18px Mitr">ผัก ½ จาน</text><text x="95" y="-150" text-anchor="middle" fill="var(--carb)" style="font:500 16px Mitr">ข้าว-แป้ง ¼</text><text x="95" y="160" text-anchor="middle" fill="var(--pro)" style="font:500 16px Mitr">เนื้อสัตว์ ¼</text>';
+  const groups = {}; plate.forEach((idx, k) => { const f = FOODS[idx]; if (f.g === 'fruit' || f.g === 'milk' || f.g === 'water') return; (groups[f.g] = groups[f.g] || []).push(k); });
+  for (const g in groups) { const [cx, cy] = ZONE[g], L = groups[g], cols = g === 'veg' ? 3 : 3, sp = g === 'veg' ? 44 : 36;
+    L.forEach((k, j) => { const r = Math.floor(j / cols), c = j % cols, n = Math.min(cols, L.length - r * cols);
+      const x = cx + (c - (n - 1) / 2) * sp, y = cy + (r - (Math.ceil(L.length / cols) - 1) / 2) * sp * (g === 'veg' ? 1 : .95);
+      s += '<text class="it" data-k="' + k + '" x="' + x + '" y="' + y + '"><title>' + FOODS[plate[k]].n + ' (แตะเพื่อเอาออก)</title>' + FOODS[plate[k]].e + '</text>'; }); }
+  $('plate').innerHTML = s;
+  const side = gs => plate.map((idx, k) => [FOODS[idx], k]).filter(([f]) => gs.includes(f.g)).map(([f, k]) => '<span role="button" tabindex="0" data-k="' + k + '" title="' + f.n + '" style="cursor:pointer">' + f.e + '</span>').join('');
+  $('bowl').innerHTML = side(['fruit']); $('glass').innerHTML = side(['milk', 'water']) + (plate.some(i => FOODS[i].e === '🥤') ? '' : '');
+  // จัดน้ำอัดลมไว้ในแก้วด้วย
+  const soda = plate.map((idx, k) => [FOODS[idx], k]).filter(([f]) => f.e === '🥤');
+  if (soda.length) { $('plate').querySelectorAll('text.it').forEach(t => { if (FOODS[plate[+t.dataset.k]].e === '🥤') t.remove(); }); $('glass').innerHTML += soda.map(([f, k]) => '<span role="button" tabindex="0" data-k="' + k + '" style="cursor:pointer">🥤</span>').join(''); }
+  evaluate();
+}
+function evaluate() {
+  const cnt = g => plate.filter(i => FOODS[i].g === g).length;
+  const v = cnt('veg'), c = cnt('carb'), p = cnt('pro'), fr = cnt('fruit'), mk = cnt('milk'), w = cnt('water'), j = cnt('junk'), soda = plate.filter(i => FOODS[i].e === '🥤').length;
+  const main = v + c + p, tips = []; let score = 100;
+  if (!plate.length) { $('verdict').textContent = 'เริ่มจากเลือกอาหารใส่จานด้านซ้าย'; $('tips').innerHTML = ''; $('meters').innerHTML = mtr(0, 0, 0); return; }
+  if (!c) { tips.push('ยังไม่มีข้าว-แป้ง ซึ่งให้พลังงาน'); score -= 20; }
+  if (!p) { tips.push('ยังไม่มีเนื้อสัตว์ ไข่ หรือถั่ว ช่วยให้ร่างกายเจริญเติบโต'); score -= 20; }
+  if (!v) { tips.push('ยังไม่มีผักเลย ผักควรเป็นครึ่งจาน'); score -= 25; }
+  else if (v < 2 * Math.max(c, p) * .75) { tips.push('ผักยังน้อยไป ควรมีผักมากเป็น 2 เท่าของข้าว-แป้ง'); score -= 12; }
+  if (c && p && c > p * 2) { tips.push('ข้าว-แป้งมากเกินไปเมื่อเทียบกับเนื้อสัตว์'); score -= 8; }
+  if (c && p && p > c * 2) { tips.push('เนื้อสัตว์มากเกินไปเมื่อเทียบกับข้าว-แป้ง'); score -= 8; }
+  if (!fr) { tips.push('เพิ่มผลไม้ 1 ส่วนเป็นของหวานแทนขนม'); score -= 8; }
+  if (j) { tips.push('มีของหวาน ของทอด หรือน้ำหวาน ' + j + ' อย่าง ควรกินน้อย ๆ นาน ๆ ครั้ง'); score -= 15 * j; }
+  if (main > 10) { tips.push('อาหารมากเกินไปสำหรับ 1 มื้อ'); score -= 10; }
+  if (sc === 'breakfast' && !mk) { tips.push('มื้อเช้าควรดื่มนมด้วย'); score -= 8; }
+  if (sc === 'sport') { if (!w) { tips.push('หลังเล่นกีฬาควรดื่มน้ำเปล่า'); score -= 10; } if (soda) { tips.push('น้ำอัดลมมีน้ำตาลมาก ไม่ช่วยให้หายเหนื่อย'); score -= 5; } }
+  score = Math.max(0, score);
+  $('verdict').innerHTML = (score >= 85 ? '🎉 สมดุลดีมาก!' : score >= 60 ? '🙂 เกือบสมดุลแล้ว' : '🤔 ยังไม่สมดุล') + ' <span class="mute">คะแนน ' + score + '/100</span>';
+  $('verdict').style.color = score >= 85 ? 'var(--ok)' : score >= 60 ? '' : 'var(--bad)';
+  $('tips').innerHTML = (tips.length ? tips : ['ผัก 2 ส่วน ข้าว-แป้ง 1 ส่วน เนื้อสัตว์ 1 ส่วน มีผลไม้ และไม่มีขนม เยี่ยมเลย']).map(t => '<li>' + t + '</li>').join('');
+  $('meters').innerHTML = mtr(v, c, p);
+}
+function mtr(v, c, p) {
+  const t = v + c + p || 1;
+  return [['ผัก', v, .5, 'k-veg'], ['ข้าว-แป้ง', c, .25, 'k-carb'], ['เนื้อสัตว์', p, .25, 'k-pro']].map(([n, x, ideal, k]) => '<div class="meter ' + k + '"><span>' + n + '</span><span class="bar"><i style="width:' + (x / t * 100) + '%"></i><b style="left:' + ideal * 100 + '%"></b></span><span>' + Math.round(x / t * 100) + '%</span></div>').join('');
+}
+$('shelf').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (plate.length >= 18) { toast('จานเต็มแล้ว'); return; } UNDO.push(); plate.push(+b.dataset.i); plateDraw(); };
+const removeAt = k => { UNDO.push(); plate.splice(k, 1); plateDraw(); };
+$('plate').onclick = e => { const t = e.target.closest('text.it'); if (t) removeAt(+t.dataset.k); };
+['bowl', 'glass'].forEach(id => { $(id).onclick = e => { const t = e.target.closest('[data-k]'); if (t) removeAt(+t.dataset.k); }; $(id).onkeydown = e => { if (e.key === 'Enter') { const t = e.target.closest('[data-k]'); if (t) removeAt(+t.dataset.k); } }; });
+$('clear').onclick = () => { UNDO.push(); plate = []; plateDraw(); };
+$('sample').onclick = () => { UNDO.push(); const id = n => FOODS.find(f => f.n === n).i; plate = ['บรอกโคลี', 'แครอท', 'ผักกาด', 'มะเขือเทศ', 'ข้าวสวย', 'ข้าวสวย', 'ปลา', 'ไข่ต้ม', 'กล้วย', sc === 'sport' ? 'น้ำเปล่า' : 'นมจืด'].map(id); plateDraw(); };
+$('sc').onclick = e => { const b = e.target.closest('button'); if (!b) return; sc = b.dataset.s; document.querySelectorAll('#sc button').forEach(x => x.classList.toggle('on', x === b)); $('scTxt').textContent = SC[sc]; evaluate(); };
+UNDO.get = () => plate; UNDO.set = s => { plate = s; plateDraw(); };
+$('undo').onclick = () => UNDO.pop();
+
+// ---------- ธงโภชนาการ ----------
+const FLAG = [
+  { n: 'ข้าว-แป้ง', a: '8–12 ทัพพี', kid: 'เด็ก 6–13 ปี: 8 ทัพพี', e: '🍚🍞🍜', d: 'ให้พลังงาน กินมากที่สุด เลือกข้าวกล้องหรือข้าวซ้อมมือบ้าง', c: '#fbbf24' },
+  { n: 'ผัก', a: '4–6 ทัพพี', kid: 'เด็ก 6–13 ปี: 4 ทัพพี', e: '🥦🥬🥕', d: 'ให้วิตามิน แร่ธาตุ และใยอาหาร ช่วยขับถ่าย กินหลากหลายสี', c: '#4ade80' },
+  { n: 'ผลไม้', a: '3–5 ส่วน', kid: 'เด็ก 6–13 ปี: 3 ส่วน', e: '🍌🥭🍉', d: 'ให้วิตามิน 1 ส่วน เช่น กล้วยน้ำว้า 1 ผล หรือมะละกอ 6 ชิ้นพอคำ', c: '#f472b6' },
+  { n: 'เนื้อสัตว์ ไข่ ถั่ว', a: '6–12 ช้อนกินข้าว', kid: 'เด็ก 6–13 ปี: 6 ช้อนกินข้าว', e: '🐟🥚🫘', d: 'ให้โปรตีน ช่วยสร้างกล้ามเนื้อ เลือกปลา ไข่ เนื้อไม่ติดมัน', c: '#f87171' },
+  { n: 'นม', a: '1–2 แก้ว', kid: 'เด็ก 6–13 ปี: 2 แก้ว', e: '🥛', d: 'ให้แคลเซียม ช่วยให้กระดูกและฟันแข็งแรง เลือกนมรสจืด', c: '#93c5fd' },
+  { n: 'น้ำมัน น้ำตาล เกลือ', a: 'กินน้อยเท่าที่จำเป็น', kid: 'น้ำตาลไม่เกิน 4–6 ช้อนชาต่อวัน', e: '🧂🍬🍟', d: 'ถ้ากินมากเสี่ยงอ้วน ฟันผุ ความดันสูง ลดขนม น้ำหวาน ของทอด', c: '#d1d5db' }
+];
+function flagDraw(sel) {
+  // ธงสามเหลี่ยมคว่ำ แบ่ง 4 ชั้น: ข้าว | ผัก+ผลไม้ | เนื้อ+นม | ปลายธง
+  const T = 20, B = 500, L = 20, R = 440, xAt = (y, side) => { const t = (y - T) / (B - T); return side < 0 ? L + (230 - L) * t : R - (R - 230) * t; };
+  const bands = [[T, 150, [0]], [150, 290, [1, 2]], [290, 410, [3, 4]], [410, B, [5]]];
+  let s = '';
+  bands.forEach(([y0, y1, ids]) => {
+    const n = ids.length;
+    ids.forEach((id, j) => {
+      const xa0 = xAt(y0, -1), xb0 = xAt(y0, 1), xa1 = xAt(y1, -1), xb1 = xAt(y1, 1);
+      const p = (xa, xb, f) => xa + (xb - xa) * f;
+      const pts = [[p(xa0, xb0, j / n), y0], [p(xa0, xb0, (j + 1) / n), y0], [p(xa1, xb1, (j + 1) / n), y1], [p(xa1, xb1, j / n), y1]];
+      s += '<path data-i="' + id + '" class="' + (sel === id ? 'on' : '') + '" d="M' + pts.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L') + 'Z" fill="' + FLAG[id].c + '"/>';
+      const cx = pts.reduce((a, q) => a + q[0], 0) / 4, cy = (y0 + y1) / 2;
+      s += '<text x="' + cx + '" y="' + (cy - (y1 - y0 > 100 ? 10 : 2)) + '" style="font-size:' + (id === 5 ? 18 : 26) + 'px">' + FLAG[id].e + '</text><text x="' + cx + '" y="' + (cy + (y1 - y0 > 100 ? 22 : 16)) + '" style="font-size:' + (id === 5 ? 11 : 15) + 'px">' + (id === 5 ? 'น้อย ๆ' : FLAG[id].n) + '</text>';
+    });
+  });
+  $('flag').innerHTML = s;
+  const f = FLAG[sel];
+  $('flagInfo').innerHTML = '<h3 style="font-size:24px;margin:0">' + f.e + ' ' + f.n + '</h3><p class="big" style="margin:6px 0;color:var(--ink)">' + f.a + ' ต่อวัน</p><p style="margin:0 0 6px"><b>' + f.kid + '</b></p><p style="margin:0">' + f.d + '</p>';
+}
+$('flag').onclick = e => { const t = e.target.closest('path'); if (t) flagDraw(+t.dataset.i); };
+
+// ---------- อาหาร 5 หมู่ ----------
+const FIVE = ['หมู่ 1 โปรตีน (เนื้อสัตว์ นม ไข่ ถั่ว)', 'หมู่ 2 คาร์โบไฮเดรต (ข้าว แป้ง น้ำตาล เผือก มัน)', 'หมู่ 3 แร่ธาตุ (พืชผักต่าง ๆ)', 'หมู่ 4 วิตามิน (ผลไม้ต่าง ๆ)', 'หมู่ 5 ไขมัน (น้ำมัน กะทิ ไขมันสัตว์)'];
+$('five').innerHTML = FIVE.map(f => '<li>' + f.replace(/^หมู่ \d /, '') + '</li>').join('');
+const QF = FOODS.filter(f => f.m > 0 && f.g !== 'junk' || ['🍟', '🍬'].includes(f.e)).concat([{ e: '🥥', n: 'กะทิ', m: 5 }, { e: '🧈', n: 'เนย', m: 5 }, { e: '🍠', n: 'มันเทศ', m: 2 }, { e: '🥜', n: 'ถั่วลิสง', m: 1 }, { e: '🍇', n: 'องุ่น', m: 4 }, { e: '🥬', n: 'ผักบุ้ง', m: 3 }]);
+const Q = { f: null, ok: 0, n: 0, done: false };
+function qNew() { let f; do { f = pick(QF); } while (f === Q.f); Q.f = f; Q.done = false; $('qF').textContent = f.e; $('qN').textContent = f.n;
+  $('qCh').innerHTML = FIVE.map((t, i) => '<button type="button" data-m="' + (i + 1) + '">หมู่ ' + (i + 1) + '<small>' + t.replace(/^หมู่ \d /, '') + '</small></button>').join('');
+  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qScore').textContent = Q.ok + ' / ' + Q.n; }
+$('qCh').onclick = e => { const b = e.target.closest('button'); if (!b || Q.done) return; Q.done = true; Q.n++; const ok = +b.dataset.m === Q.f.m; if (ok) Q.ok++; beep(ok);
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('qCh').querySelector('[data-m="' + Q.f.m + '"]').classList.add('ok');
+  $('qMsg').textContent = (ok ? 'ถูกต้อง! ' : 'ยังไม่ถูก ') + Q.f.n + ' อยู่' + FIVE[Q.f.m - 1].split(' (')[0]; $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('qNext').hidden = false; $('qScore').textContent = Q.ok + ' / ' + Q.n; };
+$('qNext').onclick = qNew; $('qReset').onclick = () => { Q.ok = Q.n = 0; qNew(); };
+
+shelfDraw(); plateDraw(); flagDraw(0); qNew(); document.querySelector('#sc button').click();
+initTabs(v => { $('undo').style.visibility = v === 'plate' ? '' : 'hidden'; });
+</script>
+</body>
+</html>
