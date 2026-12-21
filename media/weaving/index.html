@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ลายจักสานจำลอง</title>
+<meta name="description" content="สื่อการสอนการงานอาชีพ ป.4–ม.3: จำลองการจักสานด้วยตอกยืนและตอกนอน ลายขัด ลายสอง ลายสาม ลายขัดคู่ ลายก้างปลา ดูการสานทีละแถว ออกแบบลายเอง และเกมทายชื่อลาย">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#a16207,#713f12)}
+.mat{background:var(--soft);border:2px solid var(--line);border-radius:16px;padding:10px;display:flex;justify-content:center}
+.mat canvas{display:block;width:100%;max-width:560px;aspect-ratio:1;border-radius:8px;touch-action:none}
+.pats{display:flex;flex-direction:column;gap:6px}
+.pats button{text-align:left}
+.pats button small{display:block;color:var(--mute);font:400 14px Sarabun,sans-serif}
+.cols{display:flex;gap:6px;flex-wrap:wrap}
+.cols button{width:44px;height:44px;padding:0;border-radius:50%;border:3px solid var(--line)}
+.cols button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.rule{font:500 22px/1.4 Mitr,sans-serif;margin:4px 0}
+.edit{display:grid;gap:2px;max-width:320px;margin:0 auto;touch-action:none}
+.edit button{aspect-ratio:1;min-height:0;padding:0;border-radius:4px;border:1px solid var(--line)}
+.thumbs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.thumbs button{padding:6px;font-size:16px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.thumbs canvas{width:100%;max-width:140px;aspect-ratio:1;border-radius:6px}
+.thumbs button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.thumbs button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ย้อนขั้น (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ลายจักสานจำลอง</h1>
+<p>ตอกยืน · ตอกนอน · ยก–ข่ม · ลายขัด ลายสอง ลายสาม · ออกแบบลายเอง · ป.4–ม.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="weave" role="tab">ลายสาน<small>สานทีละแถว</small></button>
+<button class="tab" data-v="design" role="tab">ออกแบบลาย<small>แตะช่องยก–ข่ม</small></button>
+<button class="tab" data-v="quiz" role="tab">ทายชื่อลาย<small>ตรวจอัตโนมัติ</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-weave"><div class="play">
+<div><div class="mat"><canvas id="cv" width="560" height="560" aria-label="ภาพลายสาน"></canvas></div>
+<div class="row" style="margin-top:10px;justify-content:center"><button type="button" class="pri" id="wPlay">▶ สานทีละแถว</button><button type="button" id="wStep">+1 แถว</button><button type="button" id="wAll">สานเสร็จ</button><button type="button" id="wSay">🔊 อ่านวิธีสาน</button></div></div>
+<div class="panel"><div class="card"><h3>ลายสาน</h3><div class="pats" id="pats"></div></div>
+<div class="card"><h3>วิธีสาน</h3><p class="rule" id="rule"></p><p class="mute" id="ruleTxt" style="margin:0"></p><p class="mute" id="rowTxt" style="margin:6px 0 0"></p></div>
+<div class="card"><h3>สีตอกยืน (แนวตั้ง)</h3><div class="cols" id="colV"></div><h3 style="margin-top:10px">สีตอกนอน (แนวนอน)</h3><div class="cols" id="colH"></div>
+<div class="row" style="margin-top:10px"><label>ขนาดลาย</label><button type="button" id="zm">−</button><b id="zn"></b><button type="button" id="zp">+</button></div></div></div>
+</div></section>
+
+<section class="view" id="v-design"><div class="play">
+<div><div class="mat"><canvas id="dv" width="560" height="560" aria-label="ตัวอย่างลายที่ออกแบบ"></canvas></div></div>
+<div class="panel"><div class="card"><h3>แม่ลาย (แตะช่องเพื่อสลับ)</h3><p class="mute" style="margin:0 0 8px">ช่องที่เป็นสีตอกยืน = ตอกยืน<b>ยก</b>ขึ้นมาอยู่บน · ช่องที่เป็นสีตอกนอน = ตอกยืน<b>ข่ม</b>ลงอยู่ใต้ตอกนอน (เปลี่ยนสีได้ที่แท็บลายสาน)</p><div class="edit" id="edit"></div>
+<div class="row" style="margin-top:10px"><label>ขนาดแม่ลาย</label><div class="seg sm" id="dN"><button type="button" data-n="4">4×4</button><button type="button" data-n="6">6×6</button><button type="button" data-n="8">8×8</button></div></div>
+<div class="row" style="margin-top:8px"><button type="button" id="dFrom">เริ่มจากลายสอง</button><button type="button" id="dInv">กลับสี</button><button type="button" id="dClr">ล้าง</button></div></div>
+<div class="card" id="dWarn"></div></div>
+</div></section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div class="card"><p class="big" style="margin:0 0 8px">ภาพนี้คือลายอะไร?</p><div class="mat" style="max-width:360px;margin:0 auto"><canvas id="qv" width="360" height="360"></canvas></div>
+<div class="choices" id="qCh" style="margin-top:10px"></div><div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><div class="row"><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button></div></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0">0 / 0</p><button type="button" id="qReset" style="margin-top:8px">เริ่มใหม่</button></div>
+<div class="card mute" style="font-size:15px">💡 ดูว่าตอกยืนข้ามตอกนอนกี่เส้น แล้วแต่ละแถวเลื่อนไปกี่ช่อง</div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// up(r, c) = true เมื่อตอกยืนเส้นที่ c อยู่บนตอกนอนแถวที่ r
+const PATS = [
+  { n: 'ลายขัด (ลายหนึ่ง)', r: 'ยก 1 ข่ม 1', d: 'ตอกยืนข้ามตอกนอน 1 เส้น แล้วลอดใต้ 1 เส้น แถวถัดไปสลับกัน ลายแน่น แข็งแรง ใช้ทำเสื่อ กระด้ง', f: (r, c) => (r + c) % 2 === 0 },
+  { n: 'ลายสอง', r: 'ยก 2 ข่ม 2', d: 'ยกสองข่มสอง แต่ละแถวเลื่อนไป 1 เส้น เกิดลายเฉียงเป็นแนวทแยง นิยมทำกระบุง ตะกร้า', f: (r, c) => ((c - r) % 4 + 4) % 4 < 2 },
+  { n: 'ลายสาม', r: 'ยก 3 ข่ม 3', d: 'ยกสามข่มสาม แต่ละแถวเลื่อนไป 1 เส้น ลายเฉียงกว้างกว่าลายสอง', f: (r, c) => ((c - r) % 6 + 6) % 6 < 3 },
+  { n: 'ลายขัดคู่ (ตอกคู่)', r: 'ยก 2 ข่ม 2 ซ้ำ 2 แถว', d: 'เหมือนลายขัดแต่ใช้ตอกทีละ 2 เส้น เกิดเป็นตารางสี่เหลี่ยม', f: (r, c) => (Math.floor(r / 2) + Math.floor(c / 2)) % 2 === 0 },
+  { n: 'ลายก้างปลา', r: 'ลายสองแล้วกลับทิศ', d: 'สานลายสองไปทางหนึ่งแล้วกลับทิศ ลายเฉียงจึงหักมุมเหมือนก้างปลา', f: (r, c) => { const k = Math.floor(c / 4) % 2 ? 3 - (c % 4) : c % 4; return ((k - r) % 4 + 4) % 4 < 2; } },
+  { n: 'ลายยกสองข่มหนึ่ง', r: 'ยก 2 ข่ม 1', d: 'ตอกยืนข้ามสองเส้น ลอดหนึ่งเส้น เลื่อนทีละเส้น ลายเฉียงที่มีสีตอกยืนเด่นกว่า', f: (r, c) => ((c - r) % 3 + 3) % 3 < 2 }
+];
+const COL = ['#c8a165', '#8b5a2b', '#3f2a14', '#dc2626', '#16a34a', '#2563eb', '#f59e0b', '#7c3aed', '#f5f0e6', '#111827'];
+const W = { p: 0, cv: 1, ch: 0, n: 12, rows: 12 };
+// วาดลายลงผืน: ตอกนอนเป็นพื้น ตอกยืนเป็นเส้นตั้ง · ช่องที่ "ยก" วาดตอกยืนทับ
+function shade(hex, k) { const n = parseInt(hex.slice(1), 16); let r = n >> 16, g = n >> 8 & 255, b = n & 255; r = Math.round(Math.min(255, r * k)); g = Math.round(Math.min(255, g * k)); b = Math.round(Math.min(255, b * k)); return 'rgb(' + r + ',' + g + ',' + b + ')'; }
+function drawMat(cv, f, n, rows, cV, cH, hi) {
+  const ctx = cv.getContext('2d'), S = cv.width, cs = S / n, g = Math.max(1, cs * .06);
+  ctx.fillStyle = '#2a1a0c'; ctx.fillRect(0, 0, S, S);
+  for (let r = 0; r < n; r++) for (let c = 0; c < n; c++) {
+    const x = c * cs, y = r * cs, woven = r < rows;
+    if (!woven) { // ยังไม่สาน: เห็นแต่ตอกยืน
+      ctx.fillStyle = shade(cV, .85); ctx.fillRect(x + g * 2, y, cs - g * 4, cs); continue; }
+    const up = f(r, c);
+    // ตอกที่อยู่ล่าง (เห็นเป็นแถบมืดลงเล็กน้อย)
+    if (up) { ctx.fillStyle = shade(cH, .7); ctx.fillRect(x, y + g, cs, cs - 2 * g); ctx.fillStyle = cV; ctx.fillRect(x + g, y, cs - 2 * g, cs);
+      const gr = ctx.createLinearGradient(x, 0, x + cs, 0); gr.addColorStop(0, 'rgba(0,0,0,.18)'); gr.addColorStop(.25, 'rgba(255,255,255,.12)'); gr.addColorStop(.75, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.22)'); ctx.fillStyle = gr; ctx.fillRect(x + g, y, cs - 2 * g, cs); }
+    else { ctx.fillStyle = shade(cV, .7); ctx.fillRect(x + g, y, cs - 2 * g, cs); ctx.fillStyle = cH; ctx.fillRect(x, y + g, cs, cs - 2 * g);
+      const gr = ctx.createLinearGradient(0, y, 0, y + cs); gr.addColorStop(0, 'rgba(0,0,0,.18)'); gr.addColorStop(.25, 'rgba(255,255,255,.12)'); gr.addColorStop(.75, 'rgba(255,255,255,0)'); gr.addColorStop(1, 'rgba(0,0,0,.22)'); ctx.fillStyle = gr; ctx.fillRect(x, y + g, cs, cs - 2 * g); }
+  }
+  if (hi != null && hi < n) { ctx.strokeStyle = '#fde047'; ctx.lineWidth = 3; ctx.strokeRect(1.5, hi * cs + 1.5, S - 3, cs - 3); }
+}
+// ---------- ลายสาน ----------
+let timer = 0;
+function wDraw() { const p = PATS[W.p];
+  drawMat($('cv'), p.f, W.n, W.rows, COL[W.cv], COL[W.ch], W.rows < W.n ? W.rows : null);
+  $('pats').innerHTML = PATS.map((x, i) => '<button type="button" data-i="' + i + '"' + (i === W.p ? ' class="on"' : '') + '>' + x.n + '<small>' + x.r + '</small></button>').join('');
+  $('rule').textContent = p.r; $('ruleTxt').textContent = p.d;
+  $('rowTxt').textContent = W.rows < W.n ? 'สานแล้ว ' + W.rows + ' / ' + W.n + ' แถว · แถวต่อไป (กรอบเหลือง) ' + rowWords(W.rows) : 'สานครบ ' + W.n + ' แถวแล้ว';
+  $('colV').innerHTML = COL.map((c, i) => '<button type="button" data-i="' + i + '" style="background:' + c + '"' + (i === W.cv ? ' class="on"' : '') + ' aria-label="สีตอกยืน ' + (i + 1) + '"></button>').join('');
+  $('colH').innerHTML = COL.map((c, i) => '<button type="button" data-i="' + i + '" style="background:' + c + '"' + (i === W.ch ? ' class="on"' : '') + ' aria-label="สีตอกนอน ' + (i + 1) + '"></button>').join('');
+  $('zn').textContent = W.n + ' เส้น'; }
+function rowWords(r) { const p = PATS[W.p]; let out = [], c = 0; while (c < Math.min(W.n, 12)) { const u = p.f(r, c); let k = 0; while (c < W.n && p.f(r, c) === u && k < 12) { c++; k++; } out.push((u ? 'ยก ' : 'ข่ม ') + k); } return out.join(' · '); }
+function stopT() { clearInterval(timer); timer = 0; $('wPlay').textContent = '▶ สานทีละแถว'; }
+$('wPlay').onclick = () => { if (timer) { stopT(); return; } UNDO.push(); if (W.rows >= W.n) W.rows = 0; wDraw(); $('wPlay').textContent = '⏸ หยุด';
+  timer = setInterval(() => { if (W.rows >= W.n) { stopT(); beep(1); return; } W.rows++; wDraw(); }, 450); };
+$('wStep').onclick = () => { stopT(); UNDO.push(); W.rows = W.rows >= W.n ? 1 : W.rows + 1; wDraw(); };
+$('wAll').onclick = () => { stopT(); UNDO.push(); W.rows = W.n; wDraw(); };
+$('wSay').onclick = () => speak(PATS[W.p].n + ' ' + PATS[W.p].r + ' ' + PATS[W.p].d);
+$('pats').onclick = e => { const b = e.target.closest('button'); if (!b) return; stopT(); UNDO.push(); W.p = +b.dataset.i; W.rows = W.n; wDraw(); };
+$('colV').onclick = e => { const b = e.target.closest('button'); if (b) { UNDO.push(); W.cv = +b.dataset.i; wDraw(); } };
+$('colH').onclick = e => { const b = e.target.closest('button'); if (b) { UNDO.push(); W.ch = +b.dataset.i; wDraw(); } };
+$('zm').onclick = () => { stopT(); UNDO.push(); W.n = Math.max(6, W.n - 2); W.rows = W.n; wDraw(); };
+$('zp').onclick = () => { stopT(); UNDO.push(); W.n = Math.min(24, W.n + 2); W.rows = W.n; wDraw(); };
+
+// ---------- ออกแบบลาย ----------
+const D = { n: 6, g: [] };
+function dReset(fn) { D.g = Array.from({ length: D.n }, (_, r) => Array.from({ length: D.n }, (_, c) => fn ? fn(r, c) : false)); }
+function dDraw() {
+  const ed = $('edit'); ed.style.gridTemplateColumns = 'repeat(' + D.n + ',1fr)';
+  ed.innerHTML = D.g.flatMap((row, r) => row.map((u, c) => '<button type="button" data-r="' + r + '" data-c="' + c + '" style="background:' + (u ? COL[W.cv] : COL[W.ch]) + '" aria-label="แถว ' + (r + 1) + ' เส้น ' + (c + 1) + (u ? ' ยก' : ' ข่ม') + '"></button>')).join('');
+  drawMat($('dv'), (r, c) => D.g[r % D.n][c % D.n], 24, 24, COL[W.cv], COL[W.ch]);
+  // ตรวจลายที่ตอกจะหลุด: แถว/เส้นที่ไม่ขัดกันเลย
+  const rowLoose = D.g.map((row, r) => row.every(u => u === row[0]) ? r + 1 : 0).filter(Boolean), colLoose = [...Array(D.n).keys()].filter(c => D.g.every(row => row[c] === D.g[0][c])).map(c => c + 1);
+  document.querySelectorAll('#dN button').forEach(b => b.classList.toggle('on', +b.dataset.n === D.n));
+  $('dWarn').innerHTML = rowLoose.length || colLoose.length ? '⚠️ <b>ตอกจะหลุด!</b> ' + (rowLoose.length ? 'ตอกนอนแถวที่ ' + rowLoose.join(', ') + ' ไม่ได้ขัดกับตอกยืนเลย ' : '') + (colLoose.length ? 'ตอกยืนเส้นที่ ' + colLoose.join(', ') + ' ไม่ได้ขัดกับตอกนอนเลย ' : '') + '<br><span class="mute">ทุกแถวและทุกเส้นต้องมีทั้งยกและข่ม งานสานจึงยึดกันแน่น</span>' : '✅ ลายนี้ทุกแถวและทุกเส้นมีทั้งยกและข่ม ตอกยึดกันแน่น สานได้จริง';
+  $('dWarn').style.borderColor = rowLoose.length || colLoose.length ? 'var(--bad)' : 'var(--ok)'; }
+let painting = null;
+$('edit').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (!b) return; e.preventDefault(); UNDO.push(); const r = +b.dataset.r, c = +b.dataset.c; painting = !D.g[r][c]; D.g[r][c] = painting; $('edit').releasePointerCapture && $('edit').releasePointerCapture(e.pointerId); dDraw(); });
+$('edit').addEventListener('pointerover', e => { if (painting === null || !(e.buttons & 1)) return; const b = e.target.closest('button'); if (!b) return; const r = +b.dataset.r, c = +b.dataset.c; if (D.g[r][c] !== painting) { D.g[r][c] = painting; dDraw(); } });
+document.addEventListener('pointerup', () => { painting = null; });
+$('edit').addEventListener('keydown', e => { if (e.key !== 'Enter' && e.key !== ' ') return; const b = e.target.closest('button'); if (!b) return; e.preventDefault(); UNDO.push(); const r = +b.dataset.r, c = +b.dataset.c; D.g[r][c] = !D.g[r][c]; dDraw(); $('edit').querySelector('[data-r="' + r + '"][data-c="' + c + '"]').focus(); });
+$('dN').onclick = e => { const b = e.target.closest('button'); if (!b) return; UNDO.push(); D.n = +b.dataset.n; dReset(PATS[0].f); dDraw(); };
+$('dFrom').onclick = () => { UNDO.push(); dReset(D.n % 4 === 0 ? PATS[1].f : PATS[0].f); dDraw(); if (D.n % 4) toast('ลายสองต้องใช้แม่ลาย 4×4 หรือ 8×8 จึงใช้ลายขัดแทน'); };
+$('dInv').onclick = () => { UNDO.push(); D.g = D.g.map(row => row.map(u => !u)); dDraw(); };
+$('dClr').onclick = () => { UNDO.push(); dReset(); dDraw(); };
+
+UNDO.get = () => ({ p: W.p, cv: W.cv, ch: W.ch, n: W.n, rows: W.rows, dn: D.n, g: D.g });
+UNDO.set = s => { stopT(); Object.assign(W, { p: s.p, cv: s.cv, ch: s.ch, n: s.n, rows: s.rows }); D.n = s.dn; D.g = s.g; wDraw(); dDraw(); };
+$('undo').onclick = () => UNDO.pop();
+
+// ---------- ทายชื่อลาย ----------
+const Q = { i: -1, ok: 0, n: 0, done: false };
+const QP = [0, 1, 2, 3, 4];
+function qNew() { let i; do { i = pick(QP); } while (i === Q.i); Q.i = i; Q.done = false;
+  const pal = shuffle([[0, 1], [8, 2], [6, 3], [0, 5], [8, 4], [0, 9]])[0];
+  drawMat($('qv'), PATS[i].f, 12, 12, COL[pal[0]], COL[pal[1]]);
+  $('qCh').innerHTML = shuffle(QP).slice(0, 5).concat(QP.includes(i) ? [] : [i]).filter((v, k, a) => a.indexOf(v) === k).map(k => '<button type="button" data-i="' + k + '">' + PATS[k].n + '</button>').join('');
+  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qScore').textContent = Q.ok + ' / ' + Q.n; }
+$('qCh').onclick = e => { const b = e.target.closest('button'); if (!b || Q.done) return; Q.done = true; Q.n++; const ok = +b.dataset.i === Q.i; if (ok) Q.ok++; beep(ok);
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('qCh').querySelector('[data-i="' + Q.i + '"]').classList.add('ok');
+  $('qMsg').textContent = (ok ? '✓ ถูกต้อง! ' : '✗ ภาพนี้คือ ' + PATS[Q.i].n + ' · ') + PATS[Q.i].r; $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('qNext').hidden = false; $('qScore').textContent = Q.ok + ' / ' + Q.n; };
+$('qNext').onclick = qNew; $('qReset').onclick = () => { Q.ok = Q.n = 0; qNew(); };
+
+dReset(PATS[0].f); wDraw(); dDraw(); qNew();
+initTabs(v => { if (v !== 'weave') stopT(); $('undo').style.visibility = v === 'quiz' ? 'hidden' : ''; });
+</script>
+</body>
+</html>

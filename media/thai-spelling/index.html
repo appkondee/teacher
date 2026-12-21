@@ -316,6 +316,7 @@ UNDO.set = s => { Object.assign(B, s); $('bMsg').textContent = ''; bDraw(); };
 
 // ---------- แจกลูก ----------
 const D = { m: 'v', c: 'ก' };
+let dTimer;
 const DCONS = 'กขคงจฉชซดตถทนบปผฝพฟมยรลวสหอฮ'.split('');
 const TONE_NAME = { กลาง: ['สามัญ','เอก','โท','ตรี','จัตวา'], สูง: ['จัตวา','เอก','โท'], ต่ำ: ['สามัญ','โท','ตรี'] };
 const MAT = [['ง','แม่กง'],['น','แม่กน'],['ม','แม่กม'],['ย','แม่เกย'],['ว','แม่เกอว'],['ก','แม่กก'],['ด','แม่กด'],['บ','แม่กบ']];
@@ -326,6 +327,7 @@ function dCells() {
   return MAT.map(([f, n]) => [compose(c, 'า', f, ''), n]);
 }
 function dDraw() {
+  clearTimeout(dTimer);
   $('dCons').innerHTML = DCONS.map(c => '<button type="button" data-c="' + c + '"' + (c === D.c ? ' class="on"' : '') + '>' + c + '<small>' + CN[c] + '</small></button>').join('');
   document.querySelectorAll('#dMode button').forEach(b => b.classList.toggle('on', b.dataset.m === D.m));
   const cl = clsOf(D.c);
@@ -335,10 +337,9 @@ function dDraw() {
 $('dCons').onclick = e => { const b = e.target.closest('button'); if (!b) return; D.c = b.dataset.c; dDraw(); speak(CN[D.c]); };
 $('dMode').onclick = e => { const b = e.target.closest('button'); if (!b) return; D.m = b.dataset.m; dDraw(); };
 $('dTable').onclick = e => { const b = e.target.closest('button'); if (!b) return; document.querySelectorAll('#dTable button').forEach(x => x.classList.toggle('say', x === b)); speak(dCells()[+b.dataset.i][0]); };
-let dTimer;
 $('dAll').onclick = () => {
   clearTimeout(dTimer); const cells = [...document.querySelectorAll('#dTable button')]; let i = 0;
-  (function step() { if (i >= cells.length) { cells.forEach(x => x.classList.remove('say')); return; } cells.forEach(x => x.classList.toggle('say', x === cells[i])); speak(dCells()[i][0]); i++; dTimer = setTimeout(step, 1300); })();
+  (function step() { if (i >= cells.length) { cells.forEach(x => x.classList.remove('say')); return; } if (!cells[i].isConnected) return; cells.forEach(x => x.classList.toggle('say', x === cells[i])); speak(cells[i].firstChild.textContent); i++; dTimer = setTimeout(step, 1300); })();
 };
 
 // ---------- ทายคำ ----------

@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ชนิดของคำ 7 ชนิด</title>
+<meta name="description" content="สื่อการสอนภาษาไทย ป.4–ม.1: ชนิดของคำ 7 ชนิด (นาม สรรพนาม กริยา วิเศษณ์ บุพบท สันธาน อุทาน) พร้อมเกมแยกคำ ทายชนิดคำในประโยค และเรียงประโยค">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#0f766e,#134e4a);
+--tn:light-dark(#2563eb,#7da2ff);--tp:light-dark(#7c3aed,#b794ff);--tv:light-dark(#dc2626,#ff7b7b);--ta:light-dark(#0f8a5f,#3fd39a);--tb:light-dark(#b45309,#fbbf24);--ts:light-dark(#db2777,#f472b6);--tu:light-dark(#0e7490,#5ed3ee)}
+.types{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.ty{border:2px solid var(--line);border-left:8px solid var(--c);border-radius:14px;padding:10px 12px;background:var(--card);text-align:left;display:block;width:100%;font:inherit;font-size:16px;cursor:pointer}
+.ty.on{background:color-mix(in srgb,var(--c) 12%,var(--card));border-color:var(--c)}
+.ty b{font:500 20px Mitr,sans-serif;color:var(--c)}
+.ty span{display:block;color:var(--mute);font-size:15px}
+.detail{border-left:8px solid var(--c)}
+.detail h2{margin:0;color:var(--c);font-size:26px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.chips button{min-height:40px;padding:4px 12px;font:600 18px Sarabun,sans-serif;border-color:var(--c);background:color-mix(in srgb,var(--c) 8%,var(--card))}
+.sent{font:600 clamp(22px,3.4vw,34px)/1.9 Sarabun,sans-serif;display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;justify-content:center;margin:6px 0}
+.sent .w{padding:0 6px;border-radius:8px;border-bottom:4px solid transparent}
+.sent .w.hl{background:color-mix(in srgb,var(--acc) 18%,transparent);border-bottom-color:var(--acc)}
+.sent .w[data-t]{border-bottom-color:var(--c);color:var(--c)}
+.sent .w small{display:block;font:400 13px/1.1 Sarabun,sans-serif;text-align:center;color:var(--c)}
+.tchoices{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.tchoices button{border-color:var(--c);font-size:18px}
+.tchoices button.ok{background:color-mix(in srgb,var(--ok) 18%,var(--card));border-color:var(--ok)}
+.tchoices button.bad{background:color-mix(in srgb,var(--bad) 14%,var(--card));border-color:var(--bad)}
+.bigword{font:600 clamp(48px,9vw,84px)/1.2 Sarabun,sans-serif;text-align:center;margin:8px 0}
+.bins{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:8px}
+.bins button{border-color:var(--c);min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:17px}
+.bins button i{font-style:normal;font:400 13px Sarabun,sans-serif;color:var(--mute);line-height:1.2}
+.ans{min-height:64px;border:2px dashed var(--line);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.pool button,.ans button{font:600 22px Sarabun,sans-serif;min-height:52px;padding:4px 14px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:14px;justify-content:center}
+.legend span::before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--c);margin-right:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="เอาคำล่าสุดออก (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ชนิดของคำ 7 ชนิด</h1>
+<p>นาม · สรรพนาม · กริยา · วิเศษณ์ · บุพบท · สันธาน · อุทาน · ป.4–ม.1</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="learn" role="tab">เรียนรู้<small>คำ 7 ชนิด</small></button>
+<button class="tab" data-v="sort" role="tab">ตะกร้าคำ<small>แยกชนิดคำ</small></button>
+<button class="tab" data-v="quiz" role="tab">คำในประโยค<small>ทายชนิดคำ</small></button>
+<button class="tab" data-v="build" role="tab">เรียงประโยค<small>สร้างประโยค</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-learn"><div class="play">
+<div class="types" id="types"></div>
+<div class="card detail" id="det"></div>
+</div></section>
+
+<section class="view" id="v-sort"><div class="play">
+<div class="card"><p class="mute" style="text-align:center;margin:0">คำนี้เป็นคำชนิดใด? แตะตะกร้าที่ถูกต้อง</p>
+<div class="bigword" id="sW"></div><div class="row" style="justify-content:center"><button type="button" id="sSay">🔊 ฟัง</button></div>
+<div class="msg" id="sMsg" aria-live="polite" style="text-align:center;margin:8px 0"></div>
+<div class="bins" id="bins"></div></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="sScore" style="margin:0">0 / 0</p><p class="mute" id="sStreak" style="margin:4px 0 8px"></p><button type="button" id="sReset">เริ่มใหม่</button></div>
+<div class="card"><h3>ทบทวน</h3><div id="sLog" class="mute">ตอบแล้วจะแสดงคำที่ตอบผิดตรงนี้</div></div></div>
+</div></section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div class="card"><p class="mute" style="text-align:center;margin:0">คำที่ขีดเส้นใต้สีส้มเป็นคำชนิดใด?</p>
+<div class="sent" id="qS"></div><div class="row" style="justify-content:center;margin-bottom:8px"><button type="button" id="qSay">🔊 อ่านประโยค</button></div>
+<div class="tchoices" id="qC"></div>
+<div class="msg" id="qMsg" aria-live="polite" style="text-align:center;margin-top:8px"></div>
+<div class="row" style="justify-content:center"><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button></div></div>
+<div class="panel"><div class="card"><h3>ชุดละ 10 ข้อ</h3><p class="big" id="qScore" style="margin:0"></p><button type="button" id="qReset" style="margin-top:8px">เริ่มชุดใหม่</button></div>
+<div class="card"><h3>สีของคำแต่ละชนิด</h3><div class="legend" id="leg1"></div><p class="mute" style="margin:8px 0 0">ตอบแล้วทุกคำในประโยคจะแสดงสีและชื่อชนิดคำ</p></div></div>
+</div></section>
+
+<section class="view" id="v-build"><div class="play">
+<div class="card"><p class="mute" style="text-align:center;margin:0">แตะคำด้านล่างเรียงเป็นประโยคที่ถูกต้อง (แตะคำในกรอบเพื่อเอาออก)</p>
+<div class="row" style="justify-content:center;margin:6px 0"><span class="big" id="bHint"></span></div>
+<div class="ans" id="bAns"></div><div class="pool" id="bPool"></div>
+<div class="msg" id="bMsg" aria-live="polite" style="text-align:center;margin-top:8px"></div>
+<div class="sent" id="bShow" hidden></div>
+<div class="row" style="justify-content:center"><button type="button" id="bClr">ล้าง</button><button type="button" id="bHintBtn">💡 ใบ้</button><button type="button" id="bSay">🔊 ฟังเฉลย</button><button type="button" class="pri" id="bNext">ประโยคถัดไป →</button></div></div>
+<div class="panel"><div class="card"><h3>เรียงถูกแล้ว</h3><p class="big" id="bScore" style="margin:0">0 ประโยค</p></div>
+<div class="card"><h3>สีของคำแต่ละชนิด</h3><div class="legend" id="leg2"></div><p class="mute" style="margin:8px 0 0">เรียงถูกแล้วจะเห็นชนิดของทุกคำในประโยค</p></div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+const T = {
+  n: { name: 'คำนาม', c: '--tn', def: 'คำที่ใช้เรียกชื่อ คน สัตว์ สิ่งของ สถานที่ หรือสิ่งที่มองไม่เห็น', ex: ['แมว', 'ครู', 'โรงเรียน', 'ดินสอ', 'ภูเขา', 'ความรัก'], s: 'แมว/n ดำ/a นอน/v บน/b โต๊ะ/n', tip: 'ถามว่า “อะไร” “ใคร” “ที่ไหน” แล้วได้คำตอบเป็นชื่อ' },
+  p: { name: 'คำสรรพนาม', c: '--tp', def: 'คำที่ใช้แทนคำนาม เพื่อไม่ต้องพูดคำนามซ้ำ', ex: ['ฉัน', 'เธอ', 'เขา', 'เรา', 'ท่าน', 'มัน', 'ใคร'], s: 'เขา/p วิ่ง/v เร็ว/a แต่/s ฉัน/p เดิน/v ช้า/a', tip: 'ลองเอาชื่อคนหรือสิ่งของใส่แทนได้' },
+  v: { name: 'คำกริยา', c: '--tv', def: 'คำที่แสดงอาการ การกระทำ หรือสภาพของคำนามหรือคำสรรพนาม', ex: ['วิ่ง', 'กิน', 'นอน', 'เขียน', 'หัวเราะ', 'เป็น', 'อยู่'], s: 'ปลา/n ว่าย/v ใน/b แม่น้ำ/n', tip: 'ถามว่า “ทำอะไร” แล้วได้คำตอบ' },
+  a: { name: 'คำวิเศษณ์', c: '--ta', def: 'คำที่ใช้ขยายคำอื่น บอกลักษณะ เวลา สถานที่ จำนวน ให้ความหมายชัดขึ้น', ex: ['สวย', 'เร็ว', 'ใหญ่', 'มาก', 'แดง', 'ทุก', 'แล้ว'], s: 'ช้าง/n เป็น/v สัตว์/n ใหญ่/a', tip: 'ถามว่า “อย่างไร” “แค่ไหน” “เมื่อไร”' },
+  b: { name: 'คำบุพบท', c: '--tb', def: 'คำที่อยู่หน้าคำนามหรือคำสรรพนาม บอกความสัมพันธ์ เช่น ตำแหน่ง ความเป็นเจ้าของ', ex: ['ใน', 'บน', 'ใต้', 'ของ', 'จาก', 'แก่', 'เหนือ'], s: 'หนังสือ/n ของ/b นิด/n อยู่/v ใต้/b เก้าอี้/n', tip: 'มักตามด้วยคำนาม เช่น ใน+ห้อง บน+โต๊ะ' },
+  s: { name: 'คำสันธาน', c: '--ts', def: 'คำที่ใช้เชื่อมคำกับคำ หรือประโยคกับประโยค ให้ต่อเนื่องกัน', ex: ['และ', 'แต่', 'หรือ', 'เพราะ', 'จึง', 'ถ้า', 'ดังนั้น'], s: 'น้อง/n ร้องไห้/v เพราะ/s หกล้ม/v', tip: 'เอาออกแล้วประโยคจะขาดออกจากกัน' },
+  u: { name: 'คำอุทาน', c: '--tu', def: 'คำที่เปล่งออกมาแสดงอารมณ์ ความรู้สึก เช่น ตกใจ ดีใจ เจ็บ แปลกใจ', ex: ['โอ๊ย', 'ว้าย', 'ไชโย', 'เอ๊ะ', 'อุ๊ย', 'ว้าว'], s: 'ไชโย/u พวกเรา/p ชนะ/v แล้ว/a', tip: 'มักอยู่ต้นประโยค ตามด้วยเครื่องหมาย !' }
+};
+const KEYS = Object.keys(T);
+const tv = k => 'var(' + T[k].c + ')';
+const SENT = [
+  'แมว/n ดำ/a นอน/v บน/b โต๊ะ/n', 'ฉัน/p ไป/v โรงเรียน/n กับ/b เพื่อน/n', 'น้อง/n ร้องไห้/v เพราะ/s หกล้ม/v', 'โอ๊ย/u ฉัน/p เจ็บ/v มาก/a',
+  'ครู/n สอน/v หนังสือ/n อย่างตั้งใจ/a', 'พ่อ/n และ/s แม่/n ทำงาน/v ใน/b นา/n', 'เขา/p วิ่ง/v เร็ว/a แต่/s ฉัน/p เดิน/v ช้า/a', 'ไชโย/u พวกเรา/p ชนะ/v แล้ว/a',
+  'หนังสือ/n ของ/b นิด/n อยู่/v ใต้/b เก้าอี้/n', 'นก/n บิน/v สูง/a', 'ถ้า/s ฝน/n ตก/v ฉัน/p กาง/v ร่ม/n', 'ว้าย/u งู/n ตัว/n ใหญ่/a',
+  'ท่าน/p ให้/v ขนม/n แก่/b เด็ก/n', 'แม่/n ซื้อ/v ผลไม้/n จาก/b ตลาด/n', 'ปลา/n ว่าย/v ใน/b แม่น้ำ/n', 'เธอ/p ดื่ม/v นม/n หรือ/s น้ำ/n',
+  'เอ๊ะ/u ใคร/p มา/v', 'ลม/n พัด/v แรง/a ต้นไม้/n จึง/s ล้ม/v', 'ช้าง/n เป็น/v สัตว์/n ใหญ่/a', 'นักเรียน/n เล่น/v ฟุตบอล/n ที่/b สนาม/n',
+  'น้อง/n วาด/v รูป/n สวย/a', 'ฉัน/p ตื่น/v เช้า/a ทุก/a วัน/n'
+].map(s => s.split(' ').map(x => { const [w, t] = x.split('/'); return { w, t }; }));
+const WORDS = { n: 'แมว โรงเรียน ดินสอ ทะเล ครู ภูเขา ข้าว รถ ตลาด หนังสือ', p: 'ฉัน เธอ เขา เรา ท่าน มัน ใคร พวกเรา', v: 'วิ่ง กิน นอน เขียน อ่าน ร้องเพลง ว่ายน้ำ หัวเราะ ซื้อ ปลูก', a: 'สวย เร็ว ช้า มาก ใหญ่ เล็ก สูง แดง ทุก หลาย', b: 'ใน บน ใต้ ของ จาก ถึง แก่ เหนือ', s: 'และ แต่ หรือ เพราะ จึง ดังนั้น ถ้า แม้', u: 'โอ๊ย ว้าย ไชโย เอ๊ะ อุ๊ย โธ่ เฮ้อ ว้าว' };
+const WLIST = KEYS.flatMap(k => WORDS[k].split(' ').map(w => ({ w, t: k })));
+const sayTh = s => speak(s, 'th-TH');
+const sentText = s => s.map(x => x.w).join('');
+function sentHTML(s, hi, tagged) {
+  return s.map((x, i) => '<span class="w' + (i === hi && !tagged ? ' hl' : '') + '"' + (tagged ? ' data-t="' + x.t + '" style="--c:' + tv(x.t) + '"' : '') + '>' + escH(x.w) + (tagged ? '<small>' + T[x.t].name.replace('คำ', '') + '</small>' : '') + '</span>').join('');
+}
+const legend = () => KEYS.map(k => '<span style="--c:' + tv(k) + '">' + T[k].name + '</span>').join('');
+$('leg1').innerHTML = $('leg2').innerHTML = legend();
+
+// ---------- เรียนรู้ ----------
+let cur = 'n';
+function learnDraw() {
+  $('types').innerHTML = KEYS.map(k => '<button type="button" class="ty' + (k === cur ? ' on' : '') + '" data-k="' + k + '" style="--c:' + tv(k) + '"><b>' + T[k].name + '</b><span>' + T[k].ex.slice(0, 4).join(' · ') + '</span></button>').join('');
+  const t = T[cur], s = t.s.split(' ').map(x => { const [w, tt] = x.split('/'); return { w, t: tt }; });
+  const d = $('det'); d.style.setProperty('--c', tv(cur));
+  d.innerHTML = '<h2>' + t.name + '</h2><p>' + t.def + '</p><h3>ตัวอย่างคำ (แตะเพื่อฟัง)</h3><div class="chips">' + t.ex.map(w => '<button type="button" data-say="' + w + '">' + w + '</button>').join('') + '</div>' +
+    '<h3>ในประโยค</h3><div class="sent" style="justify-content:flex-start">' + sentHTML(s, -1, true) + '</div><button type="button" data-say="' + sentText(s) + '">🔊 อ่านประโยค</button>' +
+    '<p class="mute">💡 วิธีสังเกต: ' + t.tip + '</p>';
+}
+$('types').onclick = e => { const b = e.target.closest('button'); if (!b) return; cur = b.dataset.k; learnDraw(); };
+$('det').onclick = e => { const b = e.target.closest('[data-say]'); if (b) sayTh(b.dataset.say); };
+
+// ---------- ตะกร้าคำ ----------
+const S = { q: [], x: null, ok: 0, n: 0, streak: 0, wrong: [], done: false };
+function sNew() { if (!S.q.length) S.q = shuffle(WLIST); S.x = S.q.pop(); S.done = false; $('sW').textContent = S.x.w; $('sMsg').textContent = ''; $('sMsg').className = 'msg';
+  $('bins').innerHTML = KEYS.map(k => '<button type="button" data-k="' + k + '" style="--c:' + tv(k) + '">' + T[k].name + '<i>' + T[k].ex.slice(0, 2).join(' ') + '</i></button>').join(''); sScore(); }
+function sScore() { $('sScore').textContent = S.ok + ' / ' + S.n; $('sStreak').textContent = S.streak >= 3 ? '🔥 ถูกติดกัน ' + S.streak + ' ข้อ' : '';
+  $('sLog').innerHTML = S.wrong.length ? S.wrong.slice(-8).map(x => '<div><b>' + escH(x.w) + '</b> = ' + T[x.t].name + '</div>').join('') : 'ตอบแล้วจะแสดงคำที่ตอบผิดตรงนี้'; }
+$('bins').onclick = e => { const b = e.target.closest('button'); if (!b || S.done) return; S.done = true; S.n++; const ok = b.dataset.k === S.x.t; beep(ok);
+  if (ok) { S.ok++; S.streak++; b.style.background = 'color-mix(in srgb,var(--ok) 20%,var(--card))'; $('sMsg').textContent = '✓ ถูกต้อง “' + S.x.w + '” เป็น' + T[S.x.t].name; $('sMsg').className = 'msg ok'; setTimeout(() => { if (S.done) sNew(); }, 1100); }
+  else { S.streak = 0; S.wrong.push(S.x); b.style.background = 'color-mix(in srgb,var(--bad) 16%,var(--card))'; [...$('bins').children].find(y => y.dataset.k === S.x.t).style.background = 'color-mix(in srgb,var(--ok) 20%,var(--card))';
+    $('sMsg').innerHTML = '✗ “' + escH(S.x.w) + '” เป็น' + T[S.x.t].name + ' — ' + T[S.x.t].def + ' <button type="button" id="sGo">ต่อไป →</button>'; $('sMsg').className = 'msg bad'; $('sGo').onclick = sNew; }
+  sScore(); };
+$('sSay').onclick = () => sayTh(S.x.w); $('sReset').onclick = () => { Object.assign(S, { q: [], ok: 0, n: 0, streak: 0, wrong: [] }); sNew(); };
+
+// ---------- คำในประโยค ----------
+const Q = { set: [], i: 0, ok: 0, done: false };
+function qReset() { const all = []; SENT.forEach((s, si) => s.forEach((x, wi) => all.push({ si, wi })));
+  // ชุดละ 10 ข้อ ให้มีหลายชนิดคำ: สุ่มชนิดก่อนแล้วจึงสุ่มคำ
+  const by = {}; all.forEach(a => (by[SENT[a.si][a.wi].t] = by[SENT[a.si][a.wi].t] || []).push(a));
+  const ks = shuffle(KEYS.concat(shuffle(['n', 'v', 'a', 'p', 'b', 's'])).slice(0, 10)); const used = new Set();
+  Q.set = ks.map(k => { let a, g = 0; do { a = pick(by[k]); g++; } while (used.has(a.si) && g < 20); used.add(a.si); return a; });
+  Q.i = 0; Q.ok = 0; qDraw(); }
+function qDraw() { const a = Q.set[Q.i], s = SENT[a.si]; Q.done = false; $('qS').innerHTML = sentHTML(s, a.wi, false);
+  $('qC').innerHTML = KEYS.map(k => '<button type="button" data-k="' + k + '" style="--c:' + tv(k) + '">' + T[k].name + '</button>').join('');
+  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qScore').textContent = 'ข้อ ' + (Q.i + 1) + '/10 · ถูก ' + Q.ok; }
+$('qC').onclick = e => { const b = e.target.closest('button'); if (!b || Q.done) return; Q.done = true; const a = Q.set[Q.i], s = SENT[a.si], x = s[a.wi], ok = b.dataset.k === x.t; beep(ok); if (ok) Q.ok++;
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) [...$('qC').children].find(y => y.dataset.k === x.t).classList.add('ok');
+  $('qS').innerHTML = sentHTML(s, a.wi, true); $('qMsg').textContent = (ok ? '✓ ถูกต้อง ' : '✗ ') + '“' + x.w + '” เป็น' + T[x.t].name; $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad');
+  $('qScore').textContent = 'ข้อ ' + (Q.i + 1) + '/10 · ถูก ' + Q.ok;
+  if (Q.i < 9) { $('qNext').hidden = false; $('qNext').textContent = 'ข้อต่อไป →'; } else { $('qNext').hidden = false; $('qNext').textContent = 'เล่นชุดใหม่'; toast('จบชุด! ได้ ' + Q.ok + ' / 10 ' + (Q.ok >= 8 ? '🎉' : '')); } };
+$('qNext').onclick = () => { if (Q.i < 9) { Q.i++; qDraw(); } else qReset(); };
+$('qSay').onclick = () => sayTh(sentText(SENT[Q.set[Q.i].si])); $('qReset').onclick = qReset;
+
+// ---------- เรียงประโยค ----------
+const B = { order: [], k: -1, pool: [], ans: [], ok: 0, done: false };
+function bNew() { if (!B.order.length) B.order = shuffle(SENT.map((_, i) => i).filter(i => SENT[i].length >= 3)); B.k = B.order.pop(); const s = SENT[B.k];
+  let p; do { p = shuffle(s.map((x, i) => i)); } while (p.every((v, i) => v === i) && s.length > 1);
+  B.pool = p; B.ans = []; B.done = false; UNDO.clear(); bDraw(); $('bMsg').textContent = ''; $('bMsg').className = 'msg'; $('bShow').hidden = true; }
+function bDraw() { const s = SENT[B.k]; $('bHint').textContent = s.length + ' คำ';
+  $('bAns').innerHTML = B.ans.length ? B.ans.map((i, j) => '<button type="button" data-j="' + j + '"' + (B.done ? ' disabled' : '') + '>' + escH(s[i].w) + '</button>').join('') : '<span class="mute">แตะคำเพื่อเรียงที่นี่</span>';
+  $('bPool').innerHTML = B.pool.filter(i => !B.ans.includes(i)).map(i => '<button type="button" data-i="' + i + '">' + escH(s[i].w) + '</button>').join('');
+  $('bScore').textContent = B.ok + ' ประโยค'; }
+function bCheck() { const s = SENT[B.k]; if (B.ans.length < s.length) { $('bMsg').textContent = ''; return; }
+  // คำซ้ำ (เช่น “ทุก”) สลับตำแหน่งกันได้ จึงเทียบที่ตัวคำ
+  const ok = B.ans.map(i => s[i].w).join(' ') === s.map(x => x.w).join(' '); beep(ok);
+  if (ok) { B.done = true; B.ok++; bDraw(); $('bMsg').textContent = '✓ เรียงถูกต้อง! ดูชนิดของแต่ละคำ'; $('bMsg').className = 'msg ok'; $('bShow').innerHTML = sentHTML(s, -1, true); $('bShow').hidden = false; sayTh(sentText(s)); }
+  else { $('bMsg').textContent = 'ยังไม่ถูก ลองสลับตำแหน่งคำ (แตะคำในกรอบเพื่อเอาออก)'; $('bMsg').className = 'msg bad'; } }
+$('bPool').onclick = e => { const b = e.target.closest('button'); if (!b || B.done) return; UNDO.push(); B.ans.push(+b.dataset.i); bDraw(); bCheck(); };
+$('bAns').onclick = e => { const b = e.target.closest('button'); if (!b || B.done) return; UNDO.push(); B.ans.splice(+b.dataset.j, 1); bDraw(); $('bMsg').textContent = ''; };
+$('bClr').onclick = () => { if (B.done || !B.ans.length) return; UNDO.push(); B.ans = []; bDraw(); $('bMsg').textContent = ''; };
+$('bHintBtn').onclick = () => { if (B.done) return; const s = SENT[B.k]; UNDO.push(); let k = 0; while (k < B.ans.length && s[B.ans[k]].w === s[k].w) k++; B.ans = B.ans.slice(0, k);
+  const nx = B.pool.find(i => !B.ans.includes(i) && s[i].w === s[k].w); if (nx !== undefined) B.ans.push(nx); bDraw(); bCheck(); };
+$('bSay').onclick = () => sayTh(sentText(SENT[B.k])); $('bNext').onclick = bNew;
+UNDO.get = () => B.ans.slice(); UNDO.set = a => { if (B.done) return; B.ans = a; bDraw(); $('bMsg').textContent = ''; };
+$('undo').onclick = () => UNDO.pop();
+
+learnDraw(); sNew(); qReset(); bNew();
+initTabs(v => { $('undo').style.visibility = v === 'build' ? '' : 'hidden'; });
+</script>
+</body>
+</html>

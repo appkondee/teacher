@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ดวงจันทร์และข้างขึ้นข้างแรม</title>
+<meta name="description" content="สื่อการสอนวิทยาศาสตร์ ป.4–ม.3: จำลองดวงจันทร์โคจรรอบโลก ดูรูปร่างดวงจันทร์ที่เห็นจากโลก ขึ้น–แรมกี่ค่ำ เวลาขึ้น–ตก ปฏิทินจันทรคติและวันพระ พร้อมภารกิจตรวจคำตอบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#1e3a8a,#172554);--space:#0b1026;--lit:#fff7d6;--dark:#2b3045}
+.orbit{background:var(--space);border-radius:18px;overflow:hidden;touch-action:none;user-select:none}
+.orbit svg{display:block;width:100%;height:auto;cursor:grab}
+.orbit svg text{font-family:Mitr,sans-serif}
+.view2{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.disc{width:150px;height:150px;flex:none;background:var(--space);border-radius:50%;padding:8px}
+.disc svg{width:100%;height:100%;display:block}
+.pname{font:500 clamp(24px,3vw,32px)/1.2 Mitr,sans-serif;margin:0}
+.kham{font:500 20px Mitr,sans-serif;color:var(--c0)}
+.slider{display:flex;gap:8px;align-items:center;margin-top:10px}
+.slider input{flex:1;min-height:auto;padding:0;accent-color:var(--c0)}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:8px 0 0}
+dl.facts dt{color:var(--mute)}dl.facts dd{margin:0;font-weight:600}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.cal button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;font-size:15px;position:relative}
+.cal button svg{width:44px;height:44px;background:var(--space);border-radius:50%;padding:3px}
+.cal button.wan{border-color:#d97706}
+.cal button.wan::after{content:"วันพระ";position:absolute;top:2px;right:4px;font-size:11px;color:#d97706;font-weight:700}
+.cal button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+.qpic{display:flex;justify-content:center;margin:6px 0 10px}
+.qpic .disc{width:170px;height:170px}
+.opts4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opts4 button{padding:6px}.opts4 button svg{width:100%;max-width:90px;aspect-ratio:1;background:var(--space);border-radius:50%;padding:4px;display:block;margin:0 auto}
+.opts4 button.ok,.tf button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.opts4 button.bad,.tf button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tf button{font-size:20px;min-height:60px}
+.qorbit{max-width:420px;margin:0 auto}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ย้อนตำแหน่งดวงจันทร์ (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ดวงจันทร์และข้างขึ้นข้างแรม</h1>
+<p>ลากดวงจันทร์รอบโลก ดูรูปร่างที่เห็นจากประเทศไทย · ขึ้น–แรมกี่ค่ำ · วันพระ · ป.4–ม.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="sim" role="tab">จำลองการโคจร<small>ลากดวงจันทร์</small></button>
+<button class="tab" data-v="cal" role="tab">ปฏิทินจันทรคติ<small>ขึ้น–แรม · วันพระ</small></button>
+<button class="tab" data-v="quiz" role="tab">ภารกิจ<small>ตรวจอัตโนมัติ</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-sim"><div class="play">
+<div><div class="orbit" id="orbitBox"><svg id="orb" viewBox="-300 -230 600 460" role="img" aria-label="ดวงจันทร์โคจรรอบโลก มองจากด้านบนขั้วโลกเหนือ"></svg></div>
+<div class="slider"><button type="button" id="play" class="pri">▶ เล่น</button><input type="range" id="day" min="0" max="29.5" step="0.1" value="7.4" aria-label="วันที่ในเดือนจันทรคติ"><span class="score" id="dayLbl"></span></div>
+<p class="mute" style="margin:6px 0 0">มองจากด้านบนขั้วโลกเหนือ ☀️ แสงอาทิตย์มาจากทางซ้าย · ดวงจันทร์โคจรทวนเข็มนาฬิกา · ครึ่งที่หันหาดวงอาทิตย์สว่างเสมอ เส้นประ = ครึ่งที่หันมาทางโลก</p></div>
+<div class="panel"><div class="card"><h3>คนบนโลก (ประเทศไทย) มองเห็น</h3>
+<div class="view2"><div class="disc"><svg id="look" viewBox="-110 -110 220 220"></svg></div><div><p class="pname" id="pname"></p><p class="kham" id="kham" style="margin:4px 0"></p><p class="mute" id="lit" style="margin:0"></p></div></div>
+<dl class="facts"><dt>ขึ้นประมาณ</dt><dd id="rise"></dd><dt>ตกประมาณ</dt><dd id="set"></dd><dt>เห็นชัดช่วง</dt><dd id="see"></dd></dl>
+<div class="row" style="margin-top:8px"><button type="button" id="say">🔊 อ่าน</button></div></div>
+<div class="card"><h3>ไปที่</h3><div class="seg sm" id="jump">
+<button type="button" data-k="30">เดือนดับ</button><button type="button" data-k="3">ขึ้น 3 ค่ำ</button><button type="button" data-k="8">ขึ้น 8 ค่ำ</button><button type="button" data-k="15">ขึ้น 15 ค่ำ</button><button type="button" data-k="23">แรม 8 ค่ำ</button><button type="button" data-k="27">แรม 12 ค่ำ</button></div></div>
+<div class="card mute" style="font-size:15px">💡 ดวงจันทร์ไม่มีแสงในตัวเอง เราเห็นเพราะแสงอาทิตย์สะท้อน รูปร่างที่เปลี่ยนไปเกิดจาก<b>ตำแหน่งของดวงจันทร์</b>ที่โคจรรอบโลก ทำให้เห็นด้านสว่างมากน้อยต่างกัน ไม่ใช่เงาของโลก</div></div>
+</div></section>
+
+<section class="view" id="v-cal"><div class="play">
+<div class="card"><h3>เดือนจันทรคติ 1 เดือน (ประมาณ 29.5 วัน)</h3><div class="cal" id="cal"></div></div>
+<div class="panel"><div class="card"><div class="view2"><div class="disc" style="width:120px;height:120px"><svg id="calLook" viewBox="-110 -110 220 220"></svg></div><div><p class="pname" id="calName"></p><p class="kham" id="calKham" style="margin:4px 0"></p></div></div><p id="calTxt" style="margin:8px 0 0"></p></div>
+<div class="card mute" style="font-size:15px"><b>วันพระ</b> คือ ขึ้น 8 ค่ำ ขึ้น 15 ค่ำ แรม 8 ค่ำ และแรม 15 ค่ำ (เดือนที่มี 29 วันเรียกว่าเดือนขาด วันพระสุดท้ายเป็นแรม 14 ค่ำ)<br>• ข้างขึ้น = ช่วงที่ส่วนสว่างเพิ่มขึ้นทุกคืน (ขึ้น 1–15 ค่ำ)<br>• ข้างแรม = ช่วงที่ส่วนสว่างลดลงทุกคืน (แรม 1–15 ค่ำ)</div></div>
+</div></section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div class="card"><p class="big" id="qQ" style="margin:0 0 6px"></p><div id="qPic"></div><div id="qA"></div>
+<div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><div class="row"><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button></div></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0">0 / 0</p><button type="button" id="qReset" style="margin-top:8px">เริ่มใหม่</button></div>
+<div class="card"><h3>ชนิดคำถาม</h3><div class="seg sm" id="qKind"><button type="button" data-k="all" class="on">คละ</button><button type="button" data-k="name">ดูรูปบอกชื่อ</button><button type="button" data-k="pos">ตำแหน่ง→รูปร่าง</button><button type="button" data-k="tf">จริงหรือไม่</button></div></div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+const MONTH = 29.53, D2R = Math.PI / 180;
+// θ = มุมเฟส (0 = เดือนดับ, 180 = วันเพ็ญ)
+const thOf = d => (d / MONTH * 360) % 360;
+// ขึ้น/แรมกี่ค่ำ: 1 ค่ำ ≈ 12° · 0/30 = แรม 15 ค่ำ (เดือนดับ)
+function khamOf(d) { let k = Math.round(thOf(d) / 12) % 30; if (k === 0) return { up: false, n: 15 }; return k <= 15 ? { up: true, n: k } : { up: false, n: k - 15 }; }
+const khamTxt = k => (k.up ? 'ขึ้น ' : 'แรม ') + k.n + ' ค่ำ';
+function phaseName(d) { const t = thOf(d);
+  if (t < 8 || t > 352) return 'เดือนดับ (เดือนมืด)'; if (t < 82) return 'ข้างขึ้น เสี้ยว'; if (t <= 98) return 'ข้างขึ้น ครึ่งดวง'; if (t < 172) return 'ข้างขึ้น ค่อนดวง';
+  if (t <= 188) return 'วันเพ็ญ (เต็มดวง)'; if (t < 262) return 'ข้างแรม ค่อนดวง'; if (t <= 278) return 'ข้างแรม ครึ่งดวง'; return 'ข้างแรม เสี้ยว'; }
+// รูปดวงจันทร์ที่เห็นจากซีกโลกเหนือ: ข้างขึ้นสว่างด้านขวา ข้างแรมสว่างด้านซ้าย
+function moonSVG(d, R) {
+  R = R || 100; const t = thOf(d) * D2R, c = Math.cos(t), rx = Math.abs(c) * R, wax = thOf(d) <= 180;
+  let s = '<circle r="' + R + '" fill="var(--dark)"/>';
+  if (thOf(d) > 3 && thOf(d) < 357) {
+    const sweep = c > 0 ? 0 : 1; // เสี้ยว: เส้นแบ่งโค้งไปด้านสว่าง · ค่อนดวง: โค้งไปด้านมืด
+    s += '<path d="M0 ' + (-R) + ' A' + R + ' ' + R + ' 0 0 1 0 ' + R + ' A' + rx.toFixed(2) + ' ' + R + ' 0 0 ' + sweep + ' 0 ' + (-R) + 'Z" fill="var(--lit)"' + (wax ? '' : ' transform="scale(-1,1)"') + '/>';
+  }
+  return s + '<circle r="' + R + '" fill="none" stroke="#ffffff22" stroke-width="2"/>';
+}
+const litPct = d => Math.round((1 - Math.cos(thOf(d) * D2R)) / 2 * 100);
+const hhmm = h => { h = ((h % 24) + 24) % 24; const m = Math.round(h * 60) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0') + ' น.'; };
+// ดวงจันทร์ขึ้นช้าลงวันละประมาณ 50 นาที: เดือนดับขึ้นพร้อมดวงอาทิตย์ ~06:00
+const riseH = d => 6 + thOf(d) / 360 * 24;
+function seeTxt(d) { const t = thOf(d); if (t < 8 || t > 352) return 'มองไม่เห็น (อยู่ฝั่งเดียวกับดวงอาทิตย์)'; if (t < 150) return 'หัวค่ำ ทางทิศตะวันตก'; if (t <= 210) return 'ทั้งคืน ขึ้นทางทิศตะวันออกตอนหัวค่ำ'; return 'หลังเที่ยงคืนถึงเช้า'; }
+
+// ---------- แบบจำลอง ----------
+let day = 8 * 12 / 360 * 29.53, playing = false, raf = 0, last = 0;
+const RO = 170, RE = 42, RM = 20;
+function orbitSVG(d, opts) {
+  opts = opts || {};
+  const t = thOf(d), phi = (180 + t) * D2R; // พิกัดคณิต (แกน y ชี้ขึ้น)
+  const mx = Math.cos(phi) * RO, my = -Math.sin(phi) * RO;
+  let s = '<defs><linearGradient id="ray" x1="0" x2="1"><stop offset="0" stop-color="#ffd54a" stop-opacity=".55"/><stop offset="1" stop-color="#ffd54a" stop-opacity="0"/></linearGradient></defs>';
+  for (let y = -200; y <= 200; y += 50) s += '<line x1="-300" y1="' + y + '" x2="-250" y2="' + y + '" stroke="#ffd54a" stroke-width="3" opacity=".7"/><path d="M-250 ' + (y - 6) + 'L-238 ' + y + 'L-250 ' + (y + 6) + 'Z" fill="#ffd54a" opacity=".7"/>';
+  if (!opts.mini) s += '<text x="-292" y="-206" fill="#ffd54a" style="font-size:16px">☀️ แสงอาทิตย์</text>';
+  s += '<circle r="' + RO + '" fill="none" stroke="#8aa0d6" stroke-width="1.5" stroke-dasharray="4 6" opacity=".6"/>';
+  if (!opts.mini) for (let k = 0; k < 8; k++) { const a = (180 + k * 45) * D2R; s += '<circle cx="' + (Math.cos(a) * RO).toFixed(1) + '" cy="' + (-Math.sin(a) * RO).toFixed(1) + '" r="3" fill="#8aa0d6" opacity=".7"/>'; }
+  // โลก: ซีกซ้ายเป็นกลางวัน
+  s += '<circle r="' + RE + '" fill="#1d4ed8"/><path d="M0 ' + (-RE) + 'A' + RE + ' ' + RE + ' 0 0 0 0 ' + RE + 'Z" fill="#60a5fa"/><path d="M-12 -18 q10 -8 18 2 q6 10 -6 16 q-10 2 -12 -18Z" fill="#22c55e" opacity=".8"/>';
+  if (!opts.mini) s += '<text y="' + (RE + 20) + '" fill="#cbd5ff" text-anchor="middle" style="font-size:14px">โลก</text>';
+  // ดวงจันทร์: ครึ่งซ้าย (หันหาดวงอาทิตย์) สว่าง
+  s += '<g transform="translate(' + mx.toFixed(1) + ' ' + my.toFixed(1) + ')" id="moonG" style="cursor:grab"><circle r="' + (RM + 14) + '" fill="transparent"/><circle r="' + RM + '" fill="var(--dark)" stroke="#ffffff55"/><path d="M0 ' + (-RM) + 'A' + RM + ' ' + RM + ' 0 0 0 0 ' + RM + 'Z" fill="var(--lit)"/>';
+  // ครึ่งที่หันมาทางโลก
+  const a = Math.atan2(-my, -mx); // ทิศจากดวงจันทร์ไปโลก (พิกัดจอ)
+  const p1 = [Math.cos(a - Math.PI / 2) * (RM + 6), Math.sin(a - Math.PI / 2) * (RM + 6)], p2 = [Math.cos(a + Math.PI / 2) * (RM + 6), Math.sin(a + Math.PI / 2) * (RM + 6)];
+  s += '<path d="M' + p1.map(v => v.toFixed(1)).join(' ') + 'A' + (RM + 6) + ' ' + (RM + 6) + ' 0 0 1 ' + p2.map(v => v.toFixed(1)).join(' ') + '" fill="none" stroke="#7dd3fc" stroke-width="3" stroke-dasharray="5 4"/></g>';
+  if (!opts.mini) s += '<line x1="0" y1="0" x2="' + (mx * (RO - RM - 4) / RO).toFixed(1) + '" y2="' + (my * (RO - RM - 4) / RO).toFixed(1) + '" stroke="#7dd3fc" stroke-width="1.5" stroke-dasharray="2 5" opacity=".7"/>';
+  return s;
+}
+function simDraw() {
+  $('orb').innerHTML = orbitSVG(day); $('look').innerHTML = moonSVG(day);
+  const k = khamOf(day); $('pname').textContent = phaseName(day); $('kham').textContent = khamTxt(k) + (k.n === 8 || k.n === 15 ? ' · วันพระ' : '');
+  $('lit').textContent = 'เห็นส่วนสว่างประมาณ ' + litPct(day) + '% ของดวง'; $('dayLbl').textContent = 'วันที่ ' + day.toFixed(1);
+  $('rise').textContent = hhmm(riseH(day)); $('set').textContent = hhmm(riseH(day) + 12); $('see').textContent = seeTxt(day);
+  $('day').value = day;
+}
+function setDay(d, rec) { if (rec) UNDO.push(); day = ((d % MONTH) + MONTH) % MONTH; simDraw(); }
+$('day').oninput = () => { stop(); setDay(+$('day').value); };
+$('day').onpointerdown = () => UNDO.push();
+$('jump').onclick = e => { const b = e.target.closest('button'); if (b) { stop(); setDay(dOfK(+b.dataset.k), true); } };
+$('say').onclick = () => speak(phaseName(day) + ' ' + khamTxt(khamOf(day)) + ' ดวงจันทร์ขึ้นประมาณ ' + hhmm(riseH(day)).replace(':', ' นาฬิกา ') );
+function stop() { playing = false; cancelAnimationFrame(raf); $('play').textContent = '▶ เล่น'; }
+$('play').onclick = () => { if (playing) { stop(); return; } UNDO.push(); playing = true; $('play').textContent = '⏸ หยุด'; last = performance.now();
+  const step = t => { if (!playing) return; setDay(day + (t - last) / 1000 * 2.2); last = t; raf = requestAnimationFrame(step); }; raf = requestAnimationFrame(step); };
+// ลากดวงจันทร์
+let dragging = false;
+function dayFromPtr(e) { const svg = $('orb'), pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
+  const phi = Math.atan2(-p.y, p.x) / D2R; const t = ((phi - 180) % 360 + 360) % 360; return t / 360 * MONTH; }
+$('orb').addEventListener('pointerdown', e => { stop(); dragging = true; $('orb').setPointerCapture(e.pointerId); UNDO.push(); setDay(dayFromPtr(e)); });
+$('orb').addEventListener('pointermove', e => { if (dragging) setDay(dayFromPtr(e)); });
+$('orb').addEventListener('pointerup', () => { dragging = false; });
+$('orb').addEventListener('pointercancel', () => { dragging = false; });
+UNDO.get = () => day; UNDO.set = d => { stop(); day = d; simDraw(); };
+$('undo').onclick = () => UNDO.pop();
+
+// ---------- ปฏิทิน ----------
+let calK = 8;
+const dOfK = k => (k % 30) * 12 / 360 * MONTH; // k = 1..30
+const kLabel = k => k <= 15 ? 'ขึ้น ' + k + ' ค่ำ' : 'แรม ' + (k - 15) + ' ค่ำ';
+const isWan = k => [8, 15, 23, 30].includes(k);
+function calDraw() {
+  $('cal').innerHTML = Array.from({ length: 30 }, (_, i) => i + 1).map(k => '<button type="button" data-k="' + k + '" class="' + (isWan(k) ? 'wan ' : '') + (k === calK ? 'on' : '') + '"><svg viewBox="-110 -110 220 220">' + moonSVG(dOfK(k)) + '</svg>' + kLabel(k) + '</button>').join('');
+  const d = dOfK(calK); $('calLook').innerHTML = moonSVG(d); $('calName').textContent = phaseName(d); $('calKham').textContent = kLabel(calK) + (isWan(calK) ? ' · วันพระ' : '');
+  $('calTxt').textContent = 'ดวงจันทร์ขึ้นประมาณ ' + hhmm(riseH(d)) + ' · เห็นชัดช่วง' + seeTxt(d);
+}
+$('cal').onclick = e => { const b = e.target.closest('button'); if (!b) return; calK = +b.dataset.k; calDraw(); speak(kLabel(calK)); };
+
+// ---------- ภารกิจ ----------
+const NAMED = [[1.2, 'ขึ้น 3 ค่ำ (เสี้ยว)'], [7.4, 'ขึ้น 8 ค่ำ (ครึ่งดวง)'], [11.5, 'ขึ้น 12 ค่ำ (ค่อนดวง)'], [14.8, 'ขึ้น 15 ค่ำ (วันเพ็ญ)'], [18.9, 'แรม 4 ค่ำ (ค่อนดวง)'], [22.1, 'แรม 8 ค่ำ (ครึ่งดวง)'], [27.1, 'แรม 12 ค่ำ (เสี้ยว)'], [0, 'แรม 15 ค่ำ (เดือนดับ)']];
+NAMED[0][0] = dOfK(3); NAMED[2][0] = dOfK(12); NAMED[4][0] = dOfK(19); NAMED[6][0] = dOfK(27);
+const TF = [['ดวงจันทร์ไม่มีแสงในตัวเอง เราเห็นเพราะดวงจันทร์สะท้อนแสงอาทิตย์', true], ['ดวงจันทร์ครึ่งดวงที่หันหาดวงอาทิตย์จะสว่างเสมอ', true], ['ข้างขึ้นข้างแรมเกิดจากเงาของโลกไปบังดวงจันทร์', false, 'เงาโลกบังดวงจันทร์คือจันทรุปราคา ส่วนข้างขึ้นข้างแรมเกิดจากตำแหน่งของดวงจันทร์ที่โคจรรอบโลก'],
+  ['ดวงจันทร์ใช้เวลาประมาณ 29.5 วัน จากเดือนดับครั้งหนึ่งถึงเดือนดับครั้งถัดไป', true], ['วันเพ็ญ ดวงจันทร์ขึ้นตอนหัวค่ำ และตกตอนเช้า', true], ['คืนเดือนดับ เราเห็นดวงจันทร์เต็มดวงสว่างที่สุด', false, 'เดือนดับเห็นด้านมืด จึงมองไม่เห็นดวงจันทร์ ส่วนวันเพ็ญเห็นเต็มดวง'],
+  ['ช่วงข้างขึ้น ส่วนสว่างของดวงจันทร์จะเพิ่มขึ้นทุกคืน', true], ['ขึ้น 8 ค่ำ คนในประเทศไทยเห็นดวงจันทร์สว่างครึ่งดวงด้านขวา', true], ['ช่วงข้างแรม ส่วนสว่างของดวงจันทร์จะเพิ่มขึ้นทุกคืน', false, 'ข้างแรมส่วนสว่างลดลงทุกคืนจนถึงเดือนดับ'],
+  ['ดวงจันทร์ขึ้นเวลาเดิมทุกวัน', false, 'ดวงจันทร์ขึ้นช้าลงวันละประมาณ 50 นาที'], ['วันพระมีเดือนละ 4 วัน คือขึ้น 8 ค่ำ ขึ้น 15 ค่ำ แรม 8 ค่ำ และแรม 15 (หรือ 14) ค่ำ', true]];
+const Q = { k: 'all', ok: 0, n: 0, q: null, done: false };
+function qNew() {
+  const kind = Q.k === 'all' ? pick(['name', 'name', 'pos', 'pos', 'tf']) : Q.k; Q.done = false; let q = { kind };
+  if (kind === 'name') { const a = pick(NAMED), opts = shuffle([a, ...shuffle(NAMED.filter(x => x !== a)).slice(0, 3)]); q.ans = a[1]; q.opts = opts.map(x => x[1]); q.exp = a[1] + ' · ' + phaseName(a[0]);
+    $('qQ').textContent = 'ดวงจันทร์ที่เห็นในรูปตรงกับวันใด'; $('qPic').innerHTML = '<div class="qpic"><div class="disc"><svg viewBox="-110 -110 220 220">' + moonSVG(a[0]) + '</svg></div></div>';
+    $('qA').innerHTML = '<div class="choices">' + q.opts.map(o => '<button type="button" data-v="' + o + '">' + o + '</button>').join('') + '</div>'; }
+  else if (kind === 'pos') { const ks = [3, 8, 12, 15, 19, 23, 27, 30], k = pick(ks), opts = shuffle([k, ...shuffle(ks.filter(x => x !== k && x !== (k === 15 ? 0 : -1))).slice(0, 3)]); q.ans = String(k); q.exp = 'ตำแหน่งนี้คือ ' + kLabel(k) + ' · ' + phaseName(dOfK(k));
+    $('qQ').textContent = 'ดวงจันทร์อยู่ตำแหน่งนี้ คนบนโลกจะเห็นดวงจันทร์เป็นรูปใด'; $('qPic').innerHTML = '<div class="orbit qorbit"><svg viewBox="-300 -230 600 460">' + orbitSVG(dOfK(k), { mini: 1 }) + '</svg></div>';
+    $('qA').innerHTML = '<div class="opts4" style="margin-top:10px">' + opts.map(o => '<button type="button" data-v="' + o + '" aria-label="ตัวเลือก"><svg viewBox="-110 -110 220 220">' + moonSVG(dOfK(o)) + '</svg></button>').join('') + '</div>'; }
+  else { const t = pick(TF); q.ans = String(t[1]); q.exp = t[2] || (t[1] ? 'ข้อความนี้ถูกต้อง' : ''); $('qQ').textContent = 'จริงหรือไม่: ' + t[0]; $('qPic').innerHTML = '';
+    $('qA').innerHTML = '<div class="tf"><button type="button" data-v="true">✓ จริง</button><button type="button" data-v="false">✗ ไม่จริง</button></div>'; }
+  Q.q = q; $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qScore').textContent = Q.ok + ' / ' + Q.n;
+  document.querySelectorAll('#qKind button').forEach(b => b.classList.toggle('on', b.dataset.k === Q.k));
+}
+$('qA').onclick = e => { const b = e.target.closest('button'); if (!b || Q.done) return; Q.done = true; Q.n++; const ok = b.dataset.v === Q.q.ans; if (ok) Q.ok++; beep(ok);
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) { const r = [...$('qA').querySelectorAll('button')].find(x => x.dataset.v === Q.q.ans); r && r.classList.add('ok'); }
+  $('qMsg').textContent = (ok ? '✓ ถูกต้อง! ' : '✗ ยังไม่ถูก ') + Q.q.exp; $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('qNext').hidden = false; $('qScore').textContent = Q.ok + ' / ' + Q.n; };
+$('qNext').onclick = qNew; $('qReset').onclick = () => { Q.ok = Q.n = 0; qNew(); };
+$('qKind').onclick = e => { const b = e.target.closest('button'); if (b) { Q.k = b.dataset.k; qNew(); } };
+
+simDraw(); calDraw(); qNew();
+initTabs(v => { if (v !== 'sim') stop(); $('undo').style.visibility = v === 'sim' ? '' : 'hidden'; });
+</script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ระนาดโน้ต ด ร ม เล่นได้</title>
+<meta name="description" content="สื่อการสอนศิลปะ (ดนตรี) ป.1–ม.3: ระนาดเล่นได้บนมือถือและจอทีวี โน้ต ด ร ม ฟ ซ ล ท 2 ช่วงเสียง เล่นเพลงตามแถบไฟ ฟังแล้วทายโน้ต และบันทึกทำนองที่แต่งเอง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#86198f,#581c87);--wood:light-dark(#8b5a2b,#a0703f)}
+.ranat{position:relative;background:linear-gradient(var(--wood),color-mix(in srgb,var(--wood) 70%,#000));border-radius:22px 22px 60px 60px;padding:22px 14px 30px;touch-action:none;user-select:none;-webkit-user-select:none}
+.ranat::before,.ranat::after{content:"";position:absolute;left:10px;right:10px;height:6px;background:#3b2412;border-radius:3px;top:34%}
+.ranat::after{top:66%}
+.keys{position:relative;z-index:1;display:flex;gap:clamp(3px,.8vw,8px);align-items:center;justify-content:center;height:clamp(200px,38vh,330px)}
+.key{flex:1;max-width:84px;border-radius:12px;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;color:#fff;font:500 clamp(16px,2.6vw,26px)/1 Mitr,sans-serif;padding-bottom:10px;box-shadow:inset 0 -6px 0 rgba(0,0,0,.25),0 3px 0 rgba(0,0,0,.35);cursor:pointer;transition:transform .05s,filter .05s;min-height:0}
+.key small{font:400 clamp(10px,1.4vw,13px) Sarabun,sans-serif;opacity:.9}
+.key.hit{transform:translateY(3px) scale(.97);filter:brightness(1.35)}
+.key.next{outline:5px solid #fff;outline-offset:2px;animation:pulse 1s infinite}
+@keyframes pulse{50%{outline-color:#fde047}}
+.key .dot{height:8px;line-height:8px;font-size:18px}
+.notes{display:flex;flex-wrap:wrap;gap:4px;font:500 22px/1.4 Mitr,sans-serif;margin:10px 0;min-height:44px;align-items:center}
+.notes span{padding:0 6px;border-radius:8px;color:var(--mute)}
+.notes span.done{color:var(--ok)}
+.notes span.now{background:color-mix(in srgb,var(--acc) 18%,transparent);color:var(--ink)}
+.notes i{font-style:normal;color:var(--line);padding:0 2px}
+.songs{display:flex;flex-direction:column;gap:6px}
+.songs button{text-align:left}
+.lc{display:grid;grid-template-columns:repeat(auto-fit,minmax(70px,1fr));gap:8px}
+.lc button{font:500 26px Mitr,sans-serif;color:#fff;border:0}
+.lc button.ok{outline:5px solid var(--ok)}.lc button.bad{outline:5px solid var(--bad);opacity:.6}
+.rec{font:500 20px/1.5 Mitr,sans-serif;word-break:break-word;min-height:34px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ลบโน้ตตัวล่าสุดที่บันทึก (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ระนาดโน้ต ด ร ม เล่นได้</h1>
+<p>ตีระนาดด้วยนิ้วหรือคีย์บอร์ด · เล่นเพลงตามแถบไฟ · ฟังแล้วทายโน้ต · แต่งทำนองเอง · ป.1–ม.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="free" role="tab">เล่นอิสระ<small>แต่งทำนอง</small></button>
+<button class="tab" data-v="song" role="tab">เล่นเพลง<small>ตามแถบไฟ</small></button>
+<button class="tab" data-v="ear" role="tab">ฟังแล้วทาย<small>ฝึกหู</small></button>
+</nav></div></header>
+<main class="wrap">
+<div class="ranat"><div class="keys" id="keys"></div></div>
+<p class="mute" style="margin:6px 0 12px;font-size:14px;text-align:center">คีย์บอร์ด: A S D F G H J = ด ร ม ฟ ซ ล ท · K L ; = ดํ รํ มํ · จุดบนตัวโน้ต (ดํ) = เสียงสูงขึ้น 1 ช่วงเสียง (ใช้เสียงดนตรีสากล C D E F G A B)</p>
+
+<section class="view" id="v-free"><div class="play">
+<div class="card"><h3>ทำนองที่บันทึก</h3><div class="rec" id="rec"></div>
+<div class="row" style="margin-top:8px"><button type="button" id="recOn">⏺ เริ่มบันทึก</button><button type="button" id="recPlay">▶ เล่นทำนอง</button><button type="button" id="recClr">ล้าง</button><button type="button" id="recCopy">📋 คัดลอกโน้ต</button></div></div>
+<div class="panel"><div class="card"><h3>เสียง</h3><div class="seg sm" id="tone"><button type="button" data-t="ranat" class="on">🪵 ระนาด</button><button type="button" data-t="bell">🔔 ระฆัง</button><button type="button" data-t="soft">🎹 นุ่ม</button></div>
+<div class="row" style="margin-top:8px"><label>ความดัง</label><input type="range" id="vol" min="0" max="1" step="0.05" value="0.7" style="flex:1;min-height:auto;padding:0"></div></div>
+<div class="card mute" style="font-size:15px">💡 บันไดเสียง: ด → ร → ม → ฟ → ซ → ล → ท → ดํ เสียงสูงขึ้นทีละขั้น ลองกด <button type="button" id="scale">▶ เล่นบันไดเสียง</button></div></div>
+</div></section>
+
+<section class="view" id="v-song"><div class="play">
+<div class="card"><h3 id="sTitle"></h3><div class="notes" id="sNotes"></div><div class="msg" id="sMsg" aria-live="polite"></div>
+<div class="row"><button type="button" class="pri" id="sListen">▶ ฟังเพลง</button><button type="button" id="sRestart">เริ่มเล่นใหม่</button><label class="row"><input type="checkbox" id="sWait" checked> รอจนกดถูก</label></div></div>
+<div class="panel"><div class="card"><h3>เลือกเพลง</h3><div class="songs" id="songs"></div></div></div>
+</div></section>
+
+<section class="view" id="v-ear"><div class="play">
+<div class="card"><p class="big" style="margin:0 0 8px" id="eQ">ฟังเสียง แล้วเลือกโน้ตที่ได้ยิน</p><div class="row" style="margin-bottom:10px"><button type="button" class="pri" id="eHear">🔊 ฟังอีกครั้ง</button><button type="button" id="eRef">ฟังเสียง ด (เทียบ)</button></div>
+<div class="lc" id="eCh"></div><div class="msg" id="eMsg" aria-live="polite" style="margin-top:8px"></div><div class="row"><button type="button" id="eNext" hidden>ข้อต่อไป →</button></div></div>
+<div class="panel"><div class="card"><h3>ระดับ</h3><div class="seg sm" id="eLv"><button type="button" data-l="1">ด ม ซ</button><button type="button" data-l="2">ด ร ม ฟ ซ</button><button type="button" data-l="3">ครบ 8 เสียง</button><button type="button" data-l="4">ทำนอง 3 โน้ต</button></div></div>
+<div class="card"><h3>คะแนน</h3><p class="big" id="eScore" style="margin:0">0 / 0</p><button type="button" id="eReset" style="margin-top:8px">เริ่มใหม่</button></div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// โน้ต 10 ลูก: ด ร ม ฟ ซ ล ท ดํ รํ มํ (C4–E5)
+const NAMES = ['ด', 'ร', 'ม', 'ฟ', 'ซ', 'ล', 'ท', 'ดํ', 'รํ', 'มํ'], WEST = ['C', 'D', 'E', 'F', 'G', 'A', 'B', 'C', 'D', 'E'];
+const SEMI = [0, 2, 4, 5, 7, 9, 11, 12, 14, 16], freq = i => 261.63 * Math.pow(2, SEMI[i] / 12);
+const COLS = ['#e11d48', '#ea580c', '#ca8a04', '#16a34a', '#0891b2', '#2563eb', '#7c3aed', '#e11d48', '#ea580c', '#ca8a04'];
+const KB = 'asdfghjkl;';
+let ac, tone = 'ranat', vol = .7;
+function strike(i, when) {
+  try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (ac.state === 'suspended') ac.resume(); } catch (e) { return; }
+  const t = when || ac.currentTime, f = freq(i), g = ac.createGain(), out = ac.createGain(); out.gain.value = vol * .5; g.connect(out).connect(ac.destination);
+  const parts = tone === 'ranat' ? [[1, 1, .9], [3.9, .35, .18], [9.2, .12, .06]] : tone === 'bell' ? [[1, 1, 2.2], [2.76, .45, 1.2], [5.4, .25, .6]] : [[1, 1, 1.1], [2, .2, .5]];
+  parts.forEach(([m, a, d]) => { const o = ac.createOscillator(), og = ac.createGain(); o.type = 'sine'; o.frequency.value = f * m; og.gain.setValueAtTime(0, t); og.gain.linearRampToValueAtTime(a, t + .004); og.gain.exponentialRampToValueAtTime(.0005, t + d); o.connect(og).connect(g); o.start(t); o.stop(t + d + .05); });
+  if (!when) flash(i); else setTimeout(() => flash(i), (t - ac.currentTime) * 1000);
+}
+function flash(i) { const k = document.querySelector('.key[data-i="' + i + '"]'); if (!k) return; k.classList.add('hit'); setTimeout(() => k.classList.remove('hit'), 140); }
+$('keys').innerHTML = NAMES.map((n, i) => '<button type="button" class="key" data-i="' + i + '" style="background:' + COLS[i] + ';height:' + (100 - i * 4.5) + '%" aria-label="โน้ต ' + n + '">' + n + '<small>' + WEST[i] + '</small></button>').join('');
+// แตะ/ลากนิ้วผ่านลูกระนาด
+let down = false, lastKey = -1;
+function hitAt(x, y) { const el = document.elementFromPoint(x, y), k = el && el.closest('.key'); if (!k) { lastKey = -1; return; } const i = +k.dataset.i; if (i !== lastKey) { lastKey = i; play(i); } }
+$('keys').addEventListener('pointerdown', e => { down = true; lastKey = -1; $('keys').setPointerCapture(e.pointerId); hitAt(e.clientX, e.clientY); });
+$('keys').addEventListener('pointermove', e => { if (down) hitAt(e.clientX, e.clientY); });
+['pointerup', 'pointercancel'].forEach(t => $('keys').addEventListener(t, () => { down = false; lastKey = -1; }));
+$('keys').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const k = e.target.closest('.key'); if (k) { e.preventDefault(); play(+k.dataset.i); } } });
+document.addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey || e.repeat || /INPUT|TEXTAREA/.test(e.target.tagName)) return; const i = KB.indexOf(e.key.toLowerCase()); if (i >= 0) { e.preventDefault(); play(i); } });
+let view = 'free';
+function play(i) { strike(i); if (view === 'free') recAdd(i); else if (view === 'song') songHit(i); }
+
+// ---------- เล่นอิสระ + บันทึก ----------
+let rec = [], recOn = false, playT = [];
+function recDraw() { $('rec').innerHTML = rec.length ? rec.map(i => '<span style="color:' + COLS[i] + '">' + NAMES[i] + '</span>').join(' ') : '<span class="mute">' + (recOn ? 'กำลังบันทึก… ตีระนาดได้เลย' : 'กด "เริ่มบันทึก" แล้วตีระนาด') + '</span>'; $('recOn').textContent = recOn ? '⏹ หยุดบันทึก' : '⏺ เริ่มบันทึก'; $('recOn').classList.toggle('pri', recOn); }
+function recAdd(i) { if (!recOn) return; UNDO.push(); rec.push(i); if (rec.length > 200) rec.shift(); recDraw(); }
+$('recOn').onclick = () => { recOn = !recOn; recDraw(); };
+$('recClr').onclick = () => { if (!rec.length) return; UNDO.push(); rec = []; recDraw(); };
+function seq(list, gap) { stopSeq(); try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume(); } catch (e) { return; } const t0 = ac.currentTime + .1; list.forEach((i, k) => strike(i, t0 + k * (gap || .4))); }
+function stopSeq() { playT.forEach(clearTimeout); playT = []; }
+$('recPlay').onclick = () => { if (!rec.length) { toast('ยังไม่มีทำนองที่บันทึก'); return; } seq(rec, .38); };
+$('recCopy').onclick = () => { if (!rec.length) { toast('ยังไม่มีทำนองที่บันทึก'); return; } const t = rec.map(i => NAMES[i]).join(' '); (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('คัดลอกโน้ตแล้ว'), () => toast('คัดลอกไม่ได้ในเครื่องนี้')); };
+$('scale').onclick = () => seq([0, 1, 2, 3, 4, 5, 6, 7], .35);
+$('tone').onclick = e => { const b = e.target.closest('button'); if (!b) return; tone = b.dataset.t; document.querySelectorAll('#tone button').forEach(x => x.classList.toggle('on', x === b)); strike(4); };
+$('vol').oninput = () => { vol = +$('vol').value; };
+UNDO.get = () => rec; UNDO.set = r => { rec = r; recDraw(); };
+$('undo').onclick = () => UNDO.pop();
+
+// ---------- เล่นเพลง (เพลงสาธารณะ) ----------
+// ตัวเลข = ลูกระนาด 0–9 · | = เว้นวรรค
+const SONGS = [
+  ['บันไดเสียงขึ้น–ลง', '0 1 2 3 4 5 6 7 | 7 6 5 4 3 2 1 0'],
+  ['Twinkle Twinkle Little Star', '0 0 4 4 5 5 4 | 3 3 2 2 1 1 0 | 4 4 3 3 2 2 1 | 4 4 3 3 2 2 1 | 0 0 4 4 5 5 4 | 3 3 2 2 1 1 0'],
+  ['Mary Had a Little Lamb', '2 1 0 1 2 2 2 | 1 1 1 | 2 4 4 | 2 1 0 1 2 2 2 | 2 1 1 2 1 0'],
+  ['Ode to Joy (เบโทเฟน)', '2 2 3 4 4 3 2 1 | 0 0 1 2 2 1 1 | 2 2 3 4 4 3 2 1 | 0 0 1 2 1 0 0'],
+  ['London Bridge', '4 5 4 3 2 3 4 | 1 2 3 | 2 3 4 | 4 5 4 3 2 3 4 | 1 4 2 0'],
+  ['Row, Row, Row Your Boat', '0 0 0 1 2 | 2 1 2 3 4 | 7 7 7 4 4 4 2 2 2 0 0 0 | 4 3 2 1 0'],
+  ['Jingle Bells', '2 2 2 | 2 2 2 | 2 4 0 1 2 | 3 3 3 3 3 2 2 2 | 2 1 1 2 1 4']
+];
+const S = { k: 1, notes: [], pos: 0, err: 0 };
+function songParse(k) { return SONGS[k][1].split(' ').map(x => x === '|' ? -1 : +x); }
+function songsDraw() { $('songs').innerHTML = SONGS.map((s, i) => '<button type="button" data-k="' + i + '"' + (i === S.k ? ' class="on"' : '') + '>' + (i + 1) + '. ' + s[0] + '</button>').join(''); }
+function songStart(k) { S.k = k; S.notes = songParse(k); S.pos = 0; S.err = 0; skipBars(); songsDraw(); $('sTitle').textContent = SONGS[k][0]; $('sMsg').textContent = 'กดลูกระนาดที่มีกรอบสีขาวกะพริบ'; $('sMsg').className = 'msg'; sDraw(); }
+function skipBars() { while (S.notes[S.pos] === -1) S.pos++; }
+function sDraw() { $('sNotes').innerHTML = S.notes.map((n, i) => n < 0 ? '<i>|</i>' : '<span class="' + (i < S.pos ? 'done' : i === S.pos ? 'now' : '') + '">' + NAMES[n] + '</span>').join('');
+  document.querySelectorAll('.key').forEach(k => k.classList.toggle('next', view === 'song' && +k.dataset.i === S.notes[S.pos])); }
+function songHit(i) { if (S.pos >= S.notes.length) return; const want = S.notes[S.pos];
+  if (i === want || !$('sWait').checked) { if (i !== want) S.err++; S.pos++; skipBars(); if (S.pos >= S.notes.length) { $('sMsg').textContent = '🎉 เล่นจบเพลงแล้ว' + (S.err ? ' (กดผิด ' + S.err + ' ครั้ง)' : ' ไม่ผิดเลย!'); $('sMsg').className = 'msg ok'; beepLater(); } sDraw(); }
+  else { S.err++; $('sMsg').textContent = 'ยังไม่ใช่ ลองกด ' + NAMES[want]; $('sMsg').className = 'msg bad'; } }
+function beepLater() { setTimeout(() => seq([0, 2, 4, 7], .12), 350); }
+$('songs').onclick = e => { const b = e.target.closest('button'); if (b) songStart(+b.dataset.k); };
+$('sListen').onclick = () => seq(songParse(S.k).filter(n => n >= 0), .42);
+$('sRestart').onclick = () => songStart(S.k);
+
+// ---------- ฟังแล้วทาย ----------
+const E = { lv: 1, ans: [], ok: 0, n: 0, done: false, got: [] };
+const lvSet = () => E.lv === 1 ? [0, 2, 4] : E.lv === 2 ? [0, 1, 2, 3, 4] : [0, 1, 2, 3, 4, 5, 6, 7];
+function eNew() { const set = lvSet(); if (E.lv === 4) { const s = [0, 1, 2, 3, 4]; E.ans = [pick(s), pick(s), pick(s)]; } else { let a; do { a = pick(set); } while (set.length > 1 && E.ans.length === 1 && a === E.ans[0]); E.ans = [a]; }
+  E.got = []; E.done = false; const opts = E.lv === 4 ? [0, 1, 2, 3, 4] : set;
+  $('eQ').textContent = E.lv === 4 ? 'ฟังทำนอง 3 โน้ต แล้วกดตามลำดับ' : 'ฟังเสียง แล้วเลือกโน้ตที่ได้ยิน';
+  $('eCh').innerHTML = opts.map(i => '<button type="button" data-i="' + i + '" style="background:' + COLS[i] + '">' + NAMES[i] + '</button>').join('');
+  $('eMsg').textContent = ''; $('eMsg').className = 'msg'; $('eNext').hidden = true; $('eScore').textContent = E.ok + ' / ' + E.n;
+  document.querySelectorAll('#eLv button').forEach(b => b.classList.toggle('on', +b.dataset.l === E.lv)); setTimeout(eHear, 250); }
+function eHear() { seq(E.ans, .6); }
+$('eCh').onclick = e => { const b = e.target.closest('button'); if (!b || E.done) return; const i = +b.dataset.i; strike(i);
+  if (E.lv === 4) { E.got.push(i); $('eMsg').textContent = 'กดแล้ว: ' + E.got.map(x => NAMES[x]).join(' '); $('eMsg').className = 'msg'; if (E.got.length < 3) return; }
+  else E.got = [i];
+  E.done = true; E.n++; const ok = E.got.every((x, k) => x === E.ans[k]); if (ok) E.ok++;
+  if (E.lv !== 4) { b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('eCh').querySelector('[data-i="' + E.ans[0] + '"]').classList.add('ok'); }
+  setTimeout(() => beep(ok), 450); $('eMsg').textContent = (ok ? '✓ ถูกต้อง! ' : '✗ ที่ถูกคือ ') + E.ans.map(x => NAMES[x]).join(' '); $('eMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('eNext').hidden = false; $('eScore').textContent = E.ok + ' / ' + E.n; };
+$('eHear').onclick = eHear; $('eRef').onclick = () => seq([0], .5); $('eNext').onclick = eNew; $('eReset').onclick = () => { E.ok = E.n = 0; eNew(); };
+$('eLv').onclick = e => { const b = e.target.closest('button'); if (b) { E.lv = +b.dataset.l; E.ans = []; eNew(); } };
+
+recDraw(); songStart(1);
+initTabs(v => { view = v; $('undo').style.visibility = v === 'free' ? '' : 'hidden'; sDraw(); if (v === 'ear' && !E.n && !E.ans.length) eNew(); });
+</script>
+</body>
+</html>

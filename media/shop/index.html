@@ -252,7 +252,8 @@ $('open').onclick = () => {
     if (sold) G.book.push({ d, t: 'ขาย' + p.n + ' ' + sold + ' ' + p.u + ' × ' + c.price, in: sold * c.price, out: 0 });
     const left = c.qty - sold;
     rep.push('<li>' + p.e + ' ' + p.n + ': ขายได้ ' + sold + '/' + c.qty + ' ' + p.u + (dem > c.qty ? ' <b class="pos">(ของหมด! มีคนอยากซื้ออีก ' + (dem - c.qty) + ')</b>' : left ? (p.fresh ? ' <span class="neg">(เหลือทิ้ง ' + left + ' ' + p.u + ' เสียทุน ' + left * p.cost + ' บาท)</span>' : ' (เหลือเก็บไว้ ' + left + ')') : '') + (c.price > p.ref * 1.3 ? ' · ราคาแพง คนซื้อน้อย' : '') + '</li>');
-    G.stock[p.id] = p.fresh ? 0 : left; if (!p.fresh) c.qty = left; });
+    // ของเก็บได้ (ดินสอ): ที่ไม่ได้วางขายวันนี้ยังอยู่ในคลัง ไม่หายไป
+    G.stock[p.id] = p.fresh ? 0 : left + Math.max(0, G.stock[p.id] - c.qty); if (!p.fresh) c.qty = G.stock[p.id]; });
   const pr = inc - out; G.money += pr; G.profit += pr;
   G.days.push({ d, inc, out, pr, wx: G.wx });
   $('report').innerHTML = '<p style="margin:0 0 4px"><b>สรุปวันที่ ' + d + '</b> ' + WX[G.wx][0] + '</p><ul class="rep">' + rep.join('') + '</ul><p style="margin:6px 0 0">รายรับ <b class="pos">' + baht(inc) + '</b> − รายจ่าย <b class="neg">' + baht(out) + '</b> = <b class="' + (pr >= 0 ? 'pos">กำไร ' : 'neg">ขาดทุน ') + baht(Math.abs(pr)) + ' บาท</b></p>';
@@ -284,9 +285,12 @@ $('undo').onclick = () => UNDO.pop();
 const Q = { lv: 1, ok: 0, n: 0, q: null, pl: '', done: false };
 const ITEMS = [['ไข่ไก่', 'ฟอง'], ['ส้ม', 'ผล'], ['สมุด', 'เล่ม'], ['ขนมครก', 'กล่อง'], ['ต้นกล้า', 'ต้น'], ['พวงกุญแจ', 'อัน'], ['ปากกา', 'ด้าม'], ['น้ำดื่ม', 'ขวด']];
 function qNew() {
-  const [it, u] = pick(ITEMS), n = 5 * (2 + rnd(9)), c = 2 + rnd(14), loss = rnd(4) === 0;
-  let sell = loss ? Math.max(1, c - 1 - rnd(Math.max(1, c - 2))) : c + 1 + rnd(8), sold = loss ? n : n - (rnd(2) ? 0 : 5 * rnd(2));
-  const cost = n * c, inc = sold * sell, diff = inc - cost;
+  let it, u, n, c, sell, sold, cost, inc, diff;
+  do { // ไม่เอาโจทย์ที่ขายได้เท่าทุนพอดี (ไม่มีทั้งกำไรและขาดทุน)
+    [it, u] = pick(ITEMS); n = 5 * (2 + rnd(9)); c = 2 + rnd(14); const loss = rnd(4) === 0;
+    sell = loss ? Math.max(1, c - 1 - rnd(Math.max(1, c - 2))) : c + 1 + rnd(8); sold = loss ? n : n - (rnd(2) ? 0 : 5 * rnd(2));
+    cost = n * c; inc = sold * sell; diff = inc - cost;
+  } while (diff === 0);
   Q.q = { pl: diff >= 0 ? 'p' : 'l', v: Math.abs(diff) }; Q.done = false; Q.pl = '';
   let t = 'ร้านค้าซื้อ' + it + 'มา ' + n + ' ' + u + ' ราคา' + u + 'ละ ' + c + ' บาท แล้วขาย' + u + 'ละ ' + sell + ' บาท ' + (sold === n ? 'ขายได้หมด' : 'ขายได้ ' + sold + ' ' + u + ' ที่เหลือเสียทิ้ง') + ' ร้านค้า<b>กำไรหรือขาดทุน</b>เท่าไร';
   const sol = ['ต้นทุน = ' + n + ' × ' + c + ' = ' + cost + ' บาท', 'ขายได้เงิน = ' + sold + ' × ' + sell + ' = ' + inc + ' บาท', (diff >= 0 ? 'กำไร = ' + inc + ' − ' + cost + ' = ' + diff : 'ขาดทุน = ' + cost + ' − ' + inc + ' = ' + (-diff)) + ' บาท'];

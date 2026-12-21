@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ปฐมพยาบาลเบื้องต้น</title>
+<meta name="description" content="สื่อการสอนสุขศึกษา ป.3–ม.3: การปฐมพยาบาลเบื้องต้น 9 สถานการณ์ (แผลมีเลือดออก เลือดกำเดาไหล น้ำร้อนลวก งูกัด สุนัขกัด ผึ้งต่อย ข้อเท้าแพลง เป็นลม ลมแดด) เกมเรียงขั้นตอน และเกมควรทำหรือไม่ควรทำ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#b91c1c,#7f1d1d)}
+.sos{display:flex;align-items:center;gap:12px;background:color-mix(in srgb,var(--bad) 10%,var(--card));border:2px solid var(--bad);border-radius:14px;padding:10px 14px;margin-bottom:12px}
+.sos b{font:500 32px Mitr,sans-serif;color:var(--bad);white-space:nowrap}
+@media(max-width:600px){.sos{flex-direction:column;align-items:flex-start;gap:2px}.sos b{font-size:26px}}
+.sits{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px}
+.sits button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 6px;font-size:15px;line-height:1.25}
+.sits button i{font-style:normal;font-size:38px;line-height:1.1}
+.sits button.on{border-color:var(--band);background:color-mix(in srgb,var(--band) 10%,var(--card))}
+.sit h2{margin:0 0 4px;font-size:26px}
+.steps{counter-reset:s;list-style:none;padding:0;margin:8px 0}
+.steps li{counter-increment:s;display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s);flex:none;width:32px;height:32px;border-radius:50%;background:var(--ok);color:#fff;display:grid;place-items:center;font:500 16px Mitr,sans-serif}
+.donts{list-style:none;padding:0;margin:8px 0}
+.donts li{padding:6px 0 6px 30px;position:relative}
+.donts li::before{content:"✗";position:absolute;left:4px;top:4px;color:var(--bad);font:700 18px Sarabun,sans-serif}
+.warn{background:color-mix(in srgb,#f59e0b 14%,var(--card));border-radius:12px;padding:8px 12px;margin-top:8px}
+.order{display:flex;flex-direction:column;gap:8px}
+.order button{text-align:left;display:flex;gap:10px;align-items:center;font:600 17px Sarabun,sans-serif}
+.order button b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-family:Mitr,sans-serif}
+.order button.picked b{background:var(--c0);color:#fff}
+.order button.ok{border-color:var(--ok)}.order button.bad{border-color:var(--bad)}
+.stmt{font:500 clamp(22px,3vw,30px)/1.4 Mitr,sans-serif;text-align:center;margin:10px 0 14px}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tf button{font-size:20px;min-height:64px}
+.tf button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.tf button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ยกเลิกการเลือกล่าสุด (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ปฐมพยาบาลเบื้องต้น</h1>
+<p>ช่วยเหลือตัวเองและเพื่อนเมื่อบาดเจ็บ · ขั้นตอนที่ถูกต้อง · สิ่งที่ห้ามทำ · ป.3–ม.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="learn" role="tab">เรียนรู้<small>9 สถานการณ์</small></button>
+<button class="tab" data-v="order" role="tab">เรียงขั้นตอน<small>ทำอะไรก่อน</small></button>
+<button class="tab" data-v="tf" role="tab">ควรทำไหม?<small>ความเชื่อผิด ๆ</small></button>
+</nav></div></header>
+<main class="wrap">
+<div class="sos"><b>☎ 1669</b><span>เจ็บป่วยฉุกเฉิน หมดสติ หายใจลำบาก เลือดออกมาก ให้บอกครูหรือผู้ใหญ่ และโทร 1669 (ฟรี ตลอด 24 ชั่วโมง)</span></div>
+<section class="view" id="v-learn"><div class="play">
+<div><div class="sits" id="sits"></div></div>
+<div class="card sit" id="sit"></div>
+</div></section>
+
+<section class="view" id="v-order"><div class="play">
+<div class="card"><p class="big" id="oQ" style="margin:0 0 4px"></p><p class="mute" id="oHint" style="margin:0 0 10px"></p>
+<div class="order" id="oList"></div><div class="msg" id="oMsg" aria-live="polite" style="margin-top:8px"></div>
+<div class="row"><button type="button" id="oClr">เลือกใหม่</button><button type="button" id="oSee">ดูวิธีที่ถูก</button><button type="button" class="pri" id="oNew">สถานการณ์ต่อไป →</button></div></div>
+<div class="panel"><div class="card"><h3>เรียงถูก</h3><p class="big" id="oScore" style="margin:0">0 สถานการณ์</p></div><div class="card mute" style="font-size:15px">แตะขั้นตอนตามลำดับที่ควรทำ ถ้าแตะผิดแตะซ้ำเพื่อเอาออก หรือกดย้อนขั้น</div></div>
+</div></section>
+
+<section class="view" id="v-tf"><div class="play">
+<div class="card"><p class="mute" style="text-align:center;margin:0" id="tSit"></p><div class="stmt" id="tS"></div>
+<div class="tf" id="tA"><button type="button" data-v="1">✓ ควรทำ</button><button type="button" data-v="0">✗ ไม่ควรทำ</button></div>
+<div class="msg" id="tMsg" aria-live="polite" style="margin-top:8px;text-align:center"></div><div class="row" style="justify-content:center"><button type="button" class="pri" id="tNext" hidden>ข้อต่อไป →</button></div></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="tScore" style="margin:0">0 / 0</p><p class="mute" id="tStreak" style="margin:4px 0 8px"></p><button type="button" id="tReset">เริ่มใหม่</button></div></div>
+</div></section>
+<p class="mute" style="font-size:14px;margin-top:16px">สื่อนี้เป็นความรู้เบื้องต้นสำหรับนักเรียน ไม่ใช้แทนการรักษาของแพทย์ · อาการรุนแรงหรือไม่แน่ใจ ให้ไปสถานพยาบาลหรือโทร 1669</p>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// s = ขั้นตอนตามลำดับ · x = สิ่งที่ห้ามทำ · w = เมื่อไรต้องไปโรงพยาบาล
+const SIT = [
+  { e: '🩹', n: 'แผลถลอก มีเลือดออก', s: ['ล้างมือให้สะอาดก่อนจับแผล', 'ใช้ผ้าสะอาดกดที่แผลเพื่อห้ามเลือด', 'ล้างแผลด้วยน้ำสะอาดหรือน้ำเกลือล้างแผล', 'ใส่ยาฆ่าเชื้อสำหรับแผล', 'ปิดแผลด้วยผ้าก๊อซหรือพลาสเตอร์ปิดแผล'],
+    x: ['ใช้มือที่สกปรกจับแผล', 'โรยผงหรือยาเส้นลงบนแผล', 'เป่าแผลด้วยปาก'], w: 'แผลลึก กว้าง กดแล้วเลือดยังไม่หยุดใน 10 นาที หรือโดนของสกปรก/สนิม' },
+  { e: '👃', n: 'เลือดกำเดาไหล', s: ['นั่งตัวตรง ก้มหน้าเล็กน้อย', 'ใช้นิ้วบีบปีกจมูกทั้งสองข้าง หายใจทางปาก', 'บีบไว้ประมาณ 10 นาที อาจประคบเย็นที่สันจมูกร่วมด้วย', 'เมื่อเลือดหยุดแล้ว ไม่สั่งน้ำมูกหรือแคะจมูก'],
+    x: ['เงยหน้าหรือนอนหงาย (เลือดจะไหลลงคอ)', 'ใช้กระดาษอัดเข้าไปในรูจมูกลึก ๆ'], w: 'บีบนานกว่า 20 นาทีแล้วเลือดไม่หยุด หรือเกิดหลังถูกกระแทกที่ศีรษะแรง ๆ' },
+  { e: '♨️', n: 'น้ำร้อนลวก ไฟไหม้', s: ['ออกห่างจากความร้อนทันที', 'ให้น้ำสะอาดอุณหภูมิปกติไหลผ่านแผลประมาณ 20 นาที (ระหว่างนั้นถอดแหวนหรือนาฬิกาก่อนบวม)', 'ซับเบา ๆ แล้วปิดแผลหลวม ๆ ด้วยผ้าสะอาด', 'แผลใหญ่หรือพุพองมาก ไปพบแพทย์'],
+    x: ['ทายาสีฟัน น้ำปลา หรือยาหม่องที่แผล', 'ใช้น้ำแข็งประคบที่แผลโดยตรง', 'เจาะหรือแกะตุ่มพอง'], w: 'แผลใหญ่กว่าฝ่ามือ แผลที่หน้า มือ ข้อพับ หรือผิวไหม้เป็นสีขาว/ดำ' },
+  { e: '🐍', n: 'ถูกงูกัด', s: ['ตั้งสติ ออกห่างจากงู ให้ผู้ถูกกัดอยู่นิ่ง ๆ', 'ถอดแหวนหรือกำไลออกก่อนบวม', 'ใช้ไม้หรือแผ่นแข็งดามส่วนที่ถูกกัดไม่ให้ขยับ', 'รีบไปโรงพยาบาลหรือโทร 1669 และจำลักษณะงูไว้'],
+    x: ['ใช้มีดกรีดแผลหรือดูดพิษด้วยปาก', 'ขันชะเนาะรัดแน่น', 'พอกยาสมุนไพรหรือดื่มเหล้า', 'ไล่จับหรือตีงู'], w: 'ถูกงูกัดทุกครั้งต้องไปโรงพยาบาล แม้ยังไม่มีอาการ' },
+  { e: '🐕', n: 'สุนัขกัด แมวข่วน', s: ['ออกห่างจากสัตว์ตัวนั้น', 'ล้างแผลด้วยน้ำสะอาดและฟอกสบู่หลาย ๆ ครั้ง นานประมาณ 15 นาที', 'ใส่ยาฆ่าเชื้อสำหรับแผล', 'ไปพบแพทย์เพื่อรับวัคซีนป้องกันโรคพิษสุนัขบ้า', 'จำสัตว์ตัวนั้นไว้และสังเกตอาการ 10 วัน'],
+    x: ['ปล่อยไว้ไม่ไปหาหมอเพราะแผลเล็ก', 'ทาพริก ปูน หรือสมุนไพรที่แผล'], w: 'ถูกกัดหรือข่วนจนเลือดออกทุกครั้ง ควรพบแพทย์' },
+  { e: '🐝', n: 'ผึ้ง ต่อ แตนต่อย', s: ['ออกจากบริเวณนั้นอย่างรวดเร็ว', 'ถ้ามีเหล็กใน ใช้บัตรแข็งขูดออก', 'ล้างด้วยน้ำสะอาดและสบู่', 'ประคบเย็นลดปวดบวม'],
+    x: ['ใช้นิ้วหรือแหนบบีบเหล็กใน (พิษจะเข้าไปเพิ่ม)', 'เกาแรง ๆ'], w: 'หายใจลำบาก หน้าหรือปากบวม เป็นผื่นทั้งตัว หรือถูกต่อยหลายตัว ให้โทร 1669 ทันที' },
+  { e: '🦶', n: 'ข้อเท้าแพลง', s: ['หยุดเล่น พักการใช้ข้อเท้า', 'ประคบเย็นครั้งละ 15–20 นาที', 'พันผ้ายืดพอกระชับ', 'ยกเท้าให้สูงกว่าระดับหัวใจ'],
+    x: ['นวดหรือบีบข้อเท้าในวันแรก', 'ประคบร้อนในวันแรก', 'ฝืนเดินหรือวิ่งต่อ'], w: 'บวมมาก เดินลงน้ำหนักไม่ได้ ข้อผิดรูป หรือปวดมากขึ้น' },
+  { e: '😵', n: 'เป็นลม', s: ['พาไปที่ร่ม อากาศถ่ายเท และไม่มุงดู', 'ให้นอนราบ ยกขาสูงเล็กน้อย', 'คลายเสื้อผ้าให้หลวม และเช็ดหน้าด้วยผ้าเย็น', 'เมื่อรู้สึกตัวดีแล้ว ให้จิบน้ำ'],
+    x: ['ให้ดื่มน้ำตอนที่ยังไม่รู้สึกตัว', 'ยืนมุงรอบตัวผู้ป่วย', 'ตบหน้าแรง ๆ'], w: 'หมดสตินานกว่า 1 นาที หายใจผิดปกติ หรือชัก ให้โทร 1669' },
+  { e: '🥵', n: 'ลมแดด (ร้อนจัด)', s: ['พาเข้าที่ร่มหรือห้องที่เย็น และเรียกผู้ใหญ่มาช่วย', 'คลายเสื้อผ้า เช็ดตัวด้วยน้ำเย็นและใช้พัดลมช่วยระบายความร้อน', 'ถ้ารู้สึกตัวดี ให้จิบน้ำเย็นทีละน้อย', 'รีบพาไปโรงพยาบาลหรือโทร 1669'],
+    x: ['ให้ออกไปเล่นกลางแดดต่อ', 'ให้ดื่มน้ำตอนที่ซึมหรือไม่รู้สึกตัว'], w: 'ตัวร้อนมาก ซึม สับสน พูดไม่รู้เรื่อง หรือหมดสติ เป็นภาวะอันตราย' }
+];
+const sayTh = t => speak(t, 'th-TH');
+let cur = 0;
+function learnDraw() {
+  $('sits').innerHTML = SIT.map((x, i) => '<button type="button" data-i="' + i + '"' + (i === cur ? ' class="on"' : '') + '><i>' + x.e + '</i>' + x.n + '</button>').join('');
+  const x = SIT[cur];
+  $('sit').innerHTML = '<h2>' + x.e + ' ' + x.n + '</h2><h3 style="color:var(--ok);margin:10px 0 0">✓ ควรทำตามลำดับ</h3><ol class="steps">' + x.s.map(s => '<li>' + s + '</li>').join('') + '</ol>'
+    + '<h3 style="color:var(--bad);margin:10px 0 0">✗ ห้ามทำ</h3><ul class="donts">' + x.x.map(s => '<li>' + s + '</li>').join('') + '</ul>'
+    + '<div class="warn">🏥 <b>ไปโรงพยาบาลเมื่อ:</b> ' + x.w + '</div><div class="row" style="margin-top:10px"><button type="button" id="say">🔊 อ่านขั้นตอน</button><button type="button" id="goOrder">ลองเรียงขั้นตอน →</button></div>';
+  $('say').onclick = () => sayTh(x.n + ' ' + x.s.map((s, i) => 'ขั้นที่ ' + (i + 1) + ' ' + s).join(' '));
+  $('goOrder').onclick = () => { O.i = cur; oStart(); document.querySelector('.tab[data-v="order"]').click(); };
+}
+$('sits').onclick = e => { const b = e.target.closest('button'); if (b) { cur = +b.dataset.i; learnDraw(); } };
+
+// ---------- เรียงขั้นตอน ----------
+const O = { i: 0, shuf: [], picked: [], done: false, ok: 0, solved: {} };
+function oStart() { const n = SIT[O.i].s.length; let p; do { p = shuffle([...Array(n).keys()]); } while (p.every((v, k) => v === k)); O.shuf = p; O.picked = []; O.done = false; UNDO.clear(); $('oMsg').textContent = ''; $('oMsg').className = 'msg'; oDraw(); }
+function oDraw() { const x = SIT[O.i]; $('oQ').textContent = x.e + ' ' + x.n + ' ควรทำอะไรก่อน–หลัง';
+  $('oList').innerHTML = O.shuf.map(k => { const p = O.picked.indexOf(k); return '<button type="button" data-k="' + k + '" class="' + (p >= 0 ? 'picked' : '') + (O.done ? (O.picked[k] === k ? ' ok' : ' bad') : '') + '"><b>' + (p >= 0 ? p + 1 : '') + '</b>' + x.s[k] + '</button>'; }).join('');
+  $('oHint').textContent = O.done ? '' : 'เลือกแล้ว ' + O.picked.length + ' / ' + x.s.length + ' ขั้น'; $('oScore').textContent = O.ok + ' สถานการณ์'; }
+$('oList').onclick = e => { const b = e.target.closest('button'); if (!b || O.done) return; const k = +b.dataset.k, x = SIT[O.i]; UNDO.push();
+  if (O.picked.includes(k)) O.picked = O.picked.filter(v => v !== k); else O.picked.push(k);
+  if (O.picked.length === x.s.length) { O.done = true; const ok = O.picked.every((v, j) => v === j); beep(ok);
+    if (ok && !O.solved[O.i]) { O.solved[O.i] = 1; O.ok++; }
+    // ระบายสีตามตำแหน่งที่เลือก: ปุ่มของขั้น k ถูก ถ้าถูกเลือกเป็นลำดับที่ k
+    $('oMsg').textContent = ok ? '✓ ถูกต้องทุกขั้น! พร้อมช่วยเหลือแล้ว' : '✗ ยังมีขั้นตอนสลับกัน ดูกรอบสีแดง แล้วกด "ดูวิธีที่ถูก"'; $('oMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); }
+  oDraw(); if (O.done) [...$('oList').children].forEach(btn => { const kk = +btn.dataset.k; btn.classList.remove('ok', 'bad'); btn.classList.add(O.picked.indexOf(kk) === kk ? 'ok' : 'bad'); }); };
+$('oClr').onclick = () => { if (!O.picked.length) return; UNDO.push(); O.picked = []; O.done = false; $('oMsg').textContent = ''; oDraw(); };
+$('oSee').onclick = () => { const x = SIT[O.i]; $('oMsg').innerHTML = 'ลำดับที่ถูก: ' + x.s.map((s, i) => (i + 1) + ') ' + s).join(' · '); $('oMsg').className = 'msg'; };
+$('oNew').onclick = () => { O.i = (O.i + 1) % SIT.length; oStart(); };
+UNDO.get = () => ({ p: O.picked, d: O.done }); UNDO.set = s => { O.picked = s.p; O.done = s.d; if (!s.d) { $('oMsg').textContent = ''; $('oMsg').className = 'msg'; } oDraw(); };
+$('undo').onclick = () => UNDO.pop();
+
+// ---------- ควรทำไหม ----------
+const TFQ = []; SIT.forEach(x => { x.s.forEach(s => TFQ.push({ t: s, ok: 1, n: x.n })); x.x.forEach(s => TFQ.push({ t: s, ok: 0, n: x.n })); });
+const T = { q: [], x: null, ok: 0, n: 0, st: 0, done: false };
+function tNew() { if (!T.q.length) T.q = shuffle(TFQ); T.x = T.q.pop(); T.done = false; $('tSit').textContent = 'สถานการณ์: ' + T.x.n; $('tS').textContent = T.x.ok ? T.x.t : T.x.t.replace(/ \(.*\)$/, '');
+  [...$('tA').children].forEach(b => b.className = ''); $('tMsg').textContent = ''; $('tMsg').className = 'msg'; $('tNext').hidden = true; tScore(); }
+function tScore() { $('tScore').textContent = T.ok + ' / ' + T.n; $('tStreak').textContent = T.st >= 3 ? '🔥 ถูกติดกัน ' + T.st + ' ข้อ' : ''; }
+$('tA').onclick = e => { const b = e.target.closest('button'); if (!b || T.done) return; T.done = true; T.n++; const ok = +b.dataset.v === T.x.ok; beep(ok); if (ok) { T.ok++; T.st++; } else T.st = 0;
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('tA').querySelector('[data-v="' + T.x.ok + '"]').classList.add('ok');
+  const why = T.x.ok ? '' : (T.x.t.match(/\((.*)\)$/) || [])[1]; $('tMsg').textContent = (ok ? '✓ ถูกต้อง! ' : '✗ ') + (T.x.ok ? 'ข้อนี้ควรทำ' : 'ข้อนี้ไม่ควรทำ') + (why ? ' เพราะ' + why : '');
+  $('tMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('tNext').hidden = false; tScore(); };
+$('tNext').onclick = tNew; $('tReset').onclick = () => { Object.assign(T, { q: [], ok: 0, n: 0, st: 0 }); tNew(); };
+
+learnDraw(); oStart(); tNew();
+initTabs(v => { $('undo').style.visibility = v === 'order' ? '' : 'hidden'; });
+</script>
+</body>
+</html>

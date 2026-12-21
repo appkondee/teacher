@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>เส้นเวลาประวัติศาสตร์ไทย และการเทียบศักราช</title>
+<meta name="description" content="สื่อการสอนสังคมศึกษา (ประวัติศาสตร์) ป.4–ม.3: เส้นเวลาสมัยสุโขทัย อยุธยา ธนบุรี รัตนโกสินทร์ เกมเรียงเหตุการณ์ เครื่องเทียบศักราช พ.ศ. ค.ศ. จ.ศ. ม.ศ. ร.ศ. ฮ.ศ. ทศวรรษ ศตวรรษ และแบบฝึกคำนวณ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#9a3412,#7c2d12);--e0:#f59e0b;--e1:#dc2626;--e2:#7c3aed;--e3:#2563eb}
+.tlwrap{overflow-x:auto;border:2px solid var(--line);border-radius:14px;background:var(--board);-webkit-overflow-scrolling:touch}
+.tlwrap svg{display:block;height:auto}
+.tlwrap svg text{font-family:Mitr,sans-serif}
+.ev{cursor:pointer}.ev circle{transition:r .15s}.ev.on circle{stroke:var(--ink);stroke-width:4}
+.era{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.era button{border-left:8px solid var(--k)}
+.evcard{border-left:8px solid var(--k)}
+.evcard .yr{font:500 34px/1.1 Mitr,sans-serif;color:var(--k)}
+.evcard .alt{color:var(--mute);font-size:15px}
+.order{display:flex;flex-direction:column;gap:8px}
+.order button{text-align:left;display:flex;gap:10px;align-items:center;font-size:17px;font-family:Sarabun,sans-serif;font-weight:600}
+.order button b{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-family:Mitr,sans-serif}
+.order button.picked b{background:var(--c0);color:#fff}
+.order button.ok{border-color:var(--ok)}.order button.bad{border-color:var(--bad)}
+.order button small{margin-left:auto;color:var(--mute);font-weight:400}
+.conv{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.conv label{display:flex;flex-direction:column;gap:4px;font:500 16px Mitr,sans-serif}
+.conv label small{font:400 13px Sarabun,sans-serif;color:var(--mute)}
+.conv input{font:600 26px Sarabun,sans-serif;text-align:center}
+.formula{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:6px;font-size:16px}
+.formula div{background:var(--soft);border-radius:10px;padding:6px 10px}
+.ans{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.ans input{width:140px;font:600 24px Sarabun,sans-serif;text-align:center}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ยกเลิกการเลือกล่าสุด (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>เส้นเวลาประวัติศาสตร์ไทย และการเทียบศักราช</h1>
+<p>สุโขทัย · อยุธยา · ธนบุรี · รัตนโกสินทร์ · พ.ศ. ค.ศ. จ.ศ. ม.ศ. ร.ศ. · ป.4–ม.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="line" role="tab">เส้นเวลา<small>แตะเหตุการณ์</small></button>
+<button class="tab" data-v="order" role="tab">เรียงเหตุการณ์<small>ก่อน → หลัง</small></button>
+<button class="tab" data-v="conv" role="tab">เทียบศักราช<small>เครื่องคำนวณ</small></button>
+<button class="tab" data-v="quiz" role="tab">ฝึกคำนวณ<small>ตรวจอัตโนมัติ</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-line">
+<div class="tlwrap" id="tlw"><svg id="tl" role="img" aria-label="เส้นเวลาประวัติศาสตร์ไทย"></svg></div>
+<div class="era" id="eras"></div>
+<div class="play"><div class="card evcard" id="evc"></div>
+<div class="card mute" style="font-size:15px">💡 แตะจุดบนเส้นเวลาหรือปุ่มสมัยเพื่อดูรายละเอียด · ปีในสื่อนี้เป็นปีที่ใช้ในแบบเรียนทั่วไป บางเหตุการณ์นักประวัติศาสตร์ยังกำหนดปีต่างกันเล็กน้อย<div class="row" style="margin-top:8px"><button type="button" id="prevE">← ก่อนหน้า</button><button type="button" id="nextE">ถัดไป →</button><button type="button" id="sayE">🔊 อ่าน</button></div></div></div>
+</section>
+
+<section class="view" id="v-order"><div class="play">
+<div class="card"><p class="big" style="margin:0 0 4px">แตะเหตุการณ์เรียงจากเกิดก่อน → เกิดหลัง</p><p class="mute" style="margin:0 0 10px" id="oHint"></p>
+<div class="order" id="oList"></div><div class="msg" id="oMsg" aria-live="polite" style="margin-top:8px"></div>
+<div class="row"><button type="button" id="oClr">เลือกใหม่</button><button type="button" class="pri" id="oNew">ชุดใหม่ →</button></div></div>
+<div class="panel"><div class="card"><h3>ระดับ</h3><div class="seg sm" id="oLv"><button type="button" data-n="4">4 เหตุการณ์</button><button type="button" data-n="5">5 เหตุการณ์</button><button type="button" data-n="6">6 เหตุการณ์</button></div><label class="row" style="margin-top:8px"><input type="checkbox" id="oYear"> แสดงปี พ.ศ. (โหมดง่าย)</label></div>
+<div class="card"><h3>เรียงถูก</h3><p class="big" id="oScore" style="margin:0">0 ชุด</p></div></div>
+</div></section>
+
+<section class="view" id="v-conv"><div class="play">
+<div class="card"><h3>พิมพ์ปีในช่องใดก็ได้ ช่องอื่นจะคำนวณให้</h3><div class="conv" id="conv"></div>
+<p class="big" id="cent" style="margin:12px 0 0"></p><p class="mute" id="centEx" style="margin:4px 0 0"></p></div>
+<div class="panel"><div class="card"><h3>สูตรเทียบศักราช</h3><div class="formula" id="formula"></div></div>
+<div class="card mute" style="font-size:15px">• <b>ทศวรรษ</b> = ช่วงละ 10 ปี เช่น ทศวรรษ 2560 คือ พ.ศ. 2560–2569<br>• <b>ศตวรรษ</b> = ช่วงละ 100 ปี เช่น พุทธศตวรรษที่ 26 คือ พ.ศ. 2501–2600<br>• <b>สหัสวรรษ</b> = ช่วงละ 1,000 ปี</div></div>
+</div></section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div class="card"><p class="big" id="qQ" style="margin:0"></p>
+<div class="ans" id="qA"></div><div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><ol id="qSol" class="mute" style="margin:6px 0"></ol>
+<div class="row"><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button></div></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0">0 / 0</p><button type="button" id="qReset" style="margin-top:8px">เริ่มใหม่</button></div>
+<div class="card"><h3>ชนิดโจทย์</h3><div class="seg sm" id="qKind"><button type="button" data-k="all">คละ</button><button type="button" data-k="cv">เทียบศักราช</button><button type="button" data-k="ce">ศตวรรษ/ทศวรรษ</button><button type="button" data-k="ago">ผ่านมากี่ปี</button></div></div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+const NOW = new Date().getFullYear() + 543;
+const ERAS = [{ n: 'สุโขทัย', a: 1792, b: 1981, k: 'var(--e0)', d: 'ราชธานีแห่งแรกของคนไทยตามแบบเรียน มีพ่อขุนรามคำแหงมหาราช ปกครองแบบพ่อปกครองลูก' },
+  { n: 'อยุธยา', a: 1893, b: 2310, k: 'var(--e1)', d: 'ราชธานีนาน 417 ปี มีพระมหากษัตริย์ 33 พระองค์ ค้าขายกับต่างชาติมาก' },
+  { n: 'ธนบุรี', a: 2310, b: 2325, k: 'var(--e2)', d: 'สมเด็จพระเจ้าตากสินมหาราชกอบกู้เอกราชและตั้งราชธานีที่ธนบุรี 15 ปี' },
+  { n: 'รัตนโกสินทร์', a: 2325, b: NOW, k: 'var(--e3)', d: 'ตั้งแต่รัชกาลที่ 1 ถึงปัจจุบัน มีกรุงเทพมหานครเป็นเมืองหลวง' }];
+const EV = [
+  [1792, 0, 'ตั้งกรุงสุโขทัย', 'พ่อขุนศรีอินทราทิตย์ทรงตั้งกรุงสุโขทัยเป็นราชธานี (ประมาณ พ.ศ. 1792)'],
+  [1826, 0, 'ประดิษฐ์อักษรไทย', 'พ่อขุนรามคำแหงมหาราชทรงประดิษฐ์อักษรไทย (ลายสือไท) ปรากฏในศิลาจารึกหลักที่ 1'],
+  [1893, 1, 'สถาปนากรุงศรีอยุธยา', 'สมเด็จพระรามาธิบดีที่ 1 (พระเจ้าอู่ทอง) ทรงสถาปนากรุงศรีอยุธยาเป็นราชธานี'],
+  [1981, 1, 'สุโขทัยรวมกับอยุธยา', 'แคว้นสุโขทัยถูกรวมเข้าเป็นส่วนหนึ่งของอาณาจักรอยุธยา (ประมาณ พ.ศ. 1981)'],
+  [2112, 1, 'เสียกรุงครั้งที่ 1', 'กรุงศรีอยุธยาเสียแก่พม่าเป็นครั้งที่ 1'],
+  [2127, 1, 'ประกาศอิสรภาพ', 'สมเด็จพระนเรศวรมหาราชทรงประกาศอิสรภาพที่เมืองแครง'],
+  [2135, 1, 'สงครามยุทธหัตถี', 'สมเด็จพระนเรศวรมหาราชทรงกระทำยุทธหัตถีชนะพระมหาอุปราชาของพม่า'],
+  [2310, 2, 'เสียกรุงครั้งที่ 2 / ตั้งกรุงธนบุรี', 'กรุงศรีอยุธยาเสียแก่พม่าครั้งที่ 2 สมเด็จพระเจ้าตากสินกอบกู้เอกราชและตั้งกรุงธนบุรี'],
+  [2325, 3, 'สถาปนากรุงรัตนโกสินทร์', 'พระบาทสมเด็จพระพุทธยอดฟ้าจุฬาโลกมหาราช (รัชกาลที่ 1) ทรงสถาปนากรุงรัตนโกสินทร์'],
+  [2398, 3, 'สนธิสัญญาเบาว์ริง', 'รัชกาลที่ 4 ทรงทำสนธิสัญญาเบาว์ริงกับอังกฤษ การค้ากับต่างประเทศขยายตัว'],
+  [2435, 3, 'ปฏิรูปการปกครอง', 'รัชกาลที่ 5 ทรงปฏิรูปการปกครอง จัดตั้งกระทรวงต่าง ๆ'],
+  [2448, 3, 'พระราชบัญญัติเลิกทาส', 'รัชกาลที่ 5 ทรงตราพระราชบัญญัติเลิกทาส ร.ศ. 124'],
+  [2460, 3, 'ธงไตรรงค์', 'รัชกาลที่ 6 ทรงเปลี่ยนธงชาติเป็นธงไตรรงค์ (แดง ขาว น้ำเงิน)'],
+  [2475, 3, 'เปลี่ยนแปลงการปกครอง', 'วันที่ 24 มิถุนายน 2475 เปลี่ยนแปลงการปกครองเป็นระบอบประชาธิปไตย อันมีพระมหากษัตริย์ทรงเป็นประมุข (รัชกาลที่ 7)'],
+  [2482, 3, 'เปลี่ยนชื่อเป็นประเทศไทย', 'เปลี่ยนชื่อประเทศจาก "สยาม" เป็น "ไทย"']
+].map(([y, e, t, d], i) => ({ y, e, t, d, i }));
+const CAL = [['be', 'พ.ศ.', 'พุทธศักราช', 0], ['ce', 'ค.ศ.', 'คริสต์ศักราช', 543], ['js', 'จ.ศ.', 'จุลศักราช', 1181], ['ms', 'ม.ศ.', 'มหาศักราช', 621], ['rs', 'ร.ศ.', 'รัตนโกสินทรศก', 2324], ['hs', 'ฮ.ศ.', 'ฮิจเราะห์ศักราช', 1122]];
+const off = k => CAL.find(c => c[0] === k)[3];
+const fromBE = (y, k) => y - off(k), toBE = (y, k) => y + off(k);
+const altYears = y => 'ตรงกับ ค.ศ. ' + (y - 543) + (y >= 2325 ? ' · ร.ศ. ' + (y - 2324) : '') + ' · จ.ศ. ' + (y - 1181);
+const century = y => Math.floor((y - 1) / 100) + 1;
+
+// ---------- เส้นเวลา ----------
+const Y0 = 1770, Y1 = Math.max(NOW, 2575) + 15, PX = 3, TLW = Math.round((Y1 - Y0) * PX) + 40;
+const X = y => 20 + (y - Y0) * PX;
+let cur = 0;
+// เรียงป้ายชื่อเป็นชั้นไม่ให้ทับกัน
+const LANES = (() => { const lane = [], ends = []; EV.forEach(e => { const w = e.t.length * 9.5 + 70; let l = 0; while (ends[l] !== undefined && ends[l] > X(e.y) - 6) l++; ends[l] = X(e.y) + w; lane.push(l); }); return lane; })();
+function tlDraw() {
+  const nl = Math.max(...LANES) + 1, H = 160 + nl * 44; const svg = $('tl'); svg.setAttribute('viewBox', '0 0 ' + TLW + ' ' + H); svg.style.width = TLW + 'px';
+  let s = '', stems = '', labels = '';
+  ERAS.forEach((e, i) => { s += '<rect x="' + X(e.a) + '" y="50" width="' + (X(e.b) - X(e.a)) + '" height="34" rx="8" fill="' + e.k + '" opacity=".9" data-era="' + i + '" style="cursor:pointer"/><text x="' + (X(e.a) + 8) + '" y="73" fill="#fff" style="font-size:17px;pointer-events:none">' + (X(e.b) - X(e.a) > 90 ? e.n : '') + '</text>'; });
+  s += '<line x1="10" x2="' + (TLW - 10) + '" y1="104" y2="104" stroke="var(--line)" stroke-width="3"/>';
+  for (let y = 1800; y <= Y1; y += 50) s += '<line x1="' + X(y) + '" x2="' + X(y) + '" y1="98" y2="110" stroke="var(--mute)"/>' + (y % 100 ? '' : '<text x="' + X(y) + '" y="128" text-anchor="middle" fill="var(--mute)" style="font-size:13px">' + y + '</text>');
+  s += '<line x1="' + X(NOW) + '" x2="' + X(NOW) + '" y1="36" y2="104" stroke="var(--acc)" stroke-width="3"/><text x="' + (X(NOW) - 6) + '" y="30" text-anchor="end" fill="var(--acc)" style="font-size:14px">ปัจจุบัน ' + NOW + '</text>';
+  EV.forEach((e, i) => { const y = 168 + LANES[i] * 44, x = X(e.y), k = ERAS[e.e].k, on = i === cur, w = e.t.length * 9.5 + 66;
+    stems += '<line x1="' + x + '" x2="' + x + '" y1="104" y2="' + (y - 22) + '" stroke="' + k + '" stroke-width="2"/><circle cx="' + x + '" cy="104" r="' + (on ? 9 : 6) + '" fill="#fff" stroke="' + k + '" stroke-width="3"/>';
+    labels += '<g class="ev' + (on ? ' on' : '') + '" data-i="' + i + '"><rect x="' + (x - 4) + '" y="' + (y - 22) + '" width="' + w + '" height="32" rx="8" fill="' + (on ? k : 'var(--card)') + '" stroke="' + k + '" stroke-width="2"/>'
+      + '<text x="' + (x + 4) + '" y="' + y + '" fill="' + (on ? '#fff' : 'var(--ink)') + '" style="font-size:15px"><tspan style="font-weight:500">' + e.y + '</tspan> ' + escH(e.t) + '</text></g>'; });
+  svg.innerHTML = s + stems + labels;
+  $('eras').innerHTML = ERAS.map((e, i) => '<button type="button" data-era="' + i + '" style="--k:' + e.k + '">' + e.n + ' <small class="mute">' + e.a + '–' + (i === 3 ? 'ปัจจุบัน' : e.b) + '</small></button>').join('');
+  const e = EV[cur], er = ERAS[e.e]; const c = $('evc'); c.style.setProperty('--k', er.k);
+  c.innerHTML = '<div class="yr">พ.ศ. ' + e.y + '</div><div class="alt">' + altYears(e.y) + ' · สมัย' + er.n + ' · ผ่านมาแล้วประมาณ ' + (NOW - e.y).toLocaleString('th-TH') + ' ปี</div><h2 style="margin:8px 0 4px">' + escH(e.t) + '</h2><p style="margin:0">' + escH(e.d) + '</p>';
+}
+function showEv(i, scroll) { cur = (i + EV.length) % EV.length; tlDraw(); if (scroll) { const w = $('tlw'); w.scrollTo({ left: Math.max(0, X(EV[cur].y) - w.clientWidth / 3), behavior: 'smooth' }); } }
+$('tl').addEventListener('click', e => { const g = e.target.closest('.ev'); if (g) { showEv(+g.dataset.i); return; } const r = e.target.closest('[data-era]'); if (r) eraInfo(+r.dataset.era); });
+$('eras').onclick = e => { const b = e.target.closest('button'); if (b) eraInfo(+b.dataset.era); };
+function eraInfo(i) { const er = ERAS[i], c = $('evc'); c.style.setProperty('--k', er.k); const w = $('tlw'); w.scrollTo({ left: Math.max(0, X(er.a) - 30), behavior: 'smooth' });
+  c.innerHTML = '<div class="yr">สมัย' + er.n + '</div><div class="alt">พ.ศ. ' + er.a + ' – ' + (i === 3 ? 'ปัจจุบัน' : er.b) + (i === 3 ? '' : ' · ประมาณ ' + (er.b - er.a) + ' ปี') + '</div><p style="margin:8px 0 0">' + er.d + '</p><p class="mute" style="margin:6px 0 0">เหตุการณ์ในสมัยนี้: ' + EV.filter(e => e.e === i).map(e => e.y + ' ' + e.t).join(' · ') + '</p>'; }
+$('prevE').onclick = () => showEv(cur - 1, 1); $('nextE').onclick = () => showEv(cur + 1, 1);
+$('sayE').onclick = () => speak('พุทธศักราช ' + EV[cur].y + ' ' + EV[cur].d);
+
+// ---------- เรียงเหตุการณ์ ----------
+const O = { n: 4, set: [], picked: [], done: false, ok: 0 };
+function oNew() { let s; do { s = shuffle(EV).slice(0, O.n); } while (new Set(s.map(e => e.y)).size < O.n); O.set = s; O.picked = []; O.done = false; UNDO.clear(); oDraw(); $('oMsg').textContent = ''; $('oMsg').className = 'msg'; }
+function oDraw() { const yr = $('oYear').checked;
+  $('oList').innerHTML = O.set.map(e => { const k = O.picked.indexOf(e.i); return '<button type="button" data-i="' + e.i + '" class="' + (k >= 0 ? 'picked' : '') + (O.done ? (O.res[e.i] ? ' ok' : ' bad') : '') + '"><b>' + (k >= 0 ? k + 1 : '') + '</b>' + escH(e.t) + '<small>' + (yr || O.done ? 'พ.ศ. ' + e.y : 'สมัย' + ERAS[e.e].n) + '</small></button>'; }).join('');
+  $('oHint').textContent = O.done ? '' : 'เลือกแล้ว ' + O.picked.length + ' / ' + O.n; $('oScore').textContent = O.ok + ' ชุด';
+  document.querySelectorAll('#oLv button').forEach(b => b.classList.toggle('on', +b.dataset.n === O.n)); }
+$('oList').onclick = e => { const b = e.target.closest('button'); if (!b || O.done) return; const i = +b.dataset.i; UNDO.push();
+  if (O.picked.includes(i)) O.picked = O.picked.filter(x => x !== i); else O.picked.push(i);
+  if (O.picked.length === O.n) { const right = O.set.slice().sort((a, b) => a.y - b.y).map(e => e.i); O.res = {}; O.picked.forEach((x, k) => O.res[x] = right[k] === x);
+    const ok = O.picked.every((x, k) => right[k] === x); O.done = true; beep(ok); if (ok) O.ok++;
+    $('oMsg').textContent = ok ? '✓ เรียงถูกต้องทั้งหมด! เก่งมาก' : '✗ ยังมีบางข้อสลับกัน ลำดับที่ถูกคือ ' + right.map(x => EV[x].y).join(' → '); $('oMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); }
+  oDraw(); };
+$('oClr').onclick = () => { if (!O.picked.length) return; UNDO.push(); O.picked = []; O.done = false; $('oMsg').textContent = ''; oDraw(); };
+$('oNew').onclick = oNew; $('oYear').onchange = oDraw;
+$('oLv').onclick = e => { const b = e.target.closest('button'); if (b) { O.n = +b.dataset.n; oNew(); } };
+UNDO.get = () => ({ p: O.picked, d: O.done, ok: O.ok }); UNDO.set = s => { O.picked = s.p; if (O.done && !s.d) { $('oMsg').textContent = ''; } O.done = s.d; O.ok = s.ok; oDraw(); };
+$('undo').onclick = () => UNDO.pop();
+
+// ---------- เทียบศักราช ----------
+let BE = NOW;
+function convDraw(skip) {
+  CAL.forEach(([k]) => { const el = $('in-' + k); if (el && k !== skip) el.value = fromBE(BE, k); });
+  const c = century(BE), cc = century(BE - 543), dec = Math.floor(BE / 10) * 10;
+  $('cent').textContent = 'พ.ศ. ' + BE + ' อยู่ในพุทธศตวรรษที่ ' + c + ' · ทศวรรษ ' + dec;
+  $('centEx').textContent = 'พุทธศตวรรษที่ ' + c + ' คือ พ.ศ. ' + ((c - 1) * 100 + 1) + '–' + c * 100 + ' · ค.ศ. ' + (BE - 543) + ' อยู่ในคริสต์ศตวรรษที่ ' + cc + (BE - 2324 < 1 ? ' · ร.ศ. ใช้เฉพาะ พ.ศ. 2325 เป็นต้นไป' : '');
+}
+$('conv').innerHTML = CAL.map(([k, a, n, o]) => '<label>' + a + ' <small>' + n + '</small><input id="in-' + k + '" inputmode="numeric" aria-label="' + n + '"></label>').join('');
+$('formula').innerHTML = CAL.slice(1).map(([k, a, n, o]) => '<div>พ.ศ. = ' + a + ' + ' + o.toLocaleString('th-TH') + '</div>').join('') + '<div class="mute">ฮ.ศ. นับตามปีจันทรคติ จึงเทียบได้โดยประมาณ</div>';
+$('conv').addEventListener('input', e => { const k = e.target.id.slice(3), v = parseInt(e.target.value, 10); if (isNaN(v)) return; BE = toBE(v, k); convDraw(k); });
+$('conv').addEventListener('focusout', () => convDraw());
+
+// ---------- ฝึกคำนวณ ----------
+const Q = { k: 'all', ok: 0, n: 0, q: null, done: false };
+function qNew() {
+  const kind = Q.k === 'all' ? pick(['cv', 'cv', 'ce', 'ago']) : Q.k; let q = { kind };
+  if (kind === 'cv') { const from = pick(['be', 'be', 'ce', 'js', 'rs', 'ms']), to = pick(CAL.filter(c => c[0] !== from && c[0] !== 'hs' && (from === 'be' || c[0] === 'be')).map(c => c[0]));
+    let be; do { be = from === 'rs' || to === 'rs' ? 2330 + rnd(240) : 1800 + rnd(780); } while (0);
+    const fa = CAL.find(c => c[0] === from), ta = CAL.find(c => c[0] === to), fy = fromBE(be, from), ty = fromBE(be, to);
+    q.text = fa[1] + ' ' + fy + ' ตรงกับ ' + ta[1] + ' เท่าไร'; q.ans = ty; q.unit = ta[1];
+    q.sol = [from === 'be' ? ta[1] + ' = พ.ศ. − ' + ta[3] : 'พ.ศ. = ' + fa[1] + ' + ' + fa[3], from === 'be' ? ta[1] + ' = ' + fy + ' − ' + ta[3] + ' = ' + ty : 'พ.ศ. = ' + fy + ' + ' + fa[3] + ' = ' + ty]; }
+  else if (kind === 'ce') { const be = 1700 + rnd(880); if (rnd(2)) { q.text = 'พ.ศ. ' + be + ' อยู่ในพุทธศตวรรษที่เท่าไร'; q.ans = century(be); q.unit = 'ศตวรรษที่'; q.sol = ['ศตวรรษที่ n คือปี ' + '(n−1)×100+1 ถึง n×100', 'พ.ศ. ' + be + ' อยู่ในช่วง ' + ((century(be) - 1) * 100 + 1) + '–' + century(be) * 100 + ' จึงเป็นพุทธศตวรรษที่ ' + century(be)]; }
+    else { const ce = be - 543; q.text = 'ค.ศ. ' + ce + ' อยู่ในคริสต์ศตวรรษที่เท่าไร'; q.ans = century(ce); q.unit = 'ศตวรรษที่'; q.sol = ['ค.ศ. ' + ce + ' อยู่ในช่วง ' + ((century(ce) - 1) * 100 + 1) + '–' + century(ce) * 100, 'จึงเป็นคริสต์ศตวรรษที่ ' + century(ce)]; } }
+  else { const e = pick(EV); q.text = e.t + ' เกิดเมื่อ พ.ศ. ' + e.y + ' ถึงปี พ.ศ. ' + NOW + ' ผ่านมาแล้วกี่ปี'; q.ans = NOW - e.y; q.unit = 'ปี'; q.sol = [NOW + ' − ' + e.y + ' = ' + (NOW - e.y) + ' ปี']; }
+  Q.q = q; Q.done = false; $('qQ').textContent = q.text;
+  $('qA').innerHTML = (q.unit === 'ศตวรรษที่' ? '<span>ศตวรรษที่</span>' : '') + '<input id="qIn" inputmode="numeric" aria-label="คำตอบ">' + (q.unit !== 'ศตวรรษที่' ? '<span>' + q.unit + '</span>' : '') + '<button type="button" class="pri" id="qChk">ตรวจ</button>';
+  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qSol').innerHTML = ''; $('qNext').hidden = true; $('qScore').textContent = Q.ok + ' / ' + Q.n;
+  document.querySelectorAll('#qKind button').forEach(b => b.classList.toggle('on', b.dataset.k === Q.k));
+}
+$('qA').addEventListener('click', e => { if (e.target.id !== 'qChk' || Q.done) return; const v = parseInt($('qIn').value.replace(/[,\s]/g, ''), 10); if (isNaN(v)) { $('qIn').focus(); return; }
+  Q.done = true; Q.n++; const ok = v === Q.q.ans; if (ok) Q.ok++; beep(ok);
+  $('qMsg').textContent = ok ? '✓ ถูกต้อง!' : '✗ คำตอบคือ ' + (Q.q.unit === 'ศตวรรษที่' ? 'ศตวรรษที่ ' + Q.q.ans : Q.q.ans + ' ' + Q.q.unit); $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad');
+  $('qSol').innerHTML = Q.q.sol.map(s => '<li>' + s + '</li>').join(''); $('qNext').hidden = false; $('qScore').textContent = Q.ok + ' / ' + Q.n; });
+$('qA').addEventListener('keydown', e => { if (e.key === 'Enter') { const b = $('qChk'); b && b.click(); } });
+$('qNext').onclick = qNew; $('qReset').onclick = () => { Q.ok = Q.n = 0; qNew(); };
+$('qKind').onclick = e => { const b = e.target.closest('button'); if (b) { Q.k = b.dataset.k; qNew(); } };
+
+tlDraw(); oNew(); convDraw(); qNew();
+initTabs(v => { $('undo').style.visibility = v === 'order' ? '' : 'hidden'; if (v === 'line') showEv(cur, 1); });
+</script>
+</body>
+</html>

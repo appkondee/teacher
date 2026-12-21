@@ -403,7 +403,7 @@ $('qA').onclick = e => {
   if (b.dataset.v) { const ok = b.dataset.v === q.ans; b.classList.add(ok ? 'ok' : 'bad'); if (!ok) { const r = [...$('qA').querySelectorAll('button')].find(x => x.dataset.v === q.ans); r && r.classList.add('ok'); } qRes(ok, q.k === 'cmp' ? 'คำตอบคือ ' + q.ans + ' (ทำตัวส่วนให้เท่ากันแล้วเทียบตัวเศษ)' : ''); return; }
   if (b.id !== 'qChk') return;
   if (q.k === 'shade') qRes(q.on.length === q.n, 'ต้องระบาย ' + q.n + ' ชิ้น จาก ' + q.d + ' ชิ้น (ระบายไป ' + q.on.length + ' ชิ้น)');
-  else if (q.k === 'eq') { const v = $('qIn').value.trim(); if (!v) return; qRes(v === q.ans, 'คำตอบคือ ' + q.ans); }
+  else if (q.k === 'eq') { const v = $('qIn').value.trim(); if (!v) return; qRes(+v === +q.ans, 'คำตอบคือ ' + q.ans); }
   else { const n = +$('qIn').value, d = +$('qIn2').value; if (!$('qIn').value || !d) return; qRes(n * q.dd === q.r * d, 'คำตอบคือ ' + F(q.r, q.dd) + (q.r && gcd(q.r, q.dd) > 1 ? ' = ' + mixed(q.r, q.dd) : '')); }
 };
 $('qA').addEventListener('keydown', e => { if (e.key === 'Enter' && $('qChk')) $('qChk').click(); });

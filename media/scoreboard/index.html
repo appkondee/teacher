@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>กระดานคะแนนทีม กริ่งตอบคำถาม ลูกเต๋า</title>
+<meta name="description" content="เครื่องมือห้องเรียนสำหรับกิจกรรมพัฒนาผู้เรียนและทุกวิชา: กระดานคะแนนทีมบนจอทีวี (2–8 ทีม) กริ่งแข่งตอบคำถามใครกดก่อนได้ตอบ พร้อมจับเวลาตอบ และลูกเต๋า/โยนเหรียญ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#be185d,#831843)}
+.teams{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.team{border-radius:18px;padding:12px;color:#fff;display:flex;flex-direction:column;gap:8px;position:relative;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.team input{background:rgba(255,255,255,.18);border:0;color:#fff;font:500 20px Mitr,sans-serif;width:100%;min-height:40px}
+.team .pts{font:500 clamp(56px,9vw,104px)/1 Mitr,sans-serif;text-align:center;font-variant-numeric:tabular-nums;transition:transform .15s}
+.team .pts.bump{transform:scale(1.15)}
+.team .btns{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.team .btns button{background:rgba(255,255,255,.2);border:0;color:#fff;font:500 18px Mitr,sans-serif;padding:4px;min-height:48px}
+.team .crown{position:absolute;top:-14px;right:10px;font-size:34px}
+.team.lead{outline:5px solid #fde047;outline-offset:2px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+.buzz{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px}
+.buzz button{min-height:120px;border:0;border-radius:22px;color:#fff;font:500 clamp(20px,3vw,30px) Mitr,sans-serif;box-shadow:inset 0 -8px 0 rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.buzz button small{font:400 14px Sarabun,sans-serif;opacity:.9}
+.buzz button.won{outline:6px solid #fde047;outline-offset:3px;transform:scale(1.03)}
+.buzz button.lost{opacity:.35}
+.winner{text-align:center;font:500 clamp(30px,5vw,54px)/1.2 Mitr,sans-serif;min-height:1.3em;margin:12px 0 4px}
+.tbar{height:14px;border-radius:7px;background:var(--soft);overflow:hidden;margin:6px 0}
+.tbar i{display:block;height:100%;background:var(--acc);transition:width .2s linear}
+.dice{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;margin:18px 0}
+.die{width:clamp(110px,18vw,170px);aspect-ratio:1;border-radius:22%;background:var(--card);border:4px solid var(--ink);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);padding:12%;box-shadow:0 8px 0 var(--line)}
+.die i{width:70%;aspect-ratio:1;border-radius:50%;background:var(--ink);place-self:center;visibility:hidden}
+.die i.on{visibility:visible}
+.die.roll{animation:shake .12s linear infinite}
+@keyframes shake{0%{transform:rotate(-8deg)}50%{transform:rotate(8deg)}100%{transform:rotate(-8deg)}}
+.coin{width:clamp(130px,20vw,190px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fde68a,#d97706);border:6px solid #b45309;display:grid;place-items:center;font:500 clamp(28px,4vw,40px) Mitr,sans-serif;color:#78350f;margin:18px auto}
+.coin.roll{animation:flip .2s linear infinite}
+@keyframes flip{50%{transform:scaleX(.1)}}
+.sum{text-align:center;font:500 28px Mitr,sans-serif}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ย้อนคะแนน (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>กระดานคะแนนทีม · กริ่งตอบคำถาม</h1>
+<p>นับคะแนนบนจอทีวี · ใครกดก่อนได้ตอบ · จับเวลาตอบ · ลูกเต๋า โยนเหรียญ · ใช้ได้ทุกวิชา</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="score" role="tab">กระดานคะแนน<small>2–8 ทีม</small></button>
+<button class="tab" data-v="buzz" role="tab">กริ่งตอบคำถาม<small>ใครกดก่อน</small></button>
+<button class="tab" data-v="dice" role="tab">ลูกเต๋า เหรียญ<small>สุ่มเล่นเกม</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-score">
+<div class="bar"><span>จำนวนทีม</span><button type="button" id="tM">−</button><b id="tN"></b><button type="button" id="tP">+</button><span class="sp" style="flex:1"></span><button type="button" id="sort">🏆 เรียงอันดับ</button><button type="button" id="zero">เริ่มคะแนนใหม่</button></div>
+<div class="teams" id="teams"></div>
+<p class="mute" style="font-size:14px;margin-top:10px">แตะชื่อทีมเพื่อแก้ชื่อ · คะแนนและชื่อทีมจำไว้ในเครื่องนี้ ปิดแล้วเปิดใหม่ยังอยู่ · ย้อนขั้น/Ctrl+Z เมื่อกดผิด</p>
+</section>
+
+<section class="view" id="v-buzz"><div class="play">
+<div><div class="buzz" id="buzz"></div><div class="winner" id="win" aria-live="assertive"></div><div class="tbar"><i id="tbar" style="width:0"></i></div>
+<div class="row" style="justify-content:center;margin-top:8px"><button type="button" class="pri" id="bReset">🔄 พร้อมคำถามต่อไป (Space)</button><button type="button" id="bOk" disabled>✓ ตอบถูก +<span class="bpts">1</span></button><button type="button" id="bNo" disabled>✗ ตอบผิด ให้ทีมอื่นกด</button></div></div>
+<div class="panel"><div class="card"><h3>ตั้งค่า</h3><div class="row"><label>เวลาตอบ</label><div class="seg sm" id="bSec"><button type="button" data-s="0">ไม่จับ</button><button type="button" data-s="5">5 วิ</button><button type="button" data-s="10">10 วิ</button><button type="button" data-s="20">20 วิ</button></div></div>
+<div class="row" style="margin-top:8px"><label>ตอบถูกได้</label><div class="seg sm" id="bPts"><button type="button" data-p="1">1</button><button type="button" data-p="2">2</button><button type="button" data-p="5">5</button><button type="button" data-p="10">10</button></div><span>คะแนน</span></div></div>
+<div class="card mute" style="font-size:15px">⌨️ ใช้คีย์บอร์ดเป็นกริ่งได้: ทีม 1–8 กดเลข <b>1–8</b> · ครูกด <b>Space</b> เพื่อเริ่มข้อใหม่ · ใช้มือถือหรือแท็บเล็ตวางกลางโต๊ะ แต่ละทีมแตะปุ่มสีของทีมตัวเอง · ตอบถูกแล้วคะแนนเข้ากระดานคะแนนอัตโนมัติ</div></div>
+</div></section>
+
+<section class="view" id="v-dice"><div class="play">
+<div class="card"><div class="row" style="justify-content:center"><div class="seg sm" id="dN"><button type="button" data-n="1">ลูกเต๋า 1 ลูก</button><button type="button" data-n="2">2 ลูก</button><button type="button" data-n="3">3 ลูก</button><button type="button" data-n="0">🪙 เหรียญ</button></div></div>
+<div id="dStage"></div><div class="sum" id="dSum"></div><div class="row" style="justify-content:center;margin-top:10px"><button type="button" class="pri" id="roll" style="font-size:22px;min-height:56px;padding:8px 30px">🎲 ทอย!</button></div></div>
+<div class="panel"><div class="card"><h3>ผลที่ผ่านมา</h3><div id="dHist" class="mute">ยังไม่มี</div></div>
+<div class="card mute" style="font-size:15px">ใช้ประกอบเกมกระดาน เกมบันไดงู เลือกลำดับทีม หรือสุ่มข้อคำถาม</div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = e.currentTarget.href;
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+const TC = ['#dc2626', '#2563eb', '#16a34a', '#d97706', '#7c3aed', '#db2777', '#0891b2', '#4b5563'];
+const TN = ['ทีมแดง', 'ทีมน้ำเงิน', 'ทีมเขียว', 'ทีมส้ม', 'ทีมม่วง', 'ทีมชมพู', 'ทีมฟ้า', 'ทีมเทา'];
+const KEY = 'scoreboard_v1';
+let ST = (() => { try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.t) && s.t.length >= 2) return s; } catch (e) {} return null; })() || { n: 4, t: TN.map(n => ({ n, p: 0 })) };
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch (e) {} };
+let order = null; // ลำดับแสดงผล (หลังกดเรียงอันดับ)
+function tDraw(bump) {
+  $('tN').textContent = ST.n; const act = ST.t.slice(0, ST.n), mx = Math.max(...act.map(t => t.p)), lead = mx > 0 && act.filter(t => t.p === mx).length === 1;
+  const ids = (order || act.map((_, i) => i)).filter(i => i < ST.n);
+  $('teams').innerHTML = ids.map(i => { const t = ST.t[i], top = lead && t.p === mx;
+    return '<div class="team' + (top ? ' lead' : '') + '" style="background:' + TC[i] + '" data-i="' + i + '">' + (top ? '<span class="crown">👑</span>' : '') + '<input value="' + escH(t.n) + '" aria-label="ชื่อทีม ' + (i + 1) + '" maxlength="30"><div class="pts' + (bump === i ? ' bump' : '') + '">' + t.p + '</div>'
+      + '<div class="btns"><button type="button" data-d="-1" aria-label="ลบ 1">−1</button><button type="button" data-d="1" aria-label="บวก 1">+1</button><button type="button" data-d="5">+5</button><button type="button" data-d="10">+10</button></div></div>'; }).join('');
+  if (bump != null) setTimeout(() => { const el = $('teams').querySelector('[data-i="' + bump + '"] .pts'); el && el.classList.remove('bump'); }, 160);
+}
+function addPts(i, d) { UNDO.push(); ST.t[i].p = Math.max(-999, Math.min(9999, ST.t[i].p + d)); save(); tDraw(i); if (d > 0) beep(1); }
+$('teams').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; addPts(+b.closest('.team').dataset.i, +b.dataset.d); });
+$('teams').addEventListener('change', e => { if (e.target.tagName !== 'INPUT') return; UNDO.push(); const i = +e.target.closest('.team').dataset.i; ST.t[i].n = e.target.value.trim() || TN[i]; save(); bDraw(); });
+$('tM').onclick = () => { if (ST.n <= 2) return; UNDO.push(); ST.n--; order = null; save(); tDraw(); bDraw(); };
+$('tP').onclick = () => { if (ST.n >= 8) return; UNDO.push(); ST.n++; order = null; save(); tDraw(); bDraw(); };
+$('sort').onclick = () => { order = order ? null : ST.t.slice(0, ST.n).map((t, i) => [t.p, i]).sort((a, b) => b[0] - a[0]).map(x => x[1]); $('sort').textContent = order ? '↩ เรียงตามทีม' : '🏆 เรียงอันดับ'; tDraw(); };
+$('zero').onclick = () => { UNDO.push(); ST.t.forEach(t => t.p = 0); save(); tDraw(); toast('เริ่มคะแนนใหม่แล้ว (กดย้อนขั้นได้ถ้ากดผิด)'); };
+UNDO.get = () => ST; UNDO.set = s => { ST = s; save(); tDraw(); bDraw(); };
+$('undo').onclick = () => UNDO.pop();
+
+// ---------- กริ่ง ----------
+const B = { open: true, win: -1, out: [], sec: 10, pts: 1, end: 0, id: 0 };
+function buzzSound() { try { actx = actx || new (window.AudioContext || window.webkitAudioContext)(); const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain(); o.type = 'square'; o.frequency.setValueAtTime(880, t); o.frequency.setValueAtTime(1175, t + .12);
+  g.gain.setValueAtTime(.12, t); g.gain.exponentialRampToValueAtTime(.001, t + .45); o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .46); } catch (e) {} }
+function bDraw() {
+  $('buzz').innerHTML = ST.t.slice(0, ST.n).map((t, i) => '<button type="button" data-i="' + i + '" style="background:' + TC[i] + '" class="' + (B.win === i ? 'won' : B.win >= 0 || B.out.includes(i) ? 'lost' : '') + '">' + escH(t.n) + '<small>กด ' + (i + 1) + ' · ' + t.p + ' คะแนน</small></button>').join('');
+  $('win').textContent = B.win >= 0 ? '🔔 ' + ST.t[B.win].n + ' ได้ตอบ!' : B.open ? 'พร้อม! ใครรู้คำตอบกดเลย' : '';
+  $('bOk').disabled = $('bNo').disabled = B.win < 0; document.querySelectorAll('.bpts').forEach(x => x.textContent = B.pts);
+  document.querySelectorAll('#bSec button').forEach(b => b.classList.toggle('on', +b.dataset.s === B.sec)); document.querySelectorAll('#bPts button').forEach(b => b.classList.toggle('on', +b.dataset.p === B.pts));
+}
+function press(i) { if (!B.open || B.win >= 0 || i >= ST.n || B.out.includes(i)) return; B.win = i; B.open = false; buzzSound(); bDraw(); startT(); }
+function startT() { clearInterval(B.id); $('tbar').style.width = '0'; if (!B.sec) return; B.end = Date.now() + B.sec * 1000; $('tbar').style.width = '100%';
+  B.id = setInterval(() => { const left = Math.max(0, B.end - Date.now()); $('tbar').style.width = left / (B.sec * 10) + '%'; if (!left) { clearInterval(B.id); beep(0); $('win').textContent = '⏰ หมดเวลา! ' + ST.t[B.win].n; } }, 100); }
+function bReset() { clearInterval(B.id); B.open = true; B.win = -1; B.out = []; $('tbar').style.width = '0'; bDraw(); }
+$('buzz').addEventListener('pointerdown', e => { const b = e.target.closest('button'); if (b) { e.preventDefault(); press(+b.dataset.i); } });
+$('buzz').addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { const b = e.target.closest('button'); if (b) { e.preventDefault(); e.stopPropagation(); press(+b.dataset.i); } } });
+$('bReset').onclick = bReset;
+$('bOk').onclick = () => { if (B.win < 0) return; addPts(B.win, B.pts); clearInterval(B.id); $('win').textContent = '✓ ' + ST.t[B.win].n + ' ได้ ' + B.pts + ' คะแนน'; B.win = -1; B.open = false; $('bOk').disabled = $('bNo').disabled = true; $('tbar').style.width = '0'; bDrawKeepMsg(); };
+$('bNo').onclick = () => { if (B.win < 0) return; clearInterval(B.id); B.out.push(B.win); beep(0); B.win = -1; B.open = B.out.length < ST.n; $('tbar').style.width = '0'; bDraw(); if (!B.open) $('win').textContent = 'ไม่มีทีมตอบถูก กด "พร้อมคำถามต่อไป"'; };
+function bDrawKeepMsg() { const m = $('win').textContent; bDraw(); $('win').textContent = m; }
+$('bSec').onclick = e => { const b = e.target.closest('button'); if (b) { B.sec = +b.dataset.s; bDrawKeepMsg(); } };
+$('bPts').onclick = e => { const b = e.target.closest('button'); if (b) { B.pts = +b.dataset.p; bDrawKeepMsg(); } };
+let view = 'score';
+document.addEventListener('keydown', e => { if (view !== 'buzz' || e.ctrlKey || e.metaKey || e.altKey || /INPUT|TEXTAREA/.test(e.target.tagName)) return;
+  if (/^[1-8]$/.test(e.key)) { e.preventDefault(); press(+e.key - 1); } else if (e.key === ' ' && !e.target.closest('button')) { e.preventDefault(); bReset(); } });
+
+// ---------- ลูกเต๋า เหรียญ ----------
+const PIPS = { 1: [4], 2: [0, 8], 3: [0, 4, 8], 4: [0, 2, 6, 8], 5: [0, 2, 4, 6, 8], 6: [0, 2, 3, 5, 6, 8] };
+const DC = { n: 2, hist: [], rolling: false };
+const dieHTML = v => '<div class="die">' + [...Array(9).keys()].map(k => '<i' + (PIPS[v].includes(k) ? ' class="on"' : '') + '></i>').join('') + '</div>';
+function dDraw(vals) { document.querySelectorAll('#dN button').forEach(b => b.classList.toggle('on', +b.dataset.n === DC.n));
+  if (!DC.n) $('dStage').innerHTML = '<div class="coin" id="coin">' + (vals ? vals[0] : '?') + '</div>';
+  else $('dStage').innerHTML = '<div class="dice">' + (vals || Array(DC.n).fill(1)).map(dieHTML).join('') + '</div>';
+  $('dSum').textContent = vals ? (DC.n ? (DC.n > 1 ? 'รวม ' + vals.reduce((a, b) => a + b, 0) : 'ได้ ' + vals[0]) : 'ออก' + vals[0]) : '';
+  $('dHist').innerHTML = DC.hist.length ? DC.hist.slice(-12).reverse().map(h => '<div>' + h + '</div>').join('') : 'ยังไม่มี'; }
+$('dN').onclick = e => { const b = e.target.closest('button'); if (b && !DC.rolling) { DC.n = +b.dataset.n; dDraw(); } };
+$('roll').onclick = () => { if (DC.rolling) return; DC.rolling = true; $('roll').disabled = true; let k = 0;
+  const final = DC.n ? Array.from({ length: DC.n }, () => 1 + rnd(6)) : [pick(['หัว', 'ก้อย'])];
+  const id = setInterval(() => { k++; const v = DC.n ? Array.from({ length: DC.n }, () => 1 + rnd(6)) : [k % 2 ? 'หัว' : 'ก้อย']; dDraw(v);
+    document.querySelectorAll('.die,.coin').forEach(x => x.classList.add('roll'));
+    if (k >= 10) { clearInterval(id); DC.rolling = false; $('roll').disabled = false; DC.hist.push(DC.n ? final.join(' + ') + (DC.n > 1 ? ' = ' + final.reduce((a, b) => a + b, 0) : '') : '🪙 ' + final[0]); dDraw(final); beep(1); } }, 70); };
+
+tDraw(); bDraw(); dDraw();
+initTabs(v => { view = v; $('undo').style.visibility = v === 'dice' ? 'hidden' : ''; if (v === 'score') tDraw(); if (v === 'buzz') bDrawKeepMsg(); });
+</script>
+</body>
+</html>
