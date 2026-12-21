@@ -197,7 +197,7 @@ function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(
 // ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
 document.getElementById('back').addEventListener('click', e => {
   e.preventDefault();
-  const href = e.currentTarget.href;
+  const href = /[?&]from=student/.test(location.search) ? 'https://appkondee.github.io/student/#media' : e.currentTarget.href; // เปิดจากแอปนักเรียน → กลับแอปนักเรียน
   if (history.length > 1 && document.referrer) { history.back(); return; }
   if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
   location.href = href;
