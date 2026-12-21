@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ภารกิจพิชิตสำนวน</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500;600&family=Sarabun:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fdf3d7,#17142e);--card:light-dark(#fffdf6,#231f44);--ink:light-dark(#1d1a3f,#f4f0ff);--soft:light-dark(#5b5780,#b9b3dc);--indigo:light-dark(#2e2a8f,#7d77f0);--sun:#ffb703;--pink:light-dark(#d63a70,#ff7aa6);--ok:light-dark(#1f8a4c,#4fd38a);--bad:light-dark(#c4362f,#ff7b72);--line:light-dark(#e6d9b0,#38326a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Sarabun,"Noto Sans Thai",Tahoma,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,button,.mitr{font-family:Mitr,"Noto Sans Thai",Tahoma,sans-serif;font-weight:500}
+button{font-size:17px;cursor:pointer;border:0;color:inherit}
+button:focus-visible,input:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:#2e2a8f;color:#fff;padding:12px max(4vw,16px);display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;
+ background-image:repeating-linear-gradient(90deg,transparent 0 46px,rgba(255,255,255,.07) 46px 50px),repeating-linear-gradient(0deg,transparent 0 46px,rgba(255,255,255,.07) 46px 50px)}
+.top h1{margin:0;font-size:22px;flex:1;white-space:nowrap}
+.top h1 span{color:var(--sun)}
+.pill{background:rgba(255,255,255,.14);border-radius:999px;padding:4px 14px;font-family:Mitr,sans-serif;white-space:nowrap}
+.pill b{color:var(--sun);font-weight:600}
+.dots{display:flex;gap:5px;flex-wrap:wrap}
+.dots i{width:12px;height:12px;border-radius:50%;background:rgba(255,255,255,.25)}
+.dots i.ok{background:#4fd38a}.dots i.half{background:var(--sun)}.dots i.no{background:#ff7b72}.dots i.now{outline:2px solid #fff;outline-offset:1px}
+.sash{height:10px;background:repeating-linear-gradient(90deg,var(--pink) 0 18px,#fff3 18px 22px,var(--sun) 22px 40px,#fff3 40px 44px)}
+#back{color:#fff;text-decoration:none;background:rgba(255,255,255,.14);border-radius:999px;padding:4px 14px;min-height:36px;display:inline-flex;align-items:center;font:500 15px Mitr,sans-serif;white-space:nowrap}
+#back:hover{background:rgba(255,255,255,.25)}
+@media(max-width:520px){.top h1{font-size:19px;flex-basis:calc(100% - 120px)}.mute{font-size:14px!important;padding:4px 10px!important}}
+</style>
+<header class="top">
+ <a id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a>
+ <h1>ภารกิจ<span>พิชิตสำนวน</span></h1>
+ <div class="dots" id="dots" aria-label="ความคืบหน้า"></div>
+ <button class="mute" id="music" aria-pressed="true">เพลง: เปิด</button>
+ <button class="mute" id="mute" aria-pressed="false">เสียง: เปิด</button>
+ <div class="pill">คะแนน <b id="score">0</b></div>
+</header>
+<div class="sash"></div>
+
+<style>
+main{max-width:1180px;margin:0 auto;padding:clamp(18px,3vw,40px) max(4vw,16px) 48px}
+.screen{display:none}.screen.on{display:block;animation:rise .35s ease}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.cover{position:relative;overflow:hidden;border-radius:28px;background:#2e2a8f;color:#fff;padding:clamp(24px,4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(20px,4vw,48px);align-items:center;box-shadow:0 18px 40px rgba(30,20,90,.28);
+ background-image:radial-gradient(circle at 85% 15%,rgba(255,183,3,.35),transparent 45%),repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,255,255,.05) 22px 24px)}
+.badge{display:inline-block;background:#d63a70;color:#fff;border-radius:999px;padding:3px 14px;font:500 15px Mitr,sans-serif;margin-bottom:12px}
+.cover h2{font:600 clamp(40px,6.4vw,68px)/1.02 Mitr,sans-serif;margin:0;text-wrap:balance}
+.cover h2 span{display:block;color:var(--sun)}
+.cover .tagline{font:400 clamp(19px,2.2vw,23px)/1.4 Mitr,sans-serif;margin:14px 0 6px;color:#fff}
+.cover .lead{margin:0 0 20px;color:#d9d6ff}
+.levels{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px;padding:0;list-style:none}
+.levels li{background:rgba(255,255,255,.12);border-radius:12px;padding:6px 12px;font-size:15px}
+.levels b{color:var(--sun);font-family:Mitr,sans-serif;font-weight:500}
+label.nm{display:block;font-family:Mitr,sans-serif;margin-bottom:6px}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+input[type=text]{flex:1 1 200px;font:16px Sarabun,sans-serif;padding:12px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);min-height:50px}
+.cover label.nm{color:#fff}
+.cover input[type=text]{background:#fff;color:#1d1a3f;border-color:transparent}
+.cover .chk{color:#d9d6ff}
+.mys{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;transform:rotate(-3deg)}
+.mys div{position:relative;border-radius:12px;overflow:hidden;border:3px solid #fff;box-shadow:0 8px 18px rgba(0,0,0,.3);aspect-ratio:3/4;background:#1d1a5f}
+.mys div:nth-child(odd){transform:translateY(10px) rotate(2deg)}
+.mys svg{display:block;width:100%;height:100%;filter:blur(3px) saturate(1.2) brightness(.8);transform:scale(1.15)}
+.mys span{position:absolute;inset:0;display:grid;place-items:center;font:600 clamp(26px,3.4vw,40px) Mitr,sans-serif;color:var(--sun);text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.mys div:hover svg{filter:none}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.steps div{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px}
+.steps b{display:block;font:500 18px Mitr,sans-serif;color:var(--indigo)}
+@media(max-width:820px){.cover{grid-template-columns:1fr}.mys{order:-1;transform:none}.steps{grid-template-columns:1fr}}
+.big{background:var(--sun);color:#2a1d00;border-radius:14px;padding:12px 26px;min-height:50px;font-size:19px;box-shadow:0 4px 0 #c98a00;transition:transform .1s}
+.big:active{transform:translateY(3px);box-shadow:0 1px 0 #c98a00}
+.chk{display:flex;gap:10px;align-items:center;margin-top:14px;color:var(--soft);cursor:pointer}.chk input{width:22px;height:22px;accent-color:#2e2a8f;flex:none}
+.ghost{background:transparent;border:2px solid var(--line);border-radius:14px;padding:10px 18px;min-height:48px}
+</style>
+<main>
+<section class="screen on" id="s-start">
+ <div class="cover">
+  <div>
+   <span class="badge">ภาษาไทย ป.5 · ภารกิจลับ 10 ด่าน</span>
+   <h2>ภารกิจ<span>พิชิตสำนวน</span></h2>
+   <p class="tagline">10 ภาพปริศนา ซ่อนสำนวนไทยไว้ทุกภาพ<br>เธอไขได้ครบทุกด่านหรือเปล่า?</p>
+   <p class="lead">ตอบให้ได้ทั้งชื่อสำนวนและความหมาย เพื่อเก็บคะแนนเต็ม 150 และขึ้นเป็นยอดนักสำนวน</p>
+   <ul class="levels">
+    <li><b>★★★</b> ยอดนักสำนวน</li><li><b>★★</b> นักสืบสำนวน</li><li><b>★</b> นักสำนวนฝึกหัด</li>
+   </ul>
+   <label class="nm" for="nm">ชื่อนักสืบหรือชื่อทีม</label>
+   <div class="row">
+    <input type="text" id="nm" placeholder="เช่น ด.ญ.มะลิ หรือ ทีมดอกบัว" maxlength="30">
+    <button class="big" id="go">เริ่มภารกิจ</button>
+   </div>
+   <label class="chk"><input type="checkbox" id="rnd"> สลับลำดับด่านแบบสุ่ม (ไม่เลือก = เรียงด่าน 1 ถึง 10 ตามภาพ)</label>
+  </div>
+  <div class="mys" id="collage" aria-hidden="true"></div>
+ </div>
+ <div class="steps">
+  <div><b>ด่านที่ 1 ทายสำนวน</b>ดูภาพแล้วเลือกสำนวนให้ถูก รับ 10 คะแนน</div>
+  <div><b>ด่านที่ 2 ไขความหมาย</b>เลือกความหมายให้ถูก รับโบนัสอีก 5 คะแนน</div>
+  <div><b>ตัวช่วยคำใบ้</b>ใช้ได้ทุกด่าน แต่คะแนนทายสำนวนจะเหลือ 5 คะแนน</div>
+ </div>
+</section>
+
+<style>
+.play{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.photo{position:relative;border-radius:20px;overflow:hidden;border:6px solid var(--card);box-shadow:0 10px 28px rgba(30,20,80,.2);background:var(--card)}
+.photo .pimg svg{display:block;width:100%;height:auto;aspect-ratio:3/2}
+.tag{position:absolute;left:12px;top:12px;background:#2e2a8f;color:#fff;border-radius:10px;padding:2px 12px;font-family:Mitr,sans-serif}
+.q h3{font-size:clamp(22px,2.6vw,28px);line-height:1.25;margin:0 0 4px}
+.q .sub{color:var(--soft);margin:0 0 14px}
+.opts{display:grid;gap:10px}
+.opt{text-align:start;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 16px;min-height:52px;font-size:19px;transition:border-color .15s,transform .1s;display:flex;gap:12px;align-items:center}
+.opt.mean{font:17px/1.45 Sarabun,sans-serif}
+.opt:hover:not(:disabled){border-color:var(--indigo);transform:translateX(3px)}
+.opt .k{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-family:Mitr,sans-serif;font-size:15px;color:var(--indigo)}
+.opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.opt.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.opt:disabled{cursor:default}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;align-items:center}
+.hint{background:color-mix(in srgb,var(--sun) 22%,var(--card));border-radius:12px;padding:10px 14px;margin-top:10px;display:none}
+.hint.on{display:block}
+.fb{margin-top:16px;border-radius:16px;padding:16px 18px;background:var(--card);border:2px solid var(--line);display:none}
+.fb.on{display:block;animation:rise .3s ease}
+.fb h4{margin:0 0 6px;font:500 20px Mitr,sans-serif}
+.fb .ok{color:var(--ok)}.fb .no{color:var(--bad)}
+.fb p{margin:4px 0}
+.fb .ex{border-inline-start:4px solid var(--sun);padding-inline-start:10px;color:var(--soft)}
+.opt.pressed{transform:scale(.97)}
+.opt.right{animation:pop .45s ease}
+.opt.wrong{animation:shake .45s ease}
+@keyframes pop{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-9px)}40%{transform:translateX(8px)}60%{transform:translateX(-6px)}80%{transform:translateX(4px)}}
+.photo.glow{box-shadow:0 0 0 6px var(--ok),0 10px 28px rgba(30,20,80,.2);transition:box-shadow .3s}
+.photo.dim .pimg{filter:grayscale(.5);transition:filter .3s}
+.fb.good{border-color:var(--ok)}.fb.oops{border-color:var(--sun)}
+.cheer{font:500 17px Mitr,sans-serif;color:var(--indigo);background:color-mix(in srgb,var(--sun) 20%,var(--card));border-radius:10px;padding:6px 12px;display:inline-block;margin:4px 0 6px}
+.plus{position:fixed;font:600 34px Mitr,sans-serif;color:var(--ok);pointer-events:none;z-index:60;animation:floatup 1s ease forwards;text-shadow:0 2px 0 #fff}
+@keyframes floatup{from{opacity:1;transform:translate(-50%,0)}to{opacity:0;transform:translate(-50%,-70px)}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.mute{background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:4px 14px;min-height:36px;font-size:15px}
+.fb .note{font-size:14px;color:var(--soft)}
+@media(max-width:760px){.play{grid-template-columns:1fr}}
+</style>
+<section class="screen" id="s-play">
+ <div class="play">
+  <div class="photo"><div class="pimg" id="pic" role="img"></div><span class="tag" id="qno">ข้อ 1</span></div>
+  <div class="q">
+   <h3 id="qtitle">ภาพนี้คือสำนวนใด</h3>
+   <p class="sub" id="qsub">เลือกคำตอบที่ถูกต้องที่สุด</p>
+   <div class="opts" id="opts"></div>
+   <div class="tools">
+    <button class="ghost" id="hintBtn">ขอคำใบ้</button>
+   </div>
+   <div class="hint" id="hint"></div>
+   <div class="fb" id="fb"></div>
+  </div>
+ </div>
+</section>
+
+<style>
+.end{text-align:center;max-width:760px;margin:0 auto}
+.stars{font-size:56px;letter-spacing:8px;color:var(--sun);line-height:1;margin:10px 0}
+.stars .off{color:var(--line)}
+.end h2{font-size:clamp(30px,4.5vw,44px);margin:0;line-height:1.15}
+.end .total{font:600 clamp(48px,8vw,72px)/1 Mitr,sans-serif;color:var(--indigo);margin:14px 0 4px}
+.end .msg{color:var(--soft);margin:0 0 20px}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px;margin-top:30px;text-align:start}
+.sum article{background:var(--card);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.sum figure{margin:0}
+.sum figure svg{width:100%;height:auto;aspect-ratio:3/2;display:block}
+.sum div{padding:10px 14px 14px}
+.sum h3{margin:0 0 2px;font-size:20px;color:var(--indigo)}
+.sum p{margin:0;font-size:15px;line-height:1.5}
+.sum .r{font:500 13px Mitr,sans-serif;float:inline-end;padding:1px 8px;border-radius:8px;background:var(--bg)}
+.endtitle{font:500 24px Mitr,sans-serif;margin:40px 0 0;text-align:start}
+</style>
+<section class="screen" id="s-end">
+ <div class="end">
+  <div class="stars" id="stars"></div>
+  <h2 id="endName"></h2>
+  <div class="total" id="total"></div>
+  <p class="msg" id="msg"></p>
+  <div class="row" style="justify-content:center">
+   <button class="big" id="again">ท้าภารกิจอีกครั้ง</button>
+   <button class="ghost" id="wrongOnly">ฝึกเฉพาะข้อที่ผิด</button>
+  </div>
+ </div>
+ <h3 class="endtitle">ทบทวนสำนวนทั้งหมด</h3>
+ <div class="sum" id="sum"></div>
+</section>
+</main>
+
+<canvas id="fx" aria-hidden="true"></canvas>
+<script>
+// ปุ่มย้อนกลับ: กลับคลังสื่อของครู หรือของนักเรียนเมื่อเปิดจากแอปนักเรียน (?from=student)
+document.getElementById('back').addEventListener('click',e=>{
+  e.preventDefault();
+  const href=/[?&]from=student/.test(location.search)?'https://appkondee.github.io/student/#media':e.currentTarget.href;
+  if(history.length>1&&document.referrer){history.back();return}
+  if(window.opener){window.close();setTimeout(()=>{location.href=href},300);return}
+  location.href=href;
+});
+</script>
+<script>
+{
+/* ภาพประกอบสำนวน วาดด้วย SVG + อีโมจิ (ภาพถ่ายต้นฉบับ img/01-10.jpg ไม่ได้มากับไฟล์) */
+const E=(x,y,s,c,extra)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" dominant-baseline="central"${extra||''}>${c}</text>`;
+const T=(x,y,s,c,fill)=>`<text x="${x}" y="${y}" font-size="${s}" text-anchor="middle" font-family="Mitr,Sarabun,sans-serif" font-weight="600" fill="${fill||'#1d1a3f'}">${c}</text>`;
+const SC=(sky,ground,body)=>`<svg viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><rect width="300" height="200" fill="${sky}"/>${ground?`<path d="M0 150 Q75 138 150 150 T300 148 V200 H0Z" fill="${ground}"/>`:''}${body}</svg>`;
+const ART={
+'01':SC('#bfe6ff','#8fd16a',`<circle cx="262" cy="34" r="18" fill="#ffd23f"/>${E(120,112,104,'🐘')}${E(124,44,40,'🧒')}${E(240,158,26,'🦗')}<path d="M180 120 q20 -10 40 4" stroke="#1d1a3f" stroke-width="3" fill="none" stroke-dasharray="6 5"/>${E(272,120,22,'❗')}`),
+'02':SC('#ffe9b8','',`<rect y="150" width="300" height="50" fill="#c99a4a"/><path d="M40 160 Q150 60 260 160Z" fill="#c98a5a"/>${E(64,150,46,'😫')}<path d="M70 120 Q150 70 230 120 L230 128 Q150 80 70 128Z" fill="#5aa0d8"/><g fill="#3c9d3c">${[90,110,130,150,170,190,210].map((x,k)=>`<path d="M${x} ${112-Math.sin((x-70)/160*Math.PI)*36} l-4 -18 l4 6 l4 -6z"/>`).join('')}</g>${E(150,50,50,'🧑‍🌾')}${E(244,168,22,'💦')}`),
+'03':SC('#ffe1ec','#f7c4d6',`${E(70,118,70,'👩')}${E(230,118,70,'👨')}${E(150,128,60,'🧒')}${E(150,64,34,'👑')}${E(128,40,20,'💎')}${E(174,40,20,'💍')}${E(96,52,22,'💖')}${E(206,52,22,'💖')}`),
+'04':SC('#d9f0ff','#a67c52',`${E(110,120,90,'🐖')}<path d="M168 122 q14 -10 10 6 q-4 14 10 8" stroke="#e58fa2" stroke-width="4" fill="none"/><circle cx="196" cy="140" r="16" fill="#6b4320"/><circle cx="208" cy="132" r="10" fill="#7a5230"/><circle cx="188" cy="128" r="8" fill="#7a5230"/>${E(262,76,30,'📚')}${E(262,108,30,'📚')}${E(262,140,30,'📚')}${E(262,40,22,'⏰')}`),
+'05':SC('#fff4d6','',`<rect x="150" y="0" width="150" height="200" fill="#e9e3ff"/><line x1="150" y1="0" x2="150" y2="200" stroke="#2e2a8f" stroke-width="4" stroke-dasharray="10 6"/>${T(75,28,16,'ต่อหน้า')}${T(225,28,16,'ลับหลัง')}${E(48,118,54,'😊')}${E(110,124,46,'🙂')}<rect x="20" y="44" width="96" height="30" rx="12" fill="#fff" stroke="#d63a70" stroke-width="2"/>${T(68,65,14,'เก่งจังเลย!','#d63a70')}${E(84,164,22,'🍬')}${E(196,120,50,'🤭')}${E(258,118,46,'👂')}${E(226,58,30,'💬')}${E(272,164,24,'🍋')}`),
+'06':SC('#eef3ff','',`<g transform="rotate(-20 150 100)"><path d="M150 18 L166 52 L166 150 L134 150 L134 52Z" fill="#cfd8e3" stroke="#5b6b80" stroke-width="3"/><line x1="150" y1="30" x2="150" y2="148" stroke="#8a99ad" stroke-width="2"/><rect x="110" y="150" width="80" height="12" rx="5" fill="#b8860b"/><rect x="143" y="162" width="14" height="30" rx="4" fill="#6b4320"/></g><circle cx="58" cy="100" r="34" fill="#c9f2db"/>${E(58,100,36,'✅')}${T(58,160,16,'ใช้ถูก = คุณ','#1f8a4c')}<circle cx="244" cy="100" r="34" fill="#ffd6d7"/>${E(244,100,36,'❌')}${T(244,160,16,'ใช้ผิด = โทษ','#c4362f')}`),
+'07':SC('#fff7e0','#9ed36a',`<path d="M58 168 L84 40 M130 168 L104 40 M66 130 L122 130" stroke="#8a5a2b" stroke-width="6"/><rect x="50" y="38" width="88" height="80" rx="4" fill="#fff" stroke="#8a5a2b" stroke-width="4"/>${E(94,78,56,'🐯')}${E(146,166,26,'🖌️')}${E(232,128,76,'🐄')}${E(268,70,28,'😱')}${E(196,96,20,'💦')}`),
+'08':SC('#dff5d0','#9ed36a',`${E(70,118,62,'🧒')}${E(104,126,40,'🎻')}${E(110,58,22,'🎵')}${E(140,40,22,'🎶')}${E(168,62,20,'🎵')}${E(232,126,80,'🐃')}${E(272,66,26,'💤')}${E(206,170,22,'🌱')}`),
+'09':SC('#e8f1ff','#c8d6e8',`${E(92,108,84,'🧓')}${E(96,96,26,'🕶️')}<line x1="128" y1="120" x2="148" y2="188" stroke="#fff" stroke-width="6"/><line x1="128" y1="120" x2="148" y2="188" stroke="#c4362f" stroke-width="6" stroke-dasharray="10 10"/>${E(222,128,62,'🎁')}${E(222,72,44,'👓')}${E(266,46,24,'❓')}`),
+'10':SC('#fff0f6','#e6d0b0',`${E(70,112,78,'🧑‍🎨')}${E(122,62,30,'💪')}${E(36,48,26,'✨')}<rect x="20" y="14" width="96" height="26" rx="12" fill="#fff" stroke="#2e2a8f" stroke-width="2"/>${T(68,32,13,'สวยที่สุดแน่!','#2e2a8f')}<path d="M196 170 L214 60 M260 170 L242 60" stroke="#8a5a2b" stroke-width="6"/><rect x="186" y="54" width="84" height="72" rx="4" fill="#fff" stroke="#8a5a2b" stroke-width="4"/><circle cx="228" cy="80" r="8" fill="none" stroke="#555" stroke-width="2"/><path d="M228 88 v18 M228 94 l-10 6 M228 94 l10 6 M228 106 l-8 12 M228 106 l8 12" stroke="#555" stroke-width="2"/>${E(150,150,30,'😅')}`)
+};
+const pic=d=>ART[d.img]||'';
+const D=[
+ {img:'01',id:'ขี่ช้างจับตั๊กแตน',m:'ลงทุนลงแรงมากเกินไป แต่ได้ผลตอบแทนเพียงเล็กน้อย',h:'สัตว์ตัวใหญ่ไล่ตามสัตว์ตัวเล็กนิดเดียว',ex:'ให้คนทั้งหมู่บ้านออกตามหาลูกแก้วลูกเดียว ช่างเหมือนขี่ช้างจับตั๊กแตน'},
+ {img:'02',id:'ทำนาบนหลังคน',m:'หาประโยชน์ให้ตนเองโดยเบียดเบียนหรือทำให้ผู้อื่นเดือดร้อน',h:'ดูว่าแปลงนาข้าวตั้งอยู่บนอะไร และคนข้างล่างรู้สึกอย่างไร',ex:'นายจ้างให้คนงานทำงานหนักแต่จ่ายค่าแรงน้อยนิด เป็นการทำนาบนหลังคน'},
+ {img:'03',id:'หัวแก้วหัวแหวน',m:'ลูกที่พ่อแม่รักและหวงแหนมาก',h:'พ่อแม่ทะนุถนอมลูก บนศีรษะลูกมีเครื่องประดับล้ำค่า',ex:'น้องต้นเป็นลูกคนเดียว พ่อแม่จึงรักเหมือนหัวแก้วหัวแหวน'},
+ {img:'04',id:'ดินพอกหางหมู',m:'งานที่ปล่อยค้างไว้ไม่รีบทำ จนพอกพูนมากขึ้นเรื่อย ๆ',h:'ดินที่ติดหางหมูพอกหนาขึ้น เหมือนกองงานบนโต๊ะ',ex:'ไม่ยอมทำการบ้านทุกวัน ปล่อยให้ดินพอกหางหมู พอใกล้ส่งงานจึงทำไม่ทัน'},
+ {img:'05',id:'ปากหวานก้นเปรี้ยว',m:'พูดจาอ่อนหวานต่อหน้า แต่ไม่จริงใจ ลับหลังกลับนินทาว่าร้าย',h:'ภาพซ้ายพูดดีต่อหน้า ภาพขวาแอบซุบซิบลับหลัง',ex:'อย่าไว้ใจคนปากหวานก้นเปรี้ยว ต่อหน้าชมเรา แต่ลับหลังกลับนินทา'},
+ {img:'06',id:'ดาบสองคม',m:'สิ่งที่มีทั้งคุณและโทษ ใช้ถูกวิธีก็เกิดประโยชน์ ใช้ผิดก็เกิดโทษ',h:'อาวุธที่คมทั้งสองด้าน ด้านหนึ่งถูก อีกด้านผิด',ex:'โทรศัพท์มือถือเป็นดาบสองคม ใช้ค้นหาความรู้ได้ แต่ถ้าเล่นเกมมากเกินไปก็เสียการเรียน'},
+ {img:'07',id:'เขียนเสือให้วัวกลัว',m:'แสดงท่าทีหรืออำนาจเพื่อข่มขู่ให้อีกฝ่ายเกรงกลัว',h:'ภาพสัตว์ดุร้ายที่วาดขึ้น ทำให้สัตว์อีกตัวตกใจกลัว',ex:'ก่อนแข่งฟุตบอล ทีมของเราซ้อมโชว์ลีลาเก่ง ๆ ให้คู่แข่งดู เพื่อเขียนเสือให้วัวกลัว'},
+ {img:'08',id:'สีซอให้ควายฟัง',m:'แนะนำหรือสั่งสอนคนที่ไม่สนใจหรือไม่เข้าใจ ย่อมไม่ได้ผล',h:'เด็กเล่นดนตรีอย่างตั้งใจ แต่ผู้ฟังไม่สนใจเลย',ex:'เตือนน้องให้เก็บของเล่นกี่ครั้งก็ไม่ฟัง เหมือนสีซอให้ควายฟัง',n:'เป็นการพูดเปรียบเทียบ ไม่ควรใช้ดูถูกผู้อื่นต่อหน้า'},
+ {img:'09',id:'ตาบอดได้แว่น',m:'ได้สิ่งของที่ไม่เป็นประโยชน์ต่อตนเอง เพราะไม่รู้คุณค่าหรือใช้ไม่ได้',h:'ของที่ได้รับเป็นสิ่งที่ผู้รับใช้ประโยชน์ไม่ได้',ex:'คุณปู่ไม่เคยใช้คอมพิวเตอร์ แต่จับฉลากได้เมาส์ไร้สาย เหมือนตาบอดได้แว่น'},
+ {img:'10',id:'ท่าดีทีเหลว',m:'ตอนแรกทำท่าว่าจะดีหรือเก่ง แต่ผลที่ออกมากลับไม่ได้เรื่อง',h:'ท่าทางมั่นใจมาก แต่ผลงานบนขาตั้งภาพกลับธรรมดา',ex:'เขาประกาศว่าจะวาดภาพสวยที่สุดในห้อง แต่ผลงานออกมาธรรมดามาก ท่าดีทีเหลวจริง ๆ'}
+];
+const EXTRA=['น้ำขึ้นให้รีบตัก','กระต่ายตื่นตูม','วัวหายล้อมคอก','เส้นผมบังภูเขา','ปิดทองหลังพระ','เข็นครกขึ้นภูเขา','กินน้ำใต้ศอก','คางคกขึ้นวอ','จับแพะชนแกะ','หนูตกถังข้าวสาร','ขมเป็นยา หวานเป็นลม','จับเสือมือเปล่า'];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const K=['ก','ข','ค','ง'];
+let order=[],i=0,score=0,step=1,usedHint=false,res=[],player='';
+let ac=null,muted=false;
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+try{muted=localStorage.getItem('idiom-mute')==='1'}catch(e){}
+function tone(f,t0,dur,type,vol,f2){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+dur);g.gain.setValueAtTime(0.0001,t0);g.gain.exponentialRampToValueAtTime(vol,t0+.02);g.gain.exponentialRampToValueAtTime(0.0001,t0+dur);o.connect(g).connect(ac.destination);o.start(t0);o.stop(t0+dur+.05)}
+function sfx(kind){if(muted)return;try{ctx();if(kind==='right'||kind==='wrong'||kind==='fanfare')duck();const t=ac.currentTime;
+ if(kind==='click'){tone(520,t,.07,'square',.06,380)}
+ else if(kind==='right'){[523,659,784,1047].forEach((f,k)=>tone(f,t+k*.09,.22,'triangle',.16));tone(1568,t+.38,.35,'sine',.08)}
+ else if(kind==='wrong'){tone(392,t,.28,'sawtooth',.07,370);tone(370,t+.3,.28,'sawtooth',.07,349);tone(349,t+.6,.6,'sawtooth',.07,262)}
+ else if(kind==='hint'){tone(880,t,.12,'sine',.08);tone(1175,t+.1,.2,'sine',.08)}
+ else if(kind==='next'){tone(660,t,.08,'triangle',.08);tone(880,t+.07,.1,'triangle',.08)}
+ else if(kind==='fanfare'){[392,523,659,784].forEach((f,k)=>tone(f,t+k*.14,.25,'triangle',.15));[523,659,784].forEach(f=>tone(f,t+.62,.9,'triangle',.1))}
+ else if(kind==='soft'){[392,494,587].forEach((f,k)=>tone(f,t+k*.16,.4,'sine',.1))}
+}catch(e){}}
+function ctx(){ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac}
+/* เพลงบรรเลงประกอบ: บันไดเสียงเพนทาโทนิก + เบส + ฉิ่งฉับ */
+let musicOn=true,mg=null,timer=0,nextT=0,stepI=0;
+try{musicOn=localStorage.getItem('idiom-music')!=='0'}catch(e){}
+const BPM=104,SD=60/BPM/2,MV=.32,_=null;
+const MEL=[76,_,79,81,79,_,76,74, 72,_,74,76,74,_,_,_, 81,_,79,76,79,_,81,84, 81,79,76,_,74,_,_,_,
+           72,74,76,_,79,_,76,_, 81,_,84,_,81,79,_,_, 76,79,81,79,76,74,72,_, 74,_,76,_,72,_,_,_];
+const BAS=[48,45,50,43,48,45,43,48];
+const hz=m=>440*Math.pow(2,(m-69)/12);
+function mnote(f,t,dur,type,vol){const o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g).connect(mg);o.start(t);o.stop(t+dur+.05)}
+let nbuf=null;function noise(t,dur,vol){if(!nbuf){nbuf=ac.createBuffer(1,ac.sampleRate*.2,ac.sampleRate);const d=nbuf.getChannelData(0);for(let k=0;k<d.length;k++)d[k]=Math.random()*2-1}
+ const s=ac.createBufferSource(),f=ac.createBiquadFilter(),g=ac.createGain();s.buffer=nbuf;f.type='highpass';f.frequency.value=5000;g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0001,t+dur);s.connect(f).connect(g).connect(mg);s.start(t);s.stop(t+dur+.02)}
+function playStep(k,t){const m=MEL[k%64],bar=Math.floor(k/8)%8,b=k%8;
+ if(m){mnote(hz(m),t,.32,'triangle',.18);mnote(hz(m)*2,t,.12,'sine',.04)}
+ if(b===0||b===4)mnote(hz(BAS[bar]),t,SD*3.2,'sine',.22);
+ if(b===2)mnote(hz(BAS[bar]+12),t,SD*1.5,'sine',.08);
+ if(b===2){mnote(2637,t,.45,'sine',.035);mnote(3951,t,.3,'sine',.02)}
+ if(b===6)noise(t,.05,.06);
+ if(b%2===1)noise(t,.02,.015)}
+function sched(){while(nextT<ac.currentTime+.15){playStep(stepI,nextT);stepI++;nextT+=SD}}
+function startMusic(){if(!musicOn||timer)return;try{ctx();if(!mg){mg=ac.createGain();mg.connect(ac.destination)}
+ mg.gain.cancelScheduledValues(ac.currentTime);mg.gain.setValueAtTime(.0001,ac.currentTime);mg.gain.exponentialRampToValueAtTime(MV,ac.currentTime+1.2);
+ nextT=ac.currentTime+.08;timer=setInterval(sched,25)}catch(e){}}
+function stopMusic(){if(!timer)return;clearInterval(timer);timer=0;if(mg){const t=ac.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(Math.max(mg.gain.value,.0001),t);mg.gain.exponentialRampToValueAtTime(.0001,t+.4)}}
+function duck(){if(!mg||!timer)return;const t=ac.currentTime;mg.gain.cancelScheduledValues(t);mg.gain.setValueAtTime(Math.max(mg.gain.value,.001),t);mg.gain.linearRampToValueAtTime(MV*.3,t+.08);mg.gain.linearRampToValueAtTime(MV*.3,t+1.1);mg.gain.linearRampToValueAtTime(MV,t+1.8)}
+function setMusic(){$('music').textContent='เพลง: '+(musicOn?'เปิด':'ปิด');$('music').setAttribute('aria-pressed',musicOn)}
+$('music').onclick=()=>{musicOn=!musicOn;setMusic();try{localStorage.setItem('idiom-music',musicOn?'1':'0')}catch(e){}musicOn?startMusic():stopMusic()};setMusic();
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopMusic();else if(started)startMusic()});
+let started=false;
+function setMute(){$('mute').textContent='เสียง: '+(muted?'ปิด':'เปิด');$('mute').setAttribute('aria-pressed',muted)}
+$('mute').onclick=()=>{muted=!muted;setMute();try{localStorage.setItem('idiom-mute',muted?'1':'0')}catch(e){}if(!muted)sfx('click')};setMute();
+const cv=$('fx'),cx=cv.getContext('2d');let parts=[],raf=0;
+function confetti(x,y,n){if(RM)return;cv.width=innerWidth;cv.height=innerHeight;const C=['#ffb703','#d63a70','#2e2a8f','#4fd38a','#7d77f0'];
+ for(let k=0;k<n;k++){const a=Math.random()*Math.PI*2,v=4+Math.random()*7;parts.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-5,r:4+Math.random()*5,c:C[k%5],rot:Math.random()*6,life:70+Math.random()*30})}
+ if(!raf)raf=requestAnimationFrame(tick)}
+function tick(){cx.clearRect(0,0,cv.width,cv.height);parts=parts.filter(q=>q.life-->0);
+ for(const q of parts){q.vy+=.25;q.vx*=.99;q.x+=q.vx;q.y+=q.vy;q.rot+=.2;cx.save();cx.translate(q.x,q.y);cx.rotate(q.rot);cx.globalAlpha=Math.min(1,q.life/30);cx.fillStyle=q.c;cx.fillRect(-q.r,-q.r/2,q.r*2,q.r);cx.restore()}
+ raf=parts.length?requestAnimationFrame(tick):0;if(!raf)cx.clearRect(0,0,cv.width,cv.height)}
+function plus(el,txt){const r=el.getBoundingClientRect(),d=document.createElement('div');d.className='plus';d.textContent=txt;d.style.left=(r.left+r.width/2)+'px';d.style.top=(r.top)+'px';document.body.appendChild(d);setTimeout(()=>d.remove(),1000)}
+const PRAISE=['ถูกต้อง! เก่งมาก','เยี่ยมไปเลย!','สุดยอดนักสืบ!','ตาไวมาก ถูกเผง!','ใช่แล้ว เก่งจริง ๆ'];
+const CHEER=['ไม่เป็นไรนะ ด่านหน้าเอาใหม่ สู้ ๆ!','เกือบแล้ว! ลองจำสำนวนนี้ไว้นะ','ผิดเป็นครู ครั้งหน้าต้องได้แน่!','ไม่ต้องเสียใจ นักสืบเก่ง ๆ ก็เคยพลาด','ใจเย็น ๆ ค่อย ๆ ดูภาพให้ดี เธอทำได้!'];
+const pickOne=a=>a[Math.floor(Math.random()*a.length)];
+$('collage').innerHTML=D.map(d=>`<div>${pic(d)}<span>?</span></div>`).join('');
+try{$('nm').value=localStorage.getItem('idiom-name')||''}catch(e){}
+function show(s){document.querySelectorAll('.screen').forEach(x=>x.classList.toggle('on',x.id===s));window.scrollTo({top:0})}
+function dots(){$('dots').innerHTML=order.map((d,k)=>`<i class="${res[k]||''} ${k===i&&$('s-play').classList.contains('on')?'now':''}"></i>`).join('');$('score').textContent=score}
+function start(list){player=$('nm').value.trim();try{localStorage.setItem('idiom-name',player)}catch(e){}
+ order=$('rnd').checked?shuf(list):list.slice();i=0;score=0;res=[];show('s-play');ask()}
+function ask(){const d=order[i];step=1;usedHint=false;document.querySelector('.photo').classList.remove('glow','dim');
+ $('pic').innerHTML=pic(d);$('pic').setAttribute('aria-label','ภาพสำนวนข้อที่ '+(i+1));$('qno').textContent=`ด่าน ${i+1}/${order.length}`;
+ $('qtitle').textContent='ภาพนี้คือสำนวนใด';$('qsub').textContent='ขั้นที่ 1 · ตอบถูกได้ 10 คะแนน';
+ $('hint').className='hint';$('hint').textContent='คำใบ้: '+d.h;$('hintBtn').style.display='';$('hintBtn').disabled=false;
+ $('fb').className='fb';$('fb').innerHTML='';
+ const pool=shuf([...D.filter(x=>x!==d).map(x=>x.id),...EXTRA]).slice(0,3);
+ render(shuf([d.id,...pool]),d.id,false);dots()}
+function render(choices,ans,mean){
+ $('opts').innerHTML=choices.map((c,k)=>`<button class="opt${mean?' mean':''}" data-v="${esc(c)}"><span class="k">${K[k]}</span><span>${esc(c)}</span></button>`).join('');
+ $('opts').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(b,ans))}
+function pick(b,ans){const d=order[i];const ok=b.dataset.v===ans;sfx('click');b.classList.add('pressed');
+ $('opts').querySelectorAll('.opt').forEach(x=>x.disabled=true);$('hintBtn').disabled=true;
+ setTimeout(()=>reveal(b,ans,ok,d),260)}
+function reveal(b,ans,ok,d){b.classList.remove('pressed');duck();sfx(ok?'right':'wrong');
+ const ph=document.querySelector('.photo');ph.classList.remove('glow','dim');ph.classList.add(ok?'glow':'dim');
+ if(ok){const r=b.getBoundingClientRect();confetti(r.left+r.width/2,r.top+r.height/2,step===1?70:45)}
+ $('opts').querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(x.dataset.v===ans)x.classList.add('right')});
+ if(!ok)b.classList.add('wrong');
+ $('hintBtn').style.display='none';
+ if(step===1){const pts=ok?(usedHint?5:10):0;score+=pts;res[i]=ok?'ok':'no';
+  if(ok)plus(b,'+'+pts);
+  $('fb').className='fb on '+(ok?'good':'oops');
+  $('fb').innerHTML=`<h4 class="${ok?'ok':'no'}">${ok?pickOne(PRAISE)+' +'+pts+' คะแนน':'ยังไม่ถูก คำตอบคือ “'+esc(d.id)+'”'}</h4>${ok?'':`<span class="cheer">${pickOne(CHEER)}</span>`}<p>ต่อไปมาลองทายความหมายของสำนวนนี้กัน</p><div class="tools"><button class="big" id="nx">ตอบความหมาย</button></div>`;
+  $('nx').onclick=()=>{sfx('next');document.querySelector('.photo').classList.remove('glow','dim');step=2;$('qtitle').textContent=`“${d.id}” หมายความว่าอย่างไร`;$('qsub').textContent='ขั้นที่ 2 · โบนัส 5 คะแนน';$('fb').className='fb';$('hint').className='hint';
+   const wrongs=shuf(D.filter(x=>x!==d)).slice(0,2).map(x=>x.m);render(shuf([d.m,...wrongs]),d.m,true)};
+  $('nx').focus();
+ }else{if(ok){score+=5;if(res[i]==='no')res[i]='half'}else if(res[i]==='ok')res[i]='half';
+  if(ok)plus(b,'+5');
+  $('fb').className='fb on '+(ok?'good':'oops');
+  $('fb').innerHTML=`<h4 class="${ok?'ok':'no'}">${ok?pickOne(PRAISE)+' +5 คะแนน':'ยังไม่ถูกนะ'}</h4>${ok?'':`<span class="cheer">${pickOne(CHEER)}</span>`}<p><b>ความหมาย:</b> ${esc(d.m)}</p><p class="ex">${esc(d.ex)}</p>${d.n?`<p class="note">หมายเหตุ: ${esc(d.n)}</p>`:''}<div class="tools"><button class="big" id="nx">${i+1<order.length?'ข้อต่อไป':'ดูผลคะแนน'}</button></div>`;
+  $('nx').onclick=()=>{sfx('next');i++;i<order.length?ask():end()};$('nx').focus()}
+ dots()}
+$('hintBtn').onclick=()=>{if(step!==1)return;sfx('hint');usedHint=true;$('hint').classList.add('on');$('hintBtn').disabled=true;$('qsub').textContent='ขั้นที่ 1 · ใช้คำใบ้แล้ว ตอบถูกได้ 5 คะแนน'};
+function end(){const max=order.length*15,p=score/max,st=p>=.8?3:p>=.5?2:1;
+ $('stars').innerHTML='★'.repeat(st)+`<span class="off">${'★'.repeat(3-st)}</span>`;
+ $('endName').textContent=player?`${player} พิชิตได้`:'คุณพิชิตได้';
+ $('total').textContent=`${score} / ${max}`;
+ $('msg').textContent=st===3?'ภารกิจสำเร็จ! ได้ตำแหน่ง ยอดนักสำนวน':st===2?'ได้ตำแหน่ง นักสืบสำนวน อีกนิดเดียวก็ถึงยอดนักสำนวน':'ได้ตำแหน่ง นักสำนวนฝึกหัด ทบทวนด้านล่างแล้วกลับมาท้าใหม่นะ';
+ const label={ok:'ถูกทั้งสองขั้น',half:'ถูกหนึ่งขั้น',no:'ผิดทั้งสองขั้น'};
+ $('sum').innerHTML=order.map((d,k)=>`<article><figure>${pic(d)}</figure><div><span class="r">${label[res[k]]||''}</span><h3>${esc(d.id)}</h3><p>${esc(d.m)}</p></div></article>`).join('');
+ const miss=order.filter((d,k)=>res[k]!=='ok');$('wrongOnly').style.display=miss.length?'':'none';$('wrongOnly').onclick=()=>start(miss);
+ show('s-end');dots();
+ setTimeout(()=>{duck();sfx(st>=2?'fanfare':'soft');if(st>=2)confetti(innerWidth/2,innerHeight*.35,st===3?160:90)},250)}
+$('go').onclick=()=>{started=true;startMusic();sfx('next');start(D)};
+$('nm').addEventListener('keydown',e=>{if(e.key==='Enter'){started=true;startMusic();start(D)}});
+$('again').onclick=()=>start(D);
+dots();
+}
+</script>
+</body>
+</html>
