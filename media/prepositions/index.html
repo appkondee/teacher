@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Where is the cat? คำบอกตำแหน่ง</title>
+<meta name="description" content="สื่อการสอนภาษาอังกฤษ ป.2–ม.1: คำบอกตำแหน่ง prepositions of place (in, on, under, next to, behind, in front of, between, above) มีภาพและเสียง · ลากแมวไปตามคำสั่ง · ดูภาพเลือกประโยค">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#6d28d9,#4c1d95);--wall:light-dark(#fef9c3,#2a2617);--wood:light-dark(#92400e,#a16207);--boxc:light-dark(#d97706,#b45309)}
+.scene{max-width:560px;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid var(--line);touch-action:none;user-select:none}
+.scene svg{display:block;width:100%;height:auto}
+.scene text{font-family:"Noto Color Emoji","Apple Color Emoji","Segoe UI Emoji",sans-serif}
+.preps{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+@media(max-width:560px){.preps{grid-template-columns:repeat(2,1fr)}}
+.preps button{font:600 18px Sarabun,sans-serif;line-height:1.2}
+.preps button small{display:block;font-weight:400;font-size:14px;color:var(--mute)}
+.sent{font:600 clamp(24px,3.6vw,34px)/1.35 Sarabun,sans-serif;margin:0;text-align:center}
+.sent b{color:var(--acc)}
+.cat{cursor:grab}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>Where is the cat? คำบอกตำแหน่ง</h1>
+<p>in · on · under · next to · behind · in front of · between · above · ป.2–ม.1</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="learn" role="tab">เรียนรู้<small>Learn</small></button>
+<button class="tab" data-v="drag" role="tab">ลากแมว<small>Put the cat…</small></button>
+<button class="tab" data-v="quiz" role="tab">ดูภาพเลือกประโยค<small>Quiz</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-learn"><div class="play">
+<div><div class="scene"><svg id="s1" viewBox="0 0 400 320" role="img" aria-label="ภาพแมวกับกล่อง"></svg></div>
+<p class="sent" id="lSent" style="margin-top:10px"></p><p class="mute" id="lTh" style="text-align:center;margin:4px 0 0"></p></div>
+<div class="panel"><div class="card"><div class="preps" id="preps"></div></div>
+<div class="card row"><button type="button" class="pri" id="lSay">🔊 ฟังประโยค</button><button type="button" id="lSlow">🐢 ช้า</button></div></div>
+</div></section>
+
+<section class="view" id="v-drag"><div class="play">
+<div><div class="scene"><svg id="s2" viewBox="0 0 400 320" role="img" aria-label="ลากแมวไปวางตามคำสั่ง"></svg></div></div>
+<div class="panel"><div class="card"><p class="sent" id="dSent" style="text-align:left"></p><p class="mute" id="dTh" style="margin:4px 0 0"></p>
+<div class="row" style="margin-top:8px"><button type="button" id="dSay">🔊 ฟัง</button><button type="button" id="dTh2">ดูคำแปล</button></div>
+<div class="msg" id="dMsg" aria-live="polite" style="margin-top:8px"></div><button type="button" class="pri" id="dNext" hidden>Next →</button></div>
+<div class="card"><h3>คะแนน</h3><p class="big" id="dScore" style="margin:0">0 / 0</p></div>
+<div class="card mute" style="font-size:15px">ลากแมว 🐈 ไปวางให้ตรงกับประโยค แล้วปล่อยนิ้ว</div></div>
+</div></section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div><div class="scene"><svg id="s3" viewBox="0 0 400 320" role="img" aria-label="ภาพสำหรับคำถาม"></svg></div></div>
+<div class="panel"><div class="card"><p class="big" style="margin:0 0 8px">Where is the cat?</p><div class="choices" id="qCh" style="grid-template-columns:1fr"></div><div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><button type="button" class="pri" id="qNext" hidden>Next →</button></div>
+<div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0">0 / 0</p></div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  // #แท็บ ที่ชื่อซ้ำกับ id ขององค์ประกอบ ทำให้เบราว์เซอร์เลื่อนหน้าลงเองตอนเปิด → กลับขึ้นบนสุด
+  const top = () => { if (tabs.some(t => '#' + t.dataset.v === location.hash)) scrollTo(0, 0); };
+  top(); addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = /[?&]from=student/.test(location.search) ? 'https://appkondee.github.io/student/#media' : e.currentTarget.href; // เปิดจากแอปนักเรียน → กลับแอปนักเรียน
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// คำ, แปล, ตำแหน่งแมว [x, y(baseline), ขนาด], วาดก่อนกล่อง (ถูกบัง), ใช้กล่อง 2 ใบ
+const P = {
+  in: ['ใน', [200, 140, 64], 1], on: ['บน', [200, 112, 64]], under: ['ใต้', [200, 298, 64]], 'next to': ['ข้าง ๆ', [276, 188, 60]],
+  behind: ['ข้างหลัง', [228, 168, 54], 1], 'in front of': ['ข้างหน้า', [192, 212, 80]], between: ['ระหว่าง', [200, 188, 54], 0, 1], above: ['เหนือ (ลอยอยู่ข้างบน)', [200, 64, 60]]};
+const KEYS = Object.keys(P);
+const sentOf = k => 'The cat is ' + k + ' the box' + (P[k][3] ? 'es' : '') + '.';
+const thOf = k => 'แมวอยู่' + P[k][0] + (P[k][3] ? 'กล่องสองใบ' : 'กล่อง');
+function box(x, y, w, h) { return '<g><rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="4" style="fill:var(--boxc)"/><rect x="' + x + '" y="' + y + '" width="' + w + '" height="9" style="fill:#78350f"/><path d="M' + (x + w / 2) + ' ' + (y + 14) + 'v' + (h - 22) + '" stroke="#fde68a" stroke-width="3" opacity=".6"/></g>'; }
+function scene(svg, k, cat) {
+  const two = P[k] && P[k][3], c = cat || P[k][1], behind = !cat && P[k][2];
+  const boxes = two ? box(120, 124, 56, 66) + box(224, 124, 56, 66) : box(160, 110, 80, 80);
+  const catS = '<text class="cat" x="' + c[0] + '" y="' + c[1] + '" font-size="' + c[2] + '" text-anchor="middle">🐈</text>';
+  svg.innerHTML = '<rect width="400" height="300" style="fill:var(--wall)"/><rect y="300" width="400" height="20" style="fill:#a8a29e"/>'
+    + '<rect x="120" y="200" width="10" height="100" style="fill:var(--wood)"/><rect x="270" y="200" width="10" height="100" style="fill:var(--wood)"/>'
+    + (behind ? catS : '') + '<rect x="108" y="190" width="184" height="12" rx="3" style="fill:var(--wood)"/>' + boxes + (behind ? '' : catS);
+}
+
+// เรียนรู้
+let cur = 'on';
+$('preps').innerHTML = KEYS.map(k => '<button type="button" data-k="' + k + '">' + k + '<small>' + P[k][0].split(' (')[0] + '</small></button>').join('');
+function lShow(talk) {
+  scene($('s1'), cur); $('lSent').innerHTML = 'The cat is <b>' + cur + '</b> the box' + (P[cur][3] ? 'es' : '') + '.'; $('lTh').textContent = thOf(cur);
+  $('preps').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === cur)); if (talk) speak(sentOf(cur), 'en-US');
+}
+$('preps').onclick = e => { const b = e.target.closest('button'); if (b) { cur = b.dataset.k; lShow(true); } };
+$('lSay').onclick = () => speak(sentOf(cur), 'en-US'); $('lSlow').onclick = () => speak(sentOf(cur), 'en-US', .6);
+
+// ลากแมว (ใช้ได้ 6 คำ ที่ลากแล้ววัดตำแหน่งได้ชัด)
+const DK = ['in', 'on', 'under', 'next to', 'above', 'between'];
+function zone(x, y, two) {
+  if (two) { if (x > 178 && x < 222 && y > 120 && y < 196) return 'between'; if (y > 205 && x > 108 && x < 292) return 'under'; if (y < 120) return 'on/above'; return ''; }
+  if (x > 160 && x < 240 && y > 100 && y < 178) return 'in';
+  if (x > 145 && x < 255 && y >= 64 && y <= 100) return 'on';
+  if (x > 130 && x < 270 && y < 64) return 'above';
+  if (y > 205 && x > 108 && x < 292) return 'under';
+  if (y > 120 && y < 196 && ((x > 240 && x < 300) || (x > 100 && x < 160))) return 'next to';
+  return '';
+}
+const D = { k: 'on', pos: null, ok: 0, n: 0, done: false, drag: null };
+function dNew() {
+  D.k = pick(DK.filter(k => k !== D.k)); D.done = false; D.pos = [50, 290, 60];
+  scene($('s2'), D.k, D.pos); $('dSent').innerHTML = 'Put the cat <b>' + D.k + '</b> the box' + (P[D.k][3] ? 'es' : '') + '.'; $('dTh').textContent = '';
+  $('dMsg').textContent = ''; $('dMsg').className = 'msg'; $('dNext').hidden = true; $('dScore').textContent = D.ok + ' / ' + D.n;
+}
+const svgPt = (svg, e) => { const b = svg.getBoundingClientRect(); return [(e.clientX - b.left) / b.width * 400, (e.clientY - b.top) / b.height * 320]; };
+$('s2').addEventListener('pointerdown', e => { if (D.done || !e.target.closest('.cat')) return; e.preventDefault(); const p = svgPt($('s2'), e); D.drag = [p[0] - D.pos[0], p[1] - D.pos[1]]; $('s2').setPointerCapture && $('s2').setPointerCapture(e.pointerId); });
+$('s2').addEventListener('pointermove', e => { if (!D.drag) return; const p = svgPt($('s2'), e); D.pos = [Math.max(20, Math.min(380, p[0] - D.drag[0])), Math.max(40, Math.min(318, p[1] - D.drag[1])), 60]; const t = $('s2').querySelector('.cat'); t.setAttribute('x', D.pos[0]); t.setAttribute('y', D.pos[1]); });
+function dDrop() {
+  if (!D.drag) return; D.drag = null; const two = P[D.k][3], z = zone(D.pos[0], D.pos[1] - 28, two);
+  if (!z) { $('dMsg').textContent = 'วางให้ใกล้กล่องอีกนิด แล้วลองใหม่'; $('dMsg').className = 'msg'; return; }
+  const ok = z === D.k; D.done = true; D.n++; if (ok) D.ok++; beep(ok);
+  if (ok) scene($('s2'), D.k); else if (P[z]) scene($('s2'), D.k, P[z][1]);
+  $('dMsg').textContent = ok ? '✓ Great! ' + sentOf(D.k) : '✗ ตอนนี้แมวอยู่ ' + (P[z] ? z + ' (' + P[z][0] + ')' : 'ผิดที่') + ' · ประโยคต้องการ ' + D.k + ' (' + P[D.k][0] + ')';
+  $('dMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('dNext').hidden = false; $('dScore').textContent = D.ok + ' / ' + D.n; if (ok) speak(sentOf(D.k), 'en-US');
+}
+$('s2').addEventListener('pointerup', dDrop); $('s2').addEventListener('pointercancel', dDrop);
+$('dSay').onclick = () => speak('Put the cat ' + D.k + ' the box' + (P[D.k][3] ? 'es' : '') + '.', 'en-US');
+$('dTh2').onclick = () => { $('dTh').textContent = 'วางแมวไว้' + P[D.k][0] + (P[D.k][3] ? 'กล่องสองใบ' : 'กล่อง'); };
+$('dNext').onclick = dNew;
+
+// ดูภาพเลือกประโยค
+const Q = { k: 'on', ok: 0, n: 0, done: false };
+function qNew() {
+  Q.k = pick(KEYS.filter(k => k !== Q.k)); Q.done = false; scene($('s3'), Q.k);
+  const opts = shuffle([Q.k].concat(shuffle(KEYS.filter(k => k !== Q.k)).slice(0, 3)));
+  $('qCh').innerHTML = opts.map(k => '<button type="button" data-k="' + k + '" style="font-family:Sarabun,sans-serif;font-weight:600">' + sentOf(k) + '</button>').join('');
+  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qScore').textContent = Q.ok + ' / ' + Q.n;
+}
+$('qCh').onclick = e => { const b = e.target.closest('button'); if (!b || Q.done) return; Q.done = true; Q.n++; const ok = b.dataset.k === Q.k; if (ok) Q.ok++; beep(ok);
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('qCh').querySelector('[data-k="' + Q.k + '"]').classList.add('ok');
+  $('qMsg').textContent = (ok ? '✓ Correct! ' : '✗ ') + sentOf(Q.k) + ' = ' + thOf(Q.k); $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('qNext').hidden = false; $('qScore').textContent = Q.ok + ' / ' + Q.n; speak(sentOf(Q.k), 'en-US'); };
+$('qNext').onclick = qNew;
+
+lShow(false); dNew(); qNew();
+initTabs();
+</script>
+</body>
+</html>

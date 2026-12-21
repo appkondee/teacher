@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>จำนวนเต็มบนเส้นจำนวน บวก ลบ</title>
+<meta name="description" content="สื่อการสอนคณิตศาสตร์ ม.1: จำนวนเต็มบวก ลบ ศูนย์ บนเส้นจำนวน จำนวนตรงข้าม ค่าสัมบูรณ์ เปรียบเทียบ การบวกลบจำนวนเต็มด้วยการกระโดดบนเส้นจำนวน และแบบฝึกหัด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#1d4ed8,#1e3a8a);--pos:light-dark(#2563eb,#7da2ff);--neg:light-dark(#dc2626,#ff7b7b)}
+.nl{background:var(--board);border:2px solid var(--line);border-radius:14px;padding:6px;touch-action:none;user-select:none}
+.nl svg{display:block;width:100%;height:auto}
+.nl text{font-family:Mitr,sans-serif;fill:var(--ink)}
+.eq{font:500 clamp(28px,5vw,46px)/1.3 Mitr,sans-serif;text-align:center;margin:6px 0}
+.eq .p{color:var(--pos)}.eq .n{color:var(--neg)}
+.stp{display:grid;grid-template-columns:auto 1fr auto;gap:8px;align-items:center}
+.stp b{font:500 28px Mitr,sans-serif;min-width:70px;text-align:center}
+.cmp{display:flex;gap:10px;justify-content:center;align-items:center;font:500 clamp(36px,7vw,60px) Mitr,sans-serif;margin:8px 0}
+.cmp button{font:500 30px Mitr,sans-serif;min-width:72px}
+.in{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.in input{width:120px;text-align:center;font:500 26px Mitr,sans-serif}
+.rules{margin:0;padding-left:20px;font-size:16px}.rules li{margin:4px 0}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>จำนวนเต็มบนเส้นจำนวน</h1>
+<p>จำนวนเต็มบวก ลบ ศูนย์ · จำนวนตรงข้าม · ค่าสัมบูรณ์ · บวกลบด้วยการกระโดด · ม.1</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="line" role="tab">เส้นจำนวน<small>ตรงข้าม · ค่าสัมบูรณ์</small></button>
+<button class="tab" data-v="hop" role="tab">บวก ลบ<small>กระโดดบนเส้น</small></button>
+<button class="tab" data-v="cmp" role="tab">มากกว่า น้อยกว่า<small>เกม</small></button>
+<button class="tab" data-v="quiz" role="tab">แบบฝึกหัด<small>คิดเลข</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-line"><div class="play">
+<div><div class="nl"><svg id="nl1" viewBox="0 0 800 170" role="img" aria-label="เส้นจำนวน แตะหรือลากจุดเพื่อเลือกจำนวน"></svg></div>
+<p class="mute" style="text-align:center">แตะหรือลากจุดบนเส้นจำนวน</p></div>
+<div class="panel"><div class="card"><div class="eq" id="lN"></div><div id="lInfo" style="font-size:17px"></div>
+<div class="row" style="margin-top:8px"><button type="button" id="lM">− 1</button><button type="button" id="lP">+ 1</button><button type="button" id="lO">↔ จำนวนตรงข้าม</button></div></div>
+<div class="card mute" style="font-size:15px">💡 จำนวนที่อยู่<b>ทางขวา</b>บนเส้นจำนวน <b>มากกว่า</b>เสมอ · จำนวนตรงข้ามอยู่ห่างจาก 0 เท่ากันคนละฝั่ง · ค่าสัมบูรณ์ |a| คือระยะห่างจาก 0 (ไม่ติดลบ)</div></div>
+</div></section>
+
+<section class="view" id="v-hop"><div class="play">
+<div><div class="nl"><svg id="nl2" viewBox="0 0 800 210" role="img" aria-label="เส้นจำนวนแสดงการกระโดด"></svg></div>
+<div class="eq" id="hEq"></div><p class="mute" id="hTxt" style="text-align:center;margin:0"></p></div>
+<div class="panel"><div class="card"><h3>ตั้งโจทย์</h3>
+<div class="stp"><button type="button" data-a="-1">−</button><b id="hA"></b><button type="button" data-a="1">+</button></div>
+<div class="seg" id="hOp" style="margin:8px 0"><button type="button" data-o="+">บวก +</button><button type="button" data-o="-">ลบ −</button></div>
+<div class="stp"><button type="button" data-b="-1">−</button><b id="hB"></b><button type="button" data-b="1">+</button></div>
+<div class="row" style="margin-top:10px"><button type="button" class="pri" id="hGo">▶ กระโดด</button><button type="button" id="hRand">🎲 สุ่ม</button></div></div>
+<div class="card"><h3>หลักจำ</h3><ul class="rules"><li><b>บวกจำนวนบวก</b> → กระโดดไป<b>ทางขวา</b></li><li><b>บวกจำนวนลบ</b> → กระโดดไป<b>ทางซ้าย</b></li><li><b>ลบ</b> = บวกด้วยจำนวนตรงข้าม: a − b = a + (−b)</li></ul></div></div>
+</div></section>
+
+<section class="view" id="v-cmp"><div class="play">
+<div><div class="card"><p class="big" style="margin:0;text-align:center">เติมเครื่องหมายให้ถูก</p><div class="cmp"><span id="cA"></span><span id="cS" style="min-width:60px;text-align:center;color:var(--acc)">?</span><span id="cB"></span></div>
+<div class="row" style="justify-content:center" id="cCh"><button type="button" data-s="<">&lt;</button><button type="button" data-s="=">=</button><button type="button" data-s=">">&gt;</button></div>
+<div class="msg" id="cMsg" aria-live="polite" style="text-align:center;margin-top:8px"></div>
+<div class="nl" style="margin-top:8px"><svg id="nl3" viewBox="0 0 800 120"></svg></div>
+<div class="row" style="justify-content:center;margin-top:8px"><button type="button" class="pri" id="cNext" hidden>ข้อต่อไป →</button></div></div></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="cScore" style="margin:0">0 / 0</p><div class="seg sm" id="cLv" style="margin-top:8px"><button type="button" data-l="1">จำนวนเต็ม</button><button type="button" data-l="2">มีค่าสัมบูรณ์ |a|</button></div></div></div>
+</div></section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div><div class="card"><div class="eq" id="qEq"></div>
+<div class="in"><button type="button" id="qNeg" title="สลับเครื่องหมายบวก/ลบ">±</button><input id="qIn" inputmode="numeric" autocomplete="off" aria-label="คำตอบ"><button type="button" class="pri" id="qChk">ตรวจ</button></div>
+<div class="msg" id="qMsg" aria-live="polite" style="text-align:center;margin-top:8px"></div>
+<div class="nl" id="qNlW" hidden style="margin-top:8px"><svg id="nl4" viewBox="0 0 800 210"></svg></div>
+<div class="row" style="justify-content:center;margin-top:8px"><button type="button" id="qShow">👀 ดูบนเส้นจำนวน</button><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button></div></div></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0">0 / 0</p>
+<div class="seg sm" id="qLv" style="margin-top:8px"><button type="button" data-l="1">บวก</button><button type="button" data-l="2">ลบ</button><button type="button" data-l="3">ผสม 3 จำนวน</button></div></div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  // #แท็บ ที่ชื่อซ้ำกับ id ขององค์ประกอบ ทำให้เบราว์เซอร์เลื่อนหน้าลงเองตอนเปิด → กลับขึ้นบนสุด
+  const top = () => { if (tabs.some(t => '#' + t.dataset.v === location.hash)) scrollTo(0, 0); };
+  top(); addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = /[?&]from=student/.test(location.search) ? 'https://appkondee.github.io/student/#media' : e.currentTarget.href; // เปิดจากแอปนักเรียน → กลับแอปนักเรียน
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+const SVGNS = 'http://www.w3.org/2000/svg';
+const fmt = n => n < 0 ? '−' + (-n) : String(n);
+const par = n => n < 0 ? '(' + fmt(n) + ')' : fmt(n);
+const col = n => n > 0 ? 'p' : n < 0 ? 'n' : '';
+const cssv = (() => { const pr = document.createElement('i'); document.body.appendChild(pr); return v => { pr.style.color = 'var(' + v + ')'; return getComputedStyle(pr).color; }; })();
+// วาดเส้นจำนวน lo..hi ในกล่องกว้าง 800 · คืนฟังก์ชันแปลงจำนวน → x
+function drawLine(svg, lo, hi, y, marks) {
+  const W = 800, pad = 30, step = (W - 2 * pad) / (hi - lo), X = n => pad + (n - lo) * step;
+  let h = '<line x1="8" y1="' + y + '" x2="792" y2="' + y + '" stroke="currentColor" stroke-width="3" style="color:var(--ink)"/><path d="M792 ' + y + 'l-12 -7v14z M8 ' + y + 'l12 -7v14z" fill="' + cssv('--ink') + '"/>';
+  const sc = 800 / (svg.getBoundingClientRect().width || 800), fs = Math.min(40, Math.max(20, 19 * sc)), every = step * 2 < fs * 1.4 ? 5 : step < fs * 1.4 ? 2 : 1;
+  for (let n = lo; n <= hi; n++) { const big = n % every === 0, c = n > 0 ? cssv('--pos') : n < 0 ? cssv('--neg') : cssv('--ink');
+    h += '<line x1="' + X(n) + '" y1="' + (y - (big ? 10 : 5)) + '" x2="' + X(n) + '" y2="' + (y + (big ? 10 : 5)) + '" stroke="' + c + '" stroke-width="' + (n === 0 ? 4 : 2) + '"/>';
+    if (big) h += '<text x="' + X(n) + '" y="' + (y + 14 + fs) + '" text-anchor="middle" font-size="' + fs.toFixed(0) + '" style="fill:' + c + '">' + fmt(n) + '</text>'; }
+  svg.innerHTML = h + (marks || ''); return X;
+}
+function range(vals, min) { let lo = Math.min(0, ...vals) - 2, hi = Math.max(0, ...vals) + 2; while (hi - lo < (min || 12)) { lo--; hi++; } return [lo, hi]; }
+
+// 1) เส้นจำนวน
+let L = 3;
+function lDraw() {
+  const X = drawLine($('nl1'), -10, 10, 80), o = -L;
+  let mk = '';
+  if (L !== 0) mk += '<circle cx="' + X(o) + '" cy="80" r="11" fill="none" stroke="' + cssv('--mute') + '" stroke-width="3" stroke-dasharray="4 3"/>'
+    + '<path d="M' + X(0) + ' 52 H' + X(L) + '" stroke="' + cssv(L > 0 ? '--pos' : '--neg') + '" stroke-width="5"/><text x="' + (X(0) + X(L)) / 2 + '" y="42" text-anchor="middle" font-size="20">|' + fmt(L) + '| = ' + Math.abs(L) + '</text>';
+  mk += '<circle id="dot" cx="' + X(L) + '" cy="80" r="14" fill="' + cssv(L > 0 ? '--pos' : L < 0 ? '--neg' : '--ink') + '" style="cursor:grab"/>';
+  $('nl1').insertAdjacentHTML('beforeend', mk + '<rect id="hit" x="0" y="20" width="800" height="140" fill="transparent"/>');
+  $('lN').innerHTML = '<span class="' + col(L) + '">' + fmt(L) + '</span>';
+  $('lInfo').innerHTML = (L > 0 ? 'เป็น<b>จำนวนเต็มบวก</b> อยู่ทางขวาของ 0' : L < 0 ? 'เป็น<b>จำนวนเต็มลบ</b> อยู่ทางซ้ายของ 0' : '<b>ศูนย์</b> ไม่เป็นทั้งบวกและลบ')
+    + '<br>จำนวนตรงข้าม: <b>' + fmt(o) + '</b><br>ค่าสัมบูรณ์: |' + fmt(L) + '| = <b>' + Math.abs(L) + '</b> (ห่างจาก 0 อยู่ ' + Math.abs(L) + ' หน่วย)';
+}
+function svgX(svg, ev) { const b = svg.getBoundingClientRect(); return (ev.clientX - b.left) / b.width * 800; }
+let lDrag = false;
+const lSet = ev => { const v = Math.round((svgX($('nl1'), ev) - 30) / 37 - 10); const n = Math.max(-10, Math.min(10, v)); if (n !== L) { L = n; lDraw(); } };
+$('nl1').addEventListener('pointerdown', e => { lDrag = true; $('nl1').setPointerCapture && e.pointerId !== undefined && $('nl1').setPointerCapture(e.pointerId); lSet(e); });
+$('nl1').addEventListener('pointermove', e => { if (lDrag) lSet(e); });
+addEventListener('pointerup', () => { lDrag = false; });
+$('lM').onclick = () => { if (L > -10) { L--; lDraw(); } }; $('lP').onclick = () => { if (L < 10) { L++; lDraw(); } }; $('lO').onclick = () => { L = -L; lDraw(); };
+
+// 2) กระโดด
+const H = { a: -3, b: 5, op: '+', t: null };
+function hops(a, b, op) { const add = op === '+' ? b : -b; return { add, res: a + add }; }
+function hDraw(svg, a, b, op, upto, showRes) {
+  const { add, res } = hops(a, b, op), [lo, hi] = range([a, res]);
+  const pad = 30, step = 740 / (hi - lo), X = n => pad + (n - lo) * step, y = 140;
+  let mk = '<circle cx="' + X(a) + '" cy="' + y + '" r="10" fill="' + cssv('--ink') + '"/><text x="' + X(a) + '" y="' + (y - 18) + '" text-anchor="middle" font-size="16">เริ่ม</text>';
+  const dir = Math.sign(add), n = Math.min(Math.abs(add), upto == null ? Math.abs(add) : upto), c = cssv(dir > 0 ? '--pos' : '--neg');
+  for (let i = 0; i < n; i++) { const x1 = X(a + dir * i), x2 = X(a + dir * (i + 1)), h = Math.min(60, step * 0.9 + 10);
+    mk += '<path d="M' + x1 + ' ' + (y - 4) + ' Q' + (x1 + x2) / 2 + ' ' + (y - h) + ' ' + x2 + ' ' + (y - 4) + '" fill="none" stroke="' + c + '" stroke-width="3"/><path d="M' + x2 + ' ' + (y - 4) + ' l' + (-dir * 9) + ' -9 l' + (dir * 2) + ' 9z" fill="' + c + '"/>'; }
+  const at = a + dir * n;
+  mk += '<text x="' + X(at) + '" y="' + (y - 10) + '" text-anchor="middle" font-size="30">🐸</text>';
+  if (showRes && n === Math.abs(add)) mk += '<circle cx="' + X(res) + '" cy="' + y + '" r="12" fill="none" stroke="' + cssv('--acc') + '" stroke-width="4"/>';
+  drawLine(svg, lo, hi, y, mk);
+}
+function hShow(done) {
+  const { add, res } = hops(H.a, H.b, H.op);
+  $('hA').textContent = fmt(H.a); $('hB').textContent = fmt(H.b);
+  $('hOp').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.o === H.op));
+  $('hEq').innerHTML = '<span class="' + col(H.a) + '">' + par(H.a) + '</span> ' + (H.op === '+' ? '+' : '−') + ' <span class="' + col(H.b) + '">' + par(H.b) + '</span>'
+    + (H.op === '-' ? ' = <span class="' + col(H.a) + '">' + par(H.a) + '</span> + <span class="' + col(-H.b) + '">' + par(-H.b) + '</span>' : '') + ' = ' + (done ? '<b class="' + col(res) + '">' + fmt(res) + '</b>' : '?');
+  $('hTxt').textContent = add === 0 ? 'บวกหรือลบด้วย 0 อยู่ที่เดิม' : 'เริ่มที่ ' + fmt(H.a) + ' แล้วกระโดดไปทาง' + (add > 0 ? 'ขวา' : 'ซ้าย') + ' ' + Math.abs(add) + ' ช่อง' + (done ? ' ได้ ' + fmt(res) : '');
+}
+function hStill() { clearInterval(H.t); H.t = null; hDraw($('nl2'), H.a, H.b, H.op, 0, false); hShow(false); }
+function hGo() {
+  clearInterval(H.t); const { add } = hops(H.a, H.b, H.op); let i = 0;
+  const tick = () => { hDraw($('nl2'), H.a, H.b, H.op, i, true); if (i >= Math.abs(add)) { clearInterval(H.t); H.t = null; hShow(true); beep(true); } i++; };
+  hShow(false); tick(); if (H.t === null && i > Math.abs(add)) return; H.t = setInterval(tick, matchMedia('(prefers-reduced-motion:reduce)').matches ? 60 : 380);
+}
+document.querySelectorAll('[data-a]').forEach(b => b.onclick = () => { H.a = Math.max(-10, Math.min(10, H.a + +b.dataset.a)); hStill(); });
+document.querySelectorAll('[data-b]').forEach(b => b.onclick = () => { H.b = Math.max(-10, Math.min(10, H.b + +b.dataset.b)); hStill(); });
+$('hOp').onclick = e => { const b = e.target.closest('button'); if (b) { H.op = b.dataset.o; hStill(); } };
+$('hGo').onclick = hGo;
+$('hRand').onclick = () => { H.a = rnd(21) - 10; H.b = rnd(21) - 10; H.op = pick(['+', '-']); hStill(); };
+
+// 3) เปรียบเทียบ
+const C = { a: 0, b: 0, av: 0, bv: 0, ok: 0, n: 0, lv: 1, done: false };
+function cNew() {
+  C.done = false; const abs = C.lv === 2;
+  do { C.av = rnd(21) - 10; C.bv = rnd(21) - 10; } while (rnd(6) && C.av === C.bv);
+  C.a = abs && rnd(2) ? '|' + fmt(C.av) + '|' : fmt(C.av); C.b = abs && rnd(2) ? '|' + fmt(C.bv) + '|' : fmt(C.bv);
+  if (C.a[0] === '|') C.av = Math.abs(C.av); if (C.b[0] === '|') C.bv = Math.abs(C.bv);
+  $('cA').textContent = C.a; $('cB').textContent = C.b; $('cS').textContent = '?'; $('cMsg').textContent = ''; $('cMsg').className = 'msg'; $('cNext').hidden = true;
+  $('cCh').querySelectorAll('button').forEach(b => b.className = ''); drawLine($('nl3'), -10, 10, 50);
+  $('cScore').textContent = C.ok + ' / ' + C.n; $('cLv').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.l === C.lv));
+}
+$('cCh').onclick = e => {
+  const b = e.target.closest('button'); if (!b || C.done) return; C.done = true; C.n++;
+  const r = C.av < C.bv ? '<' : C.av > C.bv ? '>' : '=', ok = b.dataset.s === r; if (ok) C.ok++; beep(ok);
+  b.className = ok ? 'on' : 'bad'; $('cS').textContent = r;
+  const p = (v, c) => '<circle cx="' + (30 + (v + 10) * 37) + '" cy="50" r="12" fill="' + cssv(c) + '"/>';
+  drawLine($('nl3'), -10, 10, 50, p(C.av, '--c0') + p(C.bv, '--acc'));
+  $('cMsg').textContent = (ok ? '✓ ถูกต้อง · ' : '✗ ที่ถูกคือ ') + C.a + ' ' + r + ' ' + C.b + (C.a !== String(C.av) || C.b !== String(C.bv) ? ' (' + fmt(C.av) + ' ' + r + ' ' + fmt(C.bv) + ')' : '') + (r === '=' ? '' : ' · ตัวที่อยู่ทางขวามากกว่า');
+  $('cMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('cNext').hidden = false; $('cScore').textContent = C.ok + ' / ' + C.n;
+};
+$('cNext').onclick = cNew; $('cLv').onclick = e => { const b = e.target.closest('button'); if (b) { C.lv = +b.dataset.l; C.ok = C.n = 0; cNew(); } };
+
+// 4) แบบฝึกหัด
+const Q = { lv: 1, t: [], ans: 0, ok: 0, n: 0, done: false };
+function qNew() {
+  Q.done = false; const r = () => rnd(19) - 9 || 1;
+  if (Q.lv === 1) Q.t = [r(), '+', r()]; else if (Q.lv === 2) Q.t = [r(), '-', r()]; else Q.t = [r(), pick(['+', '-']), r(), pick(['+', '-']), r()];
+  Q.ans = Q.t[0]; for (let i = 1; i < Q.t.length; i += 2) Q.ans += Q.t[i] === '+' ? Q.t[i + 1] : -Q.t[i + 1];
+  $('qEq').innerHTML = Q.t.map((x, i) => i % 2 ? ' ' + (x === '+' ? '+' : '−') + ' ' : '<span class="' + col(x) + '">' + (i ? par(x) : fmt(x)) + '</span>').join('') + ' = ?';
+  $('qIn').value = ''; $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qNlW').hidden = true; $('qShow').hidden = Q.t.length > 3;
+  $('qScore').textContent = Q.ok + ' / ' + Q.n; $('qLv').querySelectorAll('button').forEach(b => b.classList.toggle('on', +b.dataset.l === Q.lv));
+}
+function qChk() {
+  if (Q.done) return; const v = $('qIn').value.trim().replace(/[−–]/g, '-');
+  if (!/^-?\d+$/.test(v)) { $('qMsg').textContent = 'พิมพ์คำตอบเป็นจำนวนเต็ม (กด ± เพื่อใส่เครื่องหมายลบ)'; $('qMsg').className = 'msg bad'; return; }
+  Q.done = true; Q.n++; const ok = +v === Q.ans; if (ok) Q.ok++; beep(ok);
+  $('qMsg').textContent = ok ? '✓ ถูกต้อง! = ' + fmt(Q.ans) : '✗ คำตอบคือ ' + fmt(Q.ans); $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad');
+  $('qNext').hidden = false; $('qScore').textContent = Q.ok + ' / ' + Q.n; if (!ok && Q.t.length === 3) qLine();
+}
+function qLine() { $('qNlW').hidden = false; hDraw($('nl4'), Q.t[0], Q.t[2], Q.t[1], null, true); }
+$('qChk').onclick = qChk; $('qIn').addEventListener('keydown', e => { if (e.key === 'Enter') { Q.done ? qNew() : qChk(); } });
+$('qNeg').onclick = () => { const v = $('qIn').value.trim(); $('qIn').value = v.startsWith('-') || v.startsWith('−') ? v.slice(1) : '-' + v; $('qIn').focus(); };
+$('qShow').onclick = qLine; $('qNext').onclick = qNew;
+$('qLv').onclick = e => { const b = e.target.closest('button'); if (b) { Q.lv = +b.dataset.l; Q.ok = Q.n = 0; qNew(); } };
+
+lDraw(); hStill(); cNew(); qNew();
+initTabs(v => { if (v !== 'hop') { clearInterval(H.t); H.t = null; }
+  if (v === 'line') lDraw(); else if (v === 'hop') hStill(); else if (v === 'cmp' && !C.done) drawLine($('nl3'), -10, 10, 50); });
+</script>
+</body>
+</html>

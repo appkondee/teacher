@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>มาตราตัวสะกด 8 มาตรา</title>
+<meta name="description" content="สื่อการสอนภาษาไทย ป.2–ม.1: มาตราตัวสะกด 8 มาตรา (แม่กก กง กด กน กบ กม เกย เกอว) มีเสียงอ่าน · เกมจัดคำเข้ามาตรา · ตรงมาตราหรือไม่ตรงมาตรา">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#b91c1c,#7f1d1d)}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.mt{border:2px solid var(--line);border-left:8px solid var(--k);border-radius:14px;padding:10px 12px;background:var(--card)}
+.mt h3{margin:0;font-size:20px;color:var(--k)}
+.mt .let{font:500 22px Mitr,sans-serif;letter-spacing:.08em;margin:4px 0}
+.mt .let b{color:var(--k)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chips button{min-height:38px;padding:2px 12px;font:600 18px Sarabun,sans-serif}
+.word{font:500 clamp(48px,9vw,90px)/1.2 Mitr,sans-serif;text-align:center;margin:6px 0}
+.word u{text-decoration:none;color:var(--acc);border-bottom:4px solid var(--acc)}
+.bins{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:560px){.bins{grid-template-columns:repeat(2,1fr)}}
+.bins button{border-left:6px solid var(--k);font-size:17px;line-height:1.25;padding:8px 6px}
+.bins button small{display:block;font:400 13px Sarabun,sans-serif;color:var(--mute)}
+.bins button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.bins button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.stack{display:flex;flex-wrap:wrap;gap:4px;min-height:28px}
+.stack span{background:var(--soft);border-radius:8px;padding:0 8px;font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>มาตราตัวสะกด 8 มาตรา</h1>
+<p>แม่กก · กง · กด · กน · กบ · กม · เกย · เกอว · ตรงมาตรา / ไม่ตรงมาตรา · ป.2–ม.1</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="learn" role="tab">เรียนรู้<small>8 มาตรา</small></button>
+<button class="tab" data-v="sort" role="tab">จัดคำเข้ามาตรา<small>เกม</small></button>
+<button class="tab" data-v="match" role="tab">ตรง / ไม่ตรงมาตรา<small>เกม</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-learn">
+<div class="card mute" style="margin-bottom:12px;font-size:16px">💡 <b>ตัวสะกด</b> คือพยัญชนะท้ายพยางค์ ทำให้เสียงคำเปลี่ยน · คำที่ใช้ตัวสะกด<b>ตรงกับชื่อแม่</b> เรียกว่า <b>ตรงมาตรา</b> (เช่น นก ใช้ ก) · ใช้ตัวอื่นแต่ออกเสียงเหมือนกัน เรียกว่า <b>ไม่ตรงมาตรา</b> (เช่น เมฆ ใช้ ฆ แต่ออกเสียงแม่กก) · คำที่ไม่มีตัวสะกด เรียกว่า <b>แม่ ก กา</b> (เช่น ปลา ตา)<br>แตะคำเพื่อฟังเสียง</div>
+<div class="mgrid" id="mgrid"></div>
+</section>
+
+<section class="view" id="v-sort"><div class="play">
+<div><div class="card"><p class="mute" style="margin:0;text-align:center">คำนี้อยู่มาตราไหน?</p><div class="word" id="sWord"></div>
+<div class="row" style="justify-content:center"><button type="button" id="sSay">🔊 ฟัง</button><button type="button" id="sHint">💡 ใบ้ตัวสะกด</button></div></div>
+<div class="bins" id="bins" style="margin-top:12px"></div>
+<div class="msg" id="sMsg" aria-live="polite" style="margin-top:10px;text-align:center"></div>
+<div class="row" style="justify-content:center"><button type="button" class="pri" id="sNext" hidden>คำต่อไป →</button></div></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="sScore" style="margin:0">0 / 0</p><button type="button" id="sReset" style="margin-top:8px">เริ่มใหม่</button></div>
+<div class="card"><h3>คำที่จัดถูกแล้ว</h3><div id="sDone" class="mute">ยังไม่มี</div></div></div>
+</div></section>
+
+<section class="view" id="v-match"><div class="play">
+<div><div class="card"><div class="word" id="mWord"></div><p class="mute" id="mInfo" style="text-align:center;margin:0">ตัวสะกดของคำนี้ <b>ตรงมาตรา</b> หรือ <b>ไม่ตรงมาตรา</b>?</p>
+<div class="choices" id="mCh" style="margin-top:12px"><button type="button" data-a="1">✅ ตรงมาตรา</button><button type="button" data-a="0">🔀 ไม่ตรงมาตรา</button></div>
+<div class="msg" id="mMsg" aria-live="polite" style="margin-top:10px;text-align:center"></div>
+<div class="row" style="justify-content:center"><button type="button" class="pri" id="mNext" hidden>ข้อต่อไป →</button></div></div></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="mScore" style="margin:0">0 / 0</p><button type="button" id="mReset" style="margin-top:8px">เริ่มใหม่</button></div>
+<div class="card mute" style="font-size:15px">ดูที่ตัวสะกด (ตัวที่ขีดเส้นใต้) ถ้าเป็นตัวเดียวกับชื่อแม่ (ก ง ด น บ ม ย ว) = ตรงมาตรา</div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  // #แท็บ ที่ชื่อซ้ำกับ id ขององค์ประกอบ ทำให้เบราว์เซอร์เลื่อนหน้าลงเองตอนเปิด → กลับขึ้นบนสุด
+  const top = () => { if (tabs.some(t => '#' + t.dataset.v === location.hash)) scrollTo(0, 0); };
+  top(); addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = /[?&]from=student/.test(location.search) ? 'https://appkondee.github.io/student/#media' : e.currentTarget.href; // เปิดจากแอปนักเรียน → กลับแอปนักเรียน
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// มาตรา: ชื่อ, ตัวตรงมาตรา, ตัวสะกดทั้งหมด, สี
+const M = [
+  ['กก', 'ก', 'กขคฆ', '#dc2626'], ['กง', 'ง', 'ง', '#ea580c'], ['กด', 'ด', 'ดจชซฎฏฐฑฒตถทธศษส', '#ca8a04'], ['กน', 'น', 'นญณรลฬ', '#16a34a'],
+  ['กบ', 'บ', 'บปพฟภ', '#0891b2'], ['กม', 'ม', 'ม', '#2563eb'], ['เกย', 'ย', 'ย', '#7c3aed'], ['เกอว', 'ว', 'ว', '#db2777']];
+// คำพยางค์เดียว: คำ, ตัวสะกด, ตำแหน่งตัวสะกดในคำ (นับจากท้าย ถ้ามีการันต์/สระหลัง)
+const W = [
+  ['นก', 'ก'], ['มาก', 'ก'], ['จาก', 'ก'], ['ผัก', 'ก'], ['เลข', 'ข'], ['สุข', 'ข'], ['โรค', 'ค'], ['ภาค', 'ค'], ['เมฆ', 'ฆ'],
+  ['ลิง', 'ง'], ['ช้าง', 'ง'], ['ทอง', 'ง'], ['กุ้ง', 'ง'], ['ผึ้ง', 'ง'],
+  ['มด', 'ด'], ['เป็ด', 'ด'], ['กิจ', 'จ'], ['ตรวจ', 'จ'], ['ราช', 'ช'], ['ก๊าซ', 'ซ'], ['จิต', 'ต'], ['รถ', 'ถ'], ['บาท', 'ท'], ['พุธ', 'ธ'], ['โทษ', 'ษ'], ['รส', 'ส'], ['ทศ', 'ศ'],
+  ['ขน', 'น'], ['บิน', 'น'], ['คุณ', 'ณ'], ['การ', 'ร'], ['พร', 'ร'], ['ศีล', 'ล'], ['กาฬ', 'ฬ'], ['ชาญ', 'ญ'],
+  ['กบ', 'บ'], ['ตับ', 'บ'], ['ภาพ', 'พ'], ['บาป', 'ป'], ['รูป', 'ป'], ['กราฟ', 'ฟ'], ['ลาภ', 'ภ'],
+  ['ส้ม', 'ม'], ['ลม', 'ม'], ['ชาม', 'ม'], ['ผม', 'ม'], ['ร่ม', 'ม'],
+  ['ยาย', 'ย'], ['ควาย', 'ย'], ['หอย', 'ย'], ['ปุ๋ย', 'ย'],
+  ['แมว', 'ว'], ['ข้าว', 'ว'], ['หิว', 'ว'], ['เร็ว', 'ว']];
+const mOf = f => M.findIndex(m => m[2].includes(f));
+// ขีดเส้นใต้ตัวสะกด: ตัวสุดท้ายในคำที่เป็นตัวสะกด (ข้ามวรรณยุกต์ที่ตามหลัง)
+function mark(w, f) { const i = w.lastIndexOf(f); return i < 0 ? escH(w) : escH(w.slice(0, i)) + '<u>' + f + '</u>' + escH(w.slice(i + 1)); }
+
+// เรียนรู้
+$('mgrid').innerHTML = M.map((m, i) => '<div class="mt" style="--k:' + m[3] + '"><h3>แม่' + m[0] + '</h3><div class="let">ตัวสะกด: ' + [...m[2]].map(c => c === m[1] ? '<b>' + c + '</b>' : c).join(' ') + '</div>'
+  + '<div class="mute" style="font-size:14px">ออกเสียงเหมือน ' + m[1] + (m[2].length > 1 ? ' · ' + (m[2].length - 1) + ' ตัวไม่ตรงมาตรา' : ' · มีตัวเดียว') + '</div>'
+  + '<div class="chips">' + W.filter(w => mOf(w[1]) === i).map(w => '<button type="button" data-w="' + w[0] + '" title="' + (w[1] === m[1] ? 'ตรงมาตรา' : 'ไม่ตรงมาตรา') + '">' + mark(w[0], w[1]) + '</button>').join('') + '</div></div>').join('');
+$('mgrid').onclick = e => { const b = e.target.closest('[data-w]'); if (b) speak(b.dataset.w); };
+
+// จัดคำเข้ามาตรา
+const S = { q: [], cur: null, ok: 0, n: 0, done: false, list: [] };
+$('bins').innerHTML = M.map((m, i) => '<button type="button" data-i="' + i + '" style="--k:' + m[3] + '">แม่' + m[0] + '<small>' + m[2].slice(0, 6) + (m[2].length > 6 ? '…' : '') + '</small></button>').join('');
+function sNew() {
+  if (!S.q.length) S.q = shuffle(W);
+  S.cur = S.q.pop(); S.done = false;
+  $('sWord').textContent = S.cur[0]; $('sMsg').textContent = ''; $('sMsg').className = 'msg'; $('sNext').hidden = true;
+  $('bins').querySelectorAll('button').forEach(b => b.className = '');
+  $('sScore').textContent = S.ok + ' / ' + S.n;
+}
+$('bins').onclick = e => {
+  const b = e.target.closest('button'); if (!b || S.done) return;
+  const right = mOf(S.cur[1]), ok = +b.dataset.i === right; S.done = true; S.n++; if (ok) { S.ok++; S.list.push(S.cur[0]); }
+  beep(ok); b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('bins').querySelector('[data-i="' + right + '"]').classList.add('ok');
+  $('sWord').innerHTML = mark(S.cur[0], S.cur[1]);
+  $('sMsg').textContent = (ok ? '✓ ถูกต้อง! ' : '✗ ยังไม่ใช่ · ') + S.cur[0] + ' สะกดด้วย ' + S.cur[1] + ' → แม่' + M[right][0] + (S.cur[1] === M[right][1] ? ' (ตรงมาตรา)' : ' (ไม่ตรงมาตรา)');
+  $('sMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('sNext').hidden = false; $('sScore').textContent = S.ok + ' / ' + S.n;
+  $('sDone').innerHTML = S.list.length ? '<div class="stack">' + S.list.map(w => '<span>' + escH(w) + '</span>').join('') + '</div>' : 'ยังไม่มี';
+  speak(S.cur[0]);
+};
+$('sSay').onclick = () => speak(S.cur[0]);
+$('sHint').onclick = () => { $('sWord').innerHTML = mark(S.cur[0], S.cur[1]); };
+$('sNext').onclick = sNew;
+$('sReset').onclick = () => { S.ok = S.n = 0; S.list = []; S.q = []; $('sDone').textContent = 'ยังไม่มี'; sNew(); };
+
+// ตรง / ไม่ตรงมาตรา (ไม่ใช้ง ม ย ว ที่มีตัวเดียว ให้มีทั้งสองแบบพอ ๆ กัน)
+const MQ = { q: [], cur: null, ok: 0, n: 0, done: false };
+function mNew() {
+  if (!MQ.q.length) { const pool = W.filter(w => M[mOf(w[1])][2].length > 1), yes = pool.filter(w => w[1] === M[mOf(w[1])][1]), no = pool.filter(w => w[1] !== M[mOf(w[1])][1]); MQ.q = shuffle(shuffle(yes).slice(0, 8).concat(shuffle(no).slice(0, 8))); }
+  MQ.cur = MQ.q.pop(); MQ.done = false;
+  $('mWord').innerHTML = mark(MQ.cur[0], MQ.cur[1]); $('mMsg').textContent = ''; $('mMsg').className = 'msg'; $('mNext').hidden = true;
+  $('mCh').querySelectorAll('button').forEach(b => b.className = ''); $('mScore').textContent = MQ.ok + ' / ' + MQ.n;
+}
+$('mCh').onclick = e => {
+  const b = e.target.closest('button'); if (!b || MQ.done) return;
+  const m = M[mOf(MQ.cur[1])], yes = MQ.cur[1] === m[1], ok = (b.dataset.a === '1') === yes; MQ.done = true; MQ.n++; if (ok) MQ.ok++;
+  beep(ok); b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('mCh').querySelector('[data-a="' + (yes ? 1 : 0) + '"]').classList.add('ok');
+  $('mMsg').textContent = (ok ? '✓ ถูกต้อง! ' : '✗ ') + MQ.cur[0] + ' สะกดด้วย ' + MQ.cur[1] + ' อยู่แม่' + m[0] + (yes ? ' ใช้ ' + m[1] + ' จึงตรงมาตรา' : ' แต่ไม่ใช่ ' + m[1] + ' จึงไม่ตรงมาตรา');
+  $('mMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('mNext').hidden = false; $('mScore').textContent = MQ.ok + ' / ' + MQ.n; speak(MQ.cur[0]);
+};
+$('mNext').onclick = mNew; $('mReset').onclick = () => { MQ.ok = MQ.n = 0; MQ.q = []; mNew(); };
+
+sNew(); mNew();
+initTabs();
+</script>
+</body>
+</html>

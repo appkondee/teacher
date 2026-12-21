@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>วาดลายสมมาตร กระจกวิเศษ</title>
+<meta name="description" content="สื่อการสอนศิลปะ ป.1–ม.3: วาดลายสมมาตรแบบสะท้อนซ้าย-ขวา บน-ล่าง 4 ทาง และลายหมุนแบบดอกไม้ 6–12 กลีบ บันทึกเป็นรูปได้ · เรียนรู้สมมาตรในงานศิลปะไทย · เกมนับแกนสมมาตร">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#a21caf,#701a75)}
+.pad{position:relative;max-width:640px;margin:0 auto;aspect-ratio:1;border:2px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;touch-action:none}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%}
+.sw{display:flex;flex-wrap:wrap;gap:6px}
+.sw button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--k);border:3px solid var(--line)}
+.sw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
+.shp{max-width:340px;margin:0 auto}
+.shp svg{display:block;width:100%;height:auto}
+.ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ex figure{margin:0;border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:var(--card)}
+.ex svg{width:100%;height:auto;max-width:130px}
+.ex figcaption{font-size:15px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ลบเส้นล่าสุด (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>วาดลายสมมาตร กระจกวิเศษ</h1>
+<p>สมมาตรแบบสะท้อน · สมมาตรแบบหมุน · ลายดอกไม้ · นับแกนสมมาตร · ป.1–ม.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="draw" role="tab">วาดลาย<small>กระจกวิเศษ</small></button>
+<button class="tab" data-v="learn" role="tab">สมมาตรคืออะไร<small>ตัวอย่าง</small></button>
+<button class="tab" data-v="quiz" role="tab">นับแกนสมมาตร<small>เกม</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-draw"><div class="play">
+<div><div class="pad" id="pad"><canvas id="cv"></canvas><canvas id="guide" style="pointer-events:none"></canvas></div></div>
+<div class="panel"><div class="card"><h3>แบบกระจก</h3><div class="seg sm" id="mode"></div></div>
+<div class="card"><h3>สีและขนาด</h3><div class="sw" id="sw"></div>
+<div class="row" style="margin-top:8px"><label class="row">ขนาด <input type="range" id="size" min="2" max="30" value="8" style="width:140px"></label><label class="row"><input type="checkbox" id="rainbow"> 🌈 สีรุ้ง</label></div>
+<div class="row" style="margin-top:6px"><label class="row"><input type="checkbox" id="showG" checked> แสดงเส้นแกน</label><label class="row">พื้น <select id="bg"><option value="#ffffff">ขาว</option><option value="#111827">ดำ</option><option value="#fef3c7">ครีม</option></select></label></div></div>
+<div class="card row"><button type="button" id="clear">🗑️ ล้าง</button><button type="button" id="demo">✨ ตัวอย่าง</button><button type="button" class="pri" id="save">💾 บันทึกรูป</button></div></div>
+</div></section>
+
+<section class="view" id="v-learn">
+<div class="card" style="margin-bottom:12px;font-size:17px"><b>สมมาตร</b> คือการที่รูปสองข้างเหมือนกันเมื่อพับหรือหมุน · <b>สมมาตรแบบสะท้อน (แบบเส้น)</b> พับตามแกนแล้วทับกันสนิท เช่น ผีเสื้อ หน้าคน · <b>สมมาตรแบบหมุน</b> หมุนรอบจุดศูนย์กลางแล้วเหมือนเดิม เช่น ดอกไม้ กังหัน · งานศิลปะไทยใช้สมมาตรมาก เช่น <b>ลายกระจัง ลายประจำยาม</b> หน้าบันโบสถ์ และผ้าทอลายขิด</div>
+<div class="ex" id="ex"></div>
+</section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div><div class="shp" id="qShp"></div></div>
+<div class="panel"><div class="card"><p class="big" id="qQ" style="margin:0 0 10px">รูปนี้มีแกนสมมาตรกี่แกน?</p><div class="choices" id="qCh" style="grid-template-columns:repeat(3,1fr)"></div><div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button></div>
+<div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0">0 / 0</p></div>
+<div class="card mute" style="font-size:15px">แกนสมมาตร = เส้นที่พับรูปแล้วสองข้างทับกันสนิท</div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  // #แท็บ ที่ชื่อซ้ำกับ id ขององค์ประกอบ ทำให้เบราว์เซอร์เลื่อนหน้าลงเองตอนเปิด → กลับขึ้นบนสุด
+  const top = () => { if (tabs.some(t => '#' + t.dataset.v === location.hash)) scrollTo(0, 0); };
+  top(); addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = /[?&]from=student/.test(location.search) ? 'https://appkondee.github.io/student/#media' : e.currentTarget.href; // เปิดจากแอปนักเรียน → กลับแอปนักเรียน
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+const MODES = [['none', 'ไม่สะท้อน'], ['v', 'ซ้าย ⇆ ขวา'], ['h', 'บน ⇅ ล่าง'], ['4', '4 ทาง'], ['r6', 'ดอกไม้ 6 กลีบ'], ['r8', 'ดอกไม้ 8 กลีบ'], ['k8', 'ลายประจำยาม 8 ทาง'], ['r12', 'หมุน 12']];
+const COLORS = ['#111827', '#dc2626', '#ea580c', '#facc15', '#16a34a', '#0891b2', '#2563eb', '#7c3aed', '#db2777', '#a16207', '#ffffff'];
+const ST = { mode: 'v', color: '#dc2626', size: 8, rainbow: false, bg: '#ffffff', strokes: [] };
+const cv = $('cv'), gd = $('guide'), ctx = cv.getContext('2d'), gx = gd.getContext('2d');
+let S = 0, cur = null, hue = 0;
+function fit() { const r = $('pad').getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); S = r.width; [cv, gd].forEach(c => { c.width = Math.round(S * d); c.height = Math.round(S * d); }); ctx.setTransform(d, 0, 0, d, 0, 0); gx.setTransform(d, 0, 0, d, 0, 0); redraw(); }
+// จุดในหน่วย 0..1 → ทุกสำเนาตามแบบกระจก (รอบจุดกึ่งกลาง)
+function copies(x, y, mode) {
+  const cx = x - .5, cy = y - .5, out = [[cx, cy]];
+  if (mode === 'v') out.push([-cx, cy]); else if (mode === 'h') out.push([cx, -cy]);
+  else if (mode === '4') out.push([-cx, cy], [cx, -cy], [-cx, -cy]);
+  else if (mode[0] === 'r' || mode[0] === 'k') { const n = +mode.slice(1), mir = mode[0] === 'k'; out.length = 0;
+    for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n, c = Math.cos(a), s = Math.sin(a); out.push([cx * c - cy * s, cx * s + cy * c]); if (mir) out.push([cx * c + cy * s, cx * s - cy * c]); } }
+  return out.map(p => [p[0] + .5, p[1] + .5]);
+}
+function drawStroke(st) {
+  const pts = st.p; if (!pts.length) return;
+  ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = st.w * S / 600;
+  const n = copies(pts[0][0], pts[0][1], st.m).length;
+  for (let k = 0; k < n; k++) {
+    ctx.beginPath();
+    pts.forEach((p, i) => { const q = copies(p[0], p[1], st.m)[k]; i ? ctx.lineTo(q[0] * S, q[1] * S) : ctx.moveTo(q[0] * S, q[1] * S); });
+    if (pts.length === 1) { const q = copies(pts[0][0], pts[0][1], st.m)[k]; ctx.lineTo(q[0] * S + .01, q[1] * S); }
+    ctx.strokeStyle = st.c; ctx.stroke();
+  }
+}
+function redraw() {
+  ctx.fillStyle = ST.bg; ctx.fillRect(0, 0, S, S); ST.strokes.forEach(drawStroke); if (cur) drawStroke(cur);
+  gx.clearRect(0, 0, S, S); if (!$('showG').checked) return;
+  gx.strokeStyle = ST.bg === '#111827' ? 'rgba(255,255,255,.35)' : 'rgba(0,0,0,.22)'; gx.setLineDash([6, 6]); gx.lineWidth = 1.5; gx.beginPath();
+  const m = ST.mode, line = a => { gx.moveTo(S / 2 - Math.cos(a) * S, S / 2 - Math.sin(a) * S); gx.lineTo(S / 2 + Math.cos(a) * S, S / 2 + Math.sin(a) * S); };
+  if (m === 'v') line(Math.PI / 2); else if (m === 'h') line(0); else if (m === '4') { line(0); line(Math.PI / 2); }
+  else if (m !== 'none') { const n = +m.slice(1); for (let i = 0; i < n; i++) { const a = 2 * Math.PI * i / n - Math.PI / 2; gx.moveTo(S / 2, S / 2); gx.lineTo(S / 2 + Math.cos(a) * S, S / 2 + Math.sin(a) * S); } }
+  gx.stroke(); gx.setLineDash([]);
+}
+const pos = e => { const r = cv.getBoundingClientRect(); return [Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), Math.max(0, Math.min(1, (e.clientY - r.top) / r.height))]; };
+cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture && cv.setPointerCapture(e.pointerId); UNDO.push(); hue = (hue + 40) % 360;
+  cur = { p: [pos(e)], c: ST.rainbow ? 'hsl(' + hue + ' 85% 52%)' : ST.color, w: ST.size, m: ST.mode }; redraw(); });
+cv.addEventListener('pointermove', e => { if (!cur) return; const p = pos(e), l = cur.p[cur.p.length - 1]; if (Math.hypot(p[0] - l[0], p[1] - l[1]) < .003) return;
+  cur.p.push([+p[0].toFixed(4), +p[1].toFixed(4)]); if (ST.rainbow) { hue = (hue + 2) % 360; } redraw(); });
+const end = () => { if (!cur) return; ST.strokes.push(cur); cur = null; if (ST.strokes.length > 400) ST.strokes.shift(); redraw(); };
+cv.addEventListener('pointerup', end); cv.addEventListener('pointercancel', end); cv.addEventListener('pointerleave', e => { if (e.buttons === 0) end(); });
+UNDO.get = () => ST.strokes; UNDO.set = v => { ST.strokes = v; redraw(); };
+$('undo').onclick = () => UNDO.pop();
+function ui() {
+  $('mode').innerHTML = MODES.map(m => '<button type="button" data-m="' + m[0] + '" class="' + (ST.mode === m[0] ? 'on' : '') + '">' + m[1] + '</button>').join('');
+  $('sw').innerHTML = COLORS.map(c => '<button type="button" data-c="' + c + '" style="--k:' + c + '" class="' + (ST.color === c && !ST.rainbow ? 'on' : '') + '" aria-label="สี ' + c + '"></button>').join('');
+}
+$('mode').onclick = e => { const b = e.target.closest('button'); if (b) { ST.mode = b.dataset.m; ui(); redraw(); } };
+$('sw').onclick = e => { const b = e.target.closest('button'); if (b) { ST.color = b.dataset.c; ST.rainbow = false; $('rainbow').checked = false; ui(); } };
+$('size').oninput = e => ST.size = +e.target.value;
+$('rainbow').onchange = e => { ST.rainbow = e.target.checked; ui(); };
+$('showG').onchange = redraw; $('bg').onchange = e => { ST.bg = e.target.value; redraw(); };
+$('clear').onclick = () => { if (!ST.strokes.length) return; UNDO.push(); ST.strokes = []; redraw(); };
+$('demo').onclick = () => { UNDO.push(); ST.mode = 'k8'; const pal = ['#dc2626', '#facc15', '#16a34a', '#2563eb', '#7c3aed'];
+  for (let j = 0; j < 5; j++) { const p = []; for (let t = 0; t <= 1.001; t += .05) { const r = .08 + j * .08, a = t * Math.PI / 4; p.push([+(.5 + r * Math.cos(a) + .05 * Math.sin(t * Math.PI) * (j % 2 ? 1 : -1)).toFixed(4), +(.5 + r * Math.sin(a)).toFixed(4)]); } ST.strokes.push({ p, c: pal[j], w: 6 + j, m: 'k8' }); }
+  ui(); redraw(); };
+$('save').onclick = () => { const a = document.createElement('a'); a.download = 'ลายสมมาตร.png'; a.href = cv.toDataURL('image/png'); a.click(); toast('บันทึกรูปแล้ว'); };
+addEventListener('resize', fit);
+
+// รูปทรงสำหรับตัวอย่างและเกม: ชื่อ, svg (viewBox -100..100), จำนวนแกน, แกน (มุมองศา), หมายเหตุ
+const reg = (n, r, rot) => Array.from({ length: n }, (_, i) => { const a = (rot || -90) * Math.PI / 180 + 2 * Math.PI * i / n; return (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }).join(' ');
+const regAx = (n, rot) => Array.from({ length: n }, (_, i) => (rot || -90) + 180 * i / n);
+const SH = [
+  ['สามเหลี่ยมด้านเท่า', '<polygon points="' + reg(3, 85) + '"/>', 3, regAx(3)],
+  ['สี่เหลี่ยมจัตุรัส', '<rect x="-70" y="-70" width="140" height="140"/>', 4, [0, 45, 90, 135]],
+  ['สี่เหลี่ยมผืนผ้า', '<rect x="-85" y="-50" width="170" height="100"/>', 2, [0, 90]],
+  ['ห้าเหลี่ยมด้านเท่า', '<polygon points="' + reg(5, 85) + '"/>', 5, regAx(5)],
+  ['หกเหลี่ยมด้านเท่า', '<polygon points="' + reg(6, 85, 0) + '"/>', 6, regAx(6, 0)],
+  ['สามเหลี่ยมหน้าจั่ว', '<polygon points="0,-85 60,70 -60,70"/>', 1, [90]],
+  ['รูปหัวใจ', '<path d="M0 70C-90 10-80-60-35-60C-15-60-5-45 0-35C5-45 15-60 35-60C80-60 90 10 0 70Z"/>', 1, [90]],
+  ['สี่เหลี่ยมด้านขนาน', '<polygon points="-80,50 -30,-50 80,-50 30,50"/>', 0, []],
+  ['ดาว 5 แฉก', '<polygon points="' + Array.from({ length: 10 }, (_, i) => { const r = i % 2 ? 36 : 90, a = -Math.PI / 2 + Math.PI * i / 5; return (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }).join(' ') + '"/>', 5, regAx(5)],
+  ['สี่เหลี่ยมขนมเปียกปูน', '<polygon points="0,-90 55,0 0,90 -55,0"/>', 2, [0, 90]],
+  ['ตัวอักษร H', '<path d="M-60-80h30v65h60v-65h30v160h-30v-65h-60v65h-30z"/>', 2, [0, 90]],
+  ['กังหัน 4 ใบ', '<path d="M0 0L0-85L40-40ZM0 0L85 0L40 40ZM0 0L0 85L-40 40ZM0 0L-85 0L-40-40Z"/>', 0, [], 'หมุนแล้วเหมือนเดิม (สมมาตรแบบหมุน) แต่พับแล้วไม่ทับกัน'],
+  ['สี่เหลี่ยมคางหมูหน้าจั่ว', '<polygon points="-45,-55 45,-55 85,55 -85,55"/>', 1, [90]]];
+const shpSVG = (s, ax, col) => '<svg viewBox="-110 -110 220 220"><g style="fill:' + (col || 'var(--c0)') + ';opacity:.85">' + s[1] + '</g>' + (ax ? s[3].map(a => { const r = a * Math.PI / 180; return '<line x1="' + (-105 * Math.cos(r)).toFixed(1) + '" y1="' + (-105 * Math.sin(r)).toFixed(1) + '" x2="' + (105 * Math.cos(r)).toFixed(1) + '" y2="' + (105 * Math.sin(r)).toFixed(1) + '" style="stroke:var(--acc)" stroke-width="3" stroke-dasharray="8 6"/>'; }).join('') : '') + '</svg>';
+$('ex').innerHTML = SH.map(s => '<figure>' + shpSVG(s, true) + '<figcaption><b>' + s[0] + '</b><br>' + (s[2] ? s[2] + ' แกน' : 'ไม่มีแกนสมมาตร') + (s[4] ? '<br><span class="mute">' + s[4] + '</span>' : '') + '</figcaption></figure>').join('')
+  + '<figure>' + '<svg viewBox="-110 -110 220 220"><circle r="85" style="fill:var(--c0);opacity:.85"/></svg><figcaption><b>วงกลม</b><br>นับไม่ถ้วน (ทุกเส้นที่ผ่านจุดศูนย์กลาง)</figcaption></figure>';
+
+const Q = { q: [], cur: null, ok: 0, n: 0, done: false };
+function qNew() {
+  if (!Q.q.length) Q.q = shuffle(SH);
+  Q.cur = Q.q.pop(); Q.done = false;
+  $('qShp').innerHTML = shpSVG(Q.cur, false, pick(['#db2777', '#2563eb', '#16a34a', '#ea580c', '#7c3aed']));
+  $('qCh').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(n => '<button type="button" data-n="' + n + '">' + n + '</button>').join('');
+  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qScore').textContent = Q.ok + ' / ' + Q.n;
+}
+$('qCh').onclick = e => { const b = e.target.closest('button'); if (!b || Q.done) return; Q.done = true; Q.n++; const ok = +b.dataset.n === Q.cur[2]; if (ok) Q.ok++; beep(ok);
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('qCh').querySelector('[data-n="' + Q.cur[2] + '"]').classList.add('ok');
+  $('qShp').innerHTML = shpSVG(Q.cur, true, '#94a3b8'); $('qMsg').textContent = (ok ? '✓ ถูกต้อง · ' : '✗ ') + Q.cur[0] + ' มี' + (Q.cur[2] ? 'แกนสมมาตร ' + Q.cur[2] + ' แกน' : 'แกนสมมาตร 0 แกน (ไม่มี)') + (Q.cur[4] ? ' · ' + Q.cur[4] : '');
+  $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('qNext').hidden = false; $('qScore').textContent = Q.ok + ' / ' + Q.n; };
+$('qNext').onclick = qNew;
+
+ui(); qNew();
+initTabs(v => { $('undo').style.visibility = v === 'draw' ? '' : 'hidden'; if (v === 'draw') requestAnimationFrame(fit); });
+fit();
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทิศ 8 ทิศ และการอ่านแผนที่</title>
+<meta name="description" content="สื่อการสอนสังคมศึกษา (ภูมิศาสตร์) ป.3–ป.6: ทิศหลัก ทิศรอง 8 ทิศ ชื่อทิศแบบไทย มีเสียงอ่าน · แผนที่หมู่บ้าน ถามว่าสถานที่อยู่ทิศใด · เดินตามคำสั่งบนแผนที่ · พิกัดตาราง">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#92400e,#78350f);--grass:light-dark(#dcfce7,#14301f);--road:light-dark(#e7e5e4,#3a3633)}
+.rose{max-width:440px;margin:0 auto}
+.rose svg{display:block;width:100%;height:auto}
+.rose text{font-family:Mitr,sans-serif}
+.dirb{cursor:pointer}
+.map{display:grid;gap:3px;background:var(--line);border:3px solid var(--line);border-radius:12px;overflow:hidden;max-width:520px;margin:0 auto;position:relative}
+.map div{aspect-ratio:1;background:var(--grass);display:grid;place-items:center;font-size:clamp(18px,5.4vw,34px);position:relative;line-height:1}
+.map div.road{background:var(--road)}
+.map div small{position:absolute;bottom:1px;left:0;right:0;text-align:center;font:500 10px Sarabun,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden}
+.map div.hl{outline:4px solid var(--acc);outline-offset:-4px;z-index:1}
+.map div.path{background:color-mix(in srgb,var(--c0) 30%,var(--grass))}
+.map div.tap{cursor:pointer}
+.ax{display:grid;gap:3px;max-width:520px;margin:0 auto;font:500 14px Mitr,sans-serif;color:var(--mute);text-align:center}
+.mini{display:block;width:max-content;margin:0 auto 4px;font:500 13px Mitr,sans-serif;background:var(--card);border:2px solid var(--line);border-radius:10px;padding:2px 8px;z-index:2}
+.pad{display:grid;grid-template-columns:repeat(3,64px);gap:6px;justify-content:center}
+.pad button{min-height:56px;font-size:15px;padding:2px;line-height:1.15}
+.steps{font:600 20px/1.6 Sarabun,sans-serif;margin:0;padding-left:22px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ทิศ 8 ทิศ และการอ่านแผนที่</h1>
+<p>ทิศหลัก ทิศรอง · ชื่อทิศแบบไทย · แผนที่หมู่บ้าน · เดินตามคำสั่ง · พิกัดตาราง · ป.3–ป.6</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="rose" role="tab">เข็มทิศ<small>8 ทิศ</small></button>
+<button class="tab" data-v="where" role="tab">อยู่ทิศไหน<small>แผนที่หมู่บ้าน</small></button>
+<button class="tab" data-v="walk" role="tab">เดินตามคำสั่ง<small>เกม</small></button>
+<button class="tab" data-v="grid" role="tab">พิกัดตาราง<small>ก–ช · 1–7</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-rose"><div class="play">
+<div><div class="rose"><svg id="rose" viewBox="-200 -200 400 400" role="img" aria-label="เข็มทิศ 8 ทิศ แตะทิศเพื่อฟังชื่อ"></svg></div></div>
+<div class="panel"><div class="card"><p class="big" id="rName" style="margin:0"></p><p id="rInfo" style="margin:6px 0 0"></p><button type="button" class="pri" id="rSay" style="margin-top:8px">🔊 ฟัง</button></div>
+<div class="card mute" style="font-size:15px">💡 <b>ทิศหลัก 4 ทิศ</b>: เหนือ ใต้ ตะวันออก ตะวันตก · <b>ทิศรอง 4 ทิศ</b> อยู่ระหว่างทิศหลัก · ดวงอาทิตย์ขึ้นทาง<b>ทิศตะวันออก</b> ตกทาง<b>ทิศตะวันตก</b> · แผนที่ส่วนใหญ่ให้<b>ทิศเหนืออยู่ด้านบน</b> (ดูลูกศร น)</div>
+<div class="card"><h3>ทดสอบตัวเอง</h3><p id="rQ" style="margin:0 0 6px;font-weight:600"></p><div class="msg" id="rMsg" aria-live="polite"></div><button type="button" id="rQBtn">🎯 ถามทิศ</button></div></div>
+</div></section>
+
+<section class="view" id="v-where"><div class="play">
+<div><span class="mini">⬆ ทิศเหนือ</span><div id="map1" class="map"></div></div>
+<div class="panel"><div class="card"><p class="big" id="wQ" style="margin:0 0 10px"></p><div class="choices" id="wCh" style="grid-template-columns:repeat(2,1fr)"></div><div class="msg" id="wMsg" aria-live="polite" style="margin-top:8px"></div><button type="button" class="pri" id="wNext" hidden>ข้อต่อไป →</button></div>
+<div class="card"><h3>คะแนน</h3><p class="big" id="wScore" style="margin:0">0 / 0</p></div>
+<div class="card mute" style="font-size:15px">วิธีคิด: ยืนที่สถานที่แรก แล้วมองหาสถานที่ที่ถาม · อยู่ด้านบน = เหนือ · ด้านขวา = ตะวันออก · เฉียงขึ้นขวา = ตะวันออกเฉียงเหนือ</div></div>
+</div></section>
+
+<section class="view" id="v-walk"><div class="play">
+<div><span class="mini">⬆ ทิศเหนือ</span><div id="map2" class="map"></div></div>
+<div class="panel"><div class="card"><div class="seg sm" id="kMode" style="margin-bottom:8px"><button type="button" data-m="go">🚶 เดินตามคำสั่ง</button><button type="button" data-m="end">🔍 ทายว่าไปถึงที่ไหน</button></div>
+<div id="kTask"></div><div class="msg" id="kMsg" aria-live="polite" style="margin-top:8px"></div>
+<div class="row" style="margin-top:8px"><button type="button" id="kReset">↺ เริ่มข้อนี้ใหม่</button><button type="button" class="pri" id="kNext">ข้อใหม่ →</button></div></div>
+<div class="card" id="kPadC"><div class="pad" id="kPad"></div></div>
+<div class="card"><h3>คะแนน</h3><p class="big" id="kScore" style="margin:0">0 / 0</p></div></div>
+</div></section>
+
+<section class="view" id="v-grid"><div class="play">
+<div><div id="gAx" class="ax"></div></div>
+<div class="panel"><div class="card"><p class="big" id="gQ" style="margin:0 0 6px"></p><div class="choices" id="gCh" style="grid-template-columns:repeat(2,1fr)"></div><div class="msg" id="gMsg" aria-live="polite" style="margin-top:8px"></div><button type="button" class="pri" id="gNext" hidden>ข้อต่อไป →</button></div>
+<div class="card"><h3>คะแนน</h3><p class="big" id="gScore" style="margin:0">0 / 0</p></div>
+<div class="card mute" style="font-size:15px">พิกัดตาราง: อ่าน<b>ตัวอักษรตามแนวนอน (คอลัมน์)</b> ก่อน แล้วอ่าน<b>ตัวเลขตามแนวตั้ง (แถว)</b> เช่น ค4</div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  // #แท็บ ที่ชื่อซ้ำกับ id ขององค์ประกอบ ทำให้เบราว์เซอร์เลื่อนหน้าลงเองตอนเปิด → กลับขึ้นบนสุด
+  const top = () => { if (tabs.some(t => '#' + t.dataset.v === location.hash)) scrollTo(0, 0); };
+  top(); addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = /[?&]from=student/.test(location.search) ? 'https://appkondee.github.io/student/#media' : e.currentTarget.href; // เปิดจากแอปนักเรียน → กลับแอปนักเรียน
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// ทิศ: ชื่อ, ชื่อย่อ, ชื่อไทยโบราณ, dx, dy (dy ลบ = ขึ้นเหนือ)
+const D = [['เหนือ', 'น', 'อุดร', 0, -1], ['ตะวันออกเฉียงเหนือ', 'ตอ.น', 'อีสาน', 1, -1], ['ตะวันออก', 'ตอ', 'บูรพา', 1, 0], ['ตะวันออกเฉียงใต้', 'ตอ.ต', 'อาคเนย์', 1, 1],
+  ['ใต้', 'ต', 'ทักษิณ', 0, 1], ['ตะวันตกเฉียงใต้', 'ตต.ต', 'หรดี', -1, 1], ['ตะวันตก', 'ตต', 'ประจิม', -1, 0], ['ตะวันตกเฉียงเหนือ', 'ตต.น', 'พายัพ', -1, -1]];
+const dirOf = (dx, dy) => D.findIndex(d => d[3] === Math.sign(dx) && d[4] === Math.sign(dy));
+const ok8 = (dx, dy) => (dx || dy) && (dx === 0 || dy === 0 || Math.abs(dx) === Math.abs(dy));
+
+// SVG: ค่าสีที่เป็น var(--x) ต้องอยู่ใน style ไม่ใช่ attribute
+function fixVars(svg) { svg.querySelectorAll('*').forEach(el => ['fill', 'stroke'].forEach(a => { const v = el.getAttribute(a); if (v && v.startsWith('var(')) { el.style[a] = v; el.removeAttribute(a); } })); }
+// 1) เข็มทิศ
+let rSel = 0, rAsk = -1;
+function rDraw() {
+  let h = '<circle r="150" fill="var(--soft)" stroke="var(--line)" stroke-width="4"/><circle r="6" fill="var(--ink)"/>';
+  D.forEach((d, i) => { const a = i * Math.PI / 4, main = i % 2 === 0, L = main ? 135 : 95, w = main ? 20 : 13, x = Math.sin(a), y = -Math.cos(a), px = Math.cos(a), py = Math.sin(a);
+    const c = i === rSel ? 'var(--acc)' : main ? 'var(--ink)' : 'var(--mute)';
+    h += '<g class="dirb" data-i="' + i + '"><path d="M0 0 L' + (x * L + px * 0).toFixed(1) + ' ' + (y * L).toFixed(1) + ' L' + (x * 20 + px * w).toFixed(1) + ' ' + (y * 20 + py * w).toFixed(1) + 'Z" fill="' + c + '"/><path d="M0 0 L' + (x * L).toFixed(1) + ' ' + (y * L).toFixed(1) + ' L' + (x * 20 - px * w).toFixed(1) + ' ' + (y * 20 - py * w).toFixed(1) + 'Z" fill="' + c + '" opacity=".7"/>'
+      + '<circle cx="' + (x * (main ? 172 : 150)).toFixed(1) + '" cy="' + (y * (main ? 172 : 150)).toFixed(1) + '" r="' + (main ? 24 : 22) + '" fill="' + (i === rSel ? 'var(--acc)' : 'var(--card)') + '" stroke="var(--line)" stroke-width="2"/>'
+      + '<text x="' + (x * (main ? 172 : 150)).toFixed(1) + '" y="' + (y * (main ? 172 : 150) + 6).toFixed(1) + '" text-anchor="middle" font-size="' + (main ? 19 : 13) + '" style="fill:' + (i === rSel ? '#fff' : 'var(--ink)') + '">' + d[1] + '</text></g>'; });
+  $('rose').innerHTML = h; fixVars($('rose'));
+  const d = D[rSel];
+  $('rName').textContent = 'ทิศ' + d[0]; $('rInfo').innerHTML = 'ชื่อแบบไทยโบราณ: <b>ทิศ' + d[2] + '</b> · ' + (rSel % 2 ? 'ทิศรอง อยู่ระหว่างทิศ' + D[rSel - 1][0] + 'กับทิศ' + D[(rSel + 1) % 8][0] : 'ทิศหลัก') + '<br>ทิศตรงข้าม: ทิศ' + D[(rSel + 4) % 8][0];
+}
+$('rose').addEventListener('click', e => { const g = e.target.closest('.dirb'); if (!g) return; rSel = +g.dataset.i; rDraw(); speak('ทิศ' + D[rSel][0]);
+  if (rAsk >= 0) { const ok = rSel === rAsk; beep(ok); $('rMsg').textContent = ok ? '✓ ถูกต้อง!' : '✗ นั่นคือทิศ' + D[rSel][0] + ' ลองใหม่'; $('rMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); if (ok) rAsk = -1; } });
+$('rSay').onclick = () => speak('ทิศ' + D[rSel][0] + ' หรือ ทิศ' + D[rSel][2]);
+$('rQBtn').onclick = () => { rAsk = rnd(8); const old = rnd(3) === 0; $('rQ').textContent = 'แตะทิศ' + (old ? D[rAsk][2] : D[rAsk][0]) + (old ? ' (ชื่อแบบไทยโบราณ)' : ''); $('rMsg').textContent = ''; };
+
+// แผนที่หมู่บ้าน 7×7 (x 0–6, y 0–6)
+const N = 7, COLS = ['ก', 'ข', 'ค', 'ง', 'จ', 'ฉ', 'ช'];
+const PL = [['🏫', 'โรงเรียน', 3, 3], ['🛕', 'วัด', 0, 0], ['🏪', 'ร้านค้า', 3, 0], ['🏥', 'อนามัย', 6, 0], ['🏠', 'บ้านฉัน', 0, 3], ['🌾', 'นาข้าว', 6, 3], ['💧', 'สระน้ำ', 0, 6], ['⚽', 'สนามกีฬา', 3, 6], ['🏛️', 'ที่ว่าการ', 6, 6], ['🌳', 'ต้นไม้ใหญ่', 1, 5], ['🚏', 'ป้ายรถ', 5, 1], ['🐄', 'คอกวัว', 5, 5], ['⛽', 'ปั๊มน้ำมัน', 1, 1]];
+const ROAD = (x, y) => x === 2 || x === 4 || y === 2 || y === 4;
+const at = (x, y) => PL.find(p => p[2] === x && p[3] === y);
+function mapHTML(opt) {
+  opt = opt || {}; let h = '';
+  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) { const p = at(x, y), cls = [ROAD(x, y) && !p ? 'road' : '', opt.hl && opt.hl.some(q => q[0] === x && q[1] === y) ? 'hl' : '', opt.path && opt.path.some(q => q[0] === x && q[1] === y) ? 'path' : '', opt.tap ? 'tap' : ''].join(' ');
+    const me = opt.me && opt.me[0] === x && opt.me[1] === y;
+    h += '<div class="' + cls + '" data-x="' + x + '" data-y="' + y + '">' + (me ? '🧒' : p ? p[0] : '') + (p && !me ? '<small>' + p[1] + '</small>' : '') + '</div>'; }
+  return h;
+}
+function setMap(el, opt) { el.style.gridTemplateColumns = 'repeat(' + N + ',1fr)'; el.innerHTML = mapHTML(opt); }
+
+// 2) อยู่ทิศไหน
+const W = { a: null, b: null, ans: 0, ok: 0, n: 0, done: false };
+function wNew() {
+  do { W.a = pick(PL); W.b = pick(PL); } while (W.a === W.b || !ok8(W.b[2] - W.a[2], W.b[3] - W.a[3]));
+  W.ans = dirOf(W.b[2] - W.a[2], W.b[3] - W.a[3]); W.done = false;
+  setMap($('map1'), { hl: [[W.a[2], W.a[3]], [W.b[2], W.b[3]]] });
+  $('wQ').innerHTML = W.b[0] + ' <b>' + W.b[1] + '</b> อยู่ทิศใดของ ' + W.a[0] + ' <b>' + W.a[1] + '</b>?';
+  const opts = shuffle([W.ans, (W.ans + 4) % 8, (W.ans + pick([1, 7])) % 8, (W.ans + pick([2, 6])) % 8]);
+  $('wCh').innerHTML = opts.map(i => '<button type="button" data-i="' + i + '">ทิศ' + D[i][0] + '</button>').join('');
+  $('wMsg').textContent = ''; $('wMsg').className = 'msg'; $('wNext').hidden = true; $('wScore').textContent = W.ok + ' / ' + W.n;
+}
+$('wCh').onclick = e => { const b = e.target.closest('button'); if (!b || W.done) return; W.done = true; W.n++; const ok = +b.dataset.i === W.ans; if (ok) W.ok++; beep(ok);
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('wCh').querySelector('[data-i="' + W.ans + '"]').classList.add('ok');
+  $('wMsg').textContent = (ok ? '✓ ถูกต้อง · ' : '✗ ') + W.b[1] + 'อยู่ทิศ' + D[W.ans][0] + 'ของ' + W.a[1] + ' · กลับกัน ' + W.a[1] + 'อยู่ทิศ' + D[(W.ans + 4) % 8][0] + 'ของ' + W.b[1];
+  $('wMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('wNext').hidden = false; $('wScore').textContent = W.ok + ' / ' + W.n; };
+$('wNext').onclick = wNew;
+
+// 3) เดินตามคำสั่ง (เดินได้ 4 ทิศหลัก)
+const K = { mode: 'go', start: null, steps: [], end: null, me: null, path: [], ok: 0, n: 0, done: false };
+const MAIN = [0, 2, 4, 6];
+function kNew() {
+  for (let t = 0; t < 200; t++) {
+    const s = pick(PL); let x = s[2], y = s[3]; const steps = [], path = [[x, y]]; let last = -1;
+    for (let j = 0; j < 2 + rnd(2); j++) { const d = pick(MAIN.filter(i => i !== last && i !== (last + 4) % 8)), n = 1 + rnd(3), nx = x + D[d][3] * n, ny = y + D[d][4] * n;
+      if (nx < 0 || ny < 0 || nx >= N || ny >= N) continue; for (let k = 1; k <= n; k++) path.push([x + D[d][3] * k, y + D[d][4] * k]); x = nx; y = ny; steps.push([d, n]); last = d; }
+    const e = at(x, y); if (steps.length >= 2 && e && e !== s) { Object.assign(K, { start: s, steps, end: e, me: [s[2], s[3]], path: [[s[2], s[3]]], done: false, sol: path }); break; }
+  }
+  kShow();
+}
+function kShow() {
+  const list = '<ol class="steps">' + K.steps.map(s => '<li>เดินไปทาง<b>ทิศ' + D[s[0]][0] + '</b> ' + s[1] + ' ช่อง</li>').join('') + '</ol>';
+  if (K.mode === 'go') {
+    $('kTask').innerHTML = '<p style="margin:0 0 4px">เริ่มที่ ' + K.start[0] + ' <b>' + K.start[1] + '</b> แล้วกดปุ่มทิศเพื่อเดิน</p>' + list;
+    setMap($('map2'), { me: K.me, path: K.path }); $('kPadC').hidden = false;
+  } else {
+    $('kTask').innerHTML = '<p style="margin:0 0 4px">เริ่มที่ ' + K.start[0] + ' <b>' + K.start[1] + '</b> เดินตามนี้แล้วจะไปถึงที่ไหน? <b>แตะสถานที่บนแผนที่</b></p>' + list;
+    setMap($('map2'), { me: K.done ? null : [K.start[2], K.start[3]], tap: !K.done, path: K.done ? K.sol : null, hl: K.done ? [[K.end[2], K.end[3]]] : null }); $('kPadC').hidden = true;
+  }
+  $('kScore').textContent = K.ok + ' / ' + K.n;
+  $('kMode').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === K.mode));
+}
+$('kPad').innerHTML = [7, 0, 1, 6, -1, 2, 5, 4, 3].map(i => i < 0 ? '<span></span>' : '<button type="button" data-d="' + i + '"' + (i % 2 ? ' disabled title="เกมนี้เดินได้เฉพาะทิศหลัก"' : '') + '>' + (['⬆', '↗', '➡', '↘', '⬇', '↙', '⬅', '↖'][i]) + '<br>' + D[i][1] + '</button>').join('');
+$('kPad').onclick = e => { const b = e.target.closest('button'); if (!b || K.done || K.mode !== 'go') return; const d = +b.dataset.d, nx = K.me[0] + D[d][3], ny = K.me[1] + D[d][4];
+  if (nx < 0 || ny < 0 || nx >= N || ny >= N) { toast('ออกนอกแผนที่ไม่ได้'); return; }
+  K.me = [nx, ny]; K.path.push([nx, ny]); setMap($('map2'), { me: K.me, path: K.path });
+  const ok = K.path.length === K.sol.length && K.path.every((p, i) => p[0] === K.sol[i][0] && p[1] === K.sol[i][1]);
+  if (ok) { K.done = true; K.n++; K.ok++; beep(true); $('kMsg').textContent = '✓ ถึงแล้ว! ' + K.end[0] + ' ' + K.end[1]; $('kMsg').className = 'msg ok'; $('kScore').textContent = K.ok + ' / ' + K.n; }
+  else if (K.path.length >= K.sol.length || K.path.some((p, i) => p[0] !== K.sol[i][0] || p[1] !== K.sol[i][1])) { $('kMsg').textContent = 'ทางนี้ไม่ตรงกับคำสั่ง กด "เริ่มข้อนี้ใหม่" แล้วลองอีกครั้ง'; $('kMsg').className = 'msg bad'; }
+  else { $('kMsg').textContent = ''; } };
+$('map2').addEventListener('click', e => { const c = e.target.closest('[data-x]'); if (!c || K.mode !== 'end' || K.done) return; const p = at(+c.dataset.x, +c.dataset.y); if (!p) return;
+  K.done = true; K.n++; const ok = p === K.end; if (ok) K.ok++; beep(ok);
+  $('kMsg').textContent = ok ? '✓ ถูกต้อง! ไปถึง' + K.end[1] : '✗ ไปถึง ' + K.end[0] + ' ' + K.end[1] + ' (ดูเส้นทางบนแผนที่)'; $('kMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); kShow(); });
+$('kReset').onclick = () => { K.me = [K.start[2], K.start[3]]; K.path = [K.me.slice()]; if (K.mode === 'go' && K.done) { K.done = false; } else if (K.mode === 'end' && K.done) return; $('kMsg').textContent = ''; kShow(); };
+$('kNext').onclick = () => { $('kMsg').textContent = ''; kNew(); };
+$('kMode').onclick = e => { const b = e.target.closest('button'); if (b) { K.mode = b.dataset.m; $('kMsg').textContent = ''; kNew(); } };
+
+// 4) พิกัดตาราง
+const G = { p: null, ask: 0, ok: 0, n: 0, done: false };
+function gDraw(hl) {
+  let h = '<span></span>' + COLS.map(c => '<span>' + c + '</span>').join('');
+  $('gAx').style.gridTemplateColumns = '22px repeat(' + N + ',1fr)';
+  const m = document.createElement('div'); m.className = 'map'; setMap(m, { hl });
+  const cells = [...m.querySelectorAll('[data-x]')];
+  for (let y = 0; y < N; y++) { h += '<span style="align-self:center">' + (y + 1) + '</span>'; for (let x = 0; x < N; x++) h += cells[y * N + x].outerHTML.replace('<div class="', '<div style="aspect-ratio:1;display:grid;place-items:center;font-size:clamp(16px,4.6vw,30px);position:relative;border-radius:4px;background:var(--grass)" class="g '); }
+  $('gAx').innerHTML = h;
+  $('gAx').querySelectorAll('.road').forEach(c => c.style.background = 'var(--road)');
+  $('gAx').querySelectorAll('small').forEach(s => s.style.cssText = 'position:absolute;bottom:0;left:0;right:0;font:500 9px Sarabun,sans-serif;color:var(--ink);white-space:nowrap;overflow:hidden');
+  $('gAx').querySelectorAll('.hl').forEach(c => c.style.outline = '4px solid var(--acc)');
+}
+const code = p => COLS[p[2]] + (p[3] + 1);
+function gNew() {
+  G.p = pick(PL); G.ask = rnd(2); G.done = false; gDraw(G.ask ? null : [[G.p[2], G.p[3]]]);
+  const wrong = shuffle(PL.filter(p => p !== G.p)).slice(0, 3);
+  if (G.ask) { $('gQ').innerHTML = G.p[0] + ' <b>' + G.p[1] + '</b> อยู่ที่พิกัดใด?'; $('gCh').innerHTML = shuffle([G.p].concat(wrong)).map(p => '<button type="button" data-c="' + code(p) + '">' + code(p) + '</button>').join(''); }
+  else { $('gQ').innerHTML = 'ที่พิกัด <b>' + code(G.p) + '</b> (ช่องที่มีกรอบ) คืออะไร?'; $('gCh').innerHTML = shuffle([G.p].concat(wrong)).map(p => '<button type="button" data-c="' + code(p) + '">' + p[0] + ' ' + p[1] + '</button>').join(''); }
+  $('gMsg').textContent = ''; $('gMsg').className = 'msg'; $('gNext').hidden = true; $('gScore').textContent = G.ok + ' / ' + G.n;
+}
+$('gCh').onclick = e => { const b = e.target.closest('button'); if (!b || G.done) return; G.done = true; G.n++; const ok = b.dataset.c === code(G.p); if (ok) G.ok++; beep(ok);
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('gCh').querySelector('[data-c="' + code(G.p) + '"]').classList.add('ok');
+  gDraw([[G.p[2], G.p[3]]]); $('gMsg').textContent = (ok ? '✓ ถูกต้อง · ' : '✗ ') + G.p[1] + ' อยู่คอลัมน์ ' + COLS[G.p[2]] + ' แถว ' + (G.p[3] + 1) + ' = ' + code(G.p);
+  $('gMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('gNext').hidden = false; $('gScore').textContent = G.ok + ' / ' + G.n; };
+$('gNext').onclick = gNew;
+
+rDraw(); wNew(); kNew(); gNew();
+initTabs();
+</script>
+</body>
+</html>

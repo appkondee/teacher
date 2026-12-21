@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>แปลงผักสวนครัวจำลอง</title>
+<meta name="description" content="สื่อการสอนการงานอาชีพ ป.4–ม.3: จำลองการปลูกผักสวนครัว ผักบุ้ง กวางตุ้ง ผักกาดหอม คะน้า ถั่วฝักยาว พริก รดน้ำ ใส่ปุ๋ย ถอนหญ้า เก็บเกี่ยว คิดต้นทุนกำไร · ความรู้การปลูกผัก · แบบทดสอบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#3f6212,#365314);--soil:light-dark(#a16207,#6b4a12);--soilw:light-dark(#713f12,#4a2c0a)}
+.farm{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;max-width:560px;margin:0 auto}
+.plot{aspect-ratio:1;border-radius:14px;background:var(--soil);border:3px solid transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;position:relative;color:#fff;padding:4px;min-height:0;font:inherit}
+.plot.wet,.plot.wet.on{background:var(--soilw)}
+.plot.on{background:var(--soil);border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 35%,transparent)}
+.plot .pl{font-size:clamp(30px,8vw,52px);line-height:1}
+.plot .nm{font:500 13px Mitr,sans-serif;text-shadow:0 1px 2px #0008}
+.plot .bar{position:absolute;left:8px;right:8px;bottom:6px;height:7px;border-radius:4px;background:#0004;overflow:hidden}
+.plot .bar i{display:block;height:100%;background:#84cc16}
+.plot .st{position:absolute;top:4px;left:6px;right:6px;display:flex;justify-content:space-between;font-size:15px}
+.plot.dead .pl{filter:grayscale(1)}
+.hud{display:flex;gap:10px;flex-wrap:wrap;font:500 18px Mitr,sans-serif}
+.hud span{background:var(--soft);border-radius:10px;padding:4px 10px}
+.seeds{display:grid;grid-template-columns:repeat(2,1fr);gap:6px}
+.seeds button{text-align:left;font-size:15px;line-height:1.25;padding:6px 8px}
+.seeds button small{display:block;color:var(--mute);font-family:Sarabun,sans-serif}
+.log{max-height:150px;overflow:auto;font-size:15px;margin:0;padding-left:18px}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th,td{border-bottom:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{font-family:Mitr,sans-serif;font-weight:500;background:var(--soft)}
+.tw{overflow-x:auto}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>แปลงผักสวนครัวจำลอง</h1>
+<p>ปลูก · รดน้ำ · ใส่ปุ๋ย · ถอนหญ้า · เก็บเกี่ยว · คิดต้นทุนกำไร · ป.4–ม.3</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="farm" role="tab">ปลูกผัก<small>เกมจำลอง</small></button>
+<button class="tab" data-v="know" role="tab">ความรู้<small>ผัก 6 ชนิด</small></button>
+<button class="tab" data-v="quiz" role="tab">แบบทดสอบ<small>10 ข้อ</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-farm"><div class="play">
+<div><div class="hud" style="margin-bottom:10px"><span id="hDay"></span><span id="hMoney"></span><span id="hWx"></span></div>
+<div class="farm" id="farm"></div>
+<p class="mute" style="font-size:14px;text-align:center">แตะแปลงเพื่อเลือก · 💧 = ความชื้นดิน · 🌿 หญ้าขึ้น · แถบเขียว = ความพร้อมเก็บเกี่ยว</p></div>
+<div class="panel"><div class="card" id="act"></div>
+<div class="card row"><button type="button" class="pri" id="next">🌙 จบวัน → วันใหม่</button><button type="button" id="waterAll">💧 รดน้ำทุกแปลง (2 บ.)</button><button type="button" id="restart">↺ เริ่มใหม่</button></div>
+<div class="card"><h3>บันทึกฟาร์ม</h3><ul class="log" id="log"></ul></div></div>
+</div></section>
+
+<section class="view" id="v-know">
+<div class="tw card"><table><thead><tr><th>ผัก</th><th>เก็บเกี่ยวได้ (โดยประมาณ)</th><th>ปลูกโดย</th><th>ข้อควรรู้</th></tr></thead><tbody id="kt"></tbody></table></div>
+<div class="card" style="margin-top:12px;font-size:17px"><h3>ขั้นตอนปลูกผักสวนครัว</h3><ol style="margin:0;padding-left:22px"><li><b>เตรียมดิน</b>: ขุดพลิกดิน ตากแดด 5–7 วัน กำจัดวัชพืช ผสมปุ๋ยคอกหรือปุ๋ยหมัก</li><li><b>ยกแปลง</b>: กว้างราว 1 เมตร ให้น้ำไม่ขัง</li><li><b>ปลูก</b>: หว่านหรือหยอดเมล็ด / เพาะกล้าแล้วย้ายปลูก กลบดินบาง ๆ คลุมฟาง</li><li><b>รดน้ำ</b>: เช้าและเย็น ให้ดินชื้นแต่ไม่แฉะ</li><li><b>ดูแล</b>: ถอนวัชพืช ใส่ปุ๋ยหมัก/น้ำหมักชีวภาพ ดูแลแมลงด้วยวิธีธรรมชาติ เช่น น้ำหมักสะเดา</li><li><b>เก็บเกี่ยว</b>: ตอนเช้าผักสดกรอบ ล้างให้สะอาดก่อนกินหรือขาย</li></ol></div>
+</section>
+
+<section class="view" id="v-quiz"><div class="play">
+<div><div class="card"><p class="big" id="qQ" style="margin:0 0 10px"></p><div class="choices" id="qCh"></div><div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button></div></div>
+<div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0">0 / 0</p><button type="button" id="qReset" style="margin-top:8px">เริ่มใหม่</button></div></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  // #แท็บ ที่ชื่อซ้ำกับ id ขององค์ประกอบ ทำให้เบราว์เซอร์เลื่อนหน้าลงเองตอนเปิด → กลับขึ้นบนสุด
+  const top = () => { if (tabs.some(t => '#' + t.dataset.v === location.hash)) scrollTo(0, 0); };
+  top(); addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = /[?&]from=student/.test(location.search) ? 'https://appkondee.github.io/student/#media' : e.currentTarget.href; // เปิดจากแอปนักเรียน → กลับแอปนักเรียน
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+// ชื่อ, อีโมจิโต, วันเก็บเกี่ยว, ราคาเมล็ด/แปลง, ขายได้/แปลง, วิธีปลูก, ข้อควรรู้, เก็บได้หลายครั้ง
+const V = [
+  ['ผักบุ้งจีน', '🥬', 25, 10, 60, 'หว่านเมล็ด / โรยเป็นแถว', 'โตเร็วที่สุด ชอบน้ำมาก แดดจัด ถอนทั้งต้นหรือตัดยอด', 0],
+  ['กวางตุ้ง', '🥬', 35, 10, 80, 'หว่านแล้วถอนแยก', 'ชอบดินร่วนชื้น ระวังหนอนกินใบ', 0],
+  ['ผักกาดหอม', '🥗', 40, 15, 90, 'เพาะกล้าแล้วย้ายปลูก', 'ชอบอากาศเย็น ปลูกดีช่วงหนาว ไม่ชอบแดดจัดเกินไป', 0],
+  ['คะน้า', '🥦', 45, 15, 110, 'หยอดเมล็ด / เพาะกล้า', 'ต้องการน้ำสม่ำเสมอ ปุ๋ยไนโตรเจนช่วยให้ใบงาม', 0],
+  ['ถั่วฝักยาว', '🫛', 50, 20, 130, 'หยอดหลุมละ 2–3 เมล็ด ทำค้างให้เลื้อย', 'ต้องทำค้าง เก็บฝักได้หลายครั้ง', 1],
+  ['พริกขี้หนู', '🌶️', 75, 20, 170, 'เพาะกล้าแล้วย้ายปลูก', 'ใช้เวลานานกว่า แต่เก็บผลได้นานหลายเดือน', 1]];
+const FERT = 15, WEEDP = 5, WATERALL = 2;
+let G;
+function fresh() { return { day: 1, money: 200, sel: 0, rain: false, plots: Array.from({ length: 6 }, () => ({ v: -1, g: 0, w: 2, weed: false, fert: 0, dry: 0, dead: false, picks: 0 })), log: ['วันที่ 1: ได้ทุนเริ่มต้น 200 บาท และแปลงผัก 6 แปลง'] }; }
+const load = () => { try { const s = JSON.parse(localStorage.getItem('garden_v1')); if (s && s.plots && s.plots.length === 6) return s; } catch (e) {} return fresh(); };
+const save = () => { try { localStorage.setItem('garden_v1', JSON.stringify(G)); } catch (e) {} };
+const log = t => { G.log.unshift('วันที่ ' + G.day + ': ' + t); G.log = G.log.slice(0, 40); };
+function stage(p) { const v = V[p.v], r = p.g / v[2]; return p.dead ? '🥀' : r < .12 ? '🫘' : r < .4 ? '🌱' : r < 1 ? '🌿' : v[1]; }
+function draw() {
+  $('hDay').textContent = '📅 วันที่ ' + G.day; $('hMoney').textContent = '💰 ' + G.money + ' บาท'; $('hWx').textContent = G.rain ? '🌧️ ฝนตก' : '☀️ แดดดี';
+  $('farm').innerHTML = G.plots.map((p, i) => { if (p.v < 0) return '<button type="button" class="plot' + (i === G.sel ? ' on' : '') + '" data-i="' + i + '"><span class="pl" style="opacity:.5">➕</span><span class="nm">แปลงว่าง</span></button>';
+    const v = V[p.v], r = Math.min(1, p.g / v[2]);
+    return '<button type="button" class="plot' + (p.w > 0 ? ' wet' : '') + (i === G.sel ? ' on' : '') + (p.dead ? ' dead' : '') + '" data-i="' + i + '"><span class="st"><span>' + '💧'.repeat(p.w) + '</span><span>' + (p.weed ? '🌿' : '') + (p.fert ? '✨' : '') + '</span></span><span class="pl">' + stage(p) + '</span><span class="nm">' + v[0] + '</span><span class="bar"><i style="width:' + Math.round(r * 100) + '%"></i></span></button>'; }).join('');
+  const p = G.plots[G.sel]; let h = '<h3>แปลงที่ ' + (G.sel + 1) + '</h3>';
+  if (p.v < 0) h += '<p class="mute" style="margin:0 0 6px">เลือกผักที่จะปลูก (ราคาเมล็ด/แปลง)</p><div class="seeds">' + V.map((v, j) => '<button type="button" data-plant="' + j + '"' + (G.money < v[3] ? ' disabled' : '') + '>' + v[1] + ' ' + v[0] + '<small>' + v[3] + ' บ. · ~' + v[2] + ' วัน · ขาย ' + v[4] + ' บ.</small></button>').join('') + '</div>';
+  else { const v = V[p.v], left = Math.max(0, Math.ceil(v[2] - p.g));
+    h += '<p style="margin:0">' + v[1] + ' <b>' + v[0] + '</b> · ' + (p.dead ? '<b style="color:var(--bad)">เหี่ยวตายแล้ว (ขาดน้ำ)</b>' : left ? 'อีกประมาณ <b>' + left + ' วัน</b> เก็บเกี่ยวได้' : '<b style="color:var(--ok)">พร้อมเก็บเกี่ยว!</b>') + '</p>'
+      + '<p class="mute" style="margin:4px 0 8px;font-size:15px">ความชื้น ' + p.w + '/3 · ' + (p.weed ? 'มีวัชพืชแย่งอาหาร · ' : '') + (p.fert ? 'มีปุ๋ยอีก ' + p.fert + ' วัน' : 'ยังไม่ใส่ปุ๋ย') + '</p><div class="row">'
+      + (p.dead ? '<button type="button" data-a="clear">🧹 เก็บแปลง</button>' : '<button type="button" data-a="water"' + (p.w >= 3 ? ' disabled' : '') + '>💧 รดน้ำ (ฟรี)</button><button type="button" data-a="weed"' + (p.weed ? '' : ' disabled') + '>🌿 ถอนหญ้า</button><button type="button" data-a="fert"' + (p.fert || G.money < FERT ? ' disabled' : '') + '>✨ ใส่ปุ๋ยหมัก (' + FERT + ' บ.)</button><button type="button" class="pri" data-a="harvest"' + (left ? ' disabled' : '') + '>🧺 เก็บเกี่ยว</button>') + '</div>'; }
+  $('act').innerHTML = h; $('log').innerHTML = G.log.map(t => '<li>' + escH(t) + '</li>').join(''); save();
+}
+$('farm').onclick = e => { const b = e.target.closest('.plot'); if (b) { G.sel = +b.dataset.i; draw(); } };
+$('act').onclick = e => {
+  const b = e.target.closest('button'); if (!b) return; const p = G.plots[G.sel];
+  if (b.dataset.plant != null) { const v = V[+b.dataset.plant]; if (G.money < v[3]) return; G.money -= v[3]; Object.assign(p, { v: +b.dataset.plant, g: 0, w: 2, weed: false, fert: 0, dry: 0, dead: false, picks: 0 }); log('ปลูก' + v[0] + 'ที่แปลง ' + (G.sel + 1) + ' (−' + v[3] + ' บ.)'); }
+  else if (b.dataset.a === 'water') { p.w = 3; p.dry = 0; }
+  else if (b.dataset.a === 'weed') { p.weed = false; log('ถอนหญ้าแปลง ' + (G.sel + 1)); }
+  else if (b.dataset.a === 'fert') { if (G.money < FERT) return; G.money -= FERT; p.fert = 10; log('ใส่ปุ๋ยหมักแปลง ' + (G.sel + 1) + ' (−' + FERT + ' บ.)'); }
+  else if (b.dataset.a === 'clear') { p.v = -1; log('เก็บแปลง ' + (G.sel + 1) + ' เตรียมปลูกใหม่'); }
+  else if (b.dataset.a === 'harvest') { const v = V[p.v]; if (p.g < v[2]) return; const pay = v[7] && p.picks ? Math.round(v[4] * .6) : v[4]; G.money += pay; p.picks++; beep(true);
+    log('เก็บ' + v[0] + ' ขายได้ ' + pay + ' บ.' + (v[7] ? ' (ครั้งที่ ' + p.picks + ')' : ''));
+    toast('🧺 ขาย' + v[0] + ' ได้ ' + pay + ' บาท');
+    if (v[7] && p.picks < 3) p.g = v[2] - 10; else { p.v = -1; if (v[7]) log(v[0] + 'แปลง ' + (G.sel + 1) + ' หมดอายุเก็บเกี่ยวแล้ว'); } }
+  draw();
+};
+function nextDay() {
+  G.day++; G.rain = Math.random() < .25; let notes = [];
+  G.plots.forEach((p, i) => { if (p.v < 0 || p.dead) return;
+    const ok = p.w > 0 || G.rain; if (ok) { p.g += (p.weed ? .5 : 1) * (p.fert ? 1.3 : 1); p.dry = 0; } else { p.dry++; if (p.dry >= 2) { p.dead = true; notes.push(V[p.v][0] + 'แปลง ' + (i + 1) + ' เหี่ยวตายเพราะขาดน้ำ 2 วัน'); } else notes.push('แปลง ' + (i + 1) + ' ดินแห้ง ผักไม่โต รีบรดน้ำ!'); }
+    p.w = G.rain ? 3 : Math.max(0, p.w - 1); if (p.fert) p.fert--; if (!p.weed && Math.random() < .15) { p.weed = true; } });
+  log((G.rain ? 'ฝนตก รดน้ำให้ทุกแปลง' : 'แดดดี') + (notes.length ? ' · ' + notes.join(' · ') : '')); if (notes.length) toast(notes[0], 3000);
+  if (!G.plots.some(p => p.v >= 0 && !p.dead) && G.money < 10) log('เงินไม่พอซื้อเมล็ดแล้ว กด "เริ่มใหม่" เพื่อลองอีกครั้ง');
+  draw();
+}
+$('next').onclick = nextDay;
+$('waterAll').onclick = () => { const n = G.plots.filter(p => p.v >= 0 && !p.dead && p.w < 3).length; if (!n) { toast('ทุกแปลงชุ่มน้ำแล้ว'); return; } if (G.money < WATERALL) { toast('เงินไม่พอ'); return; } G.money -= WATERALL; G.plots.forEach(p => { if (p.v >= 0 && !p.dead) { p.w = 3; p.dry = 0; } }); log('เปิดสปริงเกลอร์รดน้ำทุกแปลง (−' + WATERALL + ' บ. ค่าไฟ)'); draw(); };
+$('restart').onclick = () => { if (G.day > 1 && !confirm('เริ่มฟาร์มใหม่ตั้งแต่วันที่ 1?')) return; G = fresh(); draw(); };
+
+$('kt').innerHTML = V.map(v => '<tr><td><b>' + v[1] + ' ' + v[0] + '</b></td><td>' + v[2] + ' วัน' + (v[7] ? ' (เก็บได้หลายครั้ง)' : '') + '</td><td>' + v[5] + '</td><td>' + v[6] + '</td></tr>').join('');
+
+const QS = [
+  ['ผักชนิดใดโตเร็วที่สุด เก็บเกี่ยวได้ในราว 25 วัน', 'ผักบุ้งจีน', ['พริกขี้หนู', 'ถั่วฝักยาว', 'คะน้า']],
+  ['ผักชนิดใดต้องทำค้างให้เลื้อย', 'ถั่วฝักยาว', ['ผักบุ้งจีน', 'กวางตุ้ง', 'ผักกาดหอม']],
+  ['ก่อนปลูกผัก ควรตากดินที่ขุดพลิกไว้ประมาณกี่วัน', '5–7 วัน', ['1 วัน', '1 เดือน', 'ไม่ต้องตาก']],
+  ['ช่วงเวลาใดเหมาะกับการรดน้ำผักมากที่สุด', 'เช้าและเย็น', ['เที่ยงวัน', 'เที่ยงคืน', 'สัปดาห์ละครั้ง']],
+  ['ทำไมต้องถอนวัชพืช', 'วัชพืชแย่งน้ำและอาหารของผัก', ['ทำให้ฝนตก', 'ทำให้ผักขม', 'ไม่จำเป็นต้องถอน']],
+  ['ข้อใดเป็นวิธีไล่แมลงแบบธรรมชาติ', 'ฉีดน้ำหมักสะเดา', ['ฉีดยาฆ่าแมลงเข้มข้น', 'เผาแปลง', 'รดน้ำเกลือ']],
+  ['ผักชนิดใดชอบอากาศเย็น ปลูกดีช่วงหน้าหนาว', 'ผักกาดหอม', ['ผักบุ้งจีน', 'พริกขี้หนู', 'ถั่วฝักยาว']],
+  ['ปลูกคะน้า ซื้อเมล็ด 15 บาท ปุ๋ย 15 บาท ขายได้ 110 บาท ได้กำไรกี่บาท', '80 บาท', ['95 บาท', '110 บาท', '65 บาท']],
+  ['ควรยกแปลงปลูกผักเพื่ออะไร', 'ไม่ให้น้ำขังรากเน่า', ['ให้แมลงเข้าง่าย', 'ให้ดินแห้งเร็ว', 'ให้วัชพืชขึ้น']],
+  ['เก็บผักตอนไหนจะได้ผักสดกรอบ', 'ตอนเช้า', ['ตอนเที่ยง', 'ตอนบ่ายสาม', 'เวลาไหนก็เหมือนกัน']],
+  ['ปุ๋ยหมักทำมาจากอะไร', 'เศษพืช ใบไม้ มูลสัตว์ที่ย่อยสลาย', ['พลาสติก', 'ทรายล้วน', 'น้ำมันเครื่อง']],
+  ['ถ้าลืมรดน้ำผักหลายวันติดกัน จะเกิดอะไรขึ้น', 'ผักเหี่ยวและอาจตาย', ['ผักโตเร็วขึ้น', 'ผักออกดอก', 'ไม่เกิดอะไร']]];
+const Q = { q: [], cur: null, ok: 0, n: 0, done: false };
+function qNew() {
+  if (Q.n >= 10) { $('qQ').textContent = 'จบแล้ว ได้ ' + Q.ok + ' จาก 10 คะแนน ' + (Q.ok >= 8 ? '🎉' : '👍'); $('qCh').innerHTML = ''; $('qMsg').textContent = ''; $('qNext').hidden = true; return; }
+  if (!Q.q.length) Q.q = shuffle(QS);
+  Q.cur = Q.q.pop(); Q.done = false; $('qQ').textContent = (Q.n + 1) + '. ' + Q.cur[0];
+  $('qCh').innerHTML = shuffle([Q.cur[1]].concat(Q.cur[2])).map(t => '<button type="button" data-t="' + escH(t) + '">' + escH(t) + '</button>').join('');
+  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qScore').textContent = Q.ok + ' / ' + Q.n;
+}
+$('qCh').onclick = e => { const b = e.target.closest('button'); if (!b || Q.done) return; Q.done = true; Q.n++; const ok = b.dataset.t === Q.cur[1]; if (ok) Q.ok++; beep(ok);
+  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) [...$('qCh').children].find(x => x.dataset.t === Q.cur[1]).classList.add('ok');
+  $('qMsg').textContent = ok ? '✓ ถูกต้อง!' : '✗ คำตอบคือ ' + Q.cur[1]; $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('qNext').hidden = false; $('qNext').textContent = Q.n >= 10 ? 'ดูผล →' : 'ข้อต่อไป →'; $('qScore').textContent = Q.ok + ' / ' + Q.n; };
+$('qNext').onclick = qNew; $('qReset').onclick = () => { Q.ok = Q.n = 0; Q.q = []; qNew(); };
+
+G = load(); draw(); qNew();
+initTabs();
+</script>
+</body>
+</html>

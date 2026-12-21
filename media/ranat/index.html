@@ -171,6 +171,9 @@ function initTabs(onShow) {
   }
   tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
   show(location.hash.slice(1));
+  // #แท็บ ที่ชื่อซ้ำกับ id ขององค์ประกอบ ทำให้เบราว์เซอร์เลื่อนหน้าลงเองตอนเปิด → กลับขึ้นบนสุด
+  const top = () => { if (tabs.some(t => '#' + t.dataset.v === location.hash)) scrollTo(0, 0); };
+  top(); addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
   return show;
 }
 // เต็มจอ (จอทีวีในห้อง)
