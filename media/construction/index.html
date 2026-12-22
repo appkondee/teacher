@@ -82,6 +82,7 @@ footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
 <p>ใช้วงเวียนกับสันตรงเท่านั้น · ดูวิธีสร้างทีละขั้น แล้วลองสร้างเองพร้อมภารกิจตรวจงาน</p>
 <div class="tabs" role="tablist">
 <button class="tab" role="tab" data-v="demo" aria-selected="true">ดูวิธีสร้างทีละขั้น</button>
+<button class="tab" role="tab" data-v="ex" aria-selected="false">วิธีทำแบบฝึกหัด</button>
 <button class="tab" role="tab" data-v="lab" aria-selected="false">ลองสร้างเอง</button>
 </div>
 </div></header>
@@ -111,7 +112,7 @@ footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
 <div class="panel">
 <section data-p="demo">
   <div class="card">
-    <h3>เลือกเรื่อง</h3>
+    <h3 id="dHead">เลือกเรื่อง</h3>
     <div class="dlist" id="dlist"></div>
   </div>
   <div class="card">
@@ -190,7 +191,7 @@ function rightS(v,u1,u2,col){const s=14/V.k,a=add(v,mul(u1,s)),b=add(a,mul(u2,s)
 function angS(v,a,b,col,r,txt){const a0=ang(v,a),d=wrap(ang(v,b)-a0),rr=(r||40)/V.k;arcS(v,rr,a0,a0+d,col,2.5);
   const m=pol(v,rr+20/V.k,a0+d/2),s=SX(m);ctx.font='600 '+FS()+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';halo(txt==null?deg(d)+'°':txt,s[0],s[1],col,ctx.font)}
 function tickS(a,b,n,col){const m=mid(a,b),u=unit(sub(b,a)),nn=perp(u),h=7/V.k,g=5/V.k;stroke(col,2.5);for(let i=0;i<n;i++){const c=add(m,mul(u,(i-(n-1)/2)*g));lineS(add(c,mul(nn,h)),add(c,mul(nn,-h)),col,2.5)}}
-function lenS(a,b,txt,col){const m=mid(a,b),n=perp(unit(sub(b,a)));let s=SX(add(m,mul(n,-24/V.k)));ctx.font='600 '+FS()+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';halo(txt,s[0],s[1],col,ctx.font)}
+function lenS(a,b,txt,col,side){const m=mid(a,b),n=perp(unit(sub(b,a)));ctx.font='600 '+FS()+'px Mitr,sans-serif';const off=14+Math.abs(n[0])*ctx.measureText(txt).width/2+Math.abs(n[1])*8;let s=SX(add(m,mul(n,(side?off:-off)/V.k)));ctx.textAlign='center';ctx.textBaseline='middle';halo(txt,s[0],s[1],col,ctx.font)}
 function compass(c,p){ // วงเวียน: ปลายเหล็กที่ c ปลายดินสอที่ p
   const C=SX(c),P=SX(p),d=Math.hypot(P[0]-C[0],P[1]-C[1]);if(d<4)return;const L=Math.max(d*.62,70),h=Math.sqrt(Math.max(L*L-d*d/4,400)),m=[(C[0]+P[0])/2,(C[1]+P[1])/2];
   let n=[-(P[1]-C[1])/d,(P[0]-C[0])/d];if(n[1]>0)n=[-n[0],-n[1]];const A=[m[0]+n[0]*h,m[1]+n[1]*h],col=css('--comp');
@@ -263,15 +264,125 @@ const DEMOS=[
    {t:'ลากรังสี BQ จะได้ <b>∠QBA = 60°</b>',p:[{k:'ray',a:B,b:Q,s:'r'},{k:'ang',v:B,a:A,b:Q}]},
    {t:'เพราะ BP = PQ = BQ สามเหลี่ยม BPQ เป็น<b>สามเหลี่ยมด้านเท่า</b> มุมทุกมุมจึงเท่ากับ 60° · ถ้าแบ่งครึ่งมุมนี้จะได้ <b>30°</b>',p:[{k:'seg',a:P,b:Q,s:'m',dash:[8,6]},{k:'tick',a:B,b:P,n:1},{k:'tick',a:P,b:Q,n:1},{k:'tick',a:B,b:Q,n:1}]}]}}
 ];
+// ================= แบบฝึกหัด หน้า 32–35 (ข้อ 2–10) =================
+const GS=(p,q,n)=>[{k:'seg',a:p,b:q,s:'g'},{k:'pt',p,n:'',s:'g'},{k:'pt',p:q,n:'',s:'g'},{k:'txt',p:mid(p,q),t:n}];
+const TR=(g1,g2,c,t,da)=>[around(g1,g2,.3),around(c,t,da||.3)]; // ถ่ายความยาว g1g2 ไปวางที่ c
+function onRay(P,len){return add(P,[len,0])}
+function bisP(A,B,rr,d){const L=dist(A,B),r=(rr||.62)*L,X=ccInt(A,r,B,r);if(X.length<2)throw 0;const [x,y]=X,o={d:d};
+  return {M:mid(A,B),X:x,Y:y,arcs:[around(A,x,.28),around(A,y,.28),around(B,x,.28),around(B,y,.28)].map(a=>Object.assign(a,o))}}
+const segG=(a1,a2,b1,b2,c1,c2)=>[...GS(a1,a2,'a'),...GS(b1,b2,'b'),...(c1?GS(c1,c2,'c'):[])];
+const RAYSTEP=P=>({t:'ใช้สันตรงลากรังสีจากจุด P ไปทางขวา',p:[{k:'ray',a:P,b:add(P,[100,0]),s:'k'},P_(P,'P','k',add(P,[1,-1]))]});
+const EX2G={a1:[110,90],a2:[378,90],b1:[520,90],b2:[690,90],P:[110,330]};
+const EX3G={a1:[80,90],a2:[238,90],b1:[300,90],b2:[518,90],c1:[600,90],c2:[859,90],P:[80,330]};
+const EXS=[
+{id:'e2a',g:'ex',name:'ข้อ 2 (1) ยาว b และ 2b',G:EX2G,
+ build(G){const b=dist(G.b1,G.b2),P=G.P;if(b<30)throw 0;const Q=onRay(P,b),R=onRay(P,2*b);
+  return [{t:'กำหนด a และ b มาให้ ต้องการสร้างส่วนของเส้นตรงยาว <b>b</b> และ <b>2b</b> หน่วย',p:segG(G.a1,G.a2,G.b1,G.b2)},RAYSTEP(P),
+   {t:'กางวงเวียนให้ยาวเท่ากับ b แล้ววางปลายเหล็กที่ P เขียนส่วนโค้งตัดรังสีที่ <b>Q</b> จะได้ <b>PQ = b</b>',p:[...TR(G.b1,G.b2,P,Q),P_(Q,'Q','c',P)]},
+   {t:'ใช้รัศมีเดิม วางปลายเหล็กที่ Q เขียนส่วนโค้งตัดรังสีที่ <b>R</b> จะได้ <b>PR = 2b</b>',p:[around(Q,R,.3),P_(R,'R','r',Q)]},
+   {t:'ได้ <b>PQ = b</b> และ <b>PR = b + b = 2b</b>',p:[{k:'seg',a:P,b:R,s:'r'},{k:'tick',a:P,b:Q,n:1},{k:'tick',a:Q,b:R,n:1},{k:'len',a:P,b:Q,t:'PQ'},{k:'len',a:P,b:R,t:'PR',side:1}]}]}},
+{id:'e2b',g:'ex',name:'ข้อ 2 (2) ยาว a + b',G:EX2G,
+ build(G){const a=dist(G.a1,G.a2),b=dist(G.b1,G.b2),P=G.P;if(a<30||b<30)throw 0;const Q=onRay(P,a),R=onRay(P,a+b);
+  return [{t:'กำหนด a และ b มาให้ ต้องการสร้างส่วนของเส้นตรงยาว <b>a + b</b> หน่วย',p:segG(G.a1,G.a2,G.b1,G.b2)},RAYSTEP(P),
+   {t:'กางวงเวียนยาวเท่ากับ a วางปลายเหล็กที่ P เขียนส่วนโค้งตัดรังสีที่ <b>Q</b> (PQ = a)',p:[...TR(G.a1,G.a2,P,Q),P_(Q,'Q','c',P)]},
+   {t:'กางวงเวียนยาวเท่ากับ b วางปลายเหล็กที่ Q เขียนส่วนโค้งตัดรังสี<b>ต่อไปทางขวา</b>ที่ <b>R</b> (QR = b)',p:[...TR(G.b1,G.b2,Q,R),P_(R,'R','r',Q)]},
+   {t:'จะได้ <b>PR = a + b</b>',p:[{k:'seg',a:P,b:R,s:'r'},{k:'len',a:P,b:Q,t:'a'},{k:'len',a:Q,b:R,t:'b'},{k:'len',a:P,b:R,t:'PR',side:1}]}]}},
+{id:'e2c',g:'ex',name:'ข้อ 2 (3) ยาว a − b',G:EX2G,
+ build(G){const a=dist(G.a1,G.a2),b=dist(G.b1,G.b2),P=G.P;if(a<b+25||b<20)throw 0;const Q=onRay(P,a),R=onRay(P,a-b);
+  return [{t:'กำหนด a และ b มาให้ ต้องการสร้างส่วนของเส้นตรงยาว <b>a − b</b> หน่วย',p:segG(G.a1,G.a2,G.b1,G.b2)},RAYSTEP(P),
+   {t:'กางวงเวียนยาวเท่ากับ a วางปลายเหล็กที่ P เขียนส่วนโค้งตัดรังสีที่ <b>Q</b> (PQ = a)',p:[...TR(G.a1,G.a2,P,Q),P_(Q,'Q','c',add(Q,[0,-1]))]},
+   {t:'กางวงเวียนยาวเท่ากับ b วางปลายเหล็กที่ Q เขียนส่วนโค้ง<b>ย้อนกลับมาทางซ้าย</b> ตัด PQ ที่ <b>R</b> (RQ = b)',p:[...TR(G.b1,G.b2,Q,R),P_(R,'R','r',add(R,[0,-1]))]},
+   {t:'จะได้ <b>PR = a − b</b> (เอา a ตัดส่วนที่ยาว b ออก)',p:[{k:'seg',a:P,b:R,s:'r'},{k:'len',a:P,b:R,t:'PR'},{k:'len',a:R,b:Q,t:'b',side:1}]}]}},
+{id:'e3a',g:'ex',name:'ข้อ 3 (1) ยาว a + 2b',G:EX3G,
+ build(G){const a=dist(G.a1,G.a2),b=dist(G.b1,G.b2),P=G.P;if(a<20||b<20)throw 0;const Q=onRay(P,a),R=onRay(P,a+b),S=onRay(P,a+2*b);
+  return [{t:'กำหนด a, b และ c มาให้ ต้องการสร้างส่วนของเส้นตรงยาว <b>a + 2b</b> หน่วย',p:segG(G.a1,G.a2,G.b1,G.b2,G.c1,G.c2)},RAYSTEP(P),
+   {t:'กางวงเวียนยาวเท่ากับ a วางปลายเหล็กที่ P เขียนส่วนโค้งตัดรังสีที่ <b>Q</b> (PQ = a)',p:[...TR(G.a1,G.a2,P,Q),P_(Q,'Q','c',P)]},
+   {t:'กางวงเวียนยาวเท่ากับ b วางปลายเหล็กที่ Q เขียนส่วนโค้งตัดรังสีที่ <b>R</b> (QR = b)',p:[...TR(G.b1,G.b2,Q,R),P_(R,'R','c',Q)]},
+   {t:'ใช้รัศมีเดิม (b) วางปลายเหล็กที่ R เขียนส่วนโค้งตัดรังสีที่ <b>S</b> (RS = b)',p:[around(R,S,.3),P_(S,'S','r',R)]},
+   {t:'จะได้ <b>PS = a + b + b = a + 2b</b>',p:[{k:'seg',a:P,b:S,s:'r'},{k:'len',a:P,b:Q,t:'a'},{k:'len',a:Q,b:R,t:'b'},{k:'len',a:R,b:S,t:'b'},{k:'len',a:P,b:S,t:'PS',side:1}]}]}},
+{id:'e3b',g:'ex',name:'ข้อ 3 (2) ยาว 3a − c',G:EX3G,
+ build(G){const a=dist(G.a1,G.a2),c=dist(G.c1,G.c2),P=G.P;if(3*a<c+25||a<20)throw 0;const Q=onRay(P,a),R=onRay(P,2*a),S=onRay(P,3*a),T=onRay(P,3*a-c);
+  return [{t:'กำหนด a, b และ c มาให้ ต้องการสร้างส่วนของเส้นตรงยาว <b>3a − c</b> หน่วย',p:segG(G.a1,G.a2,G.b1,G.b2,G.c1,G.c2)},RAYSTEP(P),
+   {t:'กางวงเวียนยาวเท่ากับ a วางปลายเหล็กที่ P เขียนส่วนโค้งตัดรังสีที่ <b>Q</b>',p:[...TR(G.a1,G.a2,P,Q),P_(Q,'Q','c',add(Q,[0,-1]))]},
+   {t:'ใช้รัศมีเดิม (a) วางปลายเหล็กที่ Q ได้ <b>R</b> แล้ววางที่ R ได้ <b>S</b> จะได้ <b>PS = 3a</b>',p:[around(Q,R,.3),P_(R,'R','c',add(R,[0,-1])),around(R,S,.3),P_(S,'S','c',add(S,[0,-1]))]},
+   {t:'กางวงเวียนยาวเท่ากับ c วางปลายเหล็กที่ S เขียนส่วนโค้ง<b>ย้อนกลับมาทางซ้าย</b> ตัดรังสีที่ <b>T</b> (TS = c)',p:[...TR(G.c1,G.c2,S,T),P_(T,'T','r',add(T,[0,-1]))]},
+   {t:'จะได้ <b>PT = 3a − c</b>',p:[{k:'seg',a:P,b:T,s:'r'},{k:'tick',a:P,b:Q,n:1},{k:'tick',a:Q,b:R,n:1},{k:'tick',a:R,b:S,n:1},{k:'len',a:P,b:T,t:'PT',side:1},{k:'len',a:T,b:S,t:'c',side:1}]}]}},
+{id:'e4',g:'ex',name:'ข้อ 4 สามเหลี่ยมด้านเท่า IJK',G:{a1:[300,90],a2:[520,90],J:[200,500],Z:[820,500]},
+ build(G){const a=dist(G.a1,G.a2),{J,Z}=G;if(a<40||dist(J,Z)<a+20)throw 0;const u=unit(sub(Z,J)),K=add(J,mul(u,a)),I=add(J,mul(rot(u,-Math.PI/3),a));
+  return [{t:'กำหนดความยาว a และ <b>JZ</b> มาให้ ต้องการสร้างสามเหลี่ยมด้านเท่า IJK บน JZ ที่ทุกด้านยาว a',p:[...GS(G.a1,G.a2,'a'),{k:'seg',a:J,b:Z,s:'g'},P_(J,'J','g',add(J,[1,-1])),P_(Z,'Z','g',add(Z,[-1,-1]))]},
+   {t:'กางวงเวียนยาวเท่ากับ a วางปลายเหล็กที่ J เขียนส่วนโค้งตัด JZ ที่ <b>K</b> (JK = a)',p:[...TR(G.a1,G.a2,J,K),P_(K,'K','c',add(K,[0,-1]))]},
+   {t:'ใช้รัศมีเดิม (a) วางปลายเหล็กที่ J เขียนส่วนโค้งเหนือ JZ',p:[around(J,I,.3)]},
+   {t:'ใช้รัศมีเดิม (a) วางปลายเหล็กที่ K เขียนส่วนโค้งตัดส่วนโค้งเดิมที่ <b>I</b>',p:[around(K,I,.3),P_(I,'I','r',mid(J,K))]},
+   {t:'ลาก IJ และ IK จะได้<b>สามเหลี่ยมด้านเท่า IJK</b> (IJ = JK = IK = a)',p:[{k:'seg',a:I,b:J,s:'r'},{k:'seg',a:I,b:K,s:'r'},{k:'seg',a:J,b:K,s:'r'},{k:'tick',a:I,b:J,n:1},{k:'tick',a:J,b:K,n:1},{k:'tick',a:I,b:K,n:1}]}]}},
+{id:'e5',g:'ex',name:'ข้อ 5 สามเหลี่ยมหน้าจั่ว MNO',G:{a1:[110,90],a2:[415,90],b1:[560,90],b2:[830,90],N:[230,530],Y:[800,530]},
+ build(G){const a=dist(G.a1,G.a2),b=dist(G.b1,G.b2),{N,Y}=G;if(b<30||a<b/2+10||dist(N,Y)<b+15)throw 0;const u=unit(sub(Y,N)),O=add(N,mul(u,b)),X=ccInt(N,a,O,a);if(!X.length)throw 0;
+  const M=X.sort((p,q)=>cross(u,sub(p,N))-cross(u,sub(q,N)))[0];
+  return [{t:'กำหนด a, b และ <b>NY</b> มาให้ ต้องการสร้างสามเหลี่ยมหน้าจั่ว MNO ฐาน NO ยาว b ด้าน MN = MO = a',p:[...segG(G.a1,G.a2,G.b1,G.b2),{k:'seg',a:N,b:Y,s:'g'},P_(N,'N','g',add(N,[1,-1])),P_(Y,'Y','g',add(Y,[-1,-1]))]},
+   {t:'กางวงเวียนยาวเท่ากับ b วางปลายเหล็กที่ N เขียนส่วนโค้งตัด NY ที่ <b>O</b> (ฐาน NO = b)',p:[...TR(G.b1,G.b2,N,O),P_(O,'O','c',add(O,[0,-1]))]},
+   {t:'กางวงเวียนยาวเท่ากับ a วางปลายเหล็กที่ N เขียนส่วนโค้งเหนือ NO',p:[...TR(G.a1,G.a2,N,M,.25)]},
+   {t:'ใช้รัศมีเดิม (a) วางปลายเหล็กที่ O เขียนส่วนโค้งตัดกันที่ <b>M</b>',p:[around(O,M,.25),P_(M,'M','r',mid(N,O))]},
+   {t:'ลาก MN และ MO จะได้<b>สามเหลี่ยมหน้าจั่ว MNO</b> (MN = MO = a, NO = b)',p:[{k:'seg',a:M,b:N,s:'r'},{k:'seg',a:M,b:O,s:'r'},{k:'seg',a:N,b:O,s:'r'},{k:'tick',a:M,b:N,n:2},{k:'tick',a:M,b:O,n:2},{k:'len',a:N,b:O,t:'NO',side:1}]}]}},
+{id:'e6',g:'ex',name:'ข้อ 6 สามเหลี่ยม PQR (ด้าน a, b, c)',G:{a1:[80,90],a2:[380,90],b1:[440,90],b2:[680,90],c1:[740,90],c2:[930,90],Q:[180,530],H:[820,530]},
+ build(G){const a=dist(G.a1,G.a2),b=dist(G.b1,G.b2),c=dist(G.c1,G.c2),{Q,H}=G;if(a<30||dist(Q,H)<a+15)throw 0;const u=unit(sub(H,Q)),P=add(Q,mul(u,a)),X=ccInt(Q,b,P,c);if(!X.length)throw 0;
+  const R=X.sort((p,q)=>cross(u,sub(p,Q))-cross(u,sub(q,Q)))[0];
+  return [{t:'กำหนด a, b, c และ <b>QH</b> มาให้ ต้องการสร้างสามเหลี่ยม PQR ที่ PQ = a, QR = b, PR = c',p:[...segG(G.a1,G.a2,G.b1,G.b2,G.c1,G.c2),{k:'seg',a:Q,b:H,s:'g'},P_(Q,'Q','g',add(Q,[1,-1])),P_(H,'H','g',add(H,[-1,-1]))]},
+   {t:'กางวงเวียนยาวเท่ากับ a วางปลายเหล็กที่ Q เขียนส่วนโค้งตัด QH ที่ <b>P</b> (ฐาน PQ = a)',p:[...TR(G.a1,G.a2,Q,P),P_(P,'P','c',add(P,[0,-1]))]},
+   {t:'กางวงเวียนยาวเท่ากับ b วางปลายเหล็กที่ Q เขียนส่วนโค้งเหนือ QH',p:[...TR(G.b1,G.b2,Q,R,.25)]},
+   {t:'กางวงเวียนยาวเท่ากับ c วางปลายเหล็กที่ P เขียนส่วนโค้งตัดส่วนโค้งเดิมที่ <b>R</b>',p:[...TR(G.c1,G.c2,P,R,.25),P_(R,'R','r',mid(Q,P))]},
+   {t:'ลาก QR และ PR จะได้<b>สามเหลี่ยม PQR</b> ที่ PQ = a, QR = b, PR = c',p:[{k:'seg',a:Q,b:R,s:'r'},{k:'seg',a:P,b:R,s:'r'},{k:'seg',a:Q,b:P,s:'r'},{k:'len',a:Q,b:P,t:'PQ',side:1},{k:'len',a:Q,b:R,t:'QR'},{k:'len',a:R,b:P,t:'PR'}]}]}},
+{id:'e7',g:'ex',name:'ข้อ 7 สามเหลี่ยม ABC ด้านยาวเท่ามัธยฐาน EH',G:{D:[160,90],E:[160,410],F:[390,500],A:[540,470]},
+ build(G){const {D,E,F,A}=G;if(dist(D,F)<60)throw 0;const bp=bisP(D,F,.62),H=bp.M,e=dist(E,H);if(e<40)throw 0;const B=add(A,[e,0]),C=add(A,mul(rot([1,0],-Math.PI/3),e)),RA=add(A,[Math.max(e+120,300),0]);
+  const n=unit(sub(bp.X,bp.Y));
+  return [{t:'กำหนดสามเหลี่ยม DEF มาให้ <b>EH เป็นเส้นมัธยฐาน</b> แปลว่า H เป็นจุดกึ่งกลางของด้าน DF ต้องหาจุด H ก่อน',p:[{k:'seg',a:D,b:E,s:'g'},{k:'seg',a:E,b:F,s:'g'},{k:'seg',a:F,b:D,s:'g'},P_(D,'D','g',mid(E,F)),P_(E,'E','g',mid(D,F)),P_(F,'F','g',mid(D,E))]},
+   {t:'แบ่งครึ่ง DF: กางวงเวียนเกินครึ่งหนึ่งของ DF วางปลายเหล็กที่ D เขียนส่วนโค้งทั้งสองข้างของ DF',p:[bp.arcs[0],bp.arcs[1]]},
+   {t:'ใช้รัศมีเดิม วางปลายเหล็กที่ F เขียนส่วนโค้งตัดกันที่จุด <b>X</b> และ <b>Y</b>',p:[bp.arcs[2],bp.arcs[3],P_(bp.X,'X','c',H),P_(bp.Y,'Y','c',H)]},
+   {t:'ลาก XY ตัด DF ที่ <b>H</b> จะได้ DH = HF (H เป็นจุดกึ่งกลางของ DF)',p:[{k:'seg',a:bp.X,b:bp.Y,s:'h'},P_(H,'H','r',add(H,sub(F,D))),{k:'tick',a:D,b:H,n:2},{k:'tick',a:H,b:F,n:2}]},
+   {t:'ลาก <b>EH</b> จะได้เส้นมัธยฐานของสามเหลี่ยม DEF ความยาวนี้คือด้านของสามเหลี่ยม ABC',p:[{k:'seg',a:E,b:H,s:'r'},{k:'len',a:E,b:H,t:'EH'}]},
+   {t:'ใช้สันตรงลากรังสีจากจุด <b>A</b>',p:[{k:'ray',a:A,b:RA,s:'k'},P_(A,'A','k',add(A,[1,-1]))]},
+   {t:'กางวงเวียนยาวเท่ากับ EH วางปลายเหล็กที่ A เขียนส่วนโค้งตัดรังสีที่ <b>B</b> (AB = EH)',p:[...TR(E,H,A,B),P_(B,'B','c',add(B,[0,-1]))]},
+   {t:'ใช้รัศมีเดิม (EH) วางปลายเหล็กที่ A และที่ B เขียนส่วนโค้งตัดกันที่ <b>C</b>',p:[around(A,C,.3),around(B,C,.3),P_(C,'C','r',mid(A,B))]},
+   {t:'ลาก AC และ BC จะได้<b>สามเหลี่ยม ABC ที่ทุกด้านยาวเท่ากับ EH</b> (สามเหลี่ยมด้านเท่า)',p:[{k:'seg',a:A,b:B,s:'r'},{k:'seg',a:A,b:C,s:'r'},{k:'seg',a:B,b:C,s:'r'},{k:'tick',a:A,b:B,n:1},{k:'tick',a:A,b:C,n:1},{k:'tick',a:B,b:C,n:1},{k:'tick',a:E,b:H,n:1}]}]}}
+];
+// ข้อ 8: แบ่งครึ่ง 4 แบบ
+[['1','C','D',[200,330],[780,330]],['2','E','F',[500,70],[500,580]],['3','G','H',[300,90],[700,540]],['4','J','I',[320,560],[720,120]]].forEach(([k,n1,n2,p1,p2])=>{
+  EXS.push({id:'e8'+k,g:'ex',name:'ข้อ 8 ('+k+') แบ่ง '+[n1,n2].sort().join('')+' เป็น 2 ส่วน',G:{[n1]:p1,[n2]:p2},
+   build(G){const A=G[n1],B=G[n2],nm=n1<n2?n1+n2:n2+n1;if(dist(A,B)<60)throw 0;const bp=bisP(A,B,.62),M=bp.M;
+    return [{t:'กำหนด <b>'+nm+'</b> มาให้ ต้องการแบ่งออกเป็น 2 ส่วนเท่า ๆ กัน (หาจุดกึ่งกลาง)',p:[{k:'seg',a:A,b:B,s:'g'},P_(A,n1,'g',B),P_(B,n2,'g',A)]},
+     {t:'กางวงเวียนให้<b>กว้างกว่าครึ่งหนึ่ง</b>ของ '+nm+' วางปลายเหล็กที่ '+n1+' เขียนส่วนโค้งทั้งสองข้าง',p:[bp.arcs[0],bp.arcs[1]]},
+     {t:'ใช้รัศมีเดิม วางปลายเหล็กที่ '+n2+' เขียนส่วนโค้งตัดกันที่จุด <b>X</b> และ <b>Y</b>',p:[bp.arcs[2],bp.arcs[3],P_(bp.X,'X','c',M),P_(bp.Y,'Y','c',M)]},
+     {t:'ลาก XY ตัด '+nm+' ที่จุด <b>M</b>',p:[{k:'seg',a:bp.X,b:bp.Y,s:'h'},P_(M,'M','r',add(M,sub(B,A)))]},
+     {t:'จะได้ <b>'+n1+'M = M'+n2+'</b> แบ่ง '+nm+' เป็น 2 ส่วนเท่า ๆ กัน',p:[{k:'tick',a:A,b:M,n:2},{k:'tick',a:M,b:B,n:2},{k:'len',a:A,b:M},{k:'len',a:M,b:B}]}]}})});
+// ข้อ 9: แบ่งเป็น 4 ส่วน (แบ่งครึ่ง 2 รอบ)
+[['1','M','N',[180,330],[820,330]],['2','O','P',[500,60],[500,590]]].forEach(([k,n1,n2,p1,p2])=>{
+  EXS.push({id:'e9'+k,g:'ex',name:'ข้อ 9 ('+k+') แบ่ง '+n1+n2+' เป็น 4 ส่วน',G:{[n1]:p1,[n2]:p2},
+   build(G){const A=G[n1],B=G[n2];if(dist(A,B)<120)throw 0;const b1=bisP(A,B,.62,500),X=b1.M,b2=bisP(A,X,.62,450),b3=bisP(X,B,.62,450),W=b2.M,Y=b3.M,away=add(perp(unit(sub(B,A))),[0,0]);
+    const lab=p=>add(p,mul(perp(unit(sub(B,A))),-1));
+    return [{t:'กำหนด <b>'+n1+n2+'</b> มาให้ ต้องการแบ่งออกเป็น 4 ส่วนเท่า ๆ กัน: <b>แบ่งครึ่ง แล้วแบ่งครึ่งแต่ละครึ่งอีกที</b>',p:[{k:'seg',a:A,b:B,s:'g'},P_(A,n1,'g',B),P_(B,n2,'g',A)]},
+     {t:'แบ่งครึ่ง '+n1+n2+': วางปลายเหล็กที่ '+n1+' และ '+n2+' รัศมีเท่ากัน (เกินครึ่ง) เขียนส่วนโค้งตัดกันสองจุด',p:b1.arcs},
+     {t:'ลากเส้นผ่านจุดตัดทั้งสอง ได้จุดกึ่งกลาง <b>X</b>',p:[{k:'seg',a:b1.X,b:b1.Y,s:'h'},P_(X,'X','r',lab(X))]},
+     {t:'แบ่งครึ่ง '+n1+'X ด้วยวิธีเดียวกัน ได้จุด <b>W</b>',p:[...b2.arcs,{k:'seg',a:b2.X,b:b2.Y,s:'h',d:300},P_(W,'W','r',lab(W))]},
+     {t:'แบ่งครึ่ง X'+n2+' ด้วยวิธีเดียวกัน ได้จุด <b>Y</b>',p:[...b3.arcs,{k:'seg',a:b3.X,b:b3.Y,s:'h',d:300},P_(Y,'Y','r',lab(Y))]},
+     {t:'จะได้ <b>'+n1+'W = WX = XY = Y'+n2+'</b> แบ่ง '+n1+n2+' เป็น 4 ส่วนเท่า ๆ กัน (ส่วนละ ¼ ของ '+n1+n2+')',p:[[A,W],[W,X],[X,Y],[Y,B]].map(([p,q])=>({k:'tick',a:p,b:q,n:1})).concat([{k:'len',a:A,b:W}])}]}})});
+// ข้อ 10: แบ่งเป็น 8 ส่วน (แบ่งครึ่ง 3 รอบ)
+[['1','A','B',[330,50],[560,600]],['2','C','D',[730,50],[450,600]]].forEach(([k,n1,n2,p1,p2])=>{
+  EXS.push({id:'e10'+k,g:'ex',name:'ข้อ 10 ('+k+') แบ่ง '+n1+n2+' เป็น 8 ส่วน',G:{[n1]:p1,[n2]:p2},
+   build(G){const A=G[n1],B=G[n2];if(dist(A,B)<200)throw 0;const at=t=>add(A,mul(sub(B,A),t)),NM='KLMNOPQ',nn=perp(unit(sub(B,A))),lab=p=>add(p,nn);
+    const lvl=(ts,d)=>{const pr=[];for(const [t0,t1] of ts){const b=bisP(at(t0),at(t1),.62,d);pr.push(...b.arcs,{k:'seg',a:b.X,b:b.Y,s:'h',d:Math.min(300,d)});const tm=(t0+t1)/2;pr.push(P_(at(tm),NM[Math.round(tm*8)-1],'r',lab(at(tm))))}return pr};
+    return [{t:'กำหนด <b>'+n1+n2+'</b> มาให้ ต้องการแบ่งเป็น 8 ส่วนเท่า ๆ กัน: <b>แบ่งครึ่ง 3 รอบ</b> (2 → 4 → 8 ส่วน)',p:[{k:'seg',a:A,b:B,s:'g'},P_(A,n1,'g',B),P_(B,n2,'g',A)]},
+     {t:'รอบที่ 1: แบ่งครึ่ง '+n1+n2+' (เขียนส่วนโค้งจาก '+n1+' และ '+n2+' แล้วลากเส้นผ่านจุดตัด) ได้จุดกึ่งกลาง <b>N</b> → 2 ส่วน',p:lvl([[0,1]],550)},
+     {t:'รอบที่ 2: แบ่งครึ่ง '+n1+'N และ N'+n2+' ได้จุด <b>L</b> และ <b>P</b> → 4 ส่วน',p:lvl([[0,.5],[.5,1]],380)},
+     {t:'รอบที่ 3: แบ่งครึ่งทั้ง 4 ส่วน ได้จุด <b>K, M, O, Q</b> → 8 ส่วน',p:lvl([[0,.25],[.25,.5],[.5,.75],[.75,1]],260)},
+     {t:'จะได้ 8 ส่วนที่ยาวเท่ากัน คือ '+n1+'K = KL = LM = MN = NO = OP = PQ = Q'+n2+' (ส่วนละ ⅛ ของ '+n1+n2+')',p:[0,1,2,3,4,5,6,7].map(i=>({k:'tick',a:at(i/8),b:at((i+1)/8),n:1})).concat([{k:'len',a:A,b:at(1/8)}])}]}})});
+DEMOS.push(...EXS);
 DEMOS.forEach(d=>{d.G0=JSON.parse(JSON.stringify(d.G));if(!d.handles)d.handles=G=>Object.keys(G).filter(k=>Array.isArray(G[k])).map(k=>({n:k,p:G[k],set:p=>G[k]=p}))});
 let demo=DEMOS[0],steps=[],si=0,anim=null,playing=false,derr=false;
 const DUR={arc:1000,seg:650,ray:650,line:700};
-function primDur(p){return (DUR[p.k]||(p.k=="pt"?200:120))*($('#optSlow').checked?1.8:1)}
+function primDur(p){return (p.d||DUR[p.k]||(p.k=="pt"?200:120))*($('#optSlow').checked?1.8:1)}
 function rebuild(){try{steps=demo.build(demo.G);derr=false;if(steps.flat().some(s=>!s))throw 0}catch(e){derr=true}}
 function colOf(s){return s=='g'||s=='k'?css('--ink'):s=='r'?css('--res'):s=='m'?css('--ok'):s=='c'?css('--pt'):css('--arc')}
 function drawPrim(p,t,pass){
   if(pass==0){
-    if(p.k=='seg')lineS(p.a,add(p.a,mul(sub(p.b,p.a),t)),colOf(p.s),p.s=='r'?4.5:3,p.dash);
+    if(p.k=='seg')lineS(p.a,add(p.a,mul(sub(p.b,p.a),t)),p.s=='h'?css('--arc'):colOf(p.s),p.s=='r'?4.5:p.s=='h'?2:3,p.dash);
     else if(p.k=='ray'){const u=unit(sub(p.b,p.a));lineS(p.a,add(p.a,mul(u,FAR*t)),colOf(p.s),p.s=='r'?4:3)}
     else if(p.k=='line'){const u=unit(sub(p.b,p.a)),e1=add(p.a,mul(u,-FAR)),e2=add(p.b,mul(u,FAR));lineS(e1,add(e1,mul(sub(e2,e1),t)),colOf(p.s),p.s=='r'?4:3)}
     else if(p.k=='arc')arcS(p.c,p.r,p.a0,p.a0+(p.a1-p.a0)*t,css('--arc'),2.5);
@@ -280,7 +391,8 @@ function drawPrim(p,t,pass){
   }else{
     if(p.k=='pt'){dotS(p.p,colOf(p.s),p.s=='g'?5:5.5);nameS(p.p,p.n,colOf(p.s),p.away)}
     else if(p.k=='ang')angS(p.v,p.a,p.b,css('--ok'),p.r);
-    else if(p.k=='len')lenS(p.a,p.b,cm(dist(p.a,p.b)),css('--ok'));
+    else if(p.k=='len')lenS(p.a,p.b,(p.t?p.t+' = ':'')+cm(dist(p.a,p.b)),css('--ok'),p.side);
+    else if(p.k=='txt'){const s=SX(p.p);ctx.font='600 '+(FS()+2)+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';halo(p.t,s[0],s[1]-18,css('--ink'),ctx.font)}
   }}
 function drawDemo(now){
   if(derr){ctx.font='500 18px Mitr,sans-serif';ctx.textAlign='center';ctx.fillStyle=css('--bad');ctx.fillText('จุดอยู่ใกล้กันหรือเรียงกันเกินไป ลองลากจุดสีน้ำเงินออกห่างกันอีกนิด',W/2,H/2);drawHandles();return}
@@ -301,9 +413,12 @@ function stepsUI(){const ol=$('#steps');ol.innerHTML=steps.map((s,i)=>`<li class
   $$('#steps li').forEach(li=>li.onclick=()=>{playing=false;goStep(+li.dataset.i,+li.dataset.i==si+1)});
   if(mode=='demo')$('#cap').innerHTML=derr?'':'<span style="color:var(--mute)">ขั้นที่ '+(si+1)+'/'+steps.length+'</span> · '+(steps[si]?steps[si].t:'');navUI()}
 function navUI(){if(mode!='demo')return;$('#next').disabled=si>=steps.length-1;$('#undo').disabled=si<=0;$('#play').textContent=playing?'⏸ หยุด':'▶ เล่นทั้งหมด'}
-function pickDemo(d){demo=d;playing=false;anim=null;rebuild();si=0;$$('#dlist button').forEach(b=>b.classList.toggle('on',b.dataset.id==d.id));$('#dTitle').textContent=d.name;fit();goStep(0,false);requestAnimationFrame(()=>{fit();draw()})}
-$('#dlist').innerHTML=DEMOS.map((d,i)=>`<button data-id="${d.id}"><i>${i+1}</i>${d.name}</button>`).join('');
-$$('#dlist button').forEach(b=>b.onclick=()=>pickDemo(DEMOS.find(d=>d.id==b.dataset.id)));
+function pickDemo(d){demo=d;lastPick[d.g=='ex'?'ex':'demo']=d.id;$('#tryIt').hidden=d.g=='ex';$('#dTitle').dataset.x=1;playing=false;anim=null;rebuild();si=0;$$('#dlist button').forEach(b=>b.classList.toggle('on',b.dataset.id==d.id));$('#dTitle').textContent=d.g=='ex'?d.name.replace(/^(ข้อ \d+)/,'$1 ·'):d.name;fit();goStep(0,false);requestAnimationFrame(()=>{fit();draw()})}
+let view='demo';const lastPick={};
+function renderList(){const g=view=='ex'?'ex':undefined,L=DEMOS.filter(d=>d.g==g);$('#dHead').textContent=view=='ex'?'แบบฝึกหัด หน้า 32–35 (ข้อ 2–10)':'เลือกเรื่อง';
+  $('#dlist').innerHTML=L.map((d,i)=>`<button data-id="${d.id}"><i>${g?d.name.match(/\d+/)[0]:i+1}</i>${g?d.name.replace(/^ข้อ \d+ ?/,''):d.name}</button>`).join('');
+  $$('#dlist button').forEach(b=>b.onclick=()=>pickDemo(DEMOS.find(d=>d.id==b.dataset.id)));
+  const want=DEMOS.find(d=>d.id==lastPick[view])||L[0];if(demo!==want)pickDemo(want);else $$('#dlist button').forEach(b=>b.classList.toggle('on',b.dataset.id==demo.id))}
 $('#next').onclick=()=>{playing=false;goStep(si+1,true)};
 $('#restart').onclick=()=>{playing=false;Object.assign(demo.G,JSON.parse(JSON.stringify(demo.G0)));rebuild();goStep(0,false)};
 $('#play').onclick=()=>{if(playing){clearTimeout(playing.wait);playing=false;navUI();return}playing={};if(si>=steps.length-1)goStep(0,false);setTimeout(()=>playing&&goStep(si+1,true),400);navUI()};
@@ -403,7 +518,7 @@ function centerOf(o){ // ทิศวางชื่อ: ออกจากว�
 function say(t,c){const m=$('#tmsg');m.textContent=t;m.className='msg'+(c?' '+c:'')}
 
 // ---------- ภารกิจ ----------
-const TASKS=[{id:'free',name:'สร้างอิสระ (ไม่มีภารกิจ)'}].concat(DEMOS.map((d,i)=>({id:d.id,name:(i+1)+'. '+d.name})));
+const TASKS=[{id:'free',name:'สร้างอิสระ (ไม่มีภารกิจ)'}].concat(DEMOS.filter(d=>!d.g).map((d,i)=>({id:d.id,name:(i+1)+'. '+d.name})));
 $('#task').innerHTML=TASKS.map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
 let TASK=null;
 function setTask(id){$('#task').value=id;L={objs:[],nid:1};UNDO.length=0;pend=[];TASK=null;
@@ -477,8 +592,8 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toL
 
 // ---------- รวม ----------
 function draw(now){if(!W)return;CC={};ctx.setTransform(DPR,0,0,DPR,0,0);bg();if(mode=='demo')drawDemo(now);else drawLab()}
-function go(v){mode=v=='lab'?'lab':'demo';$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v==mode));$$('section[data-p]').forEach(s=>s.hidden=s.dataset.p!=mode);
-  $('#demoNav').hidden=mode!='demo';$('#cap').hidden=mode!='demo'&&W>=520;document.body.classList.toggle('lab',mode=='lab');if(location.hash!='#'+mode)history.replaceState(null,'','#'+mode);
+function go(v){view=v=='lab'||v=='ex'?v:'demo';mode=view=='lab'?'lab':'demo';$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v==view));$$('section[data-p]').forEach(s=>s.hidden=s.dataset.p!=mode);if(mode=='demo')renderList();
+  $('#demoNav').hidden=mode!='demo';$('#cap').hidden=mode!='demo'&&W>=520;document.body.classList.toggle('lab',mode=='lab');if(location.hash!='#'+view)history.replaceState(null,'','#'+view);
   playing=false;fit();if(mode=='demo')stepsUI();else{if(!$('#task').dataset.init){$('#task').dataset.init=1;setTask('free')}labUI()}draw()}
 $$('.tab').forEach(t=>t.onclick=()=>go(t.dataset.v));
 new ResizeObserver(resize).observe(gwrap);
@@ -486,7 +601,7 @@ matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw())
 document.fonts&&document.fonts.ready.then(()=>draw());
 pickDemo(DEMOS[0]);
 window.__c={SX:p=>SX(p),POS:()=>POS,GEO:()=>GEO};
-go(location.hash=='#lab'?'lab':'demo');
+go(location.hash.slice(1));
 }
 </script>
 <script>
