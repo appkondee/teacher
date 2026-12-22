@@ -112,6 +112,22 @@ input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10
 .qa input{font:400 24px "STIX Two Text",serif;width:100%}
 .pv{min-height:1.8em;font-size:22px;text-align:center}
 .err{color:var(--bad);font-weight:600;font-size:17px}
+.stage{background:var(--board);border:3px solid var(--line);border-radius:22px;padding:clamp(16px,3vw,36px);min-height:min(46vh,430px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(12px,2vw,24px);width:100%;color:var(--ink)}
+.stage .top{font:500 17px Mitr,sans-serif;color:var(--mute)}
+.stage .ask{font:500 clamp(23px,3.3vw,46px)/1.45 Mitr,sans-serif;max-width:100%;overflow-wrap:anywhere}
+.stage .ask .m,.stage .ans .m{font-size:1.12em}
+.stage .ans{font:500 clamp(25px,3.7vw,52px)/1.45 Mitr,sans-serif;color:var(--ok);max-width:100%}
+button.stage{cursor:pointer}button.stage.back{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 7%,var(--board))}
+.stage.flip{animation:flip .32s}@keyframes flip{from{transform:rotateX(80deg)}to{transform:none}}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.opts button{display:flex;align-items:center;gap:14px;text-align:left;min-height:72px;font:500 clamp(18px,2.1vw,30px)/1.35 Mitr,sans-serif;padding:8px 16px;border-width:3px}
+.opts b{flex:none;width:1.7em;height:1.7em;border-radius:50%;display:grid;place-items:center;background:var(--soft);font-size:.85em}
+.opts button:disabled{opacity:.5}.opts button.ok{opacity:1;border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}.opts button.bad{opacity:1;border-color:var(--bad);background:color-mix(in srgb,var(--bad) 13%,var(--card))}
+.gctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin:12px 0}.gctl button{min-height:52px;font-size:18px}
+.clock{font:500 clamp(26px,3vw,40px)/1 Mitr,sans-serif}.clock.low{color:var(--bad)}
+.teams{display:flex;gap:10px;flex-wrap:wrap}.teams>div{flex:1 1 150px;display:flex;align-items:center;justify-content:center;gap:10px;background:var(--soft);border-radius:14px;padding:8px}.teams strong{font:500 30px Mitr,sans-serif;min-width:1.4em;text-align:center}
+body.fsc header h1,body.fsc header p,body.fsc header nav{display:none}body.fsc header{padding:10px 16px 0}
+@media(max-width:700px){.opts{grid-template-columns:1fr}.opts button{min-height:56px}}
 @media(max-width:600px){.vt .nt{padding-left:.4em}.board{font-size:19px}.prob label{flex-basis:100%}}
 </style>
 </head>
@@ -128,6 +144,7 @@ input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10
 <button class="tab" data-v="mul" role="tab">คูณ<small>แจกแจง · ตั้งคูณ</small></button>
 <button class="tab" data-v="div" role="tab">หาร<small>เอกนาม · ตั้งหาร</small></button>
 <button class="tab" data-v="quiz" role="tab">แบบฝึก<small>ตรวจให้ทันที</small></button>
+<button class="tab" data-v="class" role="tab">ในห้องเรียน<small>Quiz · Flashcard</small></button>
 </nav></div></header>
 <main class="wrap">
 <section class="view" id="v-mono"><div class="prob" data-p="mono"></div><div class="play"><div data-b="mono"></div><div class="panel">
@@ -166,6 +183,21 @@ input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10
 <div class="panel"><div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0"></p><p class="mute" style="margin:0">นับคะแนนจากการตอบครั้งแรกของแต่ละข้อ</p></div>
 <div class="card"><h3>เลือกเรื่อง</h3><div class="seg sm" id="qLv"></div></div>
 <div class="card mute">พิมพ์เลขชี้กำลังได้ทั้ง <b>x^2</b>, <b>x2</b> หรือกดปุ่ม ²</div></div></div></section>
+
+<section class="view" id="v-class">
+<div class="row" style="margin-bottom:10px"><div class="seg" id="gMode"><button type="button" data-o="quiz">Quiz</button><button type="button" data-o="card">Flashcard</button><button type="button" data-o="mix">สลับทีละข้อ</button></div>
+<span class="sp"></span><span class="score" id="gPos"></span><button type="button" id="gSet" aria-expanded="false">⚙ ตั้งค่าชุดคำถาม</button></div>
+<div class="card" id="gOpt" hidden style="margin-bottom:10px">
+<h3>เรื่อง (เลือกได้หลายเรื่อง)</h3><div class="seg sm" id="gTop"></div>
+<div class="row" style="margin-top:12px;gap:18px;align-items:flex-end"><label class="mute">จำนวนข้อ<br><select id="gN"><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
+<label class="mute">จับเวลาต่อข้อ (Quiz)<br><select id="gT"><option value="0">ไม่จับเวลา</option><option value="15">15 วินาที</option><option value="30">30 วินาที</option><option value="60">60 วินาที</option></select></label>
+<label class="mute">คะแนนทีม<br><select id="gTm"><option value="0">ไม่ใช้</option><option value="2">2 ทีม</option><option value="3">3 ทีม</option><option value="4">4 ทีม</option></select></label>
+<button type="button" class="pri" id="gNew">เริ่มชุดใหม่</button></div></div>
+<div id="gStage"></div>
+<div class="teams" id="gTeams"></div>
+<p class="mute" style="text-align:center">แป้นพิมพ์หรือรีโมต: → เฉลย/พลิก แล้วไปข้อต่อไป · ← ข้อก่อน · 1–4 เลือกคำตอบ</p>
+<div class="board" id="gSol" hidden></div>
+</section>
 </main>
 <div id="toast" role="status"></div>
 <script>
@@ -474,7 +506,7 @@ const TWO = { add: 1, div: 1 }, SEG = { add: [['op', [['+', 'บวก'], ['-', 
 const LAB = { mono: ['โจทย์ (เอกนามบวกหรือลบกัน)'], poly: ['พหุนาม'], add: ['พหุนามแรก (ตัวตั้ง)', 'พหุนามที่สอง'], mul: ['โจทย์คูณ (ใส่วงเล็บครอบแต่ละพหุนาม)'], div: ['ตัวตั้ง', 'ตัวหาร'] };
 let TAB = 'mono', B = {}; const stacks = {};
 const Pq = id => document.querySelector('[data-p=' + id + ']'), Bq = id => document.querySelector('[data-b=' + id + ']');
-const push = () => UNDO.push(); UNDO.get = () => S[TAB]; UNDO.set = s => { S[TAB] = s; sync(TAB); draw(TAB); };
+const push = () => UNDO.push(); UNDO.get = () => TAB === 'class' ? G : S[TAB]; UNDO.set = s => { if (TAB === 'class') { G = s; gDraw(); return; } S[TAB] = s; sync(TAB); draw(TAB); };
 $('undo').onclick = () => UNDO.pop();
 const KEYS = ['x', 'y', 'a', 'b', '²', '³', '⁴', '⁵', '+', '−', '(', ')', '⌫']; let keyIn = null;
 const keyHTML = vs => (vs ? [...vs, ...KEYS.slice(4)] : KEYS).map(k => '<button type="button" data-k="' + k + '"' + (k === '⌫' ? ' aria-label="ลบหนึ่งตัว"' : '') + '>' + k + '</button>').join('');
@@ -555,9 +587,10 @@ $('qLv').innerHTML = [['mix', 'คละทุกเรื่อง'], ...QT].ma
 bindKeys($('qKeys'), () => $('qI1')); // ปุ่มตัวแปรเปลี่ยนตามโจทย์
 const say = (h, c) => { $('qMsg').innerHTML = h; $('qMsg').className = 'msg ' + (c || ''); };
 function score() { $('qScore').textContent = Z.ok + ' / ' + Z.n; }
+const qH = q => { const f = q.f; return q.yn ? pH(parseP(q.a)) + ' <span class="hd">กับ</span> ' + pH(parseP(q.b)) : q.k === 'add' ? P(pH(parseP(f.a))) + (f.op === '-' ? minus : plus) + P(pH(parseP(f.b))) : q.k === 'div' ? (parseP(f.a).length > 1 ? P(pH(parseP(f.a))) : pH(parseP(f.a))) + '<span class="op">÷</span>' + (parseP(f.b).length > 1 ? P(pH(parseP(f.b))) : par(parseP(f.b)[0])) : q.k === 'mul' ? parseF(f.a).map(x => P(pH(x.ts))).join('') : gH(parseG(f.a)); };
 function qNew() {
   const g = Z.lv === 'mix' ? pick(QT) : QT.find(x => x[0] === Z.lv); Z.q = g[2](); Z.r = BUILD[Z.q.k](Z.q.f); Z.tried = Z.done = false; const q = Z.q, f = q.f; CM = {};
-  $('qT').textContent = q.t; $('qQ').innerHTML = q.yn ? pH(parseP(q.a)) + ' <span class="hd">กับ</span> ' + pH(parseP(q.b)) : q.k === 'add' ? P(pH(parseP(f.a))) + (f.op === '-' ? minus : plus) + P(pH(parseP(f.b))) : q.k === 'div' ? (parseP(f.a).length > 1 ? P(pH(parseP(f.a))) : pH(parseP(f.a))) + '<span class="op">÷</span>' + (parseP(f.b).length > 1 ? P(pH(parseP(f.b))) : par(parseP(f.b)[0])) : q.k === 'mul' ? parseF(f.a).map(x => P(pH(x.ts))).join('') : gH(parseG(f.a));
+  $('qT').textContent = q.t; $('qQ').innerHTML = qH(q);
   $('qYN').hidden = !q.yn; $('qAns').hidden = !!q.yn; $('qR').hidden = !q.rem; $('qKeys').hidden = !!q.deg; $('qL1').textContent = q.rem ? 'ผลหาร' : 'คำตอบ'; ['qI1', 'qI2'].forEach(i => { $(i).value = ''; $(i).disabled = false; }); $('qI1').inputMode = q.deg ? 'numeric' : 'text'; $('qChk').disabled = false; $('qYN').querySelectorAll('button').forEach(b => { b.disabled = false; b.className = ''; });
   $('qKeys').innerHTML = keyHTML(varsOf(parseP(q.k === 'mul' ? 'x' : f.a).concat(q.k === 'mul' ? parseF(f.a).flatMap(x => x.ts) : [])).filter(l => q.k !== 'mul' || f.a.includes(l))); $('qPv').innerHTML = ''; say(''); $('qSol').hidden = true; $('qNext').textContent = 'ข้ามข้อนี้ →'; score(); $('qLv').querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.l === Z.lv); b.setAttribute('aria-pressed', b.dataset.l === Z.lv); });
 }
@@ -582,8 +615,91 @@ $('qShow').onclick = () => { if (!Z.tried) { Z.tried = true; Z.n++; score(); } f
 $('qLv').onclick = e => { const b = e.target.closest('button'); if (b) { Z.lv = b.dataset.l; Z.ok = Z.n = 0; qNew(); } };
 // รีโมตพรีเซนเตอร์ / ลูกศรซ้ายขวา
 document.addEventListener('keydown', e => { if (!S[TAB] || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return; const d = { ArrowRight: 1, PageDown: 1, ArrowLeft: -1, PageUp: -1 }[e.key]; if (d) { e.preventDefault(); step(TAB, d); } });
-qNew(); Object.keys(S).forEach(draw);
-initTabs(v => { stacks[TAB] = UNDO.st; TAB = v; UNDO.st = stacks[v] || []; UNDO.ui(); if (S[v]) draw(v); });
+// ───── ในห้องเรียน: Quiz ↔ Flashcard ใช้ชุดคำถามเดียวกัน ─────
+// บัตรความรู้ [คำถาม, คำตอบ, ตัวลวง…] · ข้อความใน ~…~ คือพหุนาม
+const CON = [
+  ['เอกนามสองเอกนามคล้ายกันเมื่อใด', 'ตัวแปรชุดเดียวกัน และเลขชี้กำลังของตัวแปรเดียวกันเท่ากัน', 'สัมประสิทธิ์เท่ากัน', 'ดีกรีเท่ากันก็พอ', 'มีตัวแปรจำนวนเท่ากันก็พอ'],
+  ['พหุนามคืออะไร', 'เอกนาม หรือการบวกของเอกนามตั้งแต่สองเอกนามขึ้นไป', 'นิพจน์ที่มีตัวแปรอยู่ที่ตัวส่วน', 'ผลคูณของตัวแปรเท่านั้น', 'จำนวนที่ไม่มีตัวแปรเท่านั้น'],
+  ['แต่ละเอกนามที่อยู่ในพหุนาม เรียกว่าอะไร', 'พจน์', 'ดีกรี', 'สัมประสิทธิ์', 'ตัวแปร'],
+  ['พหุนามในรูปผลสำเร็จ คือพหุนามแบบใด', 'ไม่มีพจน์ที่คล้ายกันเหลืออยู่', 'มีเพียงพจน์เดียว', 'ไม่มีเครื่องหมายลบ', 'มีตัวแปรเพียงตัวเดียว'],
+  ['ดีกรีของพหุนามหาอย่างไร', 'ดูดีกรีสูงสุดของพจน์ในรูปผลสำเร็จ', 'นำดีกรีของทุกพจน์มาบวกกัน', 'นับจำนวนพจน์', 'ดูสัมประสิทธิ์ที่มากที่สุด'],
+  ['~6xy³~ มีดีกรีเท่าใด', '4', '3', '6', '1'],
+  ['เอกนามใดคล้ายกับ ~−10ab²~', '~5b²a~', '~5a²b~', '~−10ab~', '~ab³~'],
+  ['ข้อใด<u>ไม่เป็น</u>เอกนาม', '~2n + 1~', '~4ac~', '~25~', '~−2a~'],
+  ['~−(a − b)~ เท่ากับข้อใด', '~−a + b~', '~−a − b~', '~a − b~', '~a + b~'],
+  ['พหุนามตรงข้ามของ ~x + 5~ คือข้อใด', '~−x − 5~', '~−x + 5~', '~x − 5~', '~5 + x~'],
+  ['ตัวตั้ง เท่ากับข้อใด', '(ตัวหาร × ผลหาร) + เศษ', '(ตัวหาร + ผลหาร) × เศษ', 'ตัวหาร × เศษ', '(ผลหาร × เศษ) + ตัวหาร'],
+  ['การหารพหุนามลงตัว หมายความว่าอย่างไร', 'เศษเป็น 0', 'ผลหารเป็น 0', 'ตัวหารเป็น 1', 'ผลหารเป็นเอกนาม'],
+  ['ตั้งหารพหุนาม จะหยุดหารเมื่อใด', 'ตัวตั้งใหม่เป็น 0 หรือมีดีกรีน้อยกว่าตัวหาร', 'หารครบ 2 รอบ', 'ผลหารมี 2 พจน์', 'ตัวตั้งใหม่เป็นจำนวนลบ'],
+  ['คูณตัวแปรเดียวกัน ทำอย่างไรกับเลขชี้กำลัง', 'นำมาบวกกัน', 'นำมาคูณกัน', 'นำมาลบกัน', 'ใช้ตัวที่มากกว่า'],
+  ['หารตัวแปรเดียวกัน ทำอย่างไรกับเลขชี้กำลัง', 'นำมาลบกัน', 'นำมาหารกัน', 'นำมาบวกกัน', 'ใช้ตัวที่น้อยกว่า'],
+  ['บวกเอกนามที่คล้ายกัน ให้บวกส่วนใด', 'สัมประสิทธิ์', 'เลขชี้กำลัง', 'ตัวแปร', 'ทั้งสัมประสิทธิ์และเลขชี้กำลัง'],
+  ['การลบพหุนาม คือการบวกด้วยอะไร', 'พหุนามตรงข้ามของตัวลบ', 'พหุนามตรงข้ามของตัวตั้ง', 'พหุนามตัวลบเดิม', 'ศูนย์'],
+  ['ดีกรีของพหุนาม 0 เป็นเท่าใด', 'ไม่กล่าวถึงดีกรี', '0', '1', '−1']];
+const GRP = [['con', 'ความหมายและหลักการ'], ['mono', 'เอกนาม', ['like', 'mono']], ['poly', 'รูปผลสำเร็จ ดีกรี', ['simp', 'deg']], ['add', 'บวก ลบ', ['add', 'sub']], ['mul', 'คูณ', ['mm', 'mp', 'pp']], ['div', 'หาร', ['dm', 'ld']]];
+const mx = s => s.replace(/~(.+?)~/g, (_, x) => '<span class="m">' + gH(parseG(x)) + '</span>'), wm = h => '<span class="m">' + h + '</span>';
+function wrongs(q, r) { // ตัวลวงจากความผิดพลาดที่พบบ่อย ไม่ซ้ำกันและไม่ตรงคำตอบ
+  const res = r.res, out = [], add = p => { p = canon(p); if (p.length && p.every(t => t.v.every(x => x[1] > 0)) && !same(p, res) && !out.some(o => same(o, p))) out.push(p); }, f = q.f;
+  if (q.k === 'add') { const a = parseP(f.a), b = parseP(f.b); add([...a, ...(f.op === '-' ? b : b.map(neg))]); if (f.op === '-') add([...a, neg(b[0]), ...b.slice(1)]); }
+  if (q.k === 'poly') { const g = parseG(f.a); if (g.some(x => x.s < 0)) add(g.flatMap(x => x.s < 0 ? [neg(x.ts[0]), ...x.ts.slice(1)] : x.ts)); }
+  if (q.k === 'mul') { const [A, B] = parseF(f.a).map(x => x.ts); if (A.length > 1) add([mulT(A[0], B[0]), mulT(A[A.length - 1], B[B.length - 1])]); else if (B.length > 1) add([mulT(A[0], B[0]), ...B.slice(1)]); }
+  const near = []; res.forEach((t, i) => { const w = u => res.map((x, j) => j === i ? u : x); near.push(w(neg(t)), w(T(rAdd(t.c, R(1)), t.v)), w(T(rAdd(t.c, R(-2)), t.v))); if (t.v.length) near.push(w(T(t.c, t.v.map((x, j) => j ? x : [x[0], x[1] + 1])))); });
+  const first = out.slice(0, 2); shuffle(near).forEach(add); return [...first, ...out.slice(first.length)].slice(0, 3);
+}
+function calcCard(id) {
+  for (;;) {
+    const g = QT.find(x => x[0] === id), q = g[2](), r = BUILD[q.k](q.f); CM = {}; const base = { t: g[1], k: q.k, f: q.f, q: q.t + '<br>' + wm(qH(q)) };
+    if (q.yn) { const l = key(parseP(q.a)[0]) === key(parseP(q.b)[0]); return { ...base, a: l ? 'คล้ายกัน' : 'ไม่คล้ายกัน', ch: ['คล้ายกัน', 'ไม่คล้ายกัน'], ok: l ? 0 : 1 }; }
+    if (!r.res || !r.res.length) continue; let a, w;
+    if (q.deg) { const d = degP(r.res), all = parseP(q.f.a), c = [...new Set([all.reduce((s, t) => s + deg(t), 0), d - 1, d + 1, all.length, d + 2])].filter(x => x !== d && x >= 0); a = String(d); w = c.slice(0, 3).map(String); }
+    else if (q.rem) { const h = (p, m) => wm(pH(p)) + ' เศษ ' + wm(pH(m)), Q = r.res, m = r.rem, m2 = m.length ? m.map(neg) : [T(R(nz(5)), [])], Q2 = [Q[0], neg(Q[1])]; a = h(Q, m); w = [h(Q2, m), h(Q, m2), h(Q2, m2)]; }
+    else { const c = wrongs(q, r); if (c.length < 3) continue; a = wm(pH(r.res)); w = c.map(p => wm(pH(p))); }
+    const ch = shuffle([a, ...w]); return { ...base, a, ch, ok: ch.indexOf(a) };
+  }
+}
+let DECK = [], G = { mode: 'quiz', ord: [], i: 0, open: false, pick: -1, res: [], teams: [0, 0, 0, 0] }, gFlip = false, gTick = null, gLeft = 0;
+const gSel = new Set(GRP.map(g => g[0])), gKind = () => G.mode === 'mix' ? (G.i % 2 ? 'card' : 'quiz') : G.mode;
+function gMake() {
+  const n = +$('gN').value, gs = shuffle(GRP.filter(g => gSel.has(g[0]))), con = shuffle(CON), seen = new Set(); DECK = [];
+  for (let i = 0, guard = 0; DECK.length < n && guard < n * 40; i++, guard++) { const g = gs[i % gs.length]; let c; if (g[0] === 'con') { const x = con.pop(); if (!x) { if (gs.length === 1) break; continue; } const ch = shuffle(x.slice(1)); c = { t: g[1], q: mx(x[0]), a: mx(x[1]), ch: ch.map(mx), ok: ch.indexOf(x[1]) }; } else c = calcCard(pick(g[2])); if (seen.has(c.q)) continue; seen.add(c.q); DECK.push(c); }
+  gRound(DECK.map((_, i) => i)); G.teams = [0, 0, 0, 0];
+}
+function gRound(ord) { G = { ...G, ord, i: 0, open: false, pick: -1, res: [] }; UNDO.clear(); gDraw(true); }
+function gStop() { clearInterval(gTick); gTick = null; }
+function gClock() { gStop(); gLeft = +$('gT').value; const show = () => { const c = $('gClock'); if (c) { c.textContent = gLeft > 0 ? gLeft : 'หมดเวลา'; c.classList.toggle('low', gLeft <= 5); } };
+  if (TAB !== 'class' || !gLeft || G.open || G.i >= G.ord.length || gKind() !== 'quiz') return; show(); gTick = setInterval(() => { gLeft--; show(); if (gLeft <= 0) { gStop(); beep(false); } }, 1000); }
+function gDraw(fresh) {
+  const n = G.ord.length, end = G.i >= n, c = DECK[G.ord[G.i]], kind = gKind(); if (G.open || end) gStop();
+  $('gMode').querySelectorAll('button').forEach(b => { const on = b.dataset.o === G.mode; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('gTop').querySelectorAll('button').forEach(b => { const on = gSel.has(b.dataset.g); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  $('gPos').textContent = end ? '' : 'ข้อ ' + (G.i + 1) + ' / ' + n; $('gSol').hidden = true;
+  const nT = +$('gTm').value; $('gTeams').innerHTML = G.teams.slice(0, nT).map((v, i) => '<div>ทีม ' + (i + 1) + '<button type="button" data-tm="' + i + '" data-d="-1" aria-label="ลดคะแนนทีม ' + (i + 1) + '">−</button><strong>' + v + '</strong><button type="button" data-tm="' + i + '" data-d="1" aria-label="เพิ่มคะแนนทีม ' + (i + 1) + '">+</button></div>').join('');
+  if (end) { const ok = G.res.filter(x => x === 1).length, bad = G.ord.filter((_, i) => G.res[i] === 0).length;
+    $('gStage').innerHTML = '<div class="stage"><div class="ask">จบชุดแล้ว</div><div class="big">ได้ ' + ok + ' ข้อ · ต้องทบทวน ' + bad + ' ข้อ' + (n - ok - bad ? ' · ไม่ได้บันทึก ' + (n - ok - bad) + ' ข้อ' : '') + '</div></div><div class="gctl"><button type="button" data-a="prev">← ข้อก่อน</button>' + (bad ? '<button type="button" class="pri" data-a="again">ทบทวน ' + bad + ' ข้อที่ยังไม่ได้</button>' : '') + '<button type="button"' + (bad ? '' : ' class="pri"') + ' data-a="new">เริ่มชุดใหม่</button></div>'; return; }
+  const how = c.k ? '<button type="button" data-a="how">ดูวิธีทำ</button>' : '', prev = '<button type="button" data-a="prev"' + (G.i ? '' : ' disabled') + '>← ข้อก่อน</button>', fl = gFlip ? ' flip' : ''; gFlip = false;
+  if (kind === 'quiz') $('gStage').innerHTML = '<div class="stage"><div class="top">' + c.t + '</div><div class="ask">' + c.q + '</div>' + (+$('gT').value && !G.open ? '<div class="clock" id="gClock" role="timer">' + gLeft + '</div>' : '') + '<div class="opts">' + c.ch.map((h, i) => '<button type="button" data-ch="' + i + '"' + (G.open ? ' disabled' : '') + ' class="' + (G.open ? i === c.ok ? 'ok' : i === G.pick ? 'bad' : '' : '') + '"><b>' + 'กขคง'[i] + '</b><span>' + h + '</span></button>').join('') + '</div><div class="msg ' + (G.pick === c.ok ? 'ok' : G.pick < 0 ? '' : 'bad') + '" aria-live="polite">' + (!G.open ? '' : G.pick < 0 ? 'เฉลย ข้อ ' + 'กขคง'[c.ok] : G.pick === c.ok ? '✓ ถูกต้อง' : '✗ คำตอบคือ ข้อ ' + 'กขคง'[c.ok]) + '</div></div><div class="gctl">' + prev + (G.open ? how + '<button type="button" class="pri" data-a="next">ข้อต่อไป →</button>' : '<button type="button" class="pri" data-a="open">เฉลย</button>') + '</div>';
+  else $('gStage').innerHTML = '<button type="button" class="stage' + (G.open ? ' back' : '') + fl + '" data-a="flip"><span class="top">' + c.t + ' · ' + (G.open ? 'คำตอบ' : 'คำถาม') + '</span><span class="' + (G.open ? 'ans' : 'ask') + '">' + (G.open ? c.a : c.q) + '</span><span class="top">' + (G.open ? 'แตะเพื่อดูคำถาม' : 'แตะเพื่อพลิกดูคำตอบ') + '</span></button><div class="gctl">' + prev + (G.open ? how + '<button type="button" data-a="no">ยังไม่ได้</button><button type="button" class="pri" data-a="yes">ตอบได้ →</button>' : '<button type="button" class="pri" data-a="flip">พลิกบัตร</button>') + '</div>';
+  if (fresh === true) gClock();
+}
+function gAct(a) {
+  const n = G.ord.length, end = G.i >= n; if (a === 'new') return gMake(); if (a === 'how') { const c = DECK[G.ord[G.i]], r = BUILD[c.k](c.f), b = $('gSol'); if (!b.hidden) { b.hidden = true; return; } b.innerHTML = render(r.st, r.st.length - 1).replace(/ cur"/g, '"'); b.hidden = false; b.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); return; }
+  if (a === 'again') return gRound(G.ord.filter((_, i) => G.res[i] === 0)); if (a === 'prev' && !G.i || a === 'open' && G.open || end && a !== 'prev') return;
+  UNDO.push(); G = { ...G, res: G.res.slice() }; if (a === 'flip') { G.open = !G.open; gFlip = true; return gDraw(); } if (a === 'open') { G.open = true; return gDraw(); }
+  if (a === 'yes') G.res[G.i] = 1; if (a === 'no') G.res[G.i] = 0; G.i += a === 'prev' ? -1 : 1; G.open = false; G.pick = -1; gDraw(true);
+}
+function gPick(i) { const c = DECK[G.ord[G.i]]; if (!c || G.open || gKind() !== 'quiz' || i >= c.ch.length) return; UNDO.push(); const ok = i === c.ok; G = { ...G, pick: i, open: true, res: G.res.slice() }; G.res[G.i] = ok ? 1 : 0; beep(ok); gDraw(); }
+$('gStage').onclick = e => { const b = e.target.closest('button'); if (!b) return; if (b.dataset.ch !== undefined) gPick(+b.dataset.ch); else if (b.dataset.a) gAct(b.dataset.a); };
+$('gMode').onclick = e => { const b = e.target.closest('button'); if (!b || b.dataset.o === G.mode) return; UNDO.push(); const k = gKind(); G = { ...G, mode: b.dataset.o }; if (gKind() !== k) { G.open = false; G.pick = -1; } gDraw(true); };
+$('gTeams').onclick = e => { const b = e.target.closest('button'); if (!b) return; UNDO.push(); const t = G.teams.slice(); t[+b.dataset.tm] = Math.max(0, t[+b.dataset.tm] + +b.dataset.d); G = { ...G, teams: t }; const h = $('gSol').hidden; gDraw(); $('gSol').hidden = h; };
+$('gTop').innerHTML = GRP.map(g => '<button type="button" data-g="' + g[0] + '">' + g[1] + '</button>').join('');
+$('gTop').onclick = e => { const b = e.target.closest('button'); if (!b) return; const g = b.dataset.g; if (gSel.has(g)) { if (gSel.size === 1) return toast('ต้องเลือกอย่างน้อย 1 เรื่อง'); gSel.delete(g); } else gSel.add(g); gMake(); };
+$('gN').onchange = gMake; $('gT').onchange = () => gDraw(true); $('gTm').onchange = () => gDraw(); $('gNew').onclick = () => { gMake(); $('gOpt').hidden = true; $('gSet').setAttribute('aria-expanded', false); };
+$('gSet').onclick = () => { const o = $('gOpt'); o.hidden = !o.hidden; $('gSet').setAttribute('aria-expanded', !o.hidden); };
+const gFs = () => document.body.classList.toggle('fsc', !!document.fullscreenElement && TAB === 'class'); document.addEventListener('fullscreenchange', gFs);
+document.addEventListener('keydown', e => { if (TAB !== 'class' || e.ctrlKey || e.metaKey || e.altKey || /INPUT|SELECT|TEXTAREA/.test(e.target.tagName)) return;
+  if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); if (G.i < G.ord.length) gAct(G.open ? 'next' : gKind() === 'quiz' ? 'open' : 'flip'); } else if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); gAct('prev'); } else if (/^[1-4]$/.test(e.key)) gPick(+e.key - 1); });
+qNew(); Object.keys(S).forEach(draw); gMake();
+initTabs(v => { gStop(); stacks[TAB] = UNDO.st; TAB = v; UNDO.st = stacks[v] || []; UNDO.ui(); if (S[v]) draw(v); gFs(); if (v === 'class') gDraw(true); });
 </script>
 </body>
 </html>
