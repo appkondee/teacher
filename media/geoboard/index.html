@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geoboard กระดานหมุด</title>
+<meta name="description" content="สื่อการสอนคณิตศาสตร์ ป.4–ม.2: ขึงหนังยางบนกระดานหมุด หาพื้นที่ ความยาวรอบรูป ชนิดของรูป ทฤษฎีบทพีทาโกรัส และแบบฝึกตรวจอัตโนมัติ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.bd{background:var(--board);border:2px solid var(--line);border-radius:14px;overflow:hidden;user-select:none;-webkit-user-select:none}
+.bd svg,.pic svg{display:block;width:100%;height:auto}
+.bd svg.drag{touch-action:none}
+svg text{font-family:Mitr,Sarabun,sans-serif;fill:var(--ink)}
+.pc{cursor:grab}.pc:focus{outline:none}.pc.sel>.hl,.pc:focus-visible>.hl{stroke:var(--focus);stroke-width:3;stroke-dasharray:6 4}
+.pc>.hl{fill:none;stroke:none;pointer-events:none}
+.tray{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.tray [data-new]{touch-action:none;cursor:grab;display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:6px 10px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.tray svg{display:block;pointer-events:none}
+.hint{color:var(--mute);font-size:15px;margin:8px 2px 0}
+.ghost{position:fixed;z-index:50;pointer-events:none;transform:translate(-50%,-50%);opacity:.9}
+.stp{display:flex;gap:6px;align-items:center}
+.stp span{flex:1;font-size:16px}
+.stp b{font:500 22px Mitr,sans-serif;min-width:44px;text-align:center}
+.stp button{min-width:44px;font-size:20px;padding:4px 8px}
+.stp+.stp{margin-top:8px}
+.eq{font:500 clamp(24px,3.6vw,38px)/1.35 Mitr,sans-serif;text-align:center;margin:4px 0;overflow-wrap:anywhere}
+.stepbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.stepbar button{flex:1 1 auto}
+.steps{margin:0;padding-left:1.4em;font-size:17px}.steps li{margin:4px 0;opacity:.65}.steps li.now{opacity:1;font-weight:600}
+.quiz{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,300px);gap:16px;align-items:start}
+@media(max-width:900px){.quiz{grid-template-columns:minmax(0,1fr)}}
+.quiz .q{margin:0 0 10px;font:500 clamp(19px,2.4vw,26px)/1.45 Mitr,sans-serif}
+.quiz .pic{margin:0 auto 12px;max-width:760px}
+.ansrow{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.ansrow input{width:150px;text-align:center;font:500 24px Mitr,sans-serif}
+.fr{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;font:500 .9em/1.1 Mitr,sans-serif;margin:0 .12em}
+.fr>span:first-child{border-bottom:.07em solid currentColor;padding:0 .15em}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:17px;margin:0}.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:600}
+sup{line-height:0}
+:root{--band:light-dark(#9a4a00,#6a3300)}
+#fBd svg{touch-action:none;cursor:crosshair}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" id="undo" type="button" title="ย้อนขั้น (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>Geoboard กระดานหมุด</h1>
+<p>ขึงหนังยาง · พื้นที่และความยาวรอบรูป · ชนิดของรูป · พีทาโกรัส · ป.4–ม.2</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="free" role="tab">ขึงหนังยาง<small>วัดรูปที่สร้างเอง</small></button>
+<button class="tab" data-v="pyth" role="tab">พีทาโกรัส<small>พื้นที่บนด้านสามด้าน</small></button>
+<button class="tab" data-v="quiz" role="tab">แบบฝึก<small>ตรวจอัตโนมัติ</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-free"><div class="play">
+<div><div id="fBd"></div><p class="hint">ลากมุมไปเกี่ยวหมุดอื่น · ลากกลางเส้นหนังยางเพื่อเพิ่มมุม · ลากมุมไปทับมุมข้าง ๆ เพื่อลดมุม</p></div>
+<div class="panel"><div class="card"><div class="eq" id="fName" style="font-size:24px"></div><dl class="facts" id="fInfo"></dl></div>
+<div class="card"><h3>เริ่มจากรูป</h3><div class="seg sm" id="fPre"></div></div>
+<div class="card"><h3>แสดง</h3><div class="seg sm" id="fShow"><button type="button" data-k="len">ความยาวด้าน</button><button type="button" data-k="grid">ช่องตาราง</button><button type="button" data-k="box">กรอบล้อมรูป</button></div><div class="row" style="margin-top:8px"><button type="button" id="fAdd">+ หนังยางอีกเส้น</button><button type="button" id="fDel">ลบเส้นที่เลือก</button></div></div></div>
+</div></section>
+<section class="view" id="v-pyth"><div class="play">
+<div><div class="bd" id="pPic"></div><div class="eq" id="pEq"></div></div>
+<div class="panel"><div class="card"><div id="pA"></div><div id="pB"></div></div><div class="card" id="pSteps"></div></div>
+</div></section>
+<section class="view" id="v-quiz"><div class="quiz" id="quiz"></div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  // #แท็บ ที่ชื่อซ้ำกับ id ขององค์ประกอบ ทำให้เบราว์เซอร์เลื่อนหน้าลงเองตอนเปิด → กลับขึ้นบนสุด
+  const top = () => { if (tabs.some(t => '#' + t.dataset.v === location.hash)) scrollTo(0, 0); };
+  top(); addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = /[?&]from=student/.test(location.search) ? 'https://appkondee.github.io/student/#media' : e.currentTarget.href; // เปิดจากแอปนักเรียน → กลับแอปนักเรียน
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+// ===== โครงร่วมของชุด Math manipulatives =====
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const mn = n => n < 0 ? '−' + (-n) : String(n);           // เครื่องหมายลบแบบคณิตศาสตร์
+const par = n => n < 0 ? '(' + mn(n) + ')' : mn(n);
+const gcd = (a, b) => b ? gcd(b, a % b) : Math.abs(a);
+const FR = (n, d) => '<span class="fr"><span>' + n + '</span><span>' + d + '</span></span>';
+function frac(n, d) { const g = gcd(n, d) || 1; n /= g; d /= g; if (d === 1) return mn(n); const w = Math.floor(n / d); return w > 0 ? w + ' ' + FR(n % d, d) : FR(n, d); }
+const numf = (v, k) => String(+v.toFixed(k == null ? 2 : k));
+const comma = n => String(n).replace(/\B(?=(\d{3})+$)/g, ',');
+const seg = (id, get, set) => { const el = $(id), ui = () => el.querySelectorAll('button').forEach(b => { b.classList.toggle('on', b.dataset.k === String(get())); b.setAttribute('aria-pressed', b.dataset.k === String(get())); }); el.addEventListener('click', e => { const b = e.target.closest('button[data-k]'); if (b) { set(b.dataset.k); ui(); } }); ui(); return ui; };
+// ตัวปรับจำนวน − n +
+function stepper(id, label, get, set, lo, hi, step) {
+  const el = $(id); el.className = 'stp';
+  el.innerHTML = '<span>' + label + '</span><button type="button" aria-label="ลด">−</button><b></b><button type="button" aria-label="เพิ่ม">+</button>';
+  const [m, p] = el.querySelectorAll('button'), b = el.querySelector('b');
+  const ui = () => { const v = get(); b.textContent = mn(v); m.disabled = v <= (typeof lo === 'function' ? lo() : lo); p.disabled = v >= (typeof hi === 'function' ? hi() : hi); };
+  const go = d => { set(clamp(get() + d * (step || 1), typeof lo === 'function' ? lo() : lo, typeof hi === 'function' ? hi() : hi)); ui(); };
+  m.onclick = () => go(-1); p.onclick = () => go(1); ui(); return ui;
+}
+// ลากของจากแหล่งหนึ่งไปวาง: เงาตามนิ้ว แล้วเรียก drop(e, moved)
+function ghostDrag(e, html, drop) {
+  if (e.button) return; e.preventDefault();
+  let g = null; const x0 = e.clientX, y0 = e.clientY, id = e.pointerId;
+  const mv = ev => { if (ev.pointerId !== id) return; if (!g && Math.hypot(ev.clientX - x0, ev.clientY - y0) > 6) { g = document.createElement('div'); g.className = 'ghost'; g.innerHTML = html; document.body.appendChild(g); } if (g) { g.style.left = ev.clientX + 'px'; g.style.top = ev.clientY + 'px'; } };
+  const end = ev => { if (ev.pointerId !== id) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); const moved = !!g; if (g) g.remove(); if (ev.type === 'pointerup') drop(ev, moved); };
+  addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+}
+const inRect = (e, el, pad) => { const r = el.getBoundingClientRect(); pad = pad || 0; return e.clientX >= r.left - pad && e.clientX <= r.right + pad && e.clientY >= r.top - pad && e.clientY <= r.bottom + pad; };
+// กระดานลากวางชิ้นส่วน (SVG) · o: keep (ลากออกแล้วไม่ลบ), size(w)->[W,H], back(B), front(B), draw(p,B), box(p)->[x0,y0,x1,y1], snap(p,B), tap(p), change(), sel(p), make(key)->p, max
+function Board(el, o) {
+  el.classList.add('bd'); el.innerHTML = '<svg class="drag" role="group"></svg>';
+  const svg = el.firstChild, B = { el, svg, ps: [], W: 0, H: 0, sel: null, id: 1 };
+  if (o.label) svg.setAttribute('aria-label', o.label);
+  const node = p => svg.querySelector('[data-p="' + p.id + '"]');
+  const cl = p => { const b = o.box(p); p.x = clamp(p.x, -b[0], Math.max(-b[0], B.W - b[2])); p.y = clamp(p.y, -b[1], Math.max(-b[1], B.H - b[3])); };
+  const pt = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * B.W, (e.clientY - r.top) / r.height * B.H]; };
+  const changed = () => { B.draw(); o.change && o.change(B); };
+  B.pt = pt; B.clamp = cl; B.changed = changed;
+  B.draw = () => {
+    if (!B.W) return;
+    svg.innerHTML = (o.back ? o.back(B) : '') + '<g>' + B.ps.map(p => { const b = o.box(p); return '<g class="pc' + (B.sel === p.id ? ' sel' : '') + '" data-p="' + p.id + '" tabindex="0" role="img" aria-label="' + escH(o.name ? o.name(p) : 'ชิ้นส่วน') + '" transform="translate(' + p.x + ' ' + p.y + ')">' + o.draw(p, B) + (o.nohl ? '' : '<rect class="hl" x="' + (b[0] - 2) + '" y="' + (b[1] - 2) + '" width="' + (b[2] - b[0] + 4) + '" height="' + (b[3] - b[1] + 4) + '" rx="4"/>') + '</g>'; }).join('') + '</g>' + (o.front ? o.front(B) : '');
+  };
+  B.fit = () => { const w = el.clientWidth; if (!w) return; const [W, H] = o.size(w); if (W !== B.W || H !== B.H) { B.W = W; B.H = H; svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); B.ps.forEach(cl); o.resized && o.resized(B); } B.draw(); };
+  B.select = p => { B.sel = p ? p.id : null; o.sel && o.sel(p || null); };
+  B.cur = () => B.ps.find(p => p.id === B.sel) || null;
+  B.get = () => B.ps; B.set = ps => { B.ps = ps; B.id = Math.max(B.id, 0, ...ps.map(p => p.id + 1)); B.select(B.cur()); changed(); };
+  const over = (p, x, y) => { const b = o.box(p); return B.ps.some(q => { if (q === p) return false; const c = o.box(q); return x + b[0] < q.x + c[2] - 1 && x + b[2] > q.x + c[0] + 1 && y + b[1] < q.y + c[3] - 1 && y + b[3] > q.y + c[1] + 1; }); };
+  B.place = p => { const b = o.box(p), st = o.grid || 12; for (let y = -b[1] + st; y + b[3] <= B.H; y += st) for (let x = -b[0] + st; x + b[2] <= B.W; x += st) if (!over(p, x, y)) { p.x = x; p.y = y; return true; } p.x = -b[0] + rnd(Math.max(1, Math.floor(B.W - b[2] + b[0]))); p.y = -b[1] + rnd(Math.max(1, Math.floor(B.H - b[3] + b[1]))); return false; };
+  B.add = (p, x, y) => { if (B.ps.length >= (o.max || 80)) { toast('เต็มกระดานแล้ว'); return null; } p.id = B.id++; if (x == null) B.place(p); else { p.x = x; p.y = y; } B.ps.push(p); return p; };
+  B.del = p => { B.ps = B.ps.filter(q => q !== p); if (B.sel === p.id) B.select(null); };
+  B.clear = () => { if (B.ps.length) UNDO.push(); B.ps = []; B.select(null); changed(); };
+  function grab(p, e, fresh) { // เริ่มลากชิ้น p
+    const [sx, sy] = pt(e), id = e.pointerId, ox = p.x, oy = p.y, cx0 = e.clientX, cy0 = e.clientY; let moved = !!fresh;
+    B.ps = B.ps.filter(q => q !== p).concat(p); B.draw();
+    const mv = ev => { if (ev.pointerId !== id) return; if (!moved) { if (Math.hypot(ev.clientX - cx0, ev.clientY - cy0) < 6) return; moved = true; UNDO.push(); }
+      const [x, y] = pt(ev); p.x = ox + x - sx; p.y = oy + y - sy; const n = node(p); if (n) { n.setAttribute('transform', 'translate(' + p.x + ' ' + p.y + ')'); n.style.opacity = o.keep || inRect(ev, svg) ? '' : .4; } };
+    const end = ev => { if (ev.pointerId !== id) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end);
+      if (!B.ps.includes(p)) { changed(); return; }
+      if (!moved) { B.select(p); if (o.tap) o.tap(p, B); else B.draw(); return; }
+      if (!o.keep && !inRect(ev, svg)) { B.del(p); changed(); return; }
+      cl(p); o.snap && o.snap(p, B); B.select(p); changed(); o.dropped && o.dropped(p, B); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  }
+  svg.addEventListener('pointerdown', e => { if (e.button) return; const g = e.target.closest('[data-p]'); if (!g) { if (o.bg && o.bg(e, B)) return; if (B.sel != null) { B.select(null); B.draw(); } return; } e.preventDefault(); const p = B.ps.find(q => q.id === +g.dataset.p); if (p) grab(p, e); });
+  svg.addEventListener('keydown', e => { const g = e.target.closest('[data-p]'); if (!g) return; const p = B.ps.find(q => q.id === +g.dataset.p); if (!p) return; const st = o.grid || 12, k = { ArrowLeft: [-st, 0], ArrowRight: [st, 0], ArrowUp: [0, -st], ArrowDown: [0, st] }[e.key];
+    if (k) { e.preventDefault(); UNDO.push(); p.x += k[0]; p.y += k[1]; cl(p); B.select(p); changed(); }
+    else if (!o.keep && e.key === 'Delete' || !o.keep && e.key === 'Backspace') { e.preventDefault(); UNDO.push(); B.del(p); changed(); return; }
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); B.select(p); if (o.tap) o.tap(p, B); else B.draw(); }
+    const n = node(p); n && n.focus(); });
+  // ถาดชิ้นส่วน: แตะ = วางให้ · ลาก = ลากไปวางเอง
+  B.tray = tray => {
+    const add = (key, x, y) => { const p = o.make(key); return B.add(p, x, y); };
+    tray.addEventListener('pointerdown', e => { const b = e.target.closest('[data-new]'); if (!b || e.button) return; const key = b.dataset.new, id = e.pointerId, x0 = e.clientX, y0 = e.clientY; if (b.releasePointerCapture && b.hasPointerCapture && b.hasPointerCapture(id)) b.releasePointerCapture(id);
+      const off = () => { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', off); };
+      const mv = ev => { if (ev.pointerId !== id || Math.hypot(ev.clientX - x0, ev.clientY - y0) < 8) return; off(); UNDO.push(); const q = o.make(key), bx = o.box(q), [x, y] = pt(ev), p = B.add(q, x - (bx[0] + bx[2]) / 2, y - (bx[1] + bx[3]) / 2); if (p) { tray._drag = 1; grab(p, ev, true); } };
+      const up = ev => { if (ev.pointerId === id) off(); };
+      addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', off); });
+    tray.addEventListener('click', e => { const b = e.target.closest('[data-new]'); if (!b) return; if (tray._drag) { tray._drag = 0; if (e.detail) return; } UNDO.push(); const p = add(b.dataset.new); if (p) { o.snap && o.snap(p, B); B.select(p); changed(); } });
+    addEventListener('pointerdown', () => { tray._drag = 0; }, true);
+  };
+  return B;
+}
+// เล่นทีละขั้น · list = [{t:'ข้อความ', ...}] · draw(ขั้น, ลำดับ)
+function Steps(el, draw) {
+  el.innerHTML = '<div class="stepbar"><button type="button" data-a="first" title="เริ่มใหม่" aria-label="เริ่มใหม่">⏮</button><button type="button" data-a="prev">← ขั้นก่อน</button><button type="button" data-a="next" class="pri">ขั้นต่อไป →</button><button type="button" data-a="play">▶ เล่น</button></div><ol class="steps" style="margin-top:10px" aria-live="polite"></ol>';
+  const S = { list: [], i: 0, t: null }, q = a => el.querySelector('[data-a=' + a + ']'), ol = el.querySelector('ol');
+  S.stop = () => { clearInterval(S.t); S.t = null; q('play').textContent = '▶ เล่น'; };
+  S.go = i => { S.i = clamp(i, 0, S.list.length - 1); ol.innerHTML = S.list.slice(0, S.i + 1).map((s, k) => '<li' + (k === S.i ? ' class="now"' : '') + '>' + s.t + '</li>').join(''); q('prev').disabled = q('first').disabled = S.i === 0; q('next').disabled = S.i >= S.list.length - 1; draw(S.list[S.i], S.i); };
+  S.set = (list, i) => { S.stop(); S.list = list; S.go(i || 0); };
+  q('first').onclick = () => { S.stop(); S.go(0); }; q('prev').onclick = () => { S.stop(); S.go(S.i - 1); }; q('next').onclick = () => { S.stop(); S.go(S.i + 1); };
+  q('play').onclick = () => { if (S.t) { S.stop(); return; } if (S.i >= S.list.length - 1) S.go(0); q('play').textContent = '⏸ หยุด'; S.t = setInterval(() => { if (S.i >= S.list.length - 1) { S.stop(); return; } S.go(S.i + 1); if (S.i >= S.list.length - 1) S.stop(); }, 1800); };
+  return S;
+}
+// อ่านคำตอบ: −3 · 1/2 · 1 1/2 · 0.5 → ตัวเลข (ไม่ใช่ตัวเลข = null)
+function parseNum(s) { s = s.trim().replace(/[−–]/g, '-').replace(/,/g, '').replace(/[๐-๙]/g, d => '๐๑๒๓๔๕๖๗๘๙'.indexOf(d)); let m; if (/^-?\d+(\.\d+)?$/.test(s)) return +s; if ((m = /^(-?)(?:(\d+)\s+)?(\d+)\s*\/\s*(\d+)$/.exec(s)) && +m[4]) return (m[1] ? -1 : 1) * ((+m[2] || 0) + m[3] / m[4]); return null; }
+/* แบบฝึก · types = [{k, name, gen()}] · gen คืน {q, pic?, why, kind:'num'|'choice'|'do'}
+   num: ans, unit?, neg?, frac? · choice: ch:[{h, ok}] (ปุ่ม) · do: mount(el) คืน {check()->true|'คำแนะนำ', solve?()} */
+function Quiz(el, types) {
+  el.innerHTML = '<div class="card"><p class="q"></p><div class="pic"></div><div class="a"></div><div class="msg" aria-live="polite" style="text-align:center;margin-top:10px"></div><div class="row" style="justify-content:center;margin-top:8px"><button type="button" class="pri nx" hidden>ข้อต่อไป →</button></div></div><div class="panel"><div class="card"><h3>คะแนน</h3><p class="big sc" style="margin:0"></p><p class="mute st" style="margin:4px 0 0"></p></div><div class="card"><h3>ชนิดโจทย์</h3><div class="seg sm ty" style="flex-direction:column"></div></div></div>';
+  const g = s => el.querySelector(s), S = { k: 'all', ok: 0, n: 0, row: 0, q: null, done: false, last: '' };
+  g('.ty').innerHTML = [{ k: 'all', name: 'คละทุกแบบ' }, ...types].map(t => '<button type="button" data-k="' + t.k + '">' + t.name + '</button>').join('');
+  const ui = () => { g('.sc').textContent = S.ok + ' / ' + S.n; g('.st').textContent = S.row >= 2 ? '🔥 ถูกติดกัน ' + S.row + ' ข้อ' : 'ทำกี่ข้อก็ได้'; g('.ty').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.k === S.k)); };
+  const msg = (t, c) => { g('.msg').innerHTML = t; g('.msg').className = 'msg ' + (c || ''); };
+  const finish = ok => { S.done = true; S.n++; if (ok) { S.ok++; S.row++; } else S.row = 0; beep(ok); g('.nx').hidden = false; ui(); };
+  function next() {
+    const t = S.k === 'all' ? pick(types) : types.find(x => x.k === S.k); let q, n = 0; do q = t.gen(); while (t.k + (q.key || q.q) === S.last && n++ < 8); S.last = t.k + (q.key || q.q);
+    S.q = q; S.done = false; g('.q').innerHTML = q.q; g('.pic').innerHTML = q.pic || ''; g('.nx').hidden = true; msg(''); const a = g('.a'); a.innerHTML = '';
+    if (q.kind === 'choice') {
+      const ch = q.keep ? q.ch : shuffle(q.ch); a.innerHTML = '<div class="choices">' + ch.map((c, i) => '<button type="button" data-i="' + i + '">' + c.h + '</button>').join('') + '</div>';
+      a.firstChild.onclick = e => { const b = e.target.closest('button'); if (!b || S.done) return; const ok = !!ch[+b.dataset.i].ok; a.querySelectorAll('button').forEach((x, i) => { if (ch[i].ok) x.classList.add('ok'); }); if (!ok) b.classList.add('bad'); finish(ok); msg((ok ? '✓ ถูกต้อง · ' : '✗ ยังไม่ถูก · ') + (q.why || ''), ok ? 'ok' : 'bad'); };
+    } else if (q.kind === 'do') {
+      let tries = 0; const box = document.createElement('div'); a.appendChild(box); a.insertAdjacentHTML('beforeend', '<div class="ansrow" style="margin-top:10px"><button type="button" class="pri ck">ตรวจ</button><button type="button" class="gv">ดูเฉลย</button></div>');
+      const h = q.mount(box);
+      a.querySelector('.ck').onclick = () => { if (S.done) return; const r = h.check(); if (r === true) { finish(true); msg('✓ ถูกต้อง · ' + (q.why || ''), 'ok'); } else { tries++; beep(false); msg('ยังไม่ใช่ · ' + r, 'bad'); } };
+      a.querySelector('.gv').onclick = () => { if (S.done) return; h.solve && h.solve(); finish(false); msg('เฉลย · ' + (q.why || ''), ''); };
+    } else {
+      a.innerHTML = '<div class="ansrow">' + (q.neg ? '<button type="button" class="ng" title="สลับเครื่องหมายบวก/ลบ">±</button>' : '') + (q.pre ? '<span class="big">' + q.pre + '</span>' : '') + '<input inputmode="' + (q.frac ? 'text' : 'decimal') + '" autocomplete="off" aria-label="คำตอบ"' + (q.frac ? ' placeholder="เช่น 3/4"' : '') + '>' + (q.unit ? '<span class="big">' + q.unit + '</span>' : '') + '<button type="button" class="pri ck">ตรวจ</button></div>';
+      const inp = a.querySelector('input'), ck = () => { if (S.done) { next(); return; } const v = parseNum(inp.value); if (v == null) { msg(q.frac ? 'พิมพ์เป็นเศษส่วน เช่น 3/4 หรือจำนวนเต็ม' : 'พิมพ์คำตอบเป็นตัวเลข', 'bad'); return; } const ok = Math.abs(v - q.ans) < 1e-6; finish(ok); msg((ok ? '✓ ถูกต้อง · ' : '✗ คำตอบคือ ' + (q.show || mn(q.ans)) + ' · ') + (q.why || ''), ok ? 'ok' : 'bad'); };
+      a.querySelector('.ck').onclick = () => { if (!S.done) ck(); }; inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); ck(); } };
+      const ng = a.querySelector('.ng'); if (ng) ng.onclick = () => { const v = inp.value.trim(); inp.value = /^[-−]/.test(v) ? v.slice(1) : '-' + v; inp.focus(); };
+    }
+    ui();
+  }
+  g('.nx').onclick = next; g('.ty').onclick = e => { const b = e.target.closest('button'); if (b) { S.k = b.dataset.k; S.ok = S.n = S.row = 0; next(); } };
+  return { next, S, show() { if (!S.q) next(); else if (S.q.kind === 'do' && S.q.fit) S.q.fit(); } };
+}
+// เริ่มหน้า · T = { แท็บ: {show(), get?(), set?(s)} } · ย้อนขั้นแยกตามแท็บที่เปิดอยู่
+function startPage(T) {
+  let cur = null; const push = UNDO.push;
+  UNDO.push = function () { if (cur && T[cur].get) push.call(UNDO); };
+  UNDO.get = () => T[cur].get(); UNDO.set = s => { T[cur].set(s); };
+  $('undo').onclick = () => UNDO.pop();
+  initTabs(v => { if (cur && cur !== v && T[cur].hide) T[cur].hide(); cur = v; UNDO.clear(); T[v].show && T[v].show(); });
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => T[cur].show && T[cur].show(), 120); });
+}
+const chs = (ans, wrongs) => { const s = new Set([String(ans)]), out = [{ h: ans, ok: true }]; for (const w of shuffle(wrongs)) if (out.length < 4 && !s.has(String(w))) { s.add(String(w)); out.push({ h: w }); } return out; };
+const COLS = ['#e2342c', '#2f62d9', '#1e8a4c', '#a24bc0'];
+const cr = (o, a, b) => (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0]);
+const eqp = (a, b) => a[0] === b[0] && a[1] === b[1];
+const area2 = p => Math.abs(p.reduce((s, a, i) => { const b = p[(i + 1) % p.length]; return s + a[0] * b[1] - b[0] * a[1]; }, 0));
+const sq = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+function clean(p) { // ตัดจุดซ้ำและจุดที่อยู่บนแนวเส้นตรงเดียวกัน
+  let q = p.filter((a, i) => !eqp(a, p[(i + 1) % p.length])), ch = true; while (ch && q.length > 2) { ch = false; for (let i = 0; i < q.length; i++) { const a = q[(i + q.length - 1) % q.length], b = q[i], c = q[(i + 1) % q.length]; if (cr(a, b, c) === 0) { q.splice(i, 1); ch = true; break; } } } return q; }
+const onSeg = (a, b, p) => cr(a, b, p) === 0 && Math.min(a[0], b[0]) <= p[0] && p[0] <= Math.max(a[0], b[0]) && Math.min(a[1], b[1]) <= p[1] && p[1] <= Math.max(a[1], b[1]);
+function simple(p) { const n = p.length; for (let i = 0; i < n; i++) for (let j = i + 1; j < n; j++) { const a = p[i], b = p[(i + 1) % n], c = p[j], d = p[(j + 1) % n]; if (j === i + 1 || (i === 0 && j === n - 1)) { const s = j === i + 1 ? b : a, u = j === i + 1 ? a : b, v = j === i + 1 ? d : c; if (n > 3 && cr(s, u, v) === 0 && (u[0] - s[0]) * (v[0] - s[0]) + (u[1] - s[1]) * (v[1] - s[1]) > 0) return false; continue; }
+  const s1 = Math.sign(cr(a, b, c)), s2 = Math.sign(cr(a, b, d)), s3 = Math.sign(cr(c, d, a)), s4 = Math.sign(cr(c, d, b)); if (s1 !== s2 && s3 !== s4 && s1 * s2 <= 0 && s3 * s4 <= 0 && (s1 * s2 < 0 && s3 * s4 < 0)) return false; if (onSeg(a, b, c) || onSeg(a, b, d) || onSeg(c, d, a) || onSeg(c, d, b)) return false; } return true; }
+function root(n) { let k = 1, r = n; for (let i = Math.floor(Math.sqrt(n)); i > 1; i--) if (n % (i * i) === 0) { k = i; r = n / (i * i); break; } return r === 1 ? String(k) : (k > 1 ? k : '') + '√' + r; }
+const ang = (a, b, c) => Math.round(Math.acos(clamp(((a[0] - b[0]) * (c[0] - b[0]) + (a[1] - b[1]) * (c[1] - b[1])) / Math.sqrt(sq(a, b) * sq(c, b)), -1, 1)) * 1800 / Math.PI) / 10;
+// ชนิดของรูป (คำนวณด้วยจำนวนเต็มทั้งหมด)
+function kind(p) {
+  const n = p.length, v = p.map((a, i) => [p[(i + 1) % n][0] - a[0], p[(i + 1) % n][1] - a[1]]), L = v.map(a => a[0] * a[0] + a[1] * a[1]), dot = (a, b) => a[0] * b[0] + a[1] * b[1], crs = (a, b) => a[0] * b[1] - a[1] * b[0];
+  if (n === 3) { const s = L.slice().sort((a, b) => a - b), iso = s[0] === s[1] || s[1] === s[2], r = s[0] + s[1] - s[2]; return 'สามเหลี่ยม' + (r === 0 ? 'มุมฉาก' : r < 0 ? 'มุมป้าน' : 'มุมแหลม') + (iso ? 'หน้าจั่ว' : ''); }
+  if (n === 4) { const p1 = crs(v[0], v[2]) === 0, p2 = crs(v[1], v[3]) === 0, r = dot(v[0], v[1]) === 0, e = L.every(x => x === L[0]); if (p1 && p2) return 'สี่เหลี่ยม' + (r ? (e ? 'จัตุรัส' : 'ผืนผ้า') : e ? 'ขนมเปียกปูน' : 'ด้านขนาน'); if (p1 || p2) return 'สี่เหลี่ยมคางหมู'; const cv = v.map((a, i) => Math.sign(crs(a, v[(i + 1) % 4]))), convex = cv.every(x => x === cv[0]); if ((L[0] === L[1] && L[2] === L[3]) || (L[1] === L[2] && L[3] === L[0])) return convex ? 'สี่เหลี่ยมรูปว่าว' : 'สี่เหลี่ยมด้านไม่เท่า (มีมุมกลับ)'; return 'สี่เหลี่ยมด้านไม่เท่า'; }
+  return 'รูป' + (['ห้า', 'หก', 'เจ็ด', 'แปด', 'เก้า', 'สิบ'][n - 5] || n + ' ') + 'เหลี่ยม'; }
+function perim(p) { const m = {}; let int = 0, val = 0; p.forEach((a, i) => { const d = sq(a, p[(i + 1) % p.length]), t = root(d); val += Math.sqrt(d); const g = /^(\d*)(√\d+)?$/.exec(t); if (!g[2]) int += +g[1]; else m[g[2]] = (m[g[2]] || 0) + (g[1] ? +g[1] : 1); }); const s = [int || null, ...Object.keys(m).map(k => (m[k] > 1 ? m[k] : '') + k)].filter(Boolean).join(' + '); return { s, val, exact: !Object.keys(m).length }; }
+// กระดานหมุด · bands = [{c, p:[[x,y],...]}]
+function Geo(el, bands, onch) {
+  el.classList.add('bd'); el.innerHTML = '<svg role="img" aria-label="กระดานหมุด"></svg>'; const svg = el.firstChild, K = 60, G = { bands, act: 0, nx: 13, ny: 9, show: {}, svg }; let dr = null;
+  const P = q => [q[0] * K + K / 2 + 5, q[1] * K + K / 2 + 5];
+  G.fit = () => { const w = el.clientWidth; if (!w) return; const sm = w < 600; G.nx = sm ? 7 : 13; G.ny = sm ? 8 : 9; svg.setAttribute('viewBox', '0 0 ' + (G.nx * K + 10) + ' ' + (G.ny * K + 10)); G.bands.forEach(b => { const mx = Math.max(...b.p.map(q => q[0])), my = Math.max(...b.p.map(q => q[1])); const dx = Math.min(0, G.nx - 1 - mx), dy = Math.min(0, G.ny - 1 - my); if (dx || dy) { b.p = b.p.map(q => [clamp(q[0] + dx, 0, G.nx - 1), clamp(q[1] + dy, 0, G.ny - 1)]); } }); G.draw(); };
+  G.draw = () => { let h = '<rect width="100%" height="100%" style="fill:var(--board)"/>'; const W = (G.nx - 1), H = (G.ny - 1);
+    if (G.show.grid) { let d = ''; for (let i = 0; i <= W; i++) d += 'M' + P([i, 0]) + 'L' + P([i, H]); for (let j = 0; j <= H; j++) d += 'M' + P([0, j]) + 'L' + P([W, j]); h += '<path d="' + d + '" style="stroke:var(--line)" stroke-width="2"/>'; }
+    const b0 = G.bands[G.act]; if (G.show.box && b0) { const xs = b0.p.map(q => q[0]), ys = b0.p.map(q => q[1]), a = P([Math.min(...xs), Math.min(...ys)]), b = P([Math.max(...xs), Math.max(...ys)]); h += '<rect x="' + a[0] + '" y="' + a[1] + '" width="' + (b[0] - a[0]) + '" height="' + (b[1] - a[1]) + '" fill="none" style="stroke:var(--mute)" stroke-width="3" stroke-dasharray="9 7"/>'; }
+    for (let j = 0; j <= H; j++) for (let i = 0; i <= W; i++) { const [x, y] = P([i, j]); h += '<circle cx="' + x + '" cy="' + y + '" r="5" style="fill:var(--mute)"/>'; }
+    G.bands.map((b, i) => i).sort((a, b) => (a === G.act) - (b === G.act)).forEach(i => { const b = G.bands[i], c = COLS[b.c], pts = b.p.map((q, k) => dr && dr.b === i && dr.k === k && dr.at ? dr.at : P(q)); h += '<path d="M' + pts.join('L') + 'Z" fill="' + c + '" fill-opacity=".16" stroke="' + c + '" stroke-width="' + (i === G.act ? 7 : 5) + '" stroke-linejoin="round"/>'; if (i === G.act) pts.forEach(q => { h += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="12" fill="#fff" stroke="' + c + '" stroke-width="5"/>'; });
+      if (G.show.len && i === G.act && !dr && b.p.length > 2) { const cx = pts.reduce((s, q) => s + q[0], 0) / pts.length, cy = pts.reduce((s, q) => s + q[1], 0) / pts.length; b.p.forEach((q, k) => { const r = b.p[(k + 1) % b.p.length], d = sq(q, r); if (!d) return; const A = P(q), B = P(r); let nx = B[1] - A[1], ny = A[0] - B[0]; const l = Math.hypot(nx, ny), mx = (A[0] + B[0]) / 2, my = (A[1] + B[1]) / 2; if ((mx - cx) * nx + (my - cy) * ny < 0) { nx = -nx; ny = -ny; } h += '<text x="' + clamp(mx + nx / l * 24, 20, G.nx * K - 10) + '" y="' + clamp(my + ny / l * 24 + 8, 22, G.ny * K) + '" text-anchor="middle" font-size="24" style="paint-order:stroke;stroke:var(--board);stroke-width:6px">' + root(d) + '</text>'; }); } });
+    svg.innerHTML = h; };
+  const pt = e => { const r = svg.getBoundingClientRect(); return [(e.clientX - r.left) / r.width * (G.nx * K + 10), (e.clientY - r.top) / r.height * (G.ny * K + 10)]; };
+  const peg = q => [clamp(Math.round((q[0] - K / 2 - 5) / K), 0, G.nx - 1), clamp(Math.round((q[1] - K / 2 - 5) / K), 0, G.ny - 1)];
+  const dseg = (p, a, b) => { const l = (b[0] - a[0]) ** 2 + (b[1] - a[1]) ** 2, t = l ? clamp(((p[0] - a[0]) * (b[0] - a[0]) + (p[1] - a[1]) * (b[1] - a[1])) / l, 0, 1) : 0; return Math.hypot(p[0] - a[0] - t * (b[0] - a[0]), p[1] - a[1] - t * (b[1] - a[1])); };
+  svg.addEventListener('pointerdown', e => { if (e.button || dr) return; e.preventDefault(); const q = pt(e), ord = G.bands.map((b, i) => i).sort((a, b) => (b === G.act) - (a === G.act)); let hit = null;
+    for (const i of ord) { let bd = 34, bk = -1; G.bands[i].p.forEach((v, k) => { const a = P(v), d = Math.hypot(a[0] - q[0], a[1] - q[1]); if (d < bd) { bd = d; bk = k; } }); if (bk >= 0) { hit = { b: i, k: bk }; break; } }
+    if (!hit) for (const i of ord) { const b = G.bands[i].p; let bd = 26, bk = -1; b.forEach((v, k) => { const d = dseg(q, P(v), P(b[(k + 1) % b.length])); if (d < bd) { bd = d; bk = k; } }); if (bk >= 0) { hit = { b: i, k: bk + 1, ins: 1 }; break; } }
+    if (!hit) return; const before = JSON.stringify(G.bands); if (hit.b !== G.act) { G.act = hit.b; G.draw(); onch && onch(G); } const id = e.pointerId, x0 = e.clientX, y0 = e.clientY; let moved = false;
+    const mv = ev => { if (ev.pointerId !== id) return; if (!moved) { if (Math.hypot(ev.clientX - x0, ev.clientY - y0) < 6) return; moved = true; UNDO.push(); if (hit.ins) G.bands[hit.b].p.splice(hit.k, 0, peg(pt(ev))); dr = hit; } dr.at = pt(ev); G.draw(); };
+    const end = ev => { if (ev.pointerId !== id) return; removeEventListener('pointermove', mv); removeEventListener('pointerup', end); removeEventListener('pointercancel', end); if (!moved) { dr = null; return; } const b = G.bands[hit.b]; if (b && b.p[hit.k]) { b.p[hit.k] = peg(pt(ev)); const q = b.p.filter((a, i) => !eqp(a, b.p[(i + 1) % b.p.length])); if (q.length < 3) { G.bands = JSON.parse(before); toast('หนังยางต้องเกี่ยวอย่างน้อย 3 หมุด'); } else b.p = q; } dr = null; G.draw(); onch && onch(G); };
+    addEventListener('pointermove', mv); addEventListener('pointerup', end); addEventListener('pointercancel', end); });
+  return G;
+}
+// 1) อิสระ
+const F = Geo($('fBd'), [{ c: 0, p: [[1, 6], [5, 6], [1, 3]] }], () => fRead()); F.show = { len: true, grid: true, box: false };
+function fRead() { const b = F.bands[F.act]; $('fDel').disabled = F.bands.length < 2; $('fAdd').disabled = F.bands.length >= 4; if (!b) return; const p = clean(b.p);
+  if (p.length < 3 || !simple(p)) { $('fName').textContent = p.length < 3 ? 'เป็นเส้นตรง ไม่มีพื้นที่' : 'หนังยางไขว้กันเอง'; $('fInfo').innerHTML = '<dt>วิธีแก้</dt><dd>ลากมุมให้เส้นไม่ตัดหรือทับกัน</dd>'; return; }
+  const A = area2(p) / 2, per = perim(p); let B = 0; p.forEach((a, i) => { const c = p[(i + 1) % p.length]; B += gcd(Math.abs(a[0] - c[0]), Math.abs(a[1] - c[1])); }); const I = A - B / 2 + 1; $('fName').textContent = kind(p);
+  $('fInfo').innerHTML = '<dt>พื้นที่</dt><dd>' + A + ' ตารางหน่วย</dd><dt>ความยาวรอบรูป</dt><dd>' + per.s + (per.exact ? '' : ' ≈ ' + numf(per.val)) + ' หน่วย</dd><dt>จำนวนด้าน</dt><dd>' + p.length + '</dd>' + (p.length <= 4 ? '<dt>มุมภายใน</dt><dd>' + iang(p).map(x => numf(x, 1) + '°').join(', ') + '</dd>' : '') + '<dt>หมุดบนขอบ / ข้างใน</dt><dd>' + B + ' / ' + I + '</dd><dt>สูตรของพิก</dt><dd>' + I + ' + ' + B + '/2 − 1 = ' + A + '</dd>'; }
+function iang(p) { const n = p.length, o = Math.sign(p.reduce((s, a, i) => { const b = p[(i + 1) % n]; return s + a[0] * b[1] - b[0] * a[1]; }, 0)); return p.map((b, i) => { const a = p[(i + n - 1) % n], c = p[(i + 1) % n], t = ang(a, b, c); return Math.sign(cr(a, b, c)) === o ? t : 360 - t; }); }
+const PRE = { 'จัตุรัส': [[1, 5], [4, 5], [4, 2], [1, 2]], 'ผืนผ้า': [[1, 5], [6, 5], [6, 2], [1, 2]], 'มุมฉาก': [[1, 6], [5, 6], [1, 3]], 'หน้าจั่ว': [[1, 6], [5, 6], [3, 2]], 'ด้านขนาน': [[1, 5], [4, 5], [6, 2], [3, 2]], 'คางหมู': [[0, 5], [6, 5], [4, 2], [1, 2]], 'รูปว่าว': [[3, 1], [5, 3], [3, 7], [1, 3]], 'ขนมเปียกปูน': [[3, 1], [5, 4], [3, 7], [1, 4]] };
+$('fPre').innerHTML = Object.keys(PRE).map(k => '<button type="button" data-k="' + k + '">' + k + '</button>').join(''); $('fPre').onclick = e => { const b = e.target.closest('button'); if (!b) return; UNDO.push(); F.bands[F.act].p = PRE[b.dataset.k].map(q => q.slice()); F.fit(); fRead(); };
+const shUi = () => $('fShow').querySelectorAll('button').forEach(b => b.classList.toggle('on', !!F.show[b.dataset.k])); $('fShow').onclick = e => { const b = e.target.closest('button'); if (!b) return; F.show[b.dataset.k] = !F.show[b.dataset.k]; shUi(); F.draw(); }; shUi();
+$('fAdd').onclick = () => { UNDO.push(); const c = [0, 1, 2, 3].find(c => !F.bands.some(b => b.c === c)), o = F.bands.length; F.bands.push({ c, p: [[o, o], [o + 2, o], [o + 2, o + 2], [o, o + 2]] }); F.act = F.bands.length - 1; F.draw(); fRead(); };
+$('fDel').onclick = () => { UNDO.push(); F.bands.splice(F.act, 1); F.act = 0; F.draw(); fRead(); };
+// 2) พีทาโกรัส
+const Y = { a: 4, b: 3 };
+function pPic(s) { const { a, b } = Y, m = 0.6, x0 = -b - m, x1 = a + b + m, y0 = -(a + b) - m, y1 = a + m, K = 560 / Math.max(x1 - x0, y1 - y0), W = 760, ox = (W - (x1 - x0) * K) / 2 - x0 * K, oy = -y0 * K, P = (x, y) => [ox + x * K, oy + y * K]; let h = '', d = '';
+  for (let x = Math.ceil(x0); x <= x1; x++) for (let y = Math.ceil(y0); y <= y1; y++) { const q = P(x, y); d += '<circle cx="' + q[0] + '" cy="' + q[1] + '" r="3" style="fill:var(--line)"/>'; } h += d;
+  const pol = (pts, c, op, dash) => '<path d="M' + pts.map(q => P(...q)).join('L') + 'Z" fill="' + c + '" fill-opacity="' + op + '" stroke="' + c + '" stroke-width="4"' + (dash ? ' stroke-dasharray="8 6"' : '') + '/>', txt = (x, y, t, z) => { const q = P(x, y); return '<text x="' + q[0] + '" y="' + (q[1] + (z || 24) * .35) + '" text-anchor="middle" font-size="' + (z || 24) + '" style="paint-order:stroke;stroke:var(--board);stroke-width:6px">' + t + '</text>'; };
+  const O = [0, 0], A = [a, 0], B = [0, -b], C1 = [a + b, -a], C2 = [b, -a - b]; const cells = (x, y, w) => { let p = ''; for (let i = 1; i < w; i++) p += 'M' + P(x + i, y) + 'L' + P(x + i, y + w) + 'M' + P(x, y + i) + 'L' + P(x + w, y + i); return '<path d="' + p + '" style="stroke:var(--ink)" stroke-opacity=".35" stroke-width="1.5"/>'; };
+  if (s.a) h += pol([[0, 0], [a, 0], [a, a], [0, a]], '#2f62d9', .25) + cells(0, 0, a) + txt(a / 2, a / 2, a * a, 32); if (s.b) h += pol([[0, 0], [-b, 0], [-b, -b], [0, -b]], '#1e8a4c', .25) + cells(-b, -b, b) + txt(-b / 2, -b / 2, b * b, 32);
+  if (s.box) { h += '<path d="M' + [[0, 0], [a + b, 0], [a + b, -a - b], [0, -a - b]].map(q => P(...q)).join('L') + 'Z" fill="none" style="stroke:var(--mute)" stroke-width="3" stroke-dasharray="8 6"/>'; [[[a, 0], [a + b, 0], C1], [C1, [a + b, -a - b], C2], [C2, [0, -a - b], B]].forEach(t => { h += pol(t, '#8a90a3', .3); }); }
+  if (s.c) h += pol([A, B, C2, C1], '#e2342c', .22, !s.cn) + (s.cn ? txt((a + b) / 2, -(a + b) / 2, a * a + b * b, 32) : txt((a + b) / 2, -(a + b) / 2, '?', 36));
+  h += pol([O, A, B], '#e8a317', .75) + '<path d="M' + P(.35, 0) + 'L' + P(.35, -.35) + 'L' + P(0, -.35) + '" fill="none" style="stroke:var(--ink)" stroke-width="2.5"/>' + txt(a / 2, .32, 'a = ' + a, 22) + txt(-.45, -b / 2, 'b = ' + b, 22) + txt(a / 2 + .35, -b / 2 - .35, s.fin ? 'c = ' + root(a * a + b * b) : 'c', 22);
+  return '<svg viewBox="0 0 ' + W + ' ' + ((y1 - y0) * K) + '" role="img" aria-label="สี่เหลี่ยมจัตุรัสบนด้านทั้งสามของสามเหลี่ยมมุมฉาก">' + h + '</svg>'; }
+const pS = Steps($('pSteps'), s => { $('pPic').innerHTML = pPic(s); $('pEq').innerHTML = s.fin ? 'c² = ' + Y.a * Y.a + ' + ' + Y.b * Y.b + ' = ' + (Y.a ** 2 + Y.b ** 2) : 'a² + b² = c²'; });
+function pSet(i) { const { a, b } = Y, c = a * a + b * b, r = root(c); pS.set([{ t: 'สามเหลี่ยมมุมฉาก ด้านประกอบมุมฉากยาว ' + a + ' และ ' + b }, { t: 'สี่เหลี่ยมจัตุรัสบนด้าน a มีพื้นที่ a² = ' + a * a, a: 1 }, { t: 'สี่เหลี่ยมจัตุรัสบนด้าน b มีพื้นที่ b² = ' + b * b, a: 1, b: 1 }, { t: 'สี่เหลี่ยมจัตุรัสบนด้านตรงข้ามมุมฉาก c มีพื้นที่เท่าใด', a: 1, b: 1, c: 1 }, { t: 'ล้อมด้วยกรอบด้าน ' + (a + b) + ' พื้นที่ ' + (a + b) ** 2 + ' แล้วลบสามเหลี่ยมมุม 4 รูป รูปละ ' + a * b / 2 + ': ' + (a + b) ** 2 + ' − ' + 2 * a * b + ' = ' + c, a: 1, b: 1, c: 1, box: 1, cn: 1 }, { t: a * a + ' + ' + b * b + ' = ' + c + ' ดังนั้น a² + b² = c² และ c = ' + (/√/.test(r) ? r + ' ≈ ' + numf(Math.sqrt(c)) : '<b>' + r + '</b>'), a: 1, b: 1, c: 1, cn: 1, fin: 1 }], i); }
+const paU = stepper('pA', 'a (แนวนอน)', () => Y.a, v => { UNDO.push(); Y.a = v; pSet(pS.i); }, 1, 8), pbU = stepper('pB', 'b (แนวตั้ง)', () => Y.b, v => { UNDO.push(); Y.b = v; pSet(pS.i); }, 1, 8);
+// 3) แบบฝึก
+function pic(p, lab) { const K = 60, xs = p.map(q => q[0]), ys = p.map(q => q[1]), nx = 8, ny = 6, dx = Math.floor((nx - Math.max(...xs)) / 2), P = q => [(q[0] + dx) * K + 30, q[1] * K + 30]; let h = '', d = ''; for (let i = 0; i <= nx; i++) d += 'M' + (i * K + 30) + ' 30V' + (ny * K + 30); for (let j = 0; j <= ny; j++) d += 'M30 ' + (j * K + 30) + 'H' + (nx * K + 30); h += '<path d="' + d + '" style="stroke:var(--line)" stroke-width="2"/>'; for (let i = 0; i <= nx; i++) for (let j = 0; j <= ny; j++) h += '<circle cx="' + (i * K + 30) + '" cy="' + (j * K + 30) + '" r="4" style="fill:var(--mute)"/>'; h += '<path d="M' + p.map(P).join('L') + 'Z" fill="#e2342c" fill-opacity=".2" stroke="#e2342c" stroke-width="6" stroke-linejoin="round"/>'; return '<div class="bd" style="max-width:520px;margin:0 auto"><svg viewBox="0 0 ' + (nx * K + 60) + ' ' + (ny * K + 60) + '">' + h + '</svg></div>'; }
+function rpoly(n) { for (;;) { const p = Array.from({ length: n }, () => [rnd(7), rnd(7)]), c = p.reduce((s, q) => [s[0] + q[0] / n, s[1] + q[1] / n], [0, 0]); p.sort((a, b) => Math.atan2(a[1] - c[1], a[0] - c[0]) - Math.atan2(b[1] - c[1], b[0] - c[0])); const q = clean(p); if (q.length === n && simple(q) && area2(q) >= 6) return q; } }
+const boxed = p => { const xs = p.map(q => q[0]), ys = p.map(q => q[1]), w = Math.max(...xs) - Math.min(...xs), h = Math.max(...ys) - Math.min(...ys); return 'กรอบล้อม ' + w + ' × ' + h + ' = ' + w * h + ' ลบส่วนนอกรูป ' + (w * h - area2(p) / 2) + ' เหลือ ' + area2(p) / 2; };
+const KS = { 'สี่เหลี่ยมจัตุรัส': [[[1, 1], [5, 1], [5, 5], [1, 5]], [[3, 0], [6, 3], [3, 6], [0, 3]], [[1, 0], [5, 1], [4, 5], [0, 4]]], 'สี่เหลี่ยมผืนผ้า': [[[0, 1], [6, 1], [6, 4], [0, 4]], [[2, 0], [6, 4], [4, 6], [0, 2]]], 'สี่เหลี่ยมขนมเปียกปูน': [[[3, 0], [5, 3], [3, 6], [1, 3]], [[0, 1], [5, 1], [8, 5], [3, 5]]], 'สี่เหลี่ยมด้านขนาน': [[[0, 1], [4, 1], [6, 5], [2, 5]], [[1, 1], [6, 1], [5, 4], [0, 4]]], 'สี่เหลี่ยมคางหมู': [[[1, 1], [4, 1], [6, 5], [0, 5]], [[0, 1], [3, 1], [6, 4], [0, 4]]], 'สี่เหลี่ยมรูปว่าว': [[[3, 0], [5, 2], [3, 6], [1, 2]], [[0, 3], [2, 1], [7, 3], [2, 5]]], 'สามเหลี่ยมมุมฉาก': [[[0, 0], [0, 5], [6, 5]], [[0, 2], [2, 6], [6, 4]]], 'สามเหลี่ยมมุมป้าน': [[[0, 1], [7, 5], [3, 5]]] };
+const doGeo = (start, ck, sol) => el => { el.innerHTML = '<div></div>'; const G = Geo(el.firstChild, [{ c: 0, p: start }], null); G.show = { grid: true, len: false }; G.fit(); doGeo.cur = G; return { check: () => { const p = clean(G.bands[0].p); return p.length < 3 || !simple(p) ? 'หนังยางไขว้กันหรือเป็นเส้นตรง' : ck(p); }, solve() { G.bands[0].p = sol.map(q => q.slice()); G.fit(); } }; };
+const qz = Quiz($('quiz'), [
+  { k: 'area', name: 'หาพื้นที่', gen() { const p = rpoly(pick([3, 3, 4])); return { q: 'รูปนี้มีพื้นที่กี่ตารางหน่วย (ช่องเล็ก 1 ช่อง = 1)', key: p.join(), pic: pic(p), kind: 'num', ans: area2(p) / 2, unit: 'ตร.หน่วย', why: boxed(p) }; } },
+  { k: 'make', name: 'สร้างรูปตามพื้นที่', gen() { const t = rnd(2), n = t ? pick([2, 3, 4, 5, 6, 7.5, 8, 9, 10]) : pick([4, 6, 8, 9, 10, 12, 15, 16]); const w = t ? { 2: 4, 3: 3, 4: 4, 5: 5, 6: 4, 7.5: 5, 8: 4, 9: 6, 10: 5 }[n] : { 4: 2, 6: 3, 8: 4, 9: 3, 10: 5, 12: 4, 15: 5, 16: 4 }[n], h = (t ? 2 : 1) * n / w, sol = t ? [[1, 1 + h], [1 + w, 1 + h], [1, 1]] : [[1, 1 + h], [1 + w, 1 + h], [1 + w, 1], [1, 1]];
+    return { q: 'ขึงหนังยางเป็น<b>' + (t ? 'รูปสามเหลี่ยม' : 'สี่เหลี่ยมผืนผ้าหรือจัตุรัส') + '</b>ที่มีพื้นที่ <b>' + n + '</b> ตารางหน่วย', kind: 'do', why: t ? '½ × ' + w + ' × ' + h + ' = ' + n + ' (มีได้หลายแบบ)' : w + ' × ' + h + ' = ' + n, mount: doGeo(t ? [[1, 4], [2, 4], [1, 3]] : [[1, 4], [2, 4], [2, 3], [1, 3]], p => { const k = kind(p); if (t ? p.length !== 3 : k !== 'สี่เหลี่ยมผืนผ้า' && k !== 'สี่เหลี่ยมจัตุรัส') return 'ตอนนี้เป็น' + k; return area2(p) / 2 === n ? true : 'พื้นที่ตอนนี้คือ ' + area2(p) / 2; }, sol), fit() { doGeo.cur && doGeo.cur.fit(); } }; } },
+  { k: 'kind', name: 'บอกชนิดของรูป', gen() { const k = pick(Object.keys(KS)), p = pick(KS[k]); return { q: 'รูปนี้คือรูปชนิดใด (เลือกชื่อที่เจาะจงที่สุด)', key: k + p.join(), pic: pic(p), kind: 'choice', ch: chs(k, Object.keys(KS).filter(x => x !== k && x.slice(0, 3) === k.slice(0, 3)).concat(k.startsWith('สาม') ? ['สามเหลี่ยมมุมแหลม', 'สามเหลี่ยมด้านเท่า'] : [])), why: kind(p) }; } },
+  { k: 'per', name: 'ความยาวรอบรูป', gen() { const w = rnd(5) + 3, h = rnd(4) + 3, a = rnd(w - 2) + 1, b = rnd(h - 2) + 1, L = rnd(2), p = L ? [[0, 0], [w - a, 0], [w - a, b], [w, b], [w, h], [0, h]] : [[0, 0], [w, 0], [w, h], [0, h]]; return { q: 'รูปนี้มีความยาวรอบรูปกี่หน่วย', key: p.join(), pic: pic(p), kind: 'num', ans: 2 * (w + h), unit: 'หน่วย', why: 'รวมทุกด้านได้ ' + p.map((q, i) => Math.sqrt(sq(q, p[(i + 1) % p.length]))).join(' + ') + ' = ' + 2 * (w + h) }; } },
+  { k: 'pyth', name: 'พีทาโกรัส', gen() { const a = rnd(6) + 1, b = rnd(6) + 1, c = a * a + b * b, r = root(c); return { q: 'ด้านตรงข้ามมุมฉากยาวเท่าใด', key: a + ',' + b, pic: pic([[0, 0], [0, b], [a, b]]), kind: 'choice', ch: chs(r, [root(c + 1), String(a + b), root(Math.max(2, Math.abs(a * a - b * b))), root(2 * c), root(c + 4)]), why: a + '² + ' + b + '² = ' + c + ' จึงยาว √' + c + (r === '√' + c ? '' : ' = ' + r) }; } },
+]);
+startPage({
+  free: { show: () => { F.fit(); fRead(); }, get: () => ({ b: F.bands, a: F.act }), set: s => { F.bands = s.b; F.act = Math.min(s.a, s.b.length - 1); F.fit(); fRead(); } },
+  pyth: { show: () => pSet(pS.i), hide: () => pS.stop(), get: () => ({ y: Y, i: pS.i }), set: s => { Object.assign(Y, s.y); paU(); pbU(); pSet(s.i); } },
+  quiz: { show: () => qz.show() },
+});
+</script>
+</body>
+</html>
