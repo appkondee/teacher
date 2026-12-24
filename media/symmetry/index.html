@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>วาดลายสมมาตร กระจกวิเศษ</title>
-<meta name="description" content="สื่อการสอนศิลปะ ป.1–ม.3: วาดลายสมมาตรแบบสะท้อนซ้าย-ขวา บน-ล่าง 4 ทาง และลายหมุนแบบดอกไม้ 6–12 กลีบ บันทึกเป็นรูปได้ · เรียนรู้สมมาตรในงานศิลปะไทย · โจทย์เส้นสมมาตร 120 ข้อ">
+<meta name="description" content="สื่อการสอนศิลปะ ป.1–ม.3: วาดลายสมมาตรแบบสะท้อนซ้าย-ขวา บน-ล่าง 4 ทาง และลายหมุนแบบดอกไม้ 6–12 กลีบ บันทึกเป็นรูปได้ · เรียนรู้สมมาตรในงานศิลปะไทย · โจทย์เส้นสมมาตร 170 ข้อ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -96,11 +96,11 @@ details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align
 <div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
 <button class="hbtn" id="undo" type="button" title="ลบเส้นล่าสุด (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
 <h1>วาดลายสมมาตร กระจกวิเศษ</h1>
-<p>สมมาตรแบบสะท้อน · สมมาตรแบบหมุน · ลายดอกไม้ · โจทย์เส้นสมมาตร 120 ข้อ · ป.1–ม.3</p>
+<p>สมมาตรแบบสะท้อน · สมมาตรแบบหมุน · ลายดอกไม้ · โจทย์เส้นสมมาตร 170 ข้อ · ป.1–ม.3</p>
 <nav class="tabs" role="tablist">
 <button class="tab" data-v="draw" role="tab">วาดลาย<small>กระจกวิเศษ</small></button>
 <button class="tab" data-v="learn" role="tab">สมมาตรคืออะไร<small>ตัวอย่าง</small></button>
-<button class="tab" data-v="quiz" role="tab">โจทย์เส้นสมมาตร<small>120 ข้อ</small></button>
+<button class="tab" data-v="quiz" role="tab">โจทย์เส้นสมมาตร<small>170 ข้อ</small></button>
 </nav></div></header>
 <main class="wrap">
 <section class="view" id="v-draw"><div class="play">
@@ -317,7 +317,6 @@ const FIG = {
   fish: ['ปลา (มองจากด้านบน)', '<ellipse cx="-18" rx="70" ry="38"/>' + PG('38,0 95,-42 78,0 95,42') + '<circle cx="-60" cy="-14" r="6" ' + EYE + '/><circle cx="-60" cy="14" r="6" ' + EYE + '/>', [0], 2],
   vase: ['แจกัน', MIR(PA(VASE)), [90], 1],
   umb: ['ร่ม (ด้ามงอ)', PA('M-90-5A90 85 0 0 1 90-5Z') + LN('M0-5V65A20 20 0 0 0 40 65', 10), [], 2, 'ดูที่ด้ามจับ งอไปข้างเดียว'],
-  // ใช้ในโจทย์แบบอื่น
   M: ['ตัวอักษร M', LN('M-60 80V-80L0 10L60-80V80'), [90], 1],
   U: ['ตัวอักษร U', LN('M-50-80V25A50 50 0 0 0 50 25V-80'), [90], 1],
   K: ['ตัวอักษร K', LN('M-45-80V80M50-80L-45 0L50 80'), [0], 2],
@@ -329,9 +328,49 @@ const FIG = {
   tree: ['ต้นสน', PG('0,-95 45,-40 20,-40 65,20 14,20 14,85 -14,85 -14,20 -65,20 -20,-40 -45,-40'), [90], 1],
   house: ['บ้านมีปล่องไฟ', PG('0,-80 32,-50 32,-85 52,-85 52,-32 80,-5 60,-5 60,80 -60,80 -60,-5 -80,-5'), [], 1, 'ปล่องไฟอยู่ข้างเดียว'],
   mug: ['แก้วมีหู', PG('-70,-65 40,-65 28,75 -58,75') + LN('M42-35H70A15 15 0 0 1 85-20V5A20 20 0 0 1 65 25H38', 12), [], 1, 'หูแก้วอยู่ข้างเดียว'],
+  // เพิ่ม 24 ธ.ค. 2569 รอบสอง ให้แบบนับเส้นครบ 100 ข้อ
+  D: ['ตัวอักษร D', LN('M-45-80V80M-45-80H-20A70 80 0 0 1-20 80H-45'), [0], 1],
+  V: ['ตัวอักษร V', LN('M-55-80L0 80L55-80'), [90], 1],
+  W: ['ตัวอักษร W', LN('M-75-75L-38 75L0-30L38 75L75-75', 22), [90], 1],
+  J: ['ตัวอักษร J', LN('M35-80V35A38 40 0 0 1-41 35'), [], 1],
+  L: ['ตัวอักษร L', LN('M-40-80V80H50'), [], 1],
+  P: ['ตัวอักษร P', LN('M-42 80V-80H8A42 42 0 0 1 8 4H-42'), [], 1],
+  R: ['ตัวอักษร R', LN('M-42 80V-80H8A42 42 0 0 1 8 4H-42M5 4L48 80'), [], 1],
+  G: ['ตัวอักษร G', LN('M50-55A75 78 0 1 0 55 40V8H12'), [], 2],
+  n2: ['เลข 2', LN('M-45-45C-45-95 50-95 45-38C40 0-40 45-48 80H52'), [], 1],
+  n4: ['เลข 4', LN('M20 80V-80L-58 35H58'), [], 1],
+  n5: ['เลข 5', LN('M45-80H-35L-42-8C-10-35 52-20 50 28C48 85-25 92-50 55'), [], 1],
+  chev: ['ป้ายบอกทางโค้ง', PG('-60,-75 -5,-75 60,0 -5,75 -60,75 5,0'), [0], 2],
+  trapR: ['สี่เหลี่ยมคางหมูมุมฉาก', PG('-75,-55 20,-55 80,55 -75,55'), [], 2],
+  quat: ['สี่แฉกโค้ง', ROT(4, '<circle cy="-46" r="42"/>') + '<circle r="30"/>', regAx(4), 2],
+  tref: ['สามแฉกโค้ง', ROT(3, '<circle cy="-48" r="42"/>') + '<circle r="30"/>', regAx(3), 2],
+  clov: ['ใบโคลเวอร์ 3 แฉกมีก้าน', '<g transform="translate(0 -14)">' + ROT(3, '<circle cy="-42" r="38"/>') + '<circle r="20"/><rect x="-7" y="0" width="14" height="105"/></g>', [90], 2, 'มีก้านแล้วเหลือเส้นเดียว'],
+  mill5: ['กังหัน 5 ใบ', ROT(5, PA('M0 0V-92C42-82 46-42 0 0Z')), [], 3, NOF],
+  prop: ['ใบพัด 2 ใบ', ROT(2, PA('M0 0C-62-25-55-90 0-95C12-70 8-30 0 0Z')), [], 3, NOF],
+  gear: ['เฟือง 6 ซี่', ROT(6, '<rect x="-16" y="-93" width="32" height="45"/>') + '<circle r="64"/><circle r="22" ' + EYE + '/>', regAx(6), 3],
+  sun: ['พระอาทิตย์ 8 แฉก', '<circle r="48"/>' + ROT(8, PG('-15,-57 15,-57 0,-97')), regAx(8), 3],
+  star3: ['ดาว 3 แฉก', PG(star(3, 98, 28)), regAx(3), 2],
+  star7: ['ดาว 7 แฉก', PG(star(7, 94, 48)), regAx(7), 3],
+  flw3: ['ดอกไม้ 3 กลีบ', ROT(3, '<ellipse cy="-52" rx="32" ry="42"/>') + '<circle r="16" ' + EYE + '/>', regAx(3), 2],
+  flw4: ['ดอกไม้ 4 กลีบ', ROT(4, '<ellipse cy="-55" rx="28" ry="38"/>') + '<circle r="16" ' + EYE + '/>', regAx(4), 2],
+  flw7: ['ดอกไม้ 7 กลีบ', ROT(7, '<ellipse cy="-62" rx="20" ry="32"/>') + '<circle r="17" ' + EYE + '/>', regAx(7), 3],
+  flw8: ['ดอกไม้ 8 กลีบ', ROT(8, '<ellipse cy="-64" rx="17" ry="30"/>') + '<circle r="17" ' + EYE + '/>', regAx(8), 3],
+  times: ['เครื่องหมายคูณ', LN('M-62-62L62 62M62-62L-62 62', 28), regAx(4), 2, 'สองขีดยาวเท่ากันและตั้งฉากกัน จึงพับแนวตั้งและแนวนอนได้ด้วย'],
+  div: ['เครื่องหมายหาร', LN('M-75 0H75') + '<circle cy="-55" r="17"/><circle cy="55" r="17"/>', [0, 90], 1],
+  excl: ['เครื่องหมายตกใจ', PG('-20,-92 20,-92 11,32 -11,32') + '<circle cy="70" r="18"/>', [90], 1],
+  chk: ['เครื่องหมายถูก', LN('M-70 5L-20 60L75-65', 28), [], 1],
+  smile: ['หน้ายิ้ม', '<circle r="88"/><circle cx="-32" cy="-24" r="13" ' + EYE + '/><circle cx="32" cy="-24" r="13" ' + EYE + '/><path d="M-50 18H50C46 74-46 74-50 18Z" ' + EYE + '/>', [90], 1],
+  wink: ['หน้าขยิบตา', '<circle r="88"/><circle cx="-34" cy="-24" r="17" ' + EYE + '/><rect x="16" y="-28" width="40" height="9" rx="4" ' + EYE + '/><path d="M-15 40C15 45 35 30 52 8C58 50 25 75-15 40Z" ' + EYE + '/>', [], 2, 'ตาสองข้างไม่เหมือนกัน และปากเบี้ยว'],
+  glass: ['นาฬิกาทราย', PG('-60,-85 60,-85 8,0 60,85 -60,85 -8,0'), [0, 90], 2],
+  dumb: ['ดัมบ์เบล', PA('M-92-38H-72V-60H-42V-11H42V-60H72V-38H92V38H72V60H42V11H-42V60H-72V38H-92Z'), [0, 90], 2],
+  candy: ['ลูกอม', '<ellipse rx="48" ry="38"/>' + PG('-38,0 -97,-40 -80,0 -97,40') + PG('38,0 97,-40 80,0 97,40'), [0, 90], 2],
+  bell: ['ระฆัง', MIR(PA('M0-88C-45-85-42-30-54 12C-58 32-76 42-80 54H0Z')) + '<circle cy="70" r="16"/>', [90], 1],
+  crown: ['มงกุฎ', PG('-80,60 -88,-45 -42,0 0,-75 42,0 88,-45 80,60'), [90], 1],
+  plane: ['เครื่องบิน (มองจากด้านบน)', MIR(PA('M0-95C-12-90-13-70-13-45L-92 15V35L-13 12V58L-38 78V90L0 80Z')), [90], 1],
+  key: ['กุญแจ', LN('M-88 0A30 30 0 1 1-88 0.01ZM-28 0H88M55 0V34M84 0V34', 16), [], 1, 'ฟันกุญแจอยู่ข้างเดียว'],
 };
-// ───── โจทย์ 5 แบบ รวม 120 ข้อ
-const COUNT = Object.keys(FIG).slice(0, 50);
+// ───── โจทย์ 5 แบบ รวม 170 ข้อ
+const COUNT = Object.keys(FIG); // ทุกรูปในคลังเป็นโจทย์นับเส้น 100 ข้อ
 // [รูป, มุมเส้นประ, ระดับ, เลื่อนเส้นจากกลางรูป x] · เฉลยคิดจากมุมใน FIG
 const LINE = [['bfly', 90, 1], ['heart', 0, 1], ['A', 90, 1], ['house', 90, 1], ['rect', 0, 1], ['mug', 90, 1], ['heart', 90, 1], ['arrow', 90, 1], ['krajang', 90, 1], ['square', 90, 1, 28], ['C', 0, 1], ['tree', 0, 1],
   ['square', 45, 2], ['rect', 30.5, 2], ['rhomb', 0, 2], ['kite', 0, 2], ['kite', 90, 2], ['Z', 90, 2], ['S', 90, 2], ['oval', 45, 2], ['star5', 18, 3], ['star5', 0, 3], ['hexa', 30, 3], ['para', 156.2, 3], ['rightIso', 135, 3]];
@@ -348,7 +387,7 @@ const nAx = k => FIG[k][2].length;
 const PICK = [['รูปใดมีเส้นสมมาตร 1 เส้นพอดี', ['A', 'square', 'N', 'rect'], k => nAx(k) === 1, 1], ['ตัวอักษรใดไม่มีเส้นสมมาตร', ['A', 'T', 'S', 'Y'], k => !nAx(k), 1], ['รูปใดไม่มีเส้นสมมาตร', ['bfly', 'mill3', 'krajang', 'vase'], k => !nAx(k), 1], ['ตัวเลขใดไม่มีเส้นสมมาตร', ['n8', 'n3', 'n7', 'n0'], k => !nAx(k), 1],
   ['สี่เหลี่ยมใดไม่มีเส้นสมมาตร', ['para', 'rect', 'rhomb', 'trap'], k => !nAx(k), 2], ['รูปใดมีเส้นสมมาตร 2 เส้นพอดี', ['oval', 'semi', 'kite', 'right'], k => nAx(k) === 2, 2], ['ตัวอักษรใดมีเส้นสมมาตรแนวนอน', ['K', 'M', 'U', 'T'], k => FIG[k][2].includes(0), 2],
   ['รูปใดมีเส้นสมมาตรมากที่สุด', ['hexa', 'square', 'tri3', 'star5'], (k, a) => a.every(x => x === k || nAx(x) < nAx(k)), 3], ['รูปใดมีเส้นสมมาตร 5 เส้นพอดี', ['flw5', 'flw6', 'star4', 'plus'], k => nAx(k) === 5, 3], ['รูปใดมีจำนวนเส้นสมมาตรเท่ากับสี่เหลี่ยมจัตุรัส', ['prajam', 'rect', 'hexa', 'rhomb'], k => nAx(k) === 4, 3]];
-const TYPES = [['count', 'นับเส้น'], ['line', 'ใช่หรือไม่'], ['half', 'หาอีกครึ่ง'], ['grid', 'ระบายช่อง'], ['pick', 'เลือกรูป']], LVS = ['ง่าย', 'ปานกลาง', 'ท้าทาย'];
+const TYPES = [['count', 'มีกี่เส้น?'], ['line', 'ใช่หรือไม่'], ['half', 'หาอีกครึ่ง'], ['grid', 'ระบายช่อง'], ['pick', 'เลือกรูป']], LVS = ['ง่าย', 'ปานกลาง', 'ท้าทาย'];
 const BANK = [...COUNT.map(k => ({ t: 'count', k, lv: FIG[k][3] })), ...LINE.map(l => ({ t: 'line', k: l[0], a: l[1], lv: l[2], dx: l[3] || 0 })), ...HALF.map(h => ({ t: 'half', h, lv: h[2] })), ...GRID.map(g => ({ t: 'grid', g, lv: g[3] })), ...PICK.map(p => ({ t: 'pick', p, lv: p[3] }))];
 BANK.forEach((q, i) => q.no = i + 1);
 const isAx = (k, a) => FIG[k][2].some(x => { const d = Math.abs(x - a) % 180; return Math.min(d, 180 - d) < .01; });
@@ -374,7 +413,7 @@ const HT = ['scale(-1 1)', 'translate(90 0)', 'scale(-1 -1)', 'translate(90 0) s
 const WHYH = ['', 'แค่เลื่อนรูปไป ไม่ได้พลิก', 'กลับหัวอยู่', 'กลับหัวและไม่ได้พลิกข้าง'];
 const halfSVG = (h, parts, col) => '<svg viewBox="-110 -110 220 220" aria-hidden="true"><g transform="rotate(' + (h[3] ? 90 : 0) + ')">' + parts.map(t => '<g transform="' + t + '" style="fill:' + col + ';opacity:.85">' + PA(h[1]) + '</g>').join('') + axLn(90, 0) + '</g></svg>';
 
-const Q = { type: 'all', lv: 0, len: 10, list: [], i: 0, ok: 0, n: 0, done: false, wrong: [], res: {}, col: '#2563eb', op: [], on: [] };
+const Q = { type: 'count', lv: 0, len: 10, list: [], i: 0, ok: 0, n: 0, done: false, wrong: [], res: {}, col: '#2563eb', op: [], on: [] };
 const pool = () => BANK.filter(q => (Q.type === 'all' || q.t === Q.type) && (!Q.lv || q.lv === Q.lv));
 const qSec = $('v-quiz');
 function qStart(list) { Q.list = list || shuffle(pool()).slice(0, Q.len || 999); Q.i = 0; Q.ok = Q.n = 0; Q.wrong = []; qShow(); }
