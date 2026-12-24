@@ -80,6 +80,8 @@ table.tv th{background:var(--soft);font:500 15px Mitr,sans-serif}
 .fxrow .sw{width:30px;height:30px;border-radius:8px;border:2px solid var(--line);padding:0;min-height:0;cursor:pointer}
 .fxrow .sw.off{background:transparent!important}
 .fxrow .del{min-height:40px;padding:2px 10px}
+.glist .fxrow.act{outline:3px solid var(--focus);outline-offset:2px;border-radius:10px}
+.glist .geq{width:100%;text-align:left;font:500 18px Mitr,Sarabun,sans-serif;padding:6px 10px}.glist .geq sup{font-size:.6em}
 .fxerr{grid-column:2/4;color:var(--bad);font-size:14px;margin-top:-4px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips button{min-height:36px;padding:2px 10px;font-size:15px;font-family:Mitr,sans-serif}
@@ -160,11 +162,18 @@ footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
 <!-- ===== เส้นตรง ===== -->
 <section data-p="line" hidden>
   <div class="card">
-    <div class="seg" role="group" aria-label="กำหนดเส้นตรงด้วย">
+    <div class="seg" role="group" aria-label="วิธีสร้างกราฟ"><button id="lIn0" class="on">🎚️ สไลด์เลื่อน</button><button id="lIn1">⌨️ พิมพ์สมการ</button></div>
+    <div class="fx glist" id="lList" style="margin-top:8px"></div>
+    <div class="seg" style="margin-top:8px"><button id="lAdd">＋ เพิ่มเส้น (ได้ถึง 6)</button></div>
+    <p class="mute" style="margin:4px 0 0">แตะสี่เหลี่ยมสีหรือสมการเพื่อเลือกเส้นที่จะปรับ · โหมดพิมพ์ เช่น y = 2x − 3, y = −x/2 + 1, x = 4</p>
+    <label class="chk"><input type="checkbox" id="lX" checked> แสดงจุดตัดระหว่างกราฟ</label>
+  </div>
+  <div class="card">
+    <div id="lSlide"><div class="seg" role="group" aria-label="กำหนดเส้นตรงด้วย">
       <button id="lMode0" class="on">ความชัน + จุดตัดแกน y</button>
       <button id="lMode1">ลากสองจุด</button>
     </div>
-    <div class="eq" id="lEq"></div>
+    </div><div class="eq" id="lEq"></div>
     <div id="lSliders">
       <div class="sl"><b>m</b><input type="range" id="lm" min="-5" max="5" step="0.5"><input type="number" id="lmN" step="0.5" aria-label="ค่า m"></div>
       <div class="sl"><b>c</b><input type="range" id="lc" min="-10" max="10" step="0.5"><input type="number" id="lcN" step="0.5" aria-label="ค่า c"></div>
@@ -178,7 +187,7 @@ footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
     <label class="chk"><input type="checkbox" id="lInt" checked> แสดงจุดตัดแกน</label>
     <label class="chk"><input type="checkbox" id="lTab"> ตารางค่า x, y</label>
     <div id="lTabBox" hidden></div>
-    <div class="seg" style="margin-top:6px"><button id="lPin">📌 ปักเส้นนี้ไว้เทียบ</button><button id="lUnpin" disabled>เอาเส้นที่ปักออก</button></div>
+    <div class="mute" id="lXt" style="margin-top:6px"></div>
   </div>
   <div class="card quiz">
     <h3>ภารกิจ: หาสมการเส้นตรง</h3>
@@ -196,12 +205,19 @@ footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
 <!-- ===== พาราโบลา ===== -->
 <section data-p="para" hidden>
   <div class="card">
+    <div class="seg" role="group" aria-label="วิธีสร้างกราฟ"><button id="qIn0" class="on">🎚️ สไลด์เลื่อน</button><button id="qIn1">⌨️ พิมพ์สมการ</button></div>
+    <div class="fx glist" id="qList" style="margin-top:8px"></div>
+    <div class="seg" style="margin-top:8px"><button id="qAdd">＋ เพิ่มกราฟ (ได้ถึง 6)</button></div>
+    <p class="mute" style="margin:4px 0 0">แตะสี่เหลี่ยมสีหรือสมการเพื่อเลือกกราฟที่จะปรับ · โหมดพิมพ์ เช่น y = x^2 − 4, y = −2(x − 1)^2 + 3</p>
+    <label class="chk"><input type="checkbox" id="qX" checked> แสดงจุดตัดระหว่างกราฟ</label>
+  </div>
+  <div class="card">
     <div class="seg" role="group" aria-label="รูปของสมการ">
       <button id="qMode0" class="on">รูปทั่วไป ax² + bx + c</button>
       <button id="qMode1">รูปจุดยอด a(x − h)² + k</button>
     </div>
     <div class="eq" id="qEq"></div>
-    <div class="sl"><b>a</b><input type="range" id="qa" min="-3" max="3" step="0.25"><input type="number" id="qaN" step="0.25" aria-label="ค่า a"></div>
+    <div id="qSlide"><div class="sl"><b>a</b><input type="range" id="qa" min="-3" max="3" step="0.25"><input type="number" id="qaN" step="0.25" aria-label="ค่า a"></div>
     <div id="qGen">
       <div class="sl"><b>b</b><input type="range" id="qb" min="-10" max="10" step="0.5"><input type="number" id="qbN" step="0.5" aria-label="ค่า b"></div>
       <div class="sl"><b>c</b><input type="range" id="qc" min="-10" max="10" step="0.5"><input type="number" id="qcN" step="0.5" aria-label="ค่า c"></div>
@@ -210,7 +226,7 @@ footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
       <div class="sl"><b>h</b><input type="range" id="qh" min="-8" max="8" step="0.5"><input type="number" id="qhN" step="0.5" aria-label="ค่า h"></div>
       <div class="sl"><b>k</b><input type="range" id="qk" min="-10" max="10" step="0.5"><input type="number" id="qkN" step="0.5" aria-label="ค่า k"></div>
     </div>
-    <p class="mute" style="margin:0">ลากจุดยอดบนกราฟเพื่อเลื่อนพาราโบลาได้</p>
+    </div><p class="mute" style="margin:0">ลากจุดยอดบนกราฟเพื่อเลื่อนพาราโบลาได้</p>
   </div>
   <div class="card">
     <dl class="facts" id="qFacts"></dl>
@@ -218,7 +234,7 @@ footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
     <label class="chk"><input type="checkbox" id="qInt" checked> แสดงจุดตัดแกน</label>
     <label class="chk"><input type="checkbox" id="qTab"> ตารางค่า x, y</label>
     <div id="qTabBox" hidden></div>
-    <div class="seg" style="margin-top:6px"><button id="qPin">📌 ปักกราฟนี้ไว้เทียบ</button><button id="qUnpin" disabled>เอากราฟที่ปักออก</button></div>
+    <div class="mute" id="qXt" style="margin-top:6px"></div>
   </div>
   <div class="card quiz">
     <h3>ภารกิจ: ทำให้ทับเส้นประ</h3>
@@ -354,8 +370,8 @@ addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toL
 // ---------- สถานะ ----------
 const S={
   pts:{p:[],join:false},
-  line:{mode:0,m:1,c:2,P:[-2,-1],Q:[3,4],pins:[]},
-  para:{mode:0,a:1,b:-2,c:-3,pins:[]},
+  line:{mode:0,m:1,c:2,P:[-2,-1],Q:[3,4],gs:[{m:1,c:2,v:null}],i:0,inp:0},
+  para:{mode:0,a:1,b:-2,c:-3,gs:[{a:1,b:-2,c:-3}],i:0,inp:0},
   free:{fx:[{t:'y = 2x + 1',on:1},{t:'y = x^2 - 4',on:1}]}
 };
 let tab='pts';
@@ -430,8 +446,8 @@ function lineEq(m,c,v){if(v!=null)return 'x = '+fmt(v);if(Math.abs(m)<1e-12)retu
   const ms=nice(m),mt=(ms=='1'?'':ms==MINUS+'1'?MINUS:ms.includes('/')?'('+ms+')':ms)+'x';
   if(Math.abs(c)<1e-12)return 'y = '+mt;return 'y = '+mt+(c<0?' '+MINUS+' ':' + ')+nice(Math.abs(c))}
 function drawLine(){
-  const {m,c,v}=lineMC(),col=css('--c0'),L=S.line;
-  L.pins.forEach((p,i)=>{const cc=css(COLS[(i%5)+1]);if(p.v!=null)vline(p.v,cc,2.5,[8,6]);else plotFn(x=>p.m*x+p.c,cc,2.5,[8,6]);})
+  const {m,c,v}=lineMC(),L=gstate('line'),col=css(COLS[L.i%6]);
+  drawOthers('line');
   const Qz=quiz.line;if(Qz.on){for(const [n,p] of [['A',Qz.A],['B',Qz.B]]){dot(p[0],p[1],css('--gold'),9,css('--ink'));label(n+pt(...p),p[0],p[1],css('--gold'))}}
   if(v!=null)vline(v,col,3.5);else plotFn(x=>m*x+c,col,3.5);
   if(v==null&&$('#lSlope').checked){ // สามเหลี่ยมความชัน
@@ -447,6 +463,7 @@ function drawLine(){
     if(v==null){dot(0,c,col,6);label('ตัดแกน Y '+pt(0,c),0,c,col,-14,-14);if(Math.abs(m)>1e-12){const xi=-c/m;if(Math.abs(xi)>1e-9||Math.abs(c)>1e-9){dot(xi,0,col,6);label('ตัดแกน X '+pt(xi,0),xi,0,col,10,-16)}}}
     else{dot(v,0,col,6);label('ตัดแกน X '+pt(v,0),v,0,col)}}
   if($('#lTab').checked&&v==null)for(let x=-3;x<=3;x++)dot(x,m*x+c,css('--c3'),4.5);
+  drawCross('line');
   // จุดที่ลากได้
   if(L.mode==0){dot(0,L.c,col,10,css('--ink'));dot(1,L.m+L.c,css('--c1'),10,css('--ink'))}
   else{for(const [n,p] of [['P',L.P],['Q',L.Q]]){dot(p[0],p[1],css('--c1'),10,css('--ink'));label(n+pt(...p),p[0],p[1],css('--c1'),12,-16)}}
@@ -454,7 +471,7 @@ function drawLine(){
 function setSl(id,v){$('#'+id).value=v;$('#'+id+'N').value=v}
 function linePanel(){
   const L=S.line,{m,c,v}=lineMC();
-  $('#lMode0').classList.toggle('on',L.mode==0);$('#lMode1').classList.toggle('on',L.mode==1);$('#lSliders').hidden=L.mode!=0;$('#l2help').hidden=L.mode!=1;
+  $('#lMode0').classList.toggle('on',L.mode==0);$('#lMode1').classList.toggle('on',L.mode==1);const TI=gstate('line').inp;$('#lSliders').hidden=L.mode!=0||!!TI;$('#l2help').hidden=L.mode!=1||!!TI;
   setSl('lm',L.m);setSl('lc',L.c);
   $('#lEq').textContent=lineEq(m,c,v);
   let f='';
@@ -467,7 +484,7 @@ function linePanel(){
   $('#lFacts').innerHTML=f;
   const tb=$('#lTabBox');tb.hidden=!$('#lTab').checked||v!=null;
   if(!tb.hidden){let h='<table class="tv"><tr><th>x</th>',d='<tr><th>y</th>';for(let x=-3;x<=3;x++){h+=`<td>${fmt(x)}</td>`;d+=`<td>${fmt(m*x+c)}</td>`}tb.innerHTML=h+'</tr>'+d+'</tr></table>'}
-  $('#lUnpin').disabled=!L.pins.length;
+  $('#lXt').innerHTML=crossText('line');
   // ภารกิจ
   const Qz=quiz.line;$('#lQoff').hidden=Qz.on;$('#lQon').hidden=!Qz.on;
   if(Qz.on){const [ax,ay]=Qz.A,[bx,by]=Qz.B;$('#lQ').innerHTML=`หาสมการเส้นตรงที่ผ่าน <span style="color:var(--gold)">A${pt(ax,ay)}</span> และ <span style="color:var(--gold)">B${pt(bx,by)}</span>`;
@@ -481,11 +498,9 @@ function slBind(id,obj,key,lo,hi){const r=$('#'+id),n=$('#'+id+'N');
   r.addEventListener('input',()=>{begin();obj()[key]=+r.value;sync()});r.addEventListener('change',commit);
   n.addEventListener('change',()=>{let v=parseFloat(n.value.replace(MINUS,'-'));if(isNaN(v))v=obj()[key];v=Math.max(lo,Math.min(hi,v));begin();obj()[key]=v;commit();sync()})}
 slBind('lm',()=>S.line,'m',-20,20);slBind('lc',()=>S.line,'c',-50,50);
-$('#lMode0').onclick=()=>{if(S.line.mode==0)return;begin();const {m,c,v}=lineMC();S.line.mode=0;if(v==null){S.line.m=r2(m);S.line.c=r2(c)}commit();sync()};
-$('#lMode1').onclick=()=>{if(S.line.mode==1)return;begin();const L=S.line;L.mode=1;L.P=[0,L.c];L.Q=[2,r2(L.c+2*L.m)];commit();sync()};
+$('#lMode0').onclick=()=>{if(S.line.mode==0)return;begin();S.line.autoV=0;const {m,c,v}=lineMC();S.line.mode=0;if(v==null){S.line.m=r2(m);S.line.c=r2(c)}commit();sync()};
+$('#lMode1').onclick=()=>{if(S.line.mode==1)return;begin();const L=S.line;L.mode=1;L.autoV=0;L.P=[0,L.c];L.Q=[2,r2(L.c+2*L.m)];commit();sync()};
 ['lSlope','lInt','lTab'].forEach(i=>$('#'+i).onchange=sync);
-$('#lPin').onclick=()=>{begin();const {m,c,v}=lineMC();S.line.pins.push({m,c,v});if(S.line.pins.length>5)S.line.pins.shift();commit();sync()};
-$('#lUnpin').onclick=()=>{begin();S.line.pins=[];commit();sync()};
 function newLQ(){const Q=quiz.line;let m,c,x1,x2;const ms=[-3,-2,-1,-.5,.5,1,2,3,0];
   do{m=ms[rint(0,ms.length-1)];c=rint(-4,4);x1=rint(-4,1);x2=x1+(Number.isInteger(m)?rint(1,4):2*rint(1,2))}while(Math.abs(m*x1+c)>7||Math.abs(m*x2+c)>7||(Q.A&&Q.A[0]==x1&&Q.A[1]==m*x1+c));
   Q.A=[x1,m*x1+c];Q.B=[x2,m*x2+c];Q.done=false;Q.on=true;
@@ -505,14 +520,15 @@ function paraEq(a,b,c,mode){
   return 'y = '+poly([[a,'x²'],[b,'x'],[c,'']])}
 function roots(a,b,c){if(!a){return b?[-c/b]:[]}const D=b*b-4*a*c;if(D<-1e-12)return [];if(Math.abs(D)<1e-12)return [-b/(2*a)];const s=Math.sqrt(D);return [(-b-s)/(2*a),(-b+s)/(2*a)].sort((p,q)=>p-q)}
 function drawPara(){
-  const {a,b,c}=pABC(),col=css('--c0'),Q=S.para,f=x=>a*x*x+b*x+c;
-  Q.pins.forEach((p,i)=>plotFn(x=>p.a*x*x+p.b*x+p.c,css(COLS[(i%5)+1]),2.5,[8,6]));
+  const {a,b,c}=pABC(),Q=gstate('para'),col=css(COLS[Q.i%6]),f=x=>a*x*x+b*x+c;
+  drawOthers('para');
   const Qz=quiz.para;if(Qz.on)plotFn(x=>Qz.a*(x-Qz.h)**2+Qz.k,css('--gold'),4,[10,8]);
   const v=vtx();
   if(v&&$('#qAxis').checked){vline(v.h,css('--c3'),2,[6,6]);ctx.font='500 14px Mitr,sans-serif';ctx.textAlign='left';ctx.textBaseline='top';halo('แกนสมมาตร x = '+fmt(v.h),X(v.h)+6,8,css('--c3'))}
   plotFn(f,col,3.5);
   if($('#qInt').checked){for(const r of roots(a,b,c)){dot(r,0,css('--c2'),6);label(pt(r,0),r,0,css('--c2'),8,18)}if(!v||Math.abs(v.h)>.3||Math.abs(c-v.k)>.3){dot(0,c,css('--c2'),6);label(pt(0,c),0,c,css('--c2'),10,-14)}}
   if($('#qTab').checked)for(let x=-3;x<=3;x++)dot(x,f(x),css('--c3'),4.5);
+  drawCross('para');
   if(v){dot(v.h,v.k,css('--c1'),10,css('--ink'));if($('#qAxis').checked)label('จุดยอด '+pt(v.h,v.k),v.h,v.k,css('--c1'),14,a>0?20:-20)}
 }
 function paraPanel(){
@@ -531,7 +547,7 @@ function paraPanel(){
   $('#qFacts').innerHTML=f;
   const tb=$('#qTabBox');tb.hidden=!$('#qTab').checked;
   if(!tb.hidden){let h='<table class="tv"><tr><th>x</th>',d='<tr><th>y</th>';for(let x=-3;x<=3;x++){h+=`<td>${fmt(x)}</td>`;d+=`<td>${fmt(a*x*x+b*x+c)}</td>`}tb.innerHTML=h+'</tr>'+d+'</tr></table>'}
-  $('#qUnpin').disabled=!Q.pins.length;
+  $('#qXt').innerHTML=crossText('para');
   const Qz=quiz.para;$('#qQoff').hidden=Qz.on;$('#qQon').hidden=!Qz.on;
   if(Qz.on){const tb2=-2*Qz.a*Qz.h,tc=Qz.a*Qz.h*Qz.h+Qz.k,same=Math.abs(a-Qz.a)<1e-9&&Math.abs(b-tb2)<1e-9&&Math.abs(c-tc)<1e-9,msg=$('#qMsg');
     if(same){msg.textContent='ทับพอดี! '+paraEq(a,b,c,1).replace('²','²')+' 🎉';msg.className='msg ok';if(!Qz.done){Qz.done=true;Qz.ok++}}
@@ -555,12 +571,75 @@ function hkBind(id,key){const r=$('#'+id),n=$('#'+id+'N');
 hkBind('qh','h');hkBind('qk','k');
 $('#qMode0').onclick=()=>{begin();S.para.mode=0;commit();sync()};$('#qMode1').onclick=()=>{begin();S.para.mode=1;if(!S.para.a)S.para.a=1;commit();sync()};
 ['qAxis','qInt','qTab'].forEach(i=>$('#'+i).onchange=sync);
-$('#qPin').onclick=()=>{begin();S.para.pins.push(pABC());if(S.para.pins.length>5)S.para.pins.shift();commit();sync()};
-$('#qUnpin').onclick=()=>{begin();S.para.pins=[];commit();sync()};
 function newQQ(){const Q=quiz.para,as=[1,-1,2,-2,.5,-.5];let a,h,k;do{a=as[rint(0,5)];h=rint(-4,4);k=rint(-5,5)}while(Q.on&&a==Q.a&&h==Q.h&&k==Q.k);
   Object.assign(Q,{on:true,a,h,k,done:false});begin();Object.assign(S.para,{a:1,b:0,c:0,mode:1});commit();
   if(Math.min(W,H)/(2*V.s)<8||Math.abs(V.cx)>2||Math.abs(V.cy)>2){V.cx=0;V.cy=0;V.s=Math.min(W,H)/(2*9)}sync()}
 $('#qQgo').onclick=newQQ;$('#qQnext').onclick=newQQ;$('#qQstop').onclick=()=>{quiz.para.on=false;sync()};
+
+// ================= หลายกราฟ + สลับโหมดพิมพ์/สไลด์ (แท็บเส้นตรง และ พาราโบลา) =================
+const near=(p,q)=>Math.abs(p-q)<1e-7*(1+Math.abs(p)+Math.abs(q));
+const rr=v=>Math.round(v*1e6)/1e6;
+function parseLine(src){const c=compile(src);if(c.err)return {err:c.err};if(c.v!=null)return {m:NaN,c:NaN,v:c.v};
+  const f=c.f,c0=f(0),m=f(1)-c0;if(!isFinite(c0)||!isFinite(m))return {err:'คำนวณค่าไม่ได้'};
+  for(const x of [-3,2,5,.5])if(!near(f(x),m*x+c0))return {err:'สมการนี้ไม่ใช่เส้นตรง ลองแท็บพาราโบลาหรือพล็อตกราฟเอง'};
+  return {m:rr(m),c:rr(c0),v:null}}
+function parsePara(src){const c=compile(src);if(c.err)return {err:c.err};if(c.v!=null)return {err:'x = … เป็นเส้นตั้ง ไม่ใช่พาราโบลา'};
+  const f=c.f,c0=f(0),a=(f(1)+f(-1)-2*c0)/2,b=(f(1)-f(-1))/2;if(![a,b,c0].every(isFinite))return {err:'คำนวณค่าไม่ได้'};
+  for(const x of [-3,2,4,.5])if(!near(f(x),a*x*x+b*x+c0))return {err:'สมการนี้ไม่ใช่ y = ax² + bx + c ลองแท็บพล็อตกราฟเอง'};
+  return {a:rr(a),b:rr(b),c:rr(c0)}}
+const plain=s=>s.replace(/−/g,'-');
+const GT={
+ line:{max:6,def:[{m:1,c:2},{m:-1,c:1},{m:2,c:-3},{m:.5,c:0},{m:0,c:3},{m:-2,c:4}],
+  get:()=>lineMC(),eq:g=>lineEq(g.m,g.c,g.v),fn:g=>x=>g.m*x+g.c,parse:parseLine,
+  same:(g,h)=>g.v!=null||h.v!=null?g.v===h.v&&h.v!=null&&g.v!=null:near(g.m,h.m)&&near(g.c,h.c),
+  load(g){const L=S.line;if(g.v!=null){if(L.mode==0)L.autoV=1;L.mode=1;L.P=[g.v,0];L.Q=[g.v,2]}else if(L.mode==1&&L.autoV){L.mode=0;L.autoV=0;L.m=g.m;L.c=g.c}else if(L.mode==1){L.P=[0,g.c];L.Q=[2,rr(g.c+2*g.m)]}else{L.m=g.m;L.c=g.c}}},
+ para:{max:6,def:[{a:1,b:-2,c:-3},{a:-1,b:0,c:4},{a:.5,b:0,c:0},{a:2,b:4,c:1},{a:-.5,b:2,c:0},{a:1,b:0,c:-5}],
+  get:()=>pABC(),eq:g=>paraEq(g.a,g.b,g.c,S.para.mode),fn:g=>x=>g.a*x*x+g.b*x+g.c,parse:parsePara,
+  same:(g,h)=>near(g.a,h.a)&&near(g.b,h.b)&&near(g.c,h.c),
+  load(g){Object.assign(S.para,{a:g.a,b:g.b,c:g.c})}}};
+const PFX={line:'l',para:'q'};
+function gstate(t){const T=S[t];if(!T.gs){T.gs=[GT[t].get()];T.i=0;T.inp=0}return T}
+function writeBack(t){const T=gstate(t),cur=GT[t].get(),old=T.gs[T.i]||{};const keep=old.t&&(()=>{const p=GT[t].parse(old.t);return !p.err&&GT[t].same(p,cur)})();
+  T.gs[T.i]=Object.assign({},cur,keep?{t:old.t}:{})}
+function selectG(t,j){const T=gstate(t);if(j==T.i||!T.gs[j])return;writeBack(t);T.i=j;GT[t].load(T.gs[j])}
+function addG(t){const T=gstate(t),G=GT[t];if(T.gs.length>=G.max)return;begin();writeBack(t);const d=G.def.find(g=>!T.gs.some(h=>G.same(Object.assign({v:null},g),Object.assign({v:null},h))))||G.def[0];
+  T.gs.push(Object.assign(t=='line'?{v:null}:{},d));T.i=T.gs.length-1;G.load(T.gs[T.i]);commit();sync();
+  if(T.inp){const ins=$$('#'+PFX[t]+'List input');ins[T.i]&&ins[T.i].focus()}}
+function delG(t,j){const T=gstate(t);if(T.gs.length<=1)return;begin();writeBack(t);T.gs.splice(j,1);if(T.i>=T.gs.length||T.i>j)T.i=Math.max(0,T.i-(T.i>j||T.i>=T.gs.length?1:0));GT[t].load(T.gs[T.i]);commit();sync()}
+function listUI(t){const T=gstate(t),G=GT[t],p=PFX[t],box=$('#'+p+'List');
+  $('#'+p+'In0').classList.toggle('on',!T.inp);$('#'+p+'In1').classList.toggle('on',!!T.inp);
+  $('#'+p+'Slide').hidden=!!T.inp;$('#'+p+'Add').disabled=T.gs.length>=G.max;
+  const ae=document.activeElement;
+  if(ae&&ae.closest&&ae.closest('#'+p+'List')&&ae.tagName=='INPUT'){ // กำลังพิมพ์: อัปเดตเฉพาะไฮไลต์
+    $$('#'+p+'List .fxrow').forEach((r,j)=>r.classList.toggle('act',j==T.i));return}
+  box.innerHTML='';
+  T.gs.forEach((g,j)=>{const r=document.createElement('div');r.className='fxrow'+(j==T.i?' act':'');const col=COLS[j%6];
+    r.innerHTML=`<button class="sw" style="background:var(${col});border-color:var(${col})" aria-label="เลือกกราฟที่ ${j+1}"></button>`+
+      (T.inp?`<input type="text" spellcheck="false" autocomplete="off" aria-label="สมการกราฟที่ ${j+1}">`:`<button class="geq">${sup2(G.eq(g))}</button>`)+
+      `<button class="del" aria-label="ลบกราฟที่ ${j+1}" ${T.gs.length<=1?'disabled':''}>✕</button>`;
+    const pick=()=>{if(j!=T.i){begin();selectG(t,j);commit();sync()}};
+    r.querySelector('.sw').onclick=pick;r.querySelector('.del').onclick=()=>delG(t,j);
+    if(T.inp){const inp=r.querySelector('input');inp.value=g.t!=null?g.t:plain(G.eq(g)).replace(/ \(a = 0.*$/,'');
+      inp.addEventListener('focus',()=>{if(j!=T.i){selectG(t,j);sync()}});
+      let st=false;inp.addEventListener('input',()=>{if(!st){begin();st=true}T.gs[j].t=inp.value;const P=G.parse(inp.value);let er=r.querySelector('.fxerr');
+        if(P.err&&inp.value.trim()){if(!er){er=document.createElement('div');er.className='fxerr';r.appendChild(er)}er.textContent=P.err;return}
+        if(er)er.remove();if(P.err)return;if(T.i!=j)selectG(t,j);G.load(P);T.gs[j]=Object.assign({},P,{t:inp.value});sync()});
+      inp.addEventListener('change',()=>{commit();st=false});inp.addEventListener('keydown',e=>{if(e.key=='Enter')inp.blur()})}
+    else r.querySelector('.geq').onclick=pick;
+    box.appendChild(r)})}
+function crossings(t){const T=gstate(t),out=[];for(let i=0;i<T.gs.length;i++)for(let j=i+1;j<T.gs.length;j++){const A=T.gs[i],B=T.gs[j];
+  if(t=='line'){if(A.v!=null&&B.v!=null)continue;if(A.v!=null||B.v!=null){const v=A.v!=null?A.v:B.v,o=A.v!=null?B:A;out.push({x:v,y:o.m*v+o.c,i,j});continue}
+    if(near(A.m,B.m)){if(near(A.c,B.c))out.push({same:1,i,j});continue}const x=(B.c-A.c)/(A.m-B.m);out.push({x,y:A.m*x+A.c,i,j})}
+  else{const da=A.a-B.a,db=A.b-B.b,dc=A.c-B.c;if(near(A.a,B.a)&&near(A.b,B.b)&&near(A.c,B.c)){out.push({same:1,i,j});continue}
+    for(const x of roots(Math.abs(da)<1e-12?0:da,db,dc))out.push({x,y:A.a*x*x+A.b*x+A.c,i,j})}}return out}
+function drawOthers(t){const T=gstate(t),G=GT[t];T.gs.forEach((g,j)=>{if(j==T.i)return;const col=css(COLS[j%6]);if(g.v!=null)vline(g.v,col,3);else plotFn(G.fn(g),col,3)})}
+function drawCross(t){if(!$('#'+PFX[t]+'X').checked)return;for(const p of crossings(t))if(!p.same){dot(p.x,p.y,css('--ink'),6.5,css('--board'));label(pt(p.x,p.y),p.x,p.y,css('--ink'))}}
+function crossText(t){const T=gstate(t);if(T.gs.length<2)return '';const X=crossings(t);
+  return '<b style="color:var(--ink)">จุดตัดระหว่างกราฟ</b><br>'+(X.length?X.map(p=>`กราฟ ${p.i+1} กับ ${p.j+1}: `+(p.same?'ทับกันทั้งเส้น':pt(p.x,p.y))).join('<br>'):(t=='line'?'ไม่มี (เส้นขนานกัน)':'ไม่ตัดกัน'))}
+['line','para'].forEach(t=>{const p=PFX[t];
+  $('#'+p+'In0').onclick=()=>{const T=gstate(t);if(!T.inp)return;begin();T.inp=0;commit();sync()};
+  $('#'+p+'In1').onclick=()=>{const T=gstate(t);if(T.inp)return;begin();T.inp=1;commit();sync()};
+  $('#'+p+'Add').onclick=()=>addG(t);$('#'+p+'X').onchange=sync});
 
 // ================= แท็บ 4: พล็อตเอง =================
 // ตัวแปลงสมการแบบปลอดภัย (ไม่ใช้ eval)
@@ -705,7 +784,7 @@ $('#optGrid').onchange=draw;$('#optSnap').onchange=draw;
 // ---------- รวม ----------
 function draw(){if(!W)return;CC={};LB=[];ctx.setTransform(DPR,0,0,DPR,0,0);drawGrid();
   if(tab=='pts')drawPts();else if(tab=='line')drawLine();else if(tab=='para')drawPara();else drawFree()}
-function sync(){if(tab=='pts')ptsPanel();else if(tab=='line')linePanel();else if(tab=='para')paraPanel();else if(document.activeElement&&document.activeElement.matches('#fxList input'))fxInfo();else fxPanel();draw();undoBtn()}
+function sync(){if(tab=='line'||tab=='para'){writeBack(tab);listUI(tab)}if(tab=='pts')ptsPanel();else if(tab=='line')linePanel();else if(tab=='para')paraPanel();else if(document.activeElement&&document.activeElement.matches('#fxList input'))fxInfo();else fxPanel();draw();undoBtn()}
 function hint(){$('#hint').textContent={pts:quiz.pts.on?'':'แตะเพื่อวางจุด · ลากจุดเพื่อย้าย',line:'ลากจุดสีบนเส้นเพื่อปรับ',para:'ลากจุดยอดเพื่อเลื่อนกราฟ',free:'จุดตัดคิดเฉพาะส่วนที่เห็นบนจอ'}[tab]}
 function go(v){if(!S[v])v='pts';tab=v;pending=null;$$('.tab').forEach(t=>t.setAttribute('aria-selected',t.dataset.v==v));$$('section[data-p]').forEach(s=>s.hidden=s.dataset.p!=v);
   if(location.hash!='#'+v)history.replaceState(null,'','#'+v);if(v=='free')fxPanel();hint();sync()}
