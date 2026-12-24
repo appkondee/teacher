@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>วาดลายสมมาตร กระจกวิเศษ</title>
-<meta name="description" content="สื่อการสอนศิลปะ ป.1–ม.3: วาดลายสมมาตรแบบสะท้อนซ้าย-ขวา บน-ล่าง 4 ทาง และลายหมุนแบบดอกไม้ 6–12 กลีบ บันทึกเป็นรูปได้ · เรียนรู้สมมาตรในงานศิลปะไทย · เกมนับแกนสมมาตร">
+<meta name="description" content="สื่อการสอนศิลปะ ป.1–ม.3: วาดลายสมมาตรแบบสะท้อนซ้าย-ขวา บน-ล่าง 4 ทาง และลายหมุนแบบดอกไม้ 6–12 กลีบ บันทึกเป็นรูปได้ · เรียนรู้สมมาตรในงานศิลปะไทย · โจทย์เส้นสมมาตร 120 ข้อ">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
@@ -66,12 +66,29 @@ input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10
 .sw{display:flex;flex-wrap:wrap;gap:6px}
 .sw button{width:40px;height:40px;min-height:40px;padding:0;border-radius:50%;background:var(--k);border:3px solid var(--line)}
 .sw button.on{border-color:var(--ink);box-shadow:0 0 0 2px var(--card) inset}
-.shp{max-width:340px;margin:0 auto}
+.shp{max-width:460px;margin:0 auto}
 .shp svg{display:block;width:100%;height:auto}
 .ex{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
 .ex figure{margin:0;border:2px solid var(--line);border-radius:12px;padding:8px;text-align:center;background:var(--card)}
 .ex svg{width:100%;height:auto;max-width:130px}
 .ex figcaption{font-size:15px}
+.shp.four{grid-template-columns:1fr 1fr;max-width:560px}
+.shp.four button:disabled{opacity:1}
+.shp.four small{display:block;font:600 15px Sarabun,sans-serif}
+#qCh svg{display:block;width:100%;max-width:130px;margin:0 auto}
+.gd{position:relative;display:grid;grid-template:repeat(8,minmax(0,1fr))/repeat(8,minmax(0,1fr));aspect-ratio:1;border:2px solid var(--mute);touch-action:manipulation}
+.gd button{min-height:0;padding:0;border:1px solid var(--line);border-radius:0;background:var(--card);font-size:20px;line-height:1}
+.gd button:disabled{opacity:1}
+.gd button.g{background:var(--soft)}
+.gd button.f{background:var(--k)}
+.gd button.x{color:#fff;box-shadow:inset 0 0 0 4px var(--bad)}
+.gd button.m{color:var(--bad);font-size:32px;box-shadow:inset 0 0 0 3px var(--bad)}
+.gd svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fin{font-size:120px;text-align:center;line-height:1.4}
+details{margin-top:8px}summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:600}
+.nos{display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:5px;max-height:260px;overflow:auto;padding:3px}
+.nos button{padding:0;font-size:15px}
+.nos button.ok{border-color:var(--ok);color:var(--ok)}.nos button.bad{border-color:var(--bad);color:var(--bad)}.nos button.on{box-shadow:0 0 0 2px var(--c0)}
 </style>
 </head>
 <body>
@@ -79,11 +96,11 @@ input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10
 <div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
 <button class="hbtn" id="undo" type="button" title="ลบเส้นล่าสุด (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
 <h1>วาดลายสมมาตร กระจกวิเศษ</h1>
-<p>สมมาตรแบบสะท้อน · สมมาตรแบบหมุน · ลายดอกไม้ · นับแกนสมมาตร · ป.1–ม.3</p>
+<p>สมมาตรแบบสะท้อน · สมมาตรแบบหมุน · ลายดอกไม้ · โจทย์เส้นสมมาตร 120 ข้อ · ป.1–ม.3</p>
 <nav class="tabs" role="tablist">
 <button class="tab" data-v="draw" role="tab">วาดลาย<small>กระจกวิเศษ</small></button>
 <button class="tab" data-v="learn" role="tab">สมมาตรคืออะไร<small>ตัวอย่าง</small></button>
-<button class="tab" data-v="quiz" role="tab">นับแกนสมมาตร<small>เกม</small></button>
+<button class="tab" data-v="quiz" role="tab">โจทย์เส้นสมมาตร<small>120 ข้อ</small></button>
 </nav></div></header>
 <main class="wrap">
 <section class="view" id="v-draw"><div class="play">
@@ -102,9 +119,12 @@ input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10
 
 <section class="view" id="v-quiz"><div class="play">
 <div><div class="shp" id="qShp"></div></div>
-<div class="panel"><div class="card"><p class="big" id="qQ" style="margin:0 0 10px">รูปนี้มีแกนสมมาตรกี่แกน?</p><div class="choices" id="qCh" style="grid-template-columns:repeat(3,1fr)"></div><div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button></div>
-<div class="card"><h3>คะแนน</h3><p class="big" id="qScore" style="margin:0">0 / 0</p></div>
-<div class="card mute" style="font-size:15px">แกนสมมาตร = เส้นที่พับรูปแล้วสองข้างทับกันสนิท</div></div>
+<div class="panel"><div class="card"><div class="mute" id="qNo"></div><p class="big" id="qQ" style="margin:0 0 10px"></p><div class="choices" id="qCh"></div><div class="msg" id="qMsg" aria-live="polite" style="margin-top:8px"></div><button type="button" class="pri" id="qNext" hidden>ข้อต่อไป →</button>
+<div class="row" id="qEnd" hidden><button type="button" class="pri" id="qAgain">เล่นชุดใหม่</button><button type="button" id="qRe"></button></div>
+<div class="score" id="qScore" style="margin-top:10px"></div></div>
+<div class="card"><h3>เลือกชุดโจทย์</h3><div class="seg sm" id="qType"></div><div class="seg sm" id="qLv" style="margin-top:8px"></div><div class="seg sm" id="qLen" style="margin-top:8px"></div><div class="mute" id="qPool" style="margin-top:8px"></div>
+<details><summary>เลือกทีละข้อตามเลขโจทย์</summary><div class="nos" id="qNos"></div></details></div>
+<div class="card mute" style="font-size:15px">เส้นสมมาตร (แกนสมมาตร) = เส้นที่พับรูปแล้วสองข้างทับกันสนิท</div></div>
 </div></section>
 </main>
 <div id="toast" role="status"></div>
@@ -234,42 +254,189 @@ $('demo').onclick = () => { UNDO.push(); ST.mode = 'k8'; const pal = ['#dc2626',
 $('save').onclick = () => { const a = document.createElement('a'); a.download = 'ลายสมมาตร.png'; a.href = cv.toDataURL('image/png'); a.click(); toast('บันทึกรูปแล้ว'); };
 addEventListener('resize', fit);
 
-// รูปทรงสำหรับตัวอย่างและเกม: ชื่อ, svg (viewBox -100..100), จำนวนแกน, แกน (มุมองศา), หมายเหตุ
-const reg = (n, r, rot) => Array.from({ length: n }, (_, i) => { const a = (rot || -90) * Math.PI / 180 + 2 * Math.PI * i / n; return (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }).join(' ');
-const regAx = (n, rot) => Array.from({ length: n }, (_, i) => (rot || -90) + 180 * i / n);
-const SH = [
-  ['สามเหลี่ยมด้านเท่า', '<polygon points="' + reg(3, 85) + '"/>', 3, regAx(3)],
-  ['สี่เหลี่ยมจัตุรัส', '<rect x="-70" y="-70" width="140" height="140"/>', 4, [0, 45, 90, 135]],
-  ['สี่เหลี่ยมผืนผ้า', '<rect x="-85" y="-50" width="170" height="100"/>', 2, [0, 90]],
-  ['ห้าเหลี่ยมด้านเท่า', '<polygon points="' + reg(5, 85) + '"/>', 5, regAx(5)],
-  ['หกเหลี่ยมด้านเท่า', '<polygon points="' + reg(6, 85, 0) + '"/>', 6, regAx(6, 0)],
-  ['สามเหลี่ยมหน้าจั่ว', '<polygon points="0,-85 60,70 -60,70"/>', 1, [90]],
-  ['รูปหัวใจ', '<path d="M0 70C-90 10-80-60-35-60C-15-60-5-45 0-35C5-45 15-60 35-60C80-60 90 10 0 70Z"/>', 1, [90]],
-  ['สี่เหลี่ยมด้านขนาน', '<polygon points="-80,50 -30,-50 80,-50 30,50"/>', 0, []],
-  ['ดาว 5 แฉก', '<polygon points="' + Array.from({ length: 10 }, (_, i) => { const r = i % 2 ? 36 : 90, a = -Math.PI / 2 + Math.PI * i / 5; return (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }).join(' ') + '"/>', 5, regAx(5)],
-  ['สี่เหลี่ยมขนมเปียกปูน', '<polygon points="0,-90 55,0 0,90 -55,0"/>', 2, [0, 90]],
-  ['ตัวอักษร H', '<path d="M-60-80h30v65h60v-65h30v160h-30v-65h-60v65h-30z"/>', 2, [0, 90]],
-  ['กังหัน 4 ใบ', '<path d="M0 0L0-85L40-40ZM0 0L85 0L40 40ZM0 0L0 85L-40 40ZM0 0L-85 0L-40-40Z"/>', 0, [], 'หมุนแล้วเหมือนเดิม (สมมาตรแบบหมุน) แต่พับแล้วไม่ทับกัน'],
-  ['สี่เหลี่ยมคางหมูหน้าจั่ว', '<polygon points="-45,-55 45,-55 85,55 -85,55"/>', 1, [90]]];
-const shpSVG = (s, ax, col) => '<svg viewBox="-110 -110 220 220"><g style="fill:' + (col || 'var(--c0)') + ';opacity:.85">' + s[1] + '</g>' + (ax ? s[3].map(a => { const r = a * Math.PI / 180; return '<line x1="' + (-105 * Math.cos(r)).toFixed(1) + '" y1="' + (-105 * Math.sin(r)).toFixed(1) + '" x2="' + (105 * Math.cos(r)).toFixed(1) + '" y2="' + (105 * Math.sin(r)).toFixed(1) + '" style="stroke:var(--acc)" stroke-width="3" stroke-dasharray="8 6"/>'; }).join('') : '') + '</svg>';
-$('ex').innerHTML = SH.map(s => '<figure>' + shpSVG(s, true) + '<figcaption><b>' + s[0] + '</b><br>' + (s[2] ? s[2] + ' แกน' : 'ไม่มีแกนสมมาตร') + (s[4] ? '<br><span class="mute">' + s[4] + '</span>' : '') + '</figcaption></figure>').join('')
+// ───── คลังรูป: key: [ชื่อ, svg (viewBox -110..110), มุมของเส้นสมมาตรทุกเส้น (องศา ผ่านจุด 0,0 · 0 = แนวนอน 90 = แนวตั้ง), ระดับ 1–3, หมายเหตุ]
+const reg = (n, r, rot = -90) => Array.from({ length: n }, (_, i) => { const a = rot * Math.PI / 180 + 2 * Math.PI * i / n; return (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }).join(' ');
+const regAx = (n, rot = -90) => Array.from({ length: n }, (_, i) => rot + 180 * i / n);
+const star = (n, r1, r2) => Array.from({ length: 2 * n }, (_, i) => { const r = i % 2 ? r2 : r1, a = -Math.PI / 2 + Math.PI * i / n; return (r * Math.cos(a)).toFixed(1) + ',' + (r * Math.sin(a)).toFixed(1); }).join(' ');
+const PG = p => '<polygon points="' + p + '"/>', PA = d => '<path d="' + d + '"/>';
+const LN = (d, w) => '<path d="' + d + '" style="fill:none;stroke:currentColor;stroke-width:' + (w || 24) + ';stroke-linecap:round;stroke-linejoin:round"/>';
+const ROT = (n, s) => Array.from({ length: n }, (_, i) => '<g transform="rotate(' + 360 * i / n + ')">' + s + '</g>').join('');
+const MIR = s => '<g style="stroke:currentColor;stroke-width:1.5">' + s + '<g transform="scale(-1 1)">' + s + '</g></g>'; // เส้นขอบบาง ๆ กันรอยต่อตรงกลางที่เผลอบอกคำตอบ
+const EYE = 'style="fill:#fff"';
+const WING = 'M0-18C-15-90-100-95-92-35C-88 0-40 5-20 5C-70 15-75 75-40 78C-15 78-5 40 0 20Z', KRJ = 'M0-97C-8-66-32-56-50-28L-40-31C-68-14-88 10-78 44L-64 30C-64 56-44 74-20 80H0Z', VASE = 'M0-85H-32C-32-60-20-55-20-45C-78-20-70 60-32 85H0Z';
+const NOF = 'หมุนแล้วเหมือนเดิมได้ แต่พับแล้วไม่ทับกัน';
+const FIG = {
+  tri3: ['สามเหลี่ยมด้านเท่า', PG(reg(3, 85)), regAx(3), 2],
+  square: ['สี่เหลี่ยมจัตุรัส', '<rect x="-70" y="-70" width="140" height="140"/>', [0, 45, 90, 135], 2, 'พับตามแนวตั้ง แนวนอน และเส้นทแยงมุมทั้งสอง'],
+  rect: ['สี่เหลี่ยมผืนผ้า', '<rect x="-85" y="-50" width="170" height="100"/>', [0, 90], 1, 'พับตามเส้นทแยงมุมแล้วไม่ทับกัน'],
+  penta: ['ห้าเหลี่ยมด้านเท่ามุมเท่า', PG(reg(5, 85)), regAx(5), 3],
+  hexa: ['หกเหลี่ยมด้านเท่ามุมเท่า', PG(reg(6, 85)), regAx(6), 3],
+  isos: ['สามเหลี่ยมหน้าจั่ว', PG('0,-85 60,70 -60,70'), [90], 1],
+  heart: ['รูปหัวใจ', PA('M0 70C-90 10-80-60-35-60C-15-60-5-45 0-35C5-45 15-60 35-60C80-60 90 10 0 70Z'), [90], 1],
+  para: ['สี่เหลี่ยมด้านขนาน', PG('-95,42 -45,-42 95,-42 45,42'), [], 2, NOF],
+  star5: ['ดาว 5 แฉก', PG(star(5, 90, 36)), regAx(5), 2],
+  rhomb: ['สี่เหลี่ยมขนมเปียกปูน', PG('0,-90 55,0 0,90 -55,0'), [0, 90], 2],
+  H: ['ตัวอักษร H', PA('M-60-80h30v65h60v-65h30v160h-30v-65h-60v65h-30z'), [0, 90], 1],
+  mill4: ['กังหัน 4 ใบ', PA('M0 0L0-85L40-40ZM0 0L85 0L40 40ZM0 0L0 85L-40 40ZM0 0L-85 0L-40-40Z'), [], 3, NOF],
+  trap: ['สี่เหลี่ยมคางหมูหน้าจั่ว', PG('-45,-55 45,-55 85,55 -85,55'), [90], 1],
+  // เพิ่ม 24 ธ.ค. 2569
+  scal: ['สามเหลี่ยมด้านไม่เท่า', PG('-85,60 85,60 -40,-70'), [], 1],
+  kite: ['รูปว่าว', PG('0,-90 50,-35 0,90 -50,-35'), [90], 1],
+  oval: ['วงรี', '<ellipse rx="92" ry="55"/>', [0, 90], 2, 'ไม่เหมือนวงกลมที่พับแนวไหนก็ได้'],
+  semi: ['ครึ่งวงกลม', PA('M-90 42A90 90 0 0 1 90 42Z'), [90], 1],
+  octa: ['แปดเหลี่ยมด้านเท่ามุมเท่า', PG(reg(8, 90, 22.5)), regAx(8, 22.5), 3],
+  hepta: ['เจ็ดเหลี่ยมด้านเท่ามุมเท่า', PG(reg(7, 90)), regAx(7), 3],
+  plus: ['เครื่องหมายบวก', PA('M-28-85h56v57h57v56h-57v57h-56v-57h-57v-56h57z'), [0, 45, 90, 135], 2, 'อย่าลืมเส้นทแยงอีก 2 เส้น'],
+  arrow: ['ลูกศร', PA('M-90-22H15V-60L90 0L15 60V22H-90Z'), [0], 1],
+  arrow2: ['ลูกศรสองหัว', PA('M-95 0L-45-55V-22H45V-55L95 0L45 55V22H-45V55Z'), [0, 90], 2],
+  moon: ['พระจันทร์เสี้ยว', PA('M35-78A85 85 0 1 0 35 78A88 88 0 0 1 35-78Z'), [0], 1],
+  star4: ['ดาว 4 แฉก', PG(star(4, 95, 32)), regAx(4), 2],
+  star6: ['ดาว 6 แฉก', PG(star(6, 92, 53)), regAx(6), 3],
+  star8: ['ดาว 8 แฉก', PG(star(8, 92, 55)), regAx(8), 3],
+  bolt: ['สายฟ้า', PG('15,-90 -45,10 -5,10 -15,90 50,-20 8,-20 35,-90'), [], 1],
+  right: ['สามเหลี่ยมมุมฉาก (ด้านไม่เท่ากัน)', PG('-50,-85 -50,70 60,70'), [], 2],
+  rightIso: ['สามเหลี่ยมมุมฉากหน้าจั่ว', PG('-70,-70 -70,70 70,70'), [135], 3, 'เส้นสมมาตรผ่านมุมฉากในแนวเฉียง'],
+  A: ['ตัวอักษร A', LN('M-55 80L0-80L55 80M-35 22H35'), [90], 1],
+  B: ['ตัวอักษร B', LN('M-45-80V80M-45-80H10A40 40 0 0 1 10 0H-45M10 0A40 40 0 0 1 10 80H-45'), [0], 2],
+  E: ['ตัวอักษร E', LN('M50-80H-45V80H50M-45 0H35'), [0], 1],
+  T: ['ตัวอักษร T', LN('M-60-80H60M0-80V80'), [90], 1],
+  Y: ['ตัวอักษร Y', LN('M-55-80L0-5L55-80M0-5V80'), [90], 1],
+  X: ['ตัวอักษร X (สูงกว่ากว้าง)', LN('M-48-80L48 80M48-80L-48 80'), [0, 90], 2],
+  I: ['ตัวอักษร I', LN('M-40-80H40M-40 80H40M0-80V80'), [0, 90], 1],
+  N: ['ตัวอักษร N', LN('M-50 80V-80L50 80V-80'), [], 2, NOF],
+  S: ['ตัวอักษร S', LN('M45-55C30-90-50-90-50-45C-50 0 50 0 50 45C50 90-30 90-45 55'), [], 2, NOF],
+  F: ['ตัวอักษร F', LN('M50-80H-45V80M-45 0H30'), [], 1],
+  n8: ['เลข 8 (วงบนเท่าวงล่าง)', LN('M0-2A39 39 0 1 1 0.01-2ZM0 2A39 39 0 1 0 0.01 2Z'), [0, 90], 2],
+  flw5: ['ดอกไม้ 5 กลีบ', ROT(5, '<ellipse cy="-56" rx="27" ry="37"/>') + '<circle r="17" ' + EYE + '/>', regAx(5), 2],
+  flw6: ['ดอกไม้ 6 กลีบ', ROT(6, '<ellipse cy="-58" rx="22" ry="36"/>') + '<circle r="17" ' + EYE + '/>', regAx(6), 3],
+  bfly: ['ผีเสื้อ', MIR(PA(WING)) + '<ellipse cy="2" rx="7" ry="44"/>' + MIR(LN('M0-35C-5-60-15-75-24-88', 4)), [90], 1],
+  snow: ['เกล็ดหิมะ', ROT(6, LN('M0 0V-88M0-52L-22-74M0-52L22-74', 9)), regAx(6), 3],
+  prajam: ['ลายประจำยาม', ROT(4, PA('M0-97C34-70 32-42 0-18C-32-42-34-70 0-97Z') + '<circle cx="42" cy="-42" r="13"/>') + PG('0,-15 15,0 0,15 -15,0'), regAx(4), 2, 'ลายไทยแบบสี่กลีบ พับได้ทั้งแนวตั้ง แนวนอน และแนวทแยง'],
+  mill3: ['กังหัน 3 ใบ', ROT(3, PA('M0 0V-92C50-85 55-35 0 0Z')), [], 3, NOF],
+  krajang: ['ลายกระจัง', MIR(PA(KRJ)) + '<g '+ EYE + '>' + PA('M0-52C-5-30-34-12-34 18C-34 42-16 54 0 58C16 54 34 42 34 18C34-12 5-30 0-52Z') + '</g>' + PA('M0-28C-3-12-17-2-17 16C-17 30-8 38 0 40C8 38 17 30 17 16C17-2 3-12 0-28Z'), [90], 1],
+  fish: ['ปลา (มองจากด้านบน)', '<ellipse cx="-18" rx="70" ry="38"/>' + PG('38,0 95,-42 78,0 95,42') + '<circle cx="-60" cy="-14" r="6" ' + EYE + '/><circle cx="-60" cy="14" r="6" ' + EYE + '/>', [0], 2],
+  vase: ['แจกัน', MIR(PA(VASE)), [90], 1],
+  umb: ['ร่ม (ด้ามงอ)', PA('M-90-5A90 85 0 0 1 90-5Z') + LN('M0-5V65A20 20 0 0 0 40 65', 10), [], 2, 'ดูที่ด้ามจับ งอไปข้างเดียว'],
+  // ใช้ในโจทย์แบบอื่น
+  M: ['ตัวอักษร M', LN('M-60 80V-80L0 10L60-80V80'), [90], 1],
+  U: ['ตัวอักษร U', LN('M-50-80V25A50 50 0 0 0 50 25V-80'), [90], 1],
+  K: ['ตัวอักษร K', LN('M-45-80V80M50-80L-45 0L50 80'), [0], 2],
+  Z: ['ตัวอักษร Z', LN('M-50-80H50L-50 80H50'), [], 2, NOF],
+  C: ['ตัวอักษร C', LN('M50-55A75 78 0 1 0 50 55'), [0], 1],
+  n3: ['เลข 3', LN('M-40-58A42 40 0 1 1 0 0A42 40 0 1 1-40 58'), [0], 2],
+  n7: ['เลข 7', LN('M-48-80H50L-15 80'), [], 1],
+  n0: ['เลข 0', LN('M0-80A50 80 0 1 1-0.01-80Z'), [0, 90], 1],
+  tree: ['ต้นสน', PG('0,-95 45,-40 20,-40 65,20 14,20 14,85 -14,85 -14,20 -65,20 -20,-40 -45,-40'), [90], 1],
+  house: ['บ้านมีปล่องไฟ', PG('0,-80 32,-50 32,-85 52,-85 52,-32 80,-5 60,-5 60,80 -60,80 -60,-5 -80,-5'), [], 1, 'ปล่องไฟอยู่ข้างเดียว'],
+  mug: ['แก้วมีหู', PG('-70,-65 40,-65 28,75 -58,75') + LN('M42-35H70A15 15 0 0 1 85-20V5A20 20 0 0 1 65 25H38', 12), [], 1, 'หูแก้วอยู่ข้างเดียว'],
+};
+// ───── โจทย์ 5 แบบ รวม 120 ข้อ
+const COUNT = Object.keys(FIG).slice(0, 50);
+// [รูป, มุมเส้นประ, ระดับ, เลื่อนเส้นจากกลางรูป x] · เฉลยคิดจากมุมใน FIG
+const LINE = [['bfly', 90, 1], ['heart', 0, 1], ['A', 90, 1], ['house', 90, 1], ['rect', 0, 1], ['mug', 90, 1], ['heart', 90, 1], ['arrow', 90, 1], ['krajang', 90, 1], ['square', 90, 1, 28], ['C', 0, 1], ['tree', 0, 1],
+  ['square', 45, 2], ['rect', 30.5, 2], ['rhomb', 0, 2], ['kite', 0, 2], ['kite', 90, 2], ['Z', 90, 2], ['S', 90, 2], ['oval', 45, 2], ['star5', 18, 3], ['star5', 0, 3], ['hexa', 30, 3], ['para', 156.2, 3], ['rightIso', 135, 3]];
+// ครึ่งซ้ายของรูป (x จาก -90 ถึง 0) · [ชื่อ, path, ระดับ, 1 = หมุนให้เส้นสมมาตรเป็นแนวนอน]
+const HALF = [['บ้าน', 'M0-80L-80-10H-55V75H0Z', 1], ['ต้นสน', 'M0-90L-45-30H-20L-65 30H-25V80H0Z', 1], ['หัวใจ', 'M0 70C-90 10-80-60-35-60C-15-60-5-45 0-35Z', 1], ['ลูกศรขึ้น', 'M0-90L-70-10H-30V80H0Z', 1], ['ผีเสื้อ', WING, 1],
+  ['แจกัน', VASE, 1], ['ลายกระจัง', KRJ, 2], ['มงกุฎ', 'M0-70L-30 0L-80-60L-65 60H0Z', 2], ['ดาว', 'M0-90L-21-28H-86L-34 11L-53 73L0 35Z', 2], ['จรวด', 'M0-90C-38-60-38-20-38 25L-72 78H-20V62H0Z', 2],
+  ['ขั้นบันได', 'M0-80H-25V-30H-55V20H-85V70H0Z', 2, 1], ['ธง', 'M0-80H-80V-40H-35V80H0Z', 2, 1], ['ใบไม้หยัก', 'M0-85L-60-55L-30-25L-85 10L-40 30L-60 78H0Z', 3, 1], ['หน้าแมว', 'M0-35H-35L-72-88L-82 15C-80 60-40 78 0 78Z', 2], ['ปลาเงาน้ำ', 'M0-88C-45-80-70-40-45 0C-35 20-20 35-15 45L-55 82H0Z', 3, 1]];
+// ระบายช่อง 8×8 · แบบ v ให้ครึ่งซ้าย · h ให้ครึ่งบน · d เส้นทแยง ให้ใต้เส้น · q ให้มุมซ้ายบน (2 เส้น)
+const GRID = [['หัวใจ', 'v', '.##. #### #### #### .### ..## ...# ....', 1], ['ต้นสน', 'v', '...# ..## .### ..## .### #### ...# ...#', 1], ['บ้าน', 'v', '...# ..## .### #### .### .#.# .### .###', 1], ['เห็ด', 'v', '..## .### ##.# #### #### ...# ...# ..##', 1],
+  ['ผีเสื้อ', 'v', '##.. ###. #### .### ..## .### .##. ....', 1], ['หน้ายิ้ม', 'v', '..## .### ##.# #### #.## ##.. .### ..##', 1], ['แมว', 'v', '#... ##.. #### #.## #### ##.# .### ..##', 2], ['หุ่นยนต์', 'v', '..#. .### .#.# .### ...# #### .### .#..', 2], ['จรวด', 'v', '...# ..## ..#. ..## .### #### #.## ...#', 2], ['ถ้วยรางวัล', 'v', '#### #.## #.## .### ..## ...# ...# ..##', 2],
+  ['เรือกับเงาในน้ำ', 'h', '...#.... ...###.. ...#.... ########', 2], ['ภูเขากับเงาในน้ำ', 'h', '...#.... ..###.#. .####### ########', 2], ['ปราสาทกับเงาในน้ำ', 'h', '#.#..#.# ######## ##.##.## ########', 2], ['ปลา', 'h', '........ ..###..# .#####.# #.######', 2], ['ลูกศร', 'h', '........ ....#... ....##.. #######.', 2],
+  ['ลายเส้นทแยง 1', 'd', '# ## ### #### #.... #..... #...... ........', 3], ['ลายเส้นทแยง 2', 'd', '. #. ##. ###. #...# ....## ..##### ......##', 3], ['ลายเส้นทแยง 3', 'd', '# .# #.# .#.# #.#.# ##.#.# ...#..# ##....##', 3], ['ลายประจำยาม', 'q', '...# ..## .#.# ####', 3], ['ลายผ้าขิด', 'q', '#..# .##. .#.# #.##', 3]];
+const nAx = k => FIG[k][2].length;
+const PICK = [['รูปใดมีเส้นสมมาตร 1 เส้นพอดี', ['A', 'square', 'N', 'rect'], k => nAx(k) === 1, 1], ['ตัวอักษรใดไม่มีเส้นสมมาตร', ['A', 'T', 'S', 'Y'], k => !nAx(k), 1], ['รูปใดไม่มีเส้นสมมาตร', ['bfly', 'mill3', 'krajang', 'vase'], k => !nAx(k), 1], ['ตัวเลขใดไม่มีเส้นสมมาตร', ['n8', 'n3', 'n7', 'n0'], k => !nAx(k), 1],
+  ['สี่เหลี่ยมใดไม่มีเส้นสมมาตร', ['para', 'rect', 'rhomb', 'trap'], k => !nAx(k), 2], ['รูปใดมีเส้นสมมาตร 2 เส้นพอดี', ['oval', 'semi', 'kite', 'right'], k => nAx(k) === 2, 2], ['ตัวอักษรใดมีเส้นสมมาตรแนวนอน', ['K', 'M', 'U', 'T'], k => FIG[k][2].includes(0), 2],
+  ['รูปใดมีเส้นสมมาตรมากที่สุด', ['hexa', 'square', 'tri3', 'star5'], (k, a) => a.every(x => x === k || nAx(x) < nAx(k)), 3], ['รูปใดมีเส้นสมมาตร 5 เส้นพอดี', ['flw5', 'flw6', 'star4', 'plus'], k => nAx(k) === 5, 3], ['รูปใดมีจำนวนเส้นสมมาตรเท่ากับสี่เหลี่ยมจัตุรัส', ['prajam', 'rect', 'hexa', 'rhomb'], k => nAx(k) === 4, 3]];
+const TYPES = [['count', 'นับเส้น'], ['line', 'ใช่หรือไม่'], ['half', 'หาอีกครึ่ง'], ['grid', 'ระบายช่อง'], ['pick', 'เลือกรูป']], LVS = ['ง่าย', 'ปานกลาง', 'ท้าทาย'];
+const BANK = [...COUNT.map(k => ({ t: 'count', k, lv: FIG[k][3] })), ...LINE.map(l => ({ t: 'line', k: l[0], a: l[1], lv: l[2], dx: l[3] || 0 })), ...HALF.map(h => ({ t: 'half', h, lv: h[2] })), ...GRID.map(g => ({ t: 'grid', g, lv: g[3] })), ...PICK.map(p => ({ t: 'pick', p, lv: p[3] }))];
+BANK.forEach((q, i) => q.no = i + 1);
+const isAx = (k, a) => FIG[k][2].some(x => { const d = Math.abs(x - a) % 180; return Math.min(d, 180 - d) < .01; });
+const lineOK = q => !q.dx && isAx(q.k, q.a);
+const axLn = (a, dx, st) => { const r = a * Math.PI / 180, c = 105 * Math.cos(r), s = 105 * Math.sin(r); return '<line x1="' + (dx - c).toFixed(1) + '" y1="' + (-s).toFixed(1) + '" x2="' + (dx + c).toFixed(1) + '" y2="' + s.toFixed(1) + '" style="stroke:' + (st || 'var(--acc)') + '" stroke-width="3.5" stroke-dasharray="8 6"/>'; };
+const shpSVG = (k, ax, col, more) => '<svg viewBox="-110 -110 220 220" aria-hidden="true"><g style="color:' + (col || 'var(--c0)') + ';fill:currentColor;opacity:.85">' + FIG[k][1] + '</g>' + (ax ? FIG[k][2].map(a => axLn(a, 0)).join('') : '') + (more || '') + '</svg>';
+const nTxt = n => n ? ' มีเส้นสมมาตร ' + n + ' เส้น' : ' ไม่มีเส้นสมมาตร (0 เส้น)';
+$('ex').innerHTML = COUNT.slice(0, 13).concat('prajam', 'krajang', 'bfly', 'flw6').map(k => '<figure>' + shpSVG(k, true) + '<figcaption><b>' + FIG[k][0] + '</b><br>' + (nAx(k) ? nAx(k) + ' เส้น' : 'ไม่มีเส้นสมมาตร') + (FIG[k][4] ? '<br><span class="mute">' + FIG[k][4] + '</span>' : '') + '</figcaption></figure>').join('')
   + '<figure>' + '<svg viewBox="-110 -110 220 220"><circle r="85" style="fill:var(--c0);opacity:.85"/></svg><figcaption><b>วงกลม</b><br>นับไม่ถ้วน (ทุกเส้นที่ผ่านจุดศูนย์กลาง)</figcaption></figure>';
 
-const Q = { q: [], cur: null, ok: 0, n: 0, done: false };
-function qNew() {
-  if (!Q.q.length) Q.q = shuffle(SH);
-  Q.cur = Q.q.pop(); Q.done = false;
-  $('qShp').innerHTML = shpSVG(Q.cur, false, pick(['#db2777', '#2563eb', '#16a34a', '#ea580c', '#7c3aed']));
-  $('qCh').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(n => '<button type="button" data-n="' + n + '">' + n + '</button>').join('');
-  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qScore').textContent = Q.ok + ' / ' + Q.n;
+// ───── ตาราง 8×8: ช่องที่โจทย์ให้ และช่องเฉลย (อาร์เรย์ 64)
+function gridOf(g) {
+  const R = g[2].split(' '), m = g[1], giv = [], sol = [];
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 8; c++) {
+    giv.push(m === 'v' ? c < 4 : m === 'h' ? r < 4 : m === 'd' ? c <= r : r < 4 && c < 4);
+    const y = m === 'v' ? r : m === 'd' ? Math.max(r, c) : Math.min(r, 7 - r), x = m === 'h' ? c : m === 'd' ? Math.min(r, c) : Math.min(c, 7 - c);
+    sol.push(R[y][x] === '#');
+  }
+  return { giv, sol };
 }
-$('qCh').onclick = e => { const b = e.target.closest('button'); if (!b || Q.done) return; Q.done = true; Q.n++; const ok = +b.dataset.n === Q.cur[2]; if (ok) Q.ok++; beep(ok);
-  b.classList.add(ok ? 'ok' : 'bad'); if (!ok) $('qCh').querySelector('[data-n="' + Q.cur[2] + '"]').classList.add('ok');
-  $('qShp').innerHTML = shpSVG(Q.cur, true, '#94a3b8'); $('qMsg').textContent = (ok ? '✓ ถูกต้อง · ' : '✗ ') + Q.cur[0] + ' มี' + (Q.cur[2] ? 'แกนสมมาตร ' + Q.cur[2] + ' แกน' : 'แกนสมมาตร 0 แกน (ไม่มี)') + (Q.cur[4] ? ' · ' + Q.cur[4] : '');
-  $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad'); $('qNext').hidden = false; $('qScore').textContent = Q.ok + ' / ' + Q.n; };
-$('qNext').onclick = qNew;
+// ครึ่งรูป 4 ตัวเลือก: [ถูก, เลื่อนไปเฉย ๆ, กลับหัว, เลื่อนและกลับหัว]
+const HT = ['scale(-1 1)', 'translate(90 0)', 'scale(-1 -1)', 'translate(90 0) scale(1 -1)'];
+const WHYH = ['', 'แค่เลื่อนรูปไป ไม่ได้พลิก', 'กลับหัวอยู่', 'กลับหัวและไม่ได้พลิกข้าง'];
+const halfSVG = (h, parts, col) => '<svg viewBox="-110 -110 220 220" aria-hidden="true"><g transform="rotate(' + (h[3] ? 90 : 0) + ')">' + parts.map(t => '<g transform="' + t + '" style="fill:' + col + ';opacity:.85">' + PA(h[1]) + '</g>').join('') + axLn(90, 0) + '</g></svg>';
 
-ui(); qNew();
+const Q = { type: 'all', lv: 0, len: 10, list: [], i: 0, ok: 0, n: 0, done: false, wrong: [], res: {}, col: '#2563eb', op: [], on: [] };
+const pool = () => BANK.filter(q => (Q.type === 'all' || q.t === Q.type) && (!Q.lv || q.lv === Q.lv));
+const qSec = $('v-quiz');
+function qStart(list) { Q.list = list || shuffle(pool()).slice(0, Q.len || 999); Q.i = 0; Q.ok = Q.n = 0; Q.wrong = []; qShow(); }
+function qBar() {
+  const p = pool();
+  $('qType').innerHTML = [['all', 'คละทุกแบบ']].concat(TYPES).map(t => '<button type="button" data-t="' + t[0] + '" class="' + (Q.type === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('');
+  $('qLv').innerHTML = ['ทุกระดับ'].concat(LVS).map((t, i) => '<button type="button" data-l="' + i + '" class="' + (Q.lv === i ? 'on' : '') + '">' + t + '</button>').join('');
+  $('qLen').innerHTML = [[10, '10 ข้อ'], [20, '20 ข้อ'], [0, 'ทั้งหมด']].map(t => '<button type="button" data-c="' + t[0] + '" class="' + (Q.len === t[0] ? 'on' : '') + '">' + t[1] + '</button>').join('');
+  $('qPool').textContent = 'มีโจทย์ตามที่เลือก ' + p.length + ' ข้อ จากทั้งหมด ' + BANK.length + ' ข้อ';
+  qNums();
+}
+function qNums() { const cur = Q.list[Q.i]; $('qNos').innerHTML = pool().map(q => '<button type="button" data-no="' + q.no + '" class="' + (q === cur ? 'on ' : '') + (Q.res[q.no] === true ? 'ok' : Q.res[q.no] === false ? 'bad' : '') + '" aria-label="ข้อ ' + q.no + (Q.res[q.no] === true ? ' ทำถูกแล้ว' : Q.res[q.no] === false ? ' เคยทำผิด' : '') + '">' + q.no + '</button>').join(''); }
+function qScore() { $('qScore').textContent = 'ถูก ' + Q.ok + ' จาก ' + Q.n + ' ข้อที่ตอบ'; }
+function qShow() {
+  const q = Q.list[Q.i], S = $('qShp'), C = $('qCh'); Q.done = false; Q.op = []; S.className = 'shp'; C.innerHTML = S.innerHTML = ''; C.style.gridTemplateColumns = '';
+  $('qMsg').textContent = ''; $('qMsg').className = 'msg'; $('qNext').hidden = true; $('qEnd').hidden = true; qScore(); qNums();
+  if (!q) { // จบชุด
+    $('qNo').textContent = 'จบชุดแล้ว'; $('qQ').textContent = Q.n ? 'ได้ ' + Q.ok + ' จาก ' + Q.n + ' ข้อ' : 'ยังไม่ได้ตอบ';
+    S.innerHTML = '<div class="fin">' + (Q.n && Q.ok === Q.n ? '🏆' : Q.ok * 2 >= Q.n ? '🌟' : '💪') + '</div>'; $('qEnd').hidden = false; $('qRe').hidden = !Q.wrong.length; $('qRe').textContent = 'ทำข้อที่ผิดอีกครั้ง (' + Q.wrong.length + ')'; return;
+  }
+  Q.col = pick(['#db2777', '#2563eb', '#16a34a', '#7c3aed'].concat(q.t === 'line' ? [] : '#ea580c'));
+  $('qNo').textContent = 'ข้อที่ ' + (Q.i + 1) + ' จาก ' + Q.list.length + ' · โจทย์เลขที่ ' + q.no + ' · ' + LVS[q.lv - 1];
+  const chB = (v, h) => '<button type="button" data-n="' + v + '">' + h + '</button>';
+  if (q.t === 'count') { $('qQ').textContent = 'รูปนี้มีเส้นสมมาตรกี่เส้น?'; S.innerHTML = shpSVG(q.k, false, Q.col); C.style.gridTemplateColumns = 'repeat(3,1fr)'; C.innerHTML = [0, 1, 2, 3, 4, 5, 6, 7, 8].map(n => chB(n, n)).join(''); }
+  else if (q.t === 'line') { $('qQ').textContent = 'เส้นประนี้เป็นเส้นสมมาตรหรือไม่?'; S.innerHTML = shpSVG(q.k, false, Q.col, axLn(q.a, q.dx, 'var(--ink)')); C.innerHTML = chB(1, '✓ เป็น') + chB(0, '✗ ไม่เป็น'); }
+  else if (q.t === 'half') { $('qQ').textContent = 'ต่อครึ่งไหนจึงจะเป็นรูป' + q.h[0] + 'ที่สมมาตร?'; S.innerHTML = halfSVG(q.h, [''], Q.col); Q.op = shuffle([0, 1, 2, 3]); C.style.gridTemplateColumns = '1fr 1fr'; C.innerHTML = Q.op.map((o, i) => chB(o, '<b>' + 'กขคง'[i] + '</b>' + halfSVG(q.h, [HT[o]], Q.col))).join(''); }
+  else if (q.t === 'pick') { $('qQ').textContent = q.p[0] + '?'; Q.op = shuffle(q.p[1]); S.className = 'shp choices four'; S.innerHTML = Q.op.map((k, i) => '<button type="button" data-n="' + k + '"><b>' + 'กขคง'[i] + '</b>' + shpSVG(k, false, Q.col) + '</button>').join(''); }
+  else { const g = gridOf(q.g); Q.on = g.sol.map((v, i) => v && g.giv[i]); $('qQ').textContent = 'แตะช่องว่าง ระบายให้เป็นภาพสมมาตร (' + q.g[0] + ')'; qGrid(q); C.innerHTML = '<button type="button" class="pri" data-act="chk">ตรวจคำตอบ</button><button type="button" data-act="clr">ล้างที่ระบาย</button>'; }
+}
+function qGrid(q, sol) {
+  const g = gridOf(q.g), m = q.g[1], A = { v: [90], h: [0], d: [45], q: [0, 90] }[m];
+  $('qShp').innerHTML = '<div class="gd" style="--k:' + Q.col + '">' + g.sol.map((s, i) => { const giv = g.giv[i], on = Q.on[i]; return '<button type="button" data-i="' + i + '" class="' + (giv ? 'g ' : '') + (on ? 'f ' : '') + (sol && !giv ? (on && !s ? 'x' : !on && s ? 'm' : '') : '') + '"' + (giv || sol ? ' disabled' : ' aria-pressed="' + on + '"') + ' aria-label="แถว ' + ((i >> 3) + 1) + ' ช่อง ' + (i % 8 + 1) + '">' + (sol && !giv ? (on && !s ? '✗' : !on && s ? '•' : '') : '') + '</button>'; }).join('') + '<svg viewBox="-110 -110 220 220" aria-hidden="true">' + A.map(a => { const r = a * Math.PI / 180, k = a === 45 ? 156 : 110; return '<line x1="' + -k * Math.cos(r) + '" y1="' + -k * Math.sin(r) + '" x2="' + k * Math.cos(r) + '" y2="' + k * Math.sin(r) + '" style="stroke:var(--acc)" stroke-width="2.5" stroke-dasharray="7 5"/>'; }).join('') + '</svg></div>';
+}
+function qAnswer(v) {
+  const q = Q.list[Q.i]; if (!q || Q.done) return; let ok, m, right;
+  const S = $('qShp');
+  if (q.t === 'count') { right = String(nAx(q.k)); ok = v === right; S.innerHTML = shpSVG(q.k, true, '#94a3b8'); m = FIG[q.k][0] + nTxt(nAx(q.k)) + (FIG[q.k][4] ? ' · ' + FIG[q.k][4] : ''); }
+  else if (q.t === 'line') { const y = lineOK(q); right = y ? '1' : '0'; ok = v === right;
+    // ไม่ใช่ → ซ้อนเงาของรูปที่พับตามเส้นประ ให้เห็นว่าไม่ทับกัน
+    S.innerHTML = shpSVG(q.k, false, Q.col, y ? axLn(q.a, 0) : '<g transform="translate(' + q.dx + ' 0) rotate(' + q.a + ') scale(1 -1) rotate(' + -q.a + ') translate(' + -q.dx + ' 0)" style="color:#f59e0b;fill:currentColor;opacity:.6">' + FIG[q.k][1] + '</g>' + axLn(q.a, q.dx, 'var(--ink)'));
+    m = y ? 'พับตามเส้นนี้แล้วสองข้างทับกันสนิท' : 'พับตามเส้นนี้แล้วไม่ทับกัน (สีส้มคือรูปหลังพับ) · ' + FIG[q.k][0] + nTxt(nAx(q.k)); }
+  else if (q.t === 'half') { right = '0'; ok = v === '0'; S.innerHTML = halfSVG(q.h, ['', HT[0]], Q.col); m = 'ข้อ ' + 'กขคง'[Q.op.indexOf(0)] + ' พับแล้วทับกันสนิท' + (ok ? '' : ' · ข้อที่เลือก' + WHYH[+v]); }
+  else if (q.t === 'pick') { right = q.p[1].find(k => q.p[2](k, q.p[1])); ok = v === right; S.innerHTML = Q.op.map((k, i) => '<button type="button" disabled class="' + (k === right ? 'ok' : k === v ? 'bad' : '') + '"><b>' + 'กขคง'[i] + '</b>' + shpSVG(k, true, '#94a3b8') + '<small>' + nAx(k) + ' เส้น</small></button>').join(''); m = 'ข้อ ' + 'กขคง'[Q.op.indexOf(right)] + ' ' + FIG[right][0] + nTxt(nAx(right)); }
+  else { const g = gridOf(q.g); if (Q.on.every((o, i) => g.giv[i] || !o)) { toast('แตะช่องว่างเพื่อระบายก่อน'); return; } const bad = Q.on.filter((o, i) => o !== g.sol[i]).length; ok = !bad; qGrid(q, true); m = ok ? 'สองข้างของเส้นสมมาตรตรงกันทุกช่อง' : 'ไม่ตรง ' + bad + ' ช่อง · ✗ คือระบายเกิน • คือช่องที่ขาด'; }
+  Q.done = true; Q.n++; Q.res[q.no] = ok; if (ok) Q.ok++; else Q.wrong.push(q); beep(ok);
+  if (q.t === 'grid') $('qCh').innerHTML = '';
+  else if (q.t !== 'pick') $('qCh').querySelectorAll('button').forEach(b => { b.classList.toggle('ok', b.dataset.n === right); b.classList.toggle('bad', !ok && b.dataset.n === v); });
+  $('qMsg').textContent = (ok ? '✓ ถูกต้อง · ' : '✗ ยังไม่ถูก · ') + m; $('qMsg').className = 'msg ' + (ok ? 'ok' : 'bad');
+  $('qNext').hidden = false; $('qNext').textContent = Q.i + 1 < Q.list.length ? 'ข้อต่อไป →' : 'ดูผลคะแนน →'; qScore(); qNums();
+}
+qSec.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || b.disabled) return; const d = b.dataset, q = Q.list[Q.i];
+  if (d.n !== undefined) qAnswer(d.n);
+  else if (d.i !== undefined) { if (!Q.done) { Q.on[+d.i] = !Q.on[+d.i]; b.classList.toggle('f', Q.on[+d.i]); b.setAttribute('aria-pressed', Q.on[+d.i]); } }
+  else if (d.act === 'chk') qAnswer(''); else if (d.act === 'clr') { const g = gridOf(q.g); Q.on = g.sol.map((v, i) => v && g.giv[i]); qGrid(q); }
+  else if (d.t) { Q.type = d.t; qBar(); qStart(); } else if (d.l) { Q.lv = +d.l; qBar(); qStart(); } else if (d.c) { Q.len = +d.c; qBar(); qStart(); }
+  else if (d.no) { const p = pool(); Q.list = p; Q.i = p.findIndex(x => x.no === +d.no); qShow(); qSec.scrollIntoView({ block: 'start' }); } // เลือกเลขข้อ → ทำต่อเรียงตามเลข
+});
+$('qNext').onclick = () => { Q.i++; qShow(); if ($('qShp').getBoundingClientRect().top < 0) $('qShp').scrollIntoView({ block: 'start' }); };
+$('qAgain').onclick = () => qStart(); $('qRe').onclick = () => qStart(shuffle(Q.wrong));
+
+ui(); qBar(); qStart();
 initTabs(v => { $('undo').style.visibility = v === 'draw' ? '' : 'hidden'; if (v === 'draw') requestAnimationFrame(fit); });
 fit();
 </script>
