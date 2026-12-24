@@ -276,5 +276,6 @@ $('qNext').onclick = qNew; $('qReset').onclick = () => { Q.ok = Q.n = 0; qNew();
 dReset(PATS[0].f); wDraw(); dDraw(); qNew();
 initTabs(v => { if (v !== 'weave') stopT(); $('undo').style.visibility = v === 'quiz' ? 'hidden' : ''; });
 </script>
+<script src="../feedback.js" defer></script>
 </body>
 </html>

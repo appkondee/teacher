@@ -260,5 +260,6 @@ $('roll').onclick = () => { if (DC.rolling) return; DC.rolling = true; $('roll')
 tDraw(); bDraw(); dDraw();
 initTabs(v => { view = v; $('undo').style.visibility = v === 'dice' ? 'hidden' : ''; if (v === 'score') tDraw(); if (v === 'buzz') bDrawKeepMsg(); });
 </script>
+<script src="../feedback.js" defer></script>
 </body>
 </html>

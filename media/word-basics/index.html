@@ -717,5 +717,6 @@ $('lang').onclick = () => { EN = !EN; LS.set('word_lang', EN ? 'en' : 'th'); lan
 langUI(); tourDraw(); openM(0); kNew(); jobDraw(); qStart();
 initTabs(v => { TAB = v; closePop(); hideI(); $('lang').hidden = v !== 'tour' && v !== 'lab'; if (v === 'lab') status(); hUI(); });
 </script>
+<script src="../feedback.js" defer></script>
 </body>
 </html>

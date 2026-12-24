@@ -315,5 +315,6 @@ lDraw(); hStill(); cNew(); qNew();
 initTabs(v => { if (v !== 'hop') { clearInterval(H.t); H.t = null; }
   if (v === 'line') lDraw(); else if (v === 'hop') hStill(); else if (v === 'cmp' && !C.done) drawLine($('nl3'), -10, 10, 50); });
 </script>
+<script src="../feedback.js" defer></script>
 </body>
 </html>

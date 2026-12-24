@@ -262,6 +262,18 @@ body.vmode>*:not(.view):not(script){display:none!important}
 .md-it .bd .ac{margin-top:auto;padding-top:8px;gap:5px}
 .md-it .bd .ac a.op{flex:1;justify-content:center;white-space:nowrap;padding:0 8px;flex-shrink:0}
 .md-it .bd .ac button{min-width:34px;justify-content:center;padding:0 6px}
+#md-fbb[hidden]{display:none}
+#md-fbb[aria-expanded=true]{border-color:var(--band);box-shadow:inset 0 0 0 1px var(--band)}
+#md-fb{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px}
+.fb-h{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.fb-h b{flex:1 0 auto;font:600 17px Prompt,Sarabun,sans-serif;white-space:nowrap}
+.fb-h button,.fb-r button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:38px;padding:0 12px;font:600 14px Sarabun,sans-serif;cursor:pointer}
+.fb-h button[aria-pressed=true]{background:var(--band);border-color:var(--band);color:#fff}
+.fb-r{border-top:1px solid var(--line);padding:10px 0 0;margin-top:10px;display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.fb-r>div{flex:1 1 220px;min-width:0;overflow-wrap:anywhere}
+.fb-r p{margin:2px 0;white-space:pre-wrap}
+.fb-r small{color:var(--mute);font-size:13px;display:block}
+.fb-r.ok>div{opacity:.7}
 .md-it .by{font-size:12px;color:var(--mute);margin-top:4px}
 </style>
 </head>
@@ -310,7 +322,8 @@ body.vmode>*:not(.view):not(script){display:none!important}
 <section class="view" id="mediav" hidden aria-label="สื่อการสอน">
 <div class="cv-top"><button type="button" id="mv-back">← กลับหน้าแรก</button><h2>🎬 สื่อการสอน</h2></div>
 <div class="cv-in">
-  <div class="md-bar"><input type="search" id="md-q" placeholder="ค้นหาชื่อสื่อ วิชา ชั้น…" aria-label="ค้นหาสื่อ"><button type="button" id="md-add">＋ เพิ่มสื่อ</button></div>
+  <div class="md-bar"><input type="search" id="md-q" placeholder="ค้นหาชื่อสื่อ วิชา ชั้น…" aria-label="ค้นหาสื่อ"><button type="button" id="md-add">＋ เพิ่มสื่อ</button><button type="button" id="md-fbb" aria-expanded="false" hidden>💬 ความเห็น</button></div>
+  <div id="md-fb" hidden></div>
   <div class="md-ch" id="md-ch"></div>
   <div id="md-form"></div>
   <div id="md-list"><p class="dmsg">กำลังโหลด…</p></div>
@@ -910,7 +923,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     Object.keys(VIEWS).forEach(k => { $d(VIEWS[k]).hidden = k !== on; });
     if (on) window.scrollTo(0, 0);
     if (on === 'cal') { renderCal(); renderForm(); loadCal(); }
-    if (on === 'media') { renderMedia(); renderMForm(); loadMedia(); }
+    if (on === 'media') { renderMedia(); renderMForm(); loadMedia(); loadFb(); }
     if (on === 'today') {
       $d('d-d').open = true; if (AUTH) $d('me-d').open = true;
       renderMe(); loadMine(); loadDash(); riskShow();
@@ -988,7 +1001,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
       + '<div class="mt">' + [m.g, m.k].filter(Boolean).map(x => '<span class="tg">' + escH(x) + '</span>').join('') + '</div>'
       + (m.d ? '<p class="ds">' + escH(m.d) + '</p>' : '')
       + '<div class="ac"><a class="op" href="' + escH(m.u) + '" target="_blank" rel="noopener">เปิดสื่อ ↗</a>'
-      + '<button type="button" class="ln" data-l="' + escH(m.id) + '" title="ส่งให้นักเรียนทาง LINE" aria-label="ส่งให้นักเรียนทาง LINE">LINE</button><button type="button" data-c="' + escH(m.id) + '" title="คัดลอกลิงก์" aria-label="คัดลอกลิงก์">🔗</button>'
+      + '<button type="button" class="ln" data-l="' + escH(m.id) + '" title="ส่งให้นักเรียนทาง LINE" aria-label="ส่งให้นักเรียนทาง LINE">LINE</button><button type="button" data-c="' + escH(m.id) + '" title="คัดลอกลิงก์" aria-label="คัดลอกลิงก์">🔗</button><button type="button" data-f="' + escH(m.id) + '" title="ส่งความเห็นต่อสื่อนี้" aria-label="ส่งความเห็นต่อสื่อนี้">💬</button>'
       + (own(m) ? '<button type="button" data-e="' + escH(m.id) + '" title="แก้ไข" aria-label="แก้ไข">✏️</button><button type="button" data-x="' + escH(m.id) + '" title="ลบ" aria-label="ลบ">🗑️</button>' : '')
       + '</div>' + (m.by ? '<div class="by">เพิ่มโดย ' + escH(m.by) + '</div>' : '') + '</div></div>'; }).join('') + '</div>';
     if (!list.length) h = '<p class="dmsg">' + (q ? 'ไม่พบสื่อที่ค้นหา' : 'วิชานี้ยังไม่มีสื่อ กด "＋ เพิ่มสื่อ" เพื่อเพิ่มลิงก์แรก') + '</p>';
@@ -1000,6 +1013,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     const byId = id => all.find(m => m.id === id);
     L.querySelectorAll('[data-l]').forEach(b => b.onclick = () => { const m = byId(b.dataset.l); window.open('https://line.me/R/share?text=' + encodeURIComponent('📚 ' + m.t + (m.s ? ' (' + m.s + (m.g ? ' ' + m.g : '') + ')' : '') + '\n👉 ' + m.u), '_blank'); });
     L.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const u = byId(b.dataset.c).u; (navigator.clipboard ? navigator.clipboard.writeText(u) : Promise.reject()).then(() => { b.textContent = 'คัดลอกแล้ว ✓'; }, () => prompt('คัดลอกลิงก์นี้', u)); });
+    L.querySelectorAll('[data-f]').forEach(b => b.onclick = () => { const m = byId(b.dataset.f); if (window.openMediaFeedback) openMediaFeedback({ m: fbKey(m), t: m.t, role: 'ครู' }); else alert('เปิดกล่องความเห็นไม่ได้ ตรวจอินเทอร์เน็ตแล้วลองใหม่'); });
     L.querySelectorAll('[data-e]').forEach(b => b.onclick = () => openMForm(Object.assign({}, byId(b.dataset.e))));
     L.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => {
       const m = byId(b.dataset.x); if (!m || !confirm('ลบ "' + m.t + '" ออกจากคลังสื่อ?')) return;
@@ -1052,6 +1066,46 @@ body.vmode>*:not(.view):not(script){display:none!important}
     } catch (er) { mErr = er.message || 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'; return false; }
     finally { mSaving = false; renderMedia(); renderMForm(); }
   }
+  /* ---------- ความเห็นต่อสื่อ (24 ธ.ค. 2569) ----------
+   * ส่ง: ปุ่ม 💬 ในสื่อแต่ละชิ้นและบนการ์ด (media/feedback.js) · อ่าน/ติ๊กจัดการแล้ว: ครูที่เข้าระบบ PIN (mediaFbList/mediaFbDone) */
+  let FB = null, fbOpen = false, fbAll = false, fbErr = '', fbLoading = false;
+  // รหัสสื่อที่ใช้กับความเห็น: สื่อของเรา = ชื่อโฟลเดอร์ · ลิงก์ภายนอก = id ในคลัง
+  function fbKey(m) { const r = String(m.u || '').match(/\/teacher\/media\/([\w-]+)/); return r ? r[1] : m.id; }
+  const fbMsg = (e, d) => e && e.say || d;
+  async function fbPost(fn, ev) {
+    await renewTicket();
+    if (!AUTH) throw { say: 'กรุณาเข้าสู่ระบบด้วย PIN ก่อน' };
+    const r = await fetch(HOME_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, ticket: AUTH.ticket, ev }) }).then(x => x.json());
+    if (!r.ok) throw { say: r.error };
+    FB = r.data; fbErr = '';
+  }
+  async function loadFb() {
+    if (!AUTH) { FB = null; fbOpen = false; renderFb(); return; }
+    if (fbLoading) return; fbLoading = true; renderFb();
+    try { await fbPost('mediaFbList'); } catch (e) { fbErr = fbMsg(e, 'โหลดความเห็นไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วกดรีเฟรช'); }
+    fbLoading = false; renderFb();
+  }
+  function renderFb() {
+    const b = $d('md-fbb'), p = $d('md-fb'), left = (FB || []).filter(x => !x.done).length;
+    b.hidden = !AUTH; b.textContent = '💬 ความเห็น' + (left ? ' (' + left + ')' : ''); b.setAttribute('aria-expanded', fbOpen);
+    p.hidden = !fbOpen || !AUTH; if (p.hidden) return;
+    const list = (FB || []).filter(x => fbAll || !x.done), KI = { 'พบปัญหา': '🐞', 'อยากให้เพิ่ม': '💡', 'ชอบสื่อนี้': '👍' };
+    const can = x => { if (AUTH.admin) return true; const m = mItems().find(i => fbKey(i) === x.m); return !!m && m.by === AUTH.name; };
+    p.innerHTML = '<div class="fb-h"><b>ความเห็นต่อสื่อ</b><button type="button" id="fb-all" aria-pressed="' + fbAll + '">แสดงที่จัดการแล้ว</button><button type="button" id="fb-re">' + (fbLoading ? 'กำลังโหลด…' : 'รีเฟรช') + '</button></div>'
+      + (fbErr ? '<p class="dmsg" role="alert">' + escH(fbErr) + '</p>' : '')
+      + (list.length ? list.map(x => '<div class="fb-r' + (x.done ? ' ok' : '') + '"><div><b>' + (KI[x.k] || '💬') + ' ' + escH(x.k) + '</b> · ' + escH(x.t || x.m) + (x.x ? '<p>' + escH(x.x) + '</p>' : '')
+        + '<small>' + [x.r + (x.n ? ' ' + x.n : ''), x.at, x.tab && 'แท็บ ' + x.tab, x.dev && 'จอ ' + x.dev, x.done && 'จัดการแล้วโดย ' + x.by].filter(Boolean).map(escH).join(' · ') + '</small></div>'
+        + (can(x) ? '<button type="button" data-d="' + escH(x.id) + '">' + (x.done ? 'ยกเลิก' : '✓ จัดการแล้ว') + '</button>' : '') + '</div>').join('')
+        : FB ? '<p class="dmsg">' + (FB.length && !fbAll ? 'จัดการครบทุกเรื่องแล้ว' : 'ยังไม่มีความเห็น') + '</p>' : '');
+    p.querySelector('#fb-all').onclick = () => { fbAll = !fbAll; renderFb(); };
+    p.querySelector('#fb-re').onclick = loadFb;
+    p.querySelectorAll('[data-d]').forEach(q => q.onclick = async () => {
+      const x = FB.find(i => i.id === q.dataset.d); q.disabled = true; q.textContent = 'กำลังบันทึก…';
+      try { await fbPost('mediaFbDone', { id: x.id, done: !x.done }); } catch (e) { fbErr = fbMsg(e, 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'); }
+      renderFb();
+    });
+  }
+  $d('md-fbb').addEventListener('click', () => { fbOpen = !fbOpen; renderFb(); });
   $d('md-q').addEventListener('input', renderMedia);
   $d('md-add').addEventListener('click', () => openMForm({}));
   renderMedia();
@@ -1098,5 +1152,6 @@ body.vmode>*:not(.view):not(script){display:none!important}
   window.addEventListener('appinstalled', () => inst.classList.remove('show'));
 }
 </script>
+<script src="media/feedback.js" defer></script>
 </body>
 </html>

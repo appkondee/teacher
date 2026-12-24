@@ -701,5 +701,6 @@ document.addEventListener('keydown', e => { if (TAB !== 'class' || e.ctrlKey || 
 qNew(); Object.keys(S).forEach(draw); gMake();
 initTabs(v => { gStop(); stacks[TAB] = UNDO.st; TAB = v; UNDO.st = stacks[v] || []; UNDO.ui(); if (S[v]) draw(v); gFs(); if (v === 'class') gDraw(true); });
 </script>
+<script src="../feedback.js" defer></script>
 </body>
 </html>

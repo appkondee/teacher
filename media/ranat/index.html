@@ -277,5 +277,6 @@ $('eLv').onclick = e => { const b = e.target.closest('button'); if (b) { E.lv = 
 recDraw(); songStart(1);
 initTabs(v => { view = v; $('undo').style.visibility = v === 'free' ? '' : 'hidden'; sDraw(); if (v === 'ear' && !E.n && !E.ans.length) eNew(); });
 </script>
+<script src="../feedback.js" defer></script>
 </body>
 </html>

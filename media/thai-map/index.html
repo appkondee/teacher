@@ -300,5 +300,6 @@ setReg(-1);
 initTabs(v => { st.mode = v; st.sel = -1; mq(''); if (v === 'find') { if (!FG.list.length && !FG.cur) fStart(); else { paint(); } } else if (v === 'name') { if (!NG.cur) nNext(); else { st.sel = NG.cur.i; paint(); } } else paint(); });
 if (st.mode === 'explore') showInfo(byName[HOME].i);
 </script>
+<script src="../feedback.js" defer></script>
 </body>
 </html>
