@@ -1029,7 +1029,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
   $d('cv-back').addEventListener('click', closeView);
   $d('tv-back').addEventListener('click', closeView);
   $d('mv-back').addEventListener('click', closeView);
-  $d('door-media').addEventListener('click', e => { e.preventDefault(); mSub = ''; $d('md-q').value = ''; openView('media'); });
+  $d('door-media').addEventListener('click', e => { e.preventDefault(); mSub = ''; mOnet = false; $d('md-q').value = ''; openView('media'); });
   window.addEventListener('hashchange', () => { if (!VIEWS[location.hash.slice(1)]) viewPushed = false; routeView(); });
   // สรุปบนการ์ด "ภาพรวมวันนี้" ตามตัวเลขล่าสุด
   { const mo = new MutationObserver(todaySum); ['me-sum', 'd-sum', 'r-sum'].forEach(id => mo.observe($d(id), { childList: true, characterData: true, subtree: true })); mo.observe($d('r-d'), { attributes: true, attributeFilter: ['hidden'] }); }
@@ -1059,7 +1059,10 @@ body.vmode>*:not(.view):not(script){display:none!important}
     return '';
   }
   const subjOf = m => (SUBJ.find(x => x[3].test(m.s || '')) || SUBJ[SUBJ.length - 1])[0];
-  let mSub = '';
+  // กลุ่มโอเน็ต: สื่อที่ชื่อมีคำว่า O-NET หรือ โอเน็ต จะแยกมาอยู่กลุ่มนี้ แล้วแบ่งตามวิชาข้างใน (ไม่ซ้ำในหมวดวิชาปกติ)
+  const isOnet = m => /o-?net|โอเน็ต/i.test(m.t || '');
+  const ONET = ['โอเน็ต (O-NET)', '🏆', '#e11d48'], ONET_SUBJ = ['ภาษาไทย', 'คณิตศาสตร์', 'วิทยาศาสตร์และเทคโนโลยี', 'ภาษาต่างประเทศ'];
+  let mSub = '', mOnet = false;
   let MEDIA = LS.get('home_media'), mediaOff = false, mFilter = '', mEdit = null, mErr = '', mSaving = false, mBusy = false;
   const mItems = () => (MEDIA && MEDIA.items) || MEDIA_SEED;
   function loadMedia() {
@@ -1073,16 +1076,23 @@ body.vmode>*:not(.view):not(script){display:none!important}
     const all = mItems();
     $d('media-sum').textContent = all.length ? 'มี ' + all.length + ' สื่อ · ล่าสุด: ' + all[0].t : 'รวมลิงก์สื่อการสอนของครูทุกคน';
     const q = $d('md-q').value.trim().toLowerCase();
-    const cnt = {}; all.forEach(m => { const k = subjOf(m); cnt[k] = (cnt[k] || 0) + 1; });
+    const cnt = {}, nOnet = all.filter(isOnet).length; all.filter(m => isOnet(m) === mOnet).forEach(m => { const k = subjOf(m); cnt[k] = (cnt[k] || 0) + 1; });
     $d('md-ch').innerHTML = '';
     // ยังไม่เลือกวิชาและไม่ได้ค้นหา → แสดงปุ่มหมวดวิชา
     if (!mSub && !q) {
-      $d('md-list').innerHTML = '<div class="sg">' + SUBJ.filter(x => x[0] !== 'อื่น ๆ' || cnt['อื่น ๆ']).map(([n, ic, c]) => '<button type="button" data-s="' + escH(n) + '" style="--k:' + c + '"' + (cnt[n] ? '' : ' class="z"') + '><i>' + ic + '</i>' + escH(n) + '<small>' + (cnt[n] ? cnt[n] + ' สื่อ' : 'ยังไม่มีสื่อ') + '</small></button>').join('') + '</div>';
-      $d('md-list').querySelectorAll('[data-s]').forEach(b => b.onclick = () => { mSub = b.dataset.s; renderMedia(); $d('mediav').scrollIntoView({ block: 'start' }); });
+      const tile = (at, n, ic, c, k) => '<button type="button" ' + at + ' style="--k:' + c + '"' + (k ? '' : ' class="z"') + '><i>' + ic + '</i>' + escH(n) + '<small>' + (k ? k + ' สื่อ' : 'ยังไม่มีสื่อ') + '</small></button>';
+      const L0 = $d('md-list'), top = () => { renderMedia(); $d('mediav').scrollIntoView({ block: 'start' }); };
+      L0.innerHTML = (mOnet ? '<div class="sh" style="--k:' + ONET[2] + '"><b>' + ONET[1] + ' ' + ONET[0] + ' <small style="font:400 14px Sarabun,sans-serif;color:var(--mute)">เลือกวิชา</small></b><button type="button" id="md-allsub">← ทุกวิชา</button></div>' : '')
+        + '<div class="sg">' + (mOnet ? '' : tile('data-onet', ONET[0], ONET[1], ONET[2], nOnet))
+        + SUBJ.filter(x => cnt[x[0]] || (mOnet ? ONET_SUBJ.includes(x[0]) : x[0] !== 'อื่น ๆ')).map(([n, ic, c]) => tile('data-s="' + escH(n) + '"', n, ic, c, cnt[n])).join('') + '</div>';
+      L0.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { mSub = b.dataset.s; top(); });
+      const bo = L0.querySelector('[data-onet]'), bk = L0.querySelector('#md-allsub');
+      if (bo) bo.onclick = () => { mOnet = true; top(); };
+      if (bk) bk.onclick = () => { mOnet = false; top(); };
       return;
     }
     const S = SUBJ.find(x => x[0] === mSub);
-    const list = all.filter(m => (!mSub || subjOf(m) === mSub) && (!q || [m.t, m.s, m.g, m.k, m.d, m.by].join(' ').toLowerCase().includes(q)));
+    const list = all.filter(m => (!mSub || subjOf(m) === mSub) && (!(mSub || mOnet) || isOnet(m) === mOnet) && (!q || [m.t, m.s, m.g, m.k, m.d, m.by].join(' ').toLowerCase().includes(q)));
     const own = m => !mediaOff && AUTH && (AUTH.admin || !m.by || m.by === AUTH.name);
     const ph = m => { const c = (SUBJ.find(x => x[0] === subjOf(m)) || SUBJ[SUBJ.length - 1]); return '<span class="ph" style="--k:' + c[2] + '"><i>' + (MK[m.k] || '🔗') + '</i><small>' + escH(m.k || '') + '</small></span>'; };
     let h = '<div class="md-grid">' + list.map(m => { const th = thumbOf(m.u);
@@ -1096,8 +1106,8 @@ body.vmode>*:not(.view):not(script){display:none!important}
       + (own(m) ? '<button type="button" data-e="' + escH(m.id) + '" title="แก้ไข" aria-label="แก้ไข">✏️</button><button type="button" data-x="' + escH(m.id) + '" title="ลบ" aria-label="ลบ">🗑️</button>' : '')
       + '</div>' + (m.by ? '<div class="by">เพิ่มโดย ' + escH(m.by) + '</div>' : '') + '</div></div>'; }).join('') + '</div>';
     if (!list.length) h = '<p class="dmsg">' + (q ? 'ไม่พบสื่อที่ค้นหา' : 'วิชานี้ยังไม่มีสื่อ กด "＋ เพิ่มสื่อ" เพื่อเพิ่มลิงก์แรก') + '</p>';
-    const head = S ? '<div class="sh" style="--k:' + S[2] + '"><b>' + S[1] + ' ' + escH(S[0]) + ' <small style="font:400 14px Sarabun,sans-serif;color:var(--mute)">' + list.length + ' สื่อ</small></b><button type="button" id="md-allsub">← ทุกวิชา</button></div>'
-      : '<div class="sh" style="--k:#64748b"><b>🔎 ผลการค้นหาทุกวิชา</b><button type="button" id="md-allsub">← ทุกวิชา</button></div>';
+    const head = S ? '<div class="sh" style="--k:' + S[2] + '"><b>' + S[1] + ' ' + (mOnet ? 'โอเน็ต · ' : '') + escH(S[0]) + ' <small style="font:400 14px Sarabun,sans-serif;color:var(--mute)">' + list.length + ' สื่อ</small></b><button type="button" id="md-allsub">' + (mOnet ? '← กลุ่มโอเน็ต' : '← ทุกวิชา') + '</button></div>'
+      : '<div class="sh" style="--k:#64748b"><b>🔎 ผลการค้นหา' + (mOnet ? 'ในกลุ่มโอเน็ต' : 'ทุกวิชา') + '</b><button type="button" id="md-allsub">' + (mOnet ? '← กลุ่มโอเน็ต' : '← ทุกวิชา') + '</button></div>';
     const L = $d('md-list'); L.innerHTML = head + h;
     L.querySelectorAll('.th img').forEach(im => im.addEventListener('error', () => { const a = im.parentNode; im.remove(); const p = a && a.querySelector('.ph'); if (p) p.hidden = false; }, { once: true }));
     L.querySelector('#md-allsub').onclick = () => { mSub = ''; $d('md-q').value = ''; renderMedia(); };
@@ -1128,7 +1138,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     }
     const m = mEdit;
     f.innerHTML = '<form class="cf" id="m-f"><h3>' + (m.id ? '✏️ แก้ไขสื่อ' : '＋ เพิ่มสื่อการสอน') + '</h3>'
-      + '<label>ชื่อสื่อ<input name="t" required maxlength="120" value="' + escH(m.t || '') + '" placeholder="เช่น คลิปสอนเศษส่วน, สไลด์ระบบสุริยะ"></label>'
+      + '<label>ชื่อสื่อ<input name="t" required maxlength="120" value="' + escH(m.t || '') + '" placeholder="เช่น คลิปสอนเศษส่วน, สไลด์ระบบสุริยะ"><small>ใส่คำว่า O-NET หรือ โอเน็ต ในชื่อ สื่อจะไปอยู่กลุ่มโอเน็ต</small></label>'
       + '<label>ลิงก์ <small>(วางลิงก์ YouTube, Canva, Google Slides/Drive, Wordwall ฯลฯ)</small><input name="u" required type="url" inputmode="url" maxlength="1000" value="' + escH(m.u || '') + '" placeholder="https://"></label>'
       + '<div class="r2"><label>วิชา<select name="s">' + SUBJ.map(x => x[0]).map(n => '<option' + (n === (m.s ? subjOf(m) === 'อื่น ๆ' && m.s !== 'อื่น ๆ' ? '' : subjOf(m) : (mSub || 'คณิตศาสตร์')) ? ' selected' : '') + '>' + n + '</option>').join('') + (m.s && subjOf(m) === 'อื่น ๆ' && m.s !== 'อื่น ๆ' ? '<option selected>' + escH(m.s) + '</option>' : '') + '</select></label><label>ชั้น<input name="g" maxlength="60" value="' + escH(m.g || '') + '" placeholder="เช่น ม.2, ป.4–6"></label></div>'
       + '<label>ประเภท<select name="k">' + Object.keys(MK).map(k => '<option' + (k === m.k ? ' selected' : '') + '>' + k + '</option>').join('') + '</select></label>'
@@ -1142,8 +1152,8 @@ body.vmode>*:not(.view):not(script){display:none!important}
       mEdit = { id: m.id || '', t: v('t'), u: v('u'), s: v('s'), g: v('g'), k: v('k'), d: v('d') };
       if (!/^https:\/\//i.test(mEdit.u)) { mErr = 'ลิงก์ต้องขึ้นต้นด้วย https://'; renderMForm(); return; }
       mSaving = true; mErr = ''; renderMForm();
-      const sv = subjOf(mEdit);
-      if (await mediaPost('mediaSave', mEdit)) { $d('md-q').value = ''; mSub = sv; renderMedia(); }
+      const sv = subjOf(mEdit), so = isOnet(mEdit);
+      if (await mediaPost('mediaSave', mEdit)) { $d('md-q').value = ''; mSub = sv; mOnet = so; renderMedia(); }
     });
   }
   async function mediaPost(fn, ev) {
@@ -1198,7 +1208,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
   }
   $d('md-fbb').addEventListener('click', () => { fbOpen = !fbOpen; renderFb(); });
   $d('md-q').addEventListener('input', renderMedia);
-  $d('md-add').addEventListener('click', () => openMForm({}));
+  $d('md-add').addEventListener('click', () => openMForm(mOnet ? { t: 'ติว O-NET ' } : {}));
   /* ---------- กิจการนักเรียน (25 ธ.ค. 2569) ----------
    * #affairs = บันทึกพฤติกรรม/ความดี + รายชื่อ + รายการล่าสุด · #student = ข้อมูลรายคน
    * POST saHome/saAdd/saDel/saStu + ตั๋ว SSO (ข้อมูลกลาง แท็บ "พฤติกรรม", "รายการพฤติกรรม") · มีข้อมูลนักเรียน จึงไม่เก็บไว้ในเครื่อง */
