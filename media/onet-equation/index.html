@@ -262,7 +262,7 @@ function plot(o) {
   const D = { r: [10, 5, 'start'], l: [-10, 5, 'end'], t: [0, -13, 'middle'], b: [0, 24, 'middle'], tr: [9, -9, 'start'], tl: [-9, -9, 'end'], br: [9, 20, 'start'], bl: [-9, 20, 'end'] };
   for (const q of o.p || []) { const d = D[q[4] || 'tr'], tw = String(q[2] || '').replace(/<[^>]*>/g, '').length * fs * .5; let px = X(q[0]) + d[0], an = d[2];
     if (an === 'start' && px + tw > w) { px = w - 2; an = 'end'; } else if (an === 'end' && px - tw < 0) { px = 2; an = 'start'; } else if (an === 'middle') px = Math.max(tw / 2, Math.min(w - tw / 2, px));
-    s += '<circle cx="' + X(q[0]).toFixed(1) + '" cy="' + Y(q[1]).toFixed(1) + '" r="6" style="fill:' + (q[3] || K2) + ';stroke:var(--board);stroke-width:2"/>' + (q[2] ? tx(px, Y(q[1]) + d[1], q[2], an, q[3] || K2) : ''); }
+    s += '<circle cx="' + X(q[0]).toFixed(1) + '" cy="' + Y(q[1]).toFixed(1) + '" r="6" style="fill:' + (q[5] ? 'var(--board)' : q[3] || K2) + ';stroke:' + (q[5] ? q[3] || K2 : 'var(--board)') + ';stroke-width:' + (q[5] ? 3 : 2) + '"/>' + (q[2] ? tx(px, Y(q[1]) + d[1], q[2], an, q[3] || K2) : ''); }
   return '<svg viewBox="0 0 ' + w.toFixed(0) + ' ' + h.toFixed(0) + '" width="' + (w * 1.2).toFixed(0) + '" role="img" aria-label="' + escH((o.lb || 'กราฟพาราโบลา')) + '">' + s + '</svg>';
 }
 // วาดรูปตามสัดส่วนจริง หน่วยเป็นหน่วยของโจทย์ แกน y ชี้ขึ้น
@@ -281,10 +281,14 @@ function fig(x0, y0, x1, y1, label, draw, mw, mh) {
       for (let i = 1; i < (n || 0); i++) { const f = i / n, at = (p, q) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]; g.seg(at(P[0], P[1]), at(P[3], P[2]), c, .8); g.seg(at(P[0], P[3]), at(P[1], P[2]), c, .8); }
       T((X(P[0]) + X(P[2])) / 2, (Y(P[0]) + Y(P[2])) / 2, t, null, 18); return g; },
     circ(o, r, c, op) { s += '<circle cx="' + X(o) + '" cy="' + Y(o) + '" r="' + r * k + '" style="fill:' + (c || 'none') + ';fill-opacity:' + (op || .1) + ';stroke:' + (c || I_) + ';stroke-width:2.2"/>'; return g; },
+    // มุมที่จุดยอด v จากแขน va ไป vb: t = ป้าย, r = รัศมีโค้ง, big = มุมกลับ
+    ang(v, a, b, t, c, r, big) { r = r || 26; let p = Math.atan2(Y(a) - Y(v), X(a) - X(v)), d = Math.atan2(Y(b) - Y(v), X(b) - X(v)) - p; while (d > Math.PI) d -= 2 * Math.PI; while (d <= -Math.PI) d += 2 * Math.PI; if (big) d -= Math.sign(d) * 2 * Math.PI; const at = (u, q) => (X(v) + Math.cos(u) * q).toFixed(1) + ' ' + (Y(v) + Math.sin(u) * q).toFixed(1), L = Math.abs(d) > Math.PI ? 1 : 0, S_ = d > 0 ? 1 : 0; s += '<path d="M' + X(v) + ' ' + Y(v) + 'L' + at(p, r) + 'A' + r + ' ' + r + ' 0 ' + L + ' ' + S_ + ' ' + at(p + d, r) + 'Z" style="fill:' + (c || F_) + ';fill-opacity:.35"/><path d="M' + at(p, r) + 'A' + r + ' ' + r + ' 0 ' + L + ' ' + S_ + ' ' + at(p + d, r) + '" style="fill:none;stroke:' + (c || F_) + ';stroke-width:2.5"/>'; if (t) { const q = r + 9 + String(t).length * 3.5; T(X(v) + Math.cos(p + d / 2) * q, Y(v) + Math.sin(p + d / 2) * q, t, c === FV ? I_ : c, 16); } return g; },
+    // ส่วนโค้ง/เซกเตอร์ องศานับทวนเข็มจากแกน X
+    arc(o, r, d0, d1, c, w, fill) { const P = d => X([o[0] + r * Math.cos(d * Math.PI / 180), 0]).toFixed(1) + ' ' + Y([0, o[1] + r * Math.sin(d * Math.PI / 180)]).toFixed(1); s += '<path d="' + (fill ? 'M' + X(o) + ' ' + Y(o) + 'L' : 'M') + P(d0) + 'A' + r * k + ' ' + r * k + ' 0 ' + (d1 - d0 > 180 ? 1 : 0) + ' 0 ' + P(d1) + (fill ? 'Z' : '') + '" style="fill:' + (fill ? c + ';fill-opacity:.3' : 'none') + ';stroke:' + (c || I_) + ';stroke-width:' + (w || 4) + '"/>'; return g; },
     txt(p, t, c, z) { T(X(p), Y(p), t, c, z); return g; }
   };
   draw(g);
-  return '<svg viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '" style="max-width:min(100%,' + Math.round(W * 1.15) + 'px)" role="img" aria-label="' + label + '">' + s + '</svg>';
+  return '<svg viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '" style="overflow:visible;max-width:min(100%,' + Math.round(W * 1.15) + 'px)" role="img" aria-label="' + label + '">' + s + '</svg>';
 }
 const SETS = [['กราฟและรูป', 0, 9], ['ระบบสมการ', 9, 19], ['อสมการ', 19, 25], ['เติมคำตอบ', 25, 32]];
 const W = (g, ...L) => st => work(g, L, st);

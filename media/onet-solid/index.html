@@ -262,7 +262,7 @@ function plot(o) {
   const D = { r: [10, 5, 'start'], l: [-10, 5, 'end'], t: [0, -13, 'middle'], b: [0, 24, 'middle'], tr: [9, -9, 'start'], tl: [-9, -9, 'end'], br: [9, 20, 'start'], bl: [-9, 20, 'end'] };
   for (const q of o.p || []) { const d = D[q[4] || 'tr'], tw = String(q[2] || '').replace(/<[^>]*>/g, '').length * fs * .5; let px = X(q[0]) + d[0], an = d[2];
     if (an === 'start' && px + tw > w) { px = w - 2; an = 'end'; } else if (an === 'end' && px - tw < 0) { px = 2; an = 'start'; } else if (an === 'middle') px = Math.max(tw / 2, Math.min(w - tw / 2, px));
-    s += '<circle cx="' + X(q[0]).toFixed(1) + '" cy="' + Y(q[1]).toFixed(1) + '" r="6" style="fill:' + (q[3] || K2) + ';stroke:var(--board);stroke-width:2"/>' + (q[2] ? tx(px, Y(q[1]) + d[1], q[2], an, q[3] || K2) : ''); }
+    s += '<circle cx="' + X(q[0]).toFixed(1) + '" cy="' + Y(q[1]).toFixed(1) + '" r="6" style="fill:' + (q[5] ? 'var(--board)' : q[3] || K2) + ';stroke:' + (q[5] ? q[3] || K2 : 'var(--board)') + ';stroke-width:' + (q[5] ? 3 : 2) + '"/>' + (q[2] ? tx(px, Y(q[1]) + d[1], q[2], an, q[3] || K2) : ''); }
   return '<svg viewBox="0 0 ' + w.toFixed(0) + ' ' + h.toFixed(0) + '" width="' + (w * 1.2).toFixed(0) + '" role="img" aria-label="' + escH((o.lb || 'กราฟพาราโบลา')) + '">' + s + '</svg>';
 }
 // วาดรูปตามสัดส่วนจริง หน่วยเป็นหน่วยของโจทย์ แกน y ชี้ขึ้น
