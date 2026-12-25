@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติว O-NET ม.3 ฟังก์ชันกำลังสอง เห็นภาพวิธีคิด</title>
+<meta name="description" content="สื่อติว O-NET ม.3 เรื่องฟังก์ชันกำลังสอง: โจทย์จากหนังสือติว 11 ข้อและโจทย์ฝึกเพิ่ม 18 ข้อ คิดทีละขั้นบนกราฟ ปรับกราฟเอง สนามสอบสุ่มโจทย์จับเวลา และสรุปหลักคิด">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+:root{--band:light-dark(#8a2f4f,#5e2038);--acc:light-dark(#8a2f4f,#b34a70);
+--k1:light-dark(#2f5fe8,#7da2ff);--k2:light-dark(#d63a1e,#ff7a5c);--k3:light-dark(#0f8a5f,#3fd39a);--fav:light-dark(#e08e00,#ffc24d)}
+.play{grid-template-columns:minmax(0,1fr) minmax(0,440px)}
+@media(max-width:940px){.play{grid-template-columns:minmax(0,1fr)}#v-solve .panel{display:contents}#v-solve .panel .card:first-child{order:-1}}
+@media(min-width:941px){#gv svg,#sg svg{max-height:max(300px,calc(100vh - 330px))}}
+.qnav{display:flex;gap:6px 14px;flex-wrap:wrap;margin:0 0 14px}
+.qnav div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qnav .set button{font-size:15px;padding:4px 12px}.qnav .set button.on{background:var(--soft);color:var(--ink)}
+@media(max-width:600px){.qnav button{min-width:40px}.qnav .set button{padding:4px 9px;font-size:14px}}
+.qnav button{min-width:44px;padding:4px 8px}
+.qnav button.done{border-color:var(--ok);color:var(--ok)}
+.qnav button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.bd{background:var(--board);border:2px solid var(--line);border-radius:14px;padding:12px}
+.bd svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.bd svg text{font-family:Sarabun,sans-serif;fill:var(--ink)}
+.bd h3{margin:0 0 8px;font-size:17px}
+.qtext{font-size:19px}.qtext b{color:var(--acc)}@media(prefers-color-scheme:dark){.qtext b{color:#ff9dbd}}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.four.one{grid-template-columns:minmax(0,1fr)}
+.four{align-items:stretch}.four button{font:600 18px/1.35 Sarabun,sans-serif;text-align:left}
+.four button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card));opacity:1}
+.four button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));opacity:1}
+.four button.sel{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+.st{border-left:4px solid var(--ok);padding:4px 10px;margin-bottom:6px}
+.st.cur{border-color:var(--acc);background:var(--soft);border-radius:0 10px 10px 0}
+.st>b:first-child{display:block}.st b{font-family:Mitr,sans-serif;font-weight:500}
+.srow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.srow button{flex:1 1 120px}
+.sl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.4em;align-items:center;gap:10px;margin-top:8px;font-weight:600}
+.sl input{padding:0;border:0;background:none;accent-color:var(--acc);width:100%}.sl b{font:500 19px Mitr,sans-serif;text-align:right}
+.read{text-align:center;font-weight:600;margin:8px 0 0;min-height:1.6em}
+.eq{font:500 clamp(20px,2.4vw,28px)/1.4 Mitr,sans-serif;text-align:center;padding:8px;border-radius:12px;background:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;font-size:17px}.tbl td{padding:5px 4px;border-bottom:1px solid var(--line)}.tbl td:last-child{font-weight:700;text-align:right}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.rule ul{margin:6px 0 0;padding-left:20px}.rule li{margin:4px 0}.rule p{margin:6px 0 0}
+.clock{font:500 26px/1 Mitr,sans-serif}.clock.low{color:var(--bad)}
+.rev{border:2px solid var(--line);border-left:6px solid var(--bad);border-radius:12px;padding:10px 14px;margin-top:10px}.rev.ok{border-left-color:var(--ok)}
+.rev p{margin:4px 0}
+.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.fit{max-width:820px;margin:0 auto}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><button class="hbtn" type="button" id="undo" title="ย้อนขั้น (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><span class="sp"></span>
+<button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ติว O-NET ม.3 · ฟังก์ชันกำลังสอง</h1>
+<p>โจทย์จากหนังสือติว 11 ข้อ + ฝึกเพิ่ม 18 ข้อ · อ่านกราฟให้ออก แล้วคิดทีละขั้น</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="solve" role="tab">ทำโจทย์ทีละข้อ<small>29 ข้อ</small></button>
+<button class="tab" data-v="see" role="tab">ปรับกราฟเอง<small>a, h, k ทำอะไร</small></button>
+<button class="tab" data-v="mock" role="tab">สนามสอบ<small>สุ่มโจทย์ 10 ข้อ</small></button>
+<button class="tab" data-v="rules" role="tab">สรุปหลักคิด<small>สิ่งที่ต้องจำ</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-solve">
+  <div class="qnav" id="qnav"></div>
+  <div class="play">
+    <div class="bd" id="board"></div>
+    <div class="panel">
+      <div class="card"><h3 id="qh"></h3><div class="qtext" id="qt"></div><div class="four" id="ch"></div><div class="msg" id="msg" aria-live="polite" style="margin-top:8px"></div><p class="mute" id="nt" style="margin:4px 0 0"></p></div>
+      <div class="card"><h3>วิธีคิดทีละขั้น</h3><div id="steps" aria-live="polite"></div>
+        <div class="srow"><button type="button" id="prev">← ย้อน</button><button type="button" class="pri" id="next"></button></div></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-see"><div class="play">
+  <div class="bd"><div id="sg"></div><div class="read" id="sRead"></div></div>
+  <div class="panel">
+    <div class="card"><div class="eq" id="sEq"></div><p class="mute" id="sEx" style="text-align:center;margin:6px 0 0"></p>
+      <label class="sl">a <input type="range" id="sa" min="-3" max="3" step="0.5"><b id="sav"></b></label>
+      <label class="sl">h <input type="range" id="sh" min="-4" max="4" step="1"><b id="shv"></b></label>
+      <label class="sl">k <input type="range" id="sk" min="-5" max="5" step="1"><b id="skv"></b></label></div>
+    <div class="card"><table class="tbl"><tbody id="sT"></tbody></table></div>
+    <div class="card"><h3>ภารกิจ: ทำให้ทับเส้นประ</h3><div class="msg" id="sMsg" aria-live="polite"></div><div class="srow"><button type="button" class="pri" id="sNew">สุ่มกราฟเป้าหมาย</button><button type="button" id="sOff">เลิกทำภารกิจ</button></div></div>
+  </div>
+</div></section>
+<section class="view" id="v-mock"><div class="fit" id="mk"></div></section>
+<section class="view" id="v-rules"><div class="rule">
+  <div class="card"><h3>1. ดู a ก่อนเสมอ</h3><div class="eq">y = ax² + bx + c</div><ul><li>a เป็นบวก: กราฟหงาย มี<b>ค่าต่ำสุด</b></li><li>a เป็นลบ: กราฟคว่ำ มี<b>ค่าสูงสุด</b></li><li>ไม่คิดเครื่องหมายแล้ว a ยิ่งน้อย กราฟยิ่งกว้าง</li></ul><p class="mute" data-r="p1 p2 p9"></p></div>
+  <div class="card"><h3>2. รูปที่เห็นจุดยอดทันที</h3><div class="eq">y = a(x − h)² + k</div><ul><li>จุดยอดคือ (h, k)</li><li>ในวงเล็บเป็น x + 3 แปลว่า h = −3</li><li>แกนสมมาตรคือเส้นตรง x = h</li></ul><p class="mute" data-r="b1 b2 b6 p3 p6 p7 p8"></p></div>
+  <div class="card"><h3>3. โจทย์ให้รูป ax² + bx + c</h3><div class="eq">x ของจุดยอด = −b / 2a</div><ul><li>แทนค่า x นี้กลับในสมการ จะได้ค่าสูงสุดหรือต่ำสุด</li><li>หรือทำเป็นกำลังสองสมบูรณ์ก็ได้คำตอบเท่ากัน</li></ul><p class="mute" data-r="b5 b7 b8 p4 p5 p9 p14 p17 p18"></p></div>
+  <div class="card"><h3>4. จุดตัดแกน</h3><ul><li>ตัดแกน Y: แทน x = 0 ได้ (0, c)</li><li>ตัดแกน X: แทน y = 0 แล้วแยกตัวประกอบ</li><li>จุดยอดอยู่บนแกน X พอดี แปลว่าตัดแกน X จุดเดียว</li></ul><p class="mute" data-r="b11 p9 p11 p12 p13 p15"></p></div>
+  <div class="card"><h3>5. กราฟสมมาตรช่วยลัด</h3><ul><li>จุดที่สูงเท่ากันอยู่ห่างแกนสมมาตรเท่ากัน</li><li>แกนสมมาตรอยู่กึ่งกลางจุดตัดแกน X ทั้งสอง</li></ul><p class="mute" data-r="b3 b4 b8 p4 p10"></p></div>
+  <div class="card"><h3>6. โจทย์ปัญหา ถามอะไรแน่</h3><ul><li>“มากที่สุด / สูงที่สุดเท่าใด” ตอบค่า <b>y</b> ของจุดยอด</li><li>“เมื่อใด / กว้างเท่าใด / ราคาเท่าใด” มักเริ่มจากค่า <b>x</b></li><li>“ตกถึงพื้น” ให้ความสูง = 0 และตัดเวลาที่ติดลบทิ้ง</li></ul><p class="mute" data-r="b9 b10 p14 p15 p16 p17 p18"></p></div>
+</div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  // #แท็บ ที่ชื่อซ้ำกับ id ขององค์ประกอบ ทำให้เบราว์เซอร์เลื่อนหน้าลงเองตอนเปิด → กลับขึ้นบนสุด
+  const top = () => { if (tabs.some(t => '#' + t.dataset.v === location.hash)) scrollTo(0, 0); };
+  top(); addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = /[?&]from=student/.test(location.search) ? 'https://appkondee.github.io/student/#media' : e.currentTarget.href; // เปิดจากแอปนักเรียน → กลับแอปนักเรียน
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+
+const N = n => { const r = Math.round(n * 100) / 100; return r < 0 ? '−' + (-r) : String(r === 0 ? 0 : r); };
+const pt = (x, y) => '(' + N(x) + ', ' + N(y) + ')';
+const co = a => a === 1 ? '' : a === -1 ? '−' : N(a);
+// a x² + bx + c
+const quad = (a, b, c) => co(a) + 'x²' + (b ? (b > 0 ? ' + ' : ' − ') + (Math.abs(b) === 1 ? '' : N(Math.abs(b))) + 'x' : '') + (c ? (c > 0 ? ' + ' : ' − ') + N(Math.abs(c)) : '');
+// a(x − h)² + k
+const vf = (a, h, k) => co(a) + (h ? '(x ' + (h > 0 ? '− ' : '+ ') + N(Math.abs(h)) + ')²' : 'x²') + (k ? (k > 0 ? ' + ' : ' − ') + N(Math.abs(k)) : '');
+const K1 = 'var(--k1)', K2 = 'var(--k2)', K3 = 'var(--k3)', FV = 'var(--fav)', IK = 'var(--ink)', MT = 'var(--mute)';
+let clipN = 0;
+/* กราฟ: x,y = ช่วงแกน · f = เส้นโค้ง {a,h,k,c,d(เส้นประ),from,to} · p = จุด [x,y,ป้าย,สี,ตำแหน่ง] · vl/hl = เส้นตั้ง/นอน [ค่า,ป้าย,สี] · sg = ส่วนของเส้นตรง · po = รูปปิด */
+function plot(o) {
+  const sm = innerWidth < 600, W = sm ? 330 : (o.w || 520), H = sm ? Math.min(330, o.h || 420) : (o.h || 420), L = o.ax ? 42 : 14, R = 16, T = 16, B = o.ax ? 40 : 14;
+  const [x0, x1] = o.x, [y0, y1] = o.y; let kx = (W - L - R) / (x1 - x0), ky = (H - T - B) / (y1 - y0);
+  if (!o.free) kx = ky = Math.min(kx, ky);
+  const w = L + R + kx * (x1 - x0), h = T + B + ky * (y1 - y0), X = v => L + (v - x0) * kx, Y = v => T + (y1 - v) * ky, id = 'cp' + (++clipN), fs = sm ? 14 : 15;
+  const ln = (a, b, c, d, st) => '<line x1="' + a.toFixed(1) + '" y1="' + b.toFixed(1) + '" x2="' + c.toFixed(1) + '" y2="' + d.toFixed(1) + '" style="' + st + '"/>';
+  const tx = (x, y, t, an, c, z, wt) => '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + an + '" font-size="' + (z || fs) + '" font-weight="' + (wt || 700) + '" style="fill:' + (c || IK) + ';paint-order:stroke;stroke:var(--board);stroke-width:4px;stroke-linejoin:round">' + t + '</text>';
+  let s = '<defs><clipPath id="' + id + '"><rect x="' + L + '" y="' + T + '" width="' + (w - L - R) + '" height="' + (h - T - B) + '"/></clipPath></defs>';
+  const sx = o.sx || (kx < 13 ? 5 : kx < 21 ? 2 : 1), sy = o.sy || (ky < 13 ? 5 : ky < 21 ? 2 : 1);
+  for (let v = Math.ceil(x0 / sx) * sx; v <= x1; v += sx) s += ln(X(v), T, X(v), h - B, 'stroke:var(--line);stroke-width:1');
+  for (let v = Math.ceil(y0 / sy) * sy; v <= y1; v += sy) s += ln(L, Y(v), w - R, Y(v), 'stroke:var(--line);stroke-width:1');
+  s += ln(L, Y(0), w - R, Y(0), 'stroke:var(--ink);stroke-width:2') + ln(X(0), T, X(0), h - B, 'stroke:var(--ink);stroke-width:2');
+  for (let v = Math.ceil(x0 / sx) * sx; v <= x1; v += sx) if (v && v > x0 && v < x1) s += tx(X(v), Y(0) + fs + 3, N(v), 'middle', MT, fs - 2, 400);
+  for (let v = Math.ceil(y0 / sy) * sy; v <= y1; v += sy) if (v && v > y0 && v < y1) s += tx(X(0) - 6, Y(v) + 5, N(v), 'end', MT, fs - 2, 400);
+  if (o.ax) s += tx((L + w - R) / 2, h - 5, o.ax[0], 'middle', IK, fs, 600) + tx(X(0) + 8, T + 6, o.ax[1], 'start', IK, fs, 600);
+  else s += tx(w - 4, Y(0) - 7, 'X', 'end', IK, fs) + tx(X(0) + 9, T + 6, 'Y', 'start', IK, fs);
+  s += '<g clip-path="url(#' + id + ')">';
+  for (const q of o.po || []) s += '<polygon points="' + q[0].map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ') + '" style="fill:' + q[1] + ';fill-opacity:.25;stroke:' + q[1] + ';stroke-width:2"/>';
+  for (const q of o.vl || []) s += ln(X(q[0]), T, X(q[0]), h - B, 'stroke:' + (q[2] || K3) + ';stroke-width:2.5;stroke-dasharray:8 6');
+  for (const q of o.hl || []) s += ln(L, Y(q[0]), w - R, Y(q[0]), 'stroke:' + (q[2] || K3) + ';stroke-width:2.5;stroke-dasharray:8 6');
+  for (const q of o.f || []) { const a = q.from == null ? x0 : q.from, b = q.to == null ? x1 : q.to; let d = ''; for (let i = 0; i <= 160; i++) { const v = a + (b - a) * i / 160, u = q.a * (v - q.h) ** 2 + q.k; d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Math.max(-2e3, Math.min(4e3, Y(u))).toFixed(1); }
+    s += '<path d="' + d + '" style="fill:none;stroke:' + (q.c || K1) + ';stroke-width:' + (q.w || 3.5) + (q.d ? ';stroke-dasharray:3 7;stroke-linecap:round' : '') + '"/>'; }
+  for (const q of o.sg || []) s += ln(X(q[0][0]), Y(q[0][1]), X(q[1][0]), Y(q[1][1]), 'stroke:' + (q[2] || FV) + ';stroke-width:4;stroke-linecap:round');
+  s += '</g>';
+  for (const q of o.vl || []) if (q[1]) s += tx(X(q[0]) + (q[3] || 7), h - B - 8, q[1], q[3] < 0 ? 'end' : 'start', q[2] || K3);
+  for (const q of o.f || []) if (q.t) s += tx(X(q.t[1]), Y(q.t[2]), q.t[0], q.t[3] || 'middle', q.c || K1);
+  for (const q of o.tx || []) s += tx(X(q[0]), Y(q[1]), q[2], 'middle', q[3]);
+  const D = { r: [10, 5, 'start'], l: [-10, 5, 'end'], t: [0, -13, 'middle'], b: [0, 24, 'middle'], tr: [9, -9, 'start'], tl: [-9, -9, 'end'], br: [9, 20, 'start'], bl: [-9, 20, 'end'] };
+  for (const q of o.p || []) { const d = D[q[4] || 'tr'], tw = String(q[2] || '').replace(/<[^>]*>/g, '').length * fs * .5; let px = X(q[0]) + d[0], an = d[2];
+    if (an === 'start' && px + tw > w) { px = w - 2; an = 'end'; } else if (an === 'end' && px - tw < 0) { px = 2; an = 'start'; } else if (an === 'middle') px = Math.max(tw / 2, Math.min(w - tw / 2, px));
+    s += '<circle cx="' + X(q[0]).toFixed(1) + '" cy="' + Y(q[1]).toFixed(1) + '" r="6" style="fill:' + (q[3] || K2) + ';stroke:var(--board);stroke-width:2"/>' + (q[2] ? tx(px, Y(q[1]) + d[1], q[2], an, q[3] || K2) : ''); }
+  return '<svg viewBox="0 0 ' + w.toFixed(0) + ' ' + h.toFixed(0) + '" width="' + (w * 1.2).toFixed(0) + '" role="img" aria-label="' + escH((o.lb || 'กราฟพาราโบลา')) + '">' + s + '</svg>';
+}
+const F = (a, h, k, o) => Object.assign({ a, h, k }, o);
+
+const R3 = Math.sqrt(3);
+const BK = [
+{ g: 4, pg: 20, q: 'กราฟของ y = x² + 3 และ y = x² + 8x + 16 อยู่บนระนาบเดียวกัน <b>จุดยอดทั้งสองห่างกัน</b>กี่หน่วย', ch: ['4 หน่วย', '5 หน่วย', '6 หน่วย', '7 หน่วย'], a: 1,
+  why: ['4 เป็นระยะตามแนวนอนอย่างเดียว', , '6 ไม่ตรงกับระยะจริง ลองใช้พีทาโกรัสกับ 3 และ 4', '7 มาจาก 3 + 4 แต่ต้องวัดเส้นตรงเชื่อมจุดยอด'],
+  steps: ['<b>จุดยอดกราฟแรก</b> y = x² + 3 ได้ (0, 3)', '<b>จุดยอดกราฟที่สอง</b> x² + 8x + 16 = (x + 4)² ได้ (−4, 0)', '<b>หาระยะด้วยพีทาโกรัส</b> แนวนอน 4 แนวตั้ง 3 ระยะ = √(16 + 9) = <b>5 หน่วย</b>'],
+  vis: st => plot({ x: [-9, 5], y: [-2, 9], f: [F(1, 0, 3), F(1, -4, 0, { c: K3 })], po: st > 2 ? [[[[-4, 0], [0, 0], [0, 3]], FV]] : [], tx: st > 2 ? [[-2, -.9, '4', FV], [.5, 1.3, '3', FV], [-2.3, 1.9, '5', K2]] : [], p: [].concat(st ? [[0, 3, '(0, 3)', K2, 'r']] : [], st > 1 ? [[-4, 0, '(−4, 0)', K2, 'bl']] : []), lb: 'พาราโบลาสองเส้นและจุดยอด' }) },
+{ g: 4, pg: 20, q: 'กราฟของ f(x) = 2x² + k เป็นพาราโบลาหงาย โดย k ≥ 0 ถ้ากราฟผ่านจุด (1, 2) ข้อใดเป็น<b>จุดต่ำสุด</b>', ch: ['(0, 0)', '(0, 1)', '(1, 2)', '(2, 1)'], a: 0,
+  n: 'หนังสือพิมพ์ว่า k มากกว่า 0 แต่จุด (1, 2) ทำให้ k = 0 จึงปรับเป็น k ≥ 0 เพื่อให้โจทย์มีคำตอบ',
+  why: [, 'ถ้าจุดต่ำสุดเป็น (0, 1) ที่ x = 1 จะได้ y = 3 ไม่ผ่าน (1, 2)', '(1, 2) เป็นจุดที่กราฟผ่าน ไม่ใช่จุดต่ำสุด', 'รูป 2x² + k มีจุดยอดบนแกน Y เสมอ x ต้องเป็น 0'],
+  steps: ['<b>แทนจุดที่ผ่าน</b> 2 = 2(1)² + k ได้ k = 0', '<b>ดูรูปสมการ</b> 2x² + k มีจุดยอดที่ (0, k)', '<b>สรุป</b> จุดต่ำสุดคือ <b>(0, 0)</b>'],
+  vis: st => plot({ x: [-4, 4], y: [-1, 7], f: st ? [F(2, 0, 0)] : [], p: [[1, 2, '(1, 2)', K3, 'r']].concat(st > 1 ? [[0, 0, '(0, 0)', K2, 'br']] : []), lb: 'กราฟ y = 2x² + k ผ่าน (1, 2)' }) },
+{ g: 4, pg: 21, q: 'พาราโบลาหงายมี (h, k) เป็นจุดต่ำสุด ถ้ากราฟตัดแกน X ที่ (−1, 0) และ (5, 0) แล้ว <b>h</b> เท่ากับเท่าใด', ch: ['0', '1', '2', '3'], a: 2,
+  why: ['h ต้องอยู่กึ่งกลางระหว่าง −1 กับ 5 ไม่ใช่ที่จุดกำเนิด', '1 ห่างจาก −1 อยู่ 2 แต่ห่างจาก 5 อยู่ 4 ไม่ใช่กึ่งกลาง', , '3 เป็นครึ่งหนึ่งของระยะ 6 ต้องนับต่อจาก −1'],
+  steps: ['<b>ใช้ความสมมาตร</b> จุดตัดแกน X สองจุดสูงเท่ากัน (y = 0) จุดยอดจึงอยู่กึ่งกลาง', '<b>หาค่ากึ่งกลาง</b> h = (−1 + 5) / 2 = 4 / 2 = <b>2</b>'],
+  vis: st => plot({ x: [-4, 8], y: [-6, 5], f: [F(.5, 2, -4.5)], vl: st > 1 ? [[2, 'x = 2']] : [], sg: st ? [[[-1, 0], [2, 0]], [[2, 0], [5, 0], K3]] : [], tx: st > 1 ? [[.5, .5, '3', FV], [3.5, .5, '3', K3]] : [], p: [[-1, 0, '(−1, 0)', K2, 'tl'], [5, 0, '(5, 0)', K2, 'tr']], lb: 'พาราโบลาตัดแกน X ที่ −1 และ 5' }) },
+{ g: 4, pg: 21, q: 'พาราโบลาคว่ำผ่านจุด (2, 5) และ (12, 5) ถ้า (h, k) เป็นจุดสูงสุด แล้ว <b>h</b> เท่ากับเท่าใด', ch: ['5', '7', '10', '14'], a: 1,
+  why: ['5 คือครึ่งหนึ่งของระยะ 10 ต้องนับต่อจาก 2', , '10 คือระยะห่างของสองจุด', '14 คือ 2 + 12 ยังไม่ได้หาร 2'],
+  steps: ['<b>สังเกตค่า y</b> ทั้งสองจุดมี y = 5 เท่ากัน จึงเป็นจุดคู่สมมาตร', '<b>แกนสมมาตรอยู่กึ่งกลาง</b> h = (2 + 12) / 2 = <b>7</b>'],
+  vis: st => plot({ x: [-1, 15], y: [-2, 12], f: [F(-.2, 7, 10)], hl: st ? [[5, '', FV]] : [], vl: st > 1 ? [[7, 'x = 7']] : [], p: [[2, 5, '(2, 5)', K2, 'tl'], [12, 5, '(12, 5)', K2, 'tr']], lb: 'พาราโบลาคว่ำผ่านสองจุดที่สูงเท่ากัน' }) },
+{ g: 4, pg: 22, q: 'f(x) = −x² + (k + 5)x + (k² − 10) มีเส้นตรง x = 3 เป็นเส้นสมมาตร ถ้า (a, b) เป็นจุดสูงสุด แล้ว <b>b</b> เท่ากับเท่าใด', ch: ['−4', '0', '6', '14'], a: 1,
+  why: ['ตรวจการแทน x = 3 อีกครั้ง −9 + 18 − 9', , '6 คือค่า k + 5 เป็นสัมประสิทธิ์ของ x', 'ตรวจค่า k² − 10 อีกครั้ง เมื่อ k = 1 ได้ −9'],
+  steps: ['<b>ใช้เส้นสมมาตร</b> −b / 2a = (k + 5) / 2 = 3 → k + 5 = 6 → k = 1', '<b>เขียนสมการใหม่</b> f(x) = −x² + 6x + (1 − 10) = −x² + 6x − 9', '<b>แทน x = 3</b> −9 + 18 − 9 = 0 จุดสูงสุดคือ (3, 0) ดังนั้น <b>b = 0</b>'],
+  vis: st => plot({ x: [-2, 8], y: [-9, 3], f: st > 1 ? [F(-1, 3, 0)] : [], vl: [[3, 'x = 3']], p: st > 2 ? [[3, 0, '(3, 0)', K2, 'tr']] : [], lb: 'กราฟที่มีเส้นสมมาตร x = 3' }) },
+{ g: 4, pg: 22, q: 'f(x) = 2x² + ax + b มีจุดต่ำสุดที่ (1, 1) แล้ว <b>a + b</b> เท่ากับเท่าใด', ch: ['−4', '−1', '2', '3'], a: 1,
+  why: ['−4 คือค่า a อย่างเดียว ต้องบวก b ด้วย', , 'ลองใช้จุดยอด (1, 1) เขียน 2(x − 1)² + 1 แล้วกระจาย', '3 คือค่า b อย่างเดียว ต้องบวก a ด้วย'],
+  steps: ['<b>เขียนจากจุดยอด</b> f(x) = 2(x − 1)² + 1', '<b>กระจาย</b> 2(x² − 2x + 1) + 1 = 2x² − 4x + 3 ได้ a = −4, b = 3', '<b>บวกกัน</b> a + b = −4 + 3 = <b>−1</b>', '<b>ทางลัด</b> แทน (1, 1): 1 = 2 + a + b ได้ a + b = −1 ทันที'],
+  vis: st => plot({ x: [-4, 6], y: [-1, 8], f: st ? [F(2, 1, 1)] : [], p: [[1, 1, '(1, 1)', K2, 'br']].concat(st > 1 ? [[0, 3, 'b = 3', K3, 'l']] : []), lb: 'กราฟจุดต่ำสุด (1, 1)' }) },
+{ g: 4, pg: 23, q: 'f(x) = −x² + ax + b มี (h, k) เป็นจุดสูงสุด ถ้ากราฟผ่าน (1, −7) และ (0, −10) แล้ว <b>h + k</b> เท่ากับเท่าใด', ch: ['−24', '−20', '−8', '−4'], a: 3,
+  why: ['ตรวจค่า a อีกครั้ง −7 = −1 + a − 10', 'ตรวจค่า k อีกครั้ง แทน x = 2 ใน −x² + 4x − 10', '−8 คือ −6 − 2 ค่า h เป็น +2 ไม่ใช่ −2', ],
+  steps: ['<b>แทน (0, −10)</b> ได้ b = −10', '<b>แทน (1, −7)</b> −7 = −1 + a − 10 ได้ a = 4', '<b>หาจุดยอด</b> h = −4 / (−2) = 2 และ k = −4 + 8 − 10 = −6', '<b>บวกกัน</b> h + k = 2 + (−6) = <b>−4</b>'],
+  vis: st => plot({ x: [-5, 8], y: [-14, 2], h: 460, f: st > 1 ? [F(-1, 2, -6)] : [], p: [[0, -10, '(0, −10)', K3, 'l'], [1, -7, '(1, −7)', K3, 'r']].concat(st > 2 ? [[2, -6, '(2, −6)', K2, 't']] : []), lb: 'กราฟผ่าน (0, −10) และ (1, −7)' }) },
+{ g: 4, pg: 23, q: 'f(x) = x² + ax − 15 ถ้า f(1 − √3) = f(1 + √3) แล้ว <b>|a|</b> เท่ากับเท่าใด', ch: ['0', '1', '2', '3'], a: 2,
+  why: ['ถ้า a = 0 แกนสมมาตรคือแกน Y แต่กึ่งกลางของสองจุดคือ x = 1', '1 คือค่า x ของแกนสมมาตร ยังต้องแก้หา a', , 'ลองเลื่อน a ดู จุดทั้งสองสูงไม่เท่ากัน'],
+  steps: ['<b>แปลโจทย์</b> ค่า f เท่ากัน แปลว่าสองจุดสูงเท่ากัน เป็นจุดคู่สมมาตร ลองเลื่อน a ดูได้', '<b>หากึ่งกลาง</b> (1 − √3 + 1 + √3) / 2 = 1 แกนสมมาตรคือ x = 1', '<b>ใช้ −b / 2a</b> −a / 2 = 1 ได้ a = −2 ดังนั้น |a| = <b>2</b> ไม่ต้องแทน √3 เลย'],
+  sl: { min: -4, max: 4, step: 1, v: 0, l: 'a' }, fix: [3, -2],
+  vis: (st, v) => { const f = x => x * x + v * x - 15, p = 1 - R3, q = 1 + R3; return plot({ free: 1, x: [-6, 6], y: [-22, 8], sx: 1, sy: 5, f: [F(1, -v / 2, -15 - v * v / 4)], vl: st > 1 ? [[1, 'x = 1']] : [], sg: [[[p, f(p)], [q, f(q)]]], p: [[p, f(p), '1 − √3', K2, 'l'], [q, f(q), '1 + √3', K2, 'r']], lb: 'กราฟ y = x² + ax − 15' }); },
+  rd: v => { const a = 4 - 2 * R3 + v * (1 - R3) - 15, b = 4 + 2 * R3 + v * (1 + R3) - 15; return 'a = ' + N(v) + ' · ' + (v === -2 ? '<span style="color:var(--ok)">สองจุดสูงเท่ากันพอดี</span>' : 'ความสูง ' + N(a) + ' กับ ' + N(b) + ' ยังไม่เท่ากัน'); } },
+{ g: 5, pg: 108, q: 'โครงเหล็กแขวนดอกไม้รูปพาราโบลา สูงที่สุด 4 เมตร ฐานกว้าง 4 เมตร ถ้าใส่เหล็กยึดขาทั้งสองด้านที่<b>สูงจากพื้น 3 เมตร</b> เหล็กยึดยาวกี่เมตร', ch: ['1.5 เมตร', '2 เมตร', '2.5 เมตร', '3 เมตร'], a: 1,
+  why: ['ลองแทน y = 3 ใน y = −x² + 4 จะได้ x = ±1', , 'ลองแทน y = 3 ใน y = −x² + 4 จะได้ x = ±1', '3 คือความสูงจากพื้น ไม่ใช่ความยาวเหล็ก'],
+  steps: ['<b>วางแกน</b> ให้กึ่งกลางฐานเป็น (0, 0) จุดยอด (0, 4) ปลายฐาน (−2, 0) และ (2, 0)', '<b>ตั้งสมการ</b> y = ax² + 4 แทน (2, 0): 4a + 4 = 0 ได้ a = −1 คือ y = −x² + 4', '<b>แทน y = 3</b> x² = 1 ได้ x = −1 และ 1', '<b>วัดความยาว</b> 1 − (−1) = <b>2 เมตร</b>'],
+  vis: st => plot({ x: [-3.5, 3.5], y: [-.8, 5], f: [F(-1, 0, 4, { from: -2, to: 2, w: 6 })], sg: [[[-1, 3], [1, 3]]], tx: st > 3 ? [[0, 2.5, '2 เมตร', FV]] : [], p: [].concat(st ? [[0, 4, '(0, 4)', K2, 'tr'], [-2, 0, '(−2, 0)', K2, 'tl'], [2, 0, '(2, 0)', K2, 'tr']] : [], st > 2 ? [[-1, 3, '(−1, 3)', K3, 'l'], [1, 3, '(1, 3)', K3, 'r']] : []), lb: 'โครงเหล็กรูปพาราโบลา' }) },
+{ g: 5, pg: 122, q: 'ขาเก้าอี้เป็นพาราโบลาสองอัน อันใหญ่สูง 4 ฟุต แผ่นรองนั่งขนานกับพื้น ชนพาราโบลาใหญ่ที่จุดซึ่งห่างจากแกน √3 ฟุต จุดสูงสุดของพาราโบลาเล็กสูงเท่าแผ่นรองนั่ง <b>ขาพาราโบลาเล็กกว้าง</b>กี่ฟุต', ch: ['1 ฟุต', '2 ฟุต', '1 + √3 ฟุต', '2 + √3 ฟุต'], a: 1,
+  n: 'โจทย์ในหนังสือไม่ได้ให้สมการมา วิธีนี้จึงถือว่าพาราโบลาทั้งสองมีรูปร่างเดียวกับ y = −x² (a = −1)',
+  why: ['1 ฟุต เป็นแค่ครึ่งหนึ่งของความกว้าง', , '√3 ใช้หาความสูงของแผ่นรองนั่ง ไม่ได้เอามาบวกความกว้าง', '√3 ใช้หาความสูงของแผ่นรองนั่ง ไม่ได้เอามาบวกความกว้าง'],
+  steps: ['<b>สมการพาราโบลาใหญ่</b> จุดยอด (0, 4) ได้ y = −x² + 4', '<b>หาความสูงแผ่นรองนั่ง</b> แทน x = √3: y = −3 + 4 = 1 ฟุต', '<b>พาราโบลาเล็ก</b> สูง 1 รูปร่างเดียวกัน วัดจากแกนของตัวเอง y = −x² + 1', '<b>หาความกว้าง</b> y = 0 ได้ x = ±1 กว้าง 1 + 1 = <b>2 ฟุต</b>'],
+  vis: st => plot({ x: [-3, 5], y: [-.8, 5], f: [F(-1, 0, 4, { from: -2, to: 2, w: 5 }), F(-1, 3, 1, { from: 2, to: 4, w: 5, c: K3 })], sg: [[[R3, 1], [4.4, 1], MT]].concat(st > 1 ? [[[R3, 0], [R3, 1], K2]] : [], st > 3 ? [[[2, 0], [4, 0]]] : []), tx: [[3.5, 1.35, 'แผ่นรองนั่ง', MT]].concat(st > 3 ? [[3, .3, '2 ฟุต', FV]] : []), p: [[R3, 1, st > 1 ? '(√3, 1)' : 'ห่างแกน √3', K2, 'l'], [0, 4, st ? '(0, 4)' : 'สูง 4', K2, 'tr']].concat(st > 2 ? [[3, 1, '', K3]] : []), lb: 'ขาเก้าอี้รูปพาราโบลาใหญ่และเล็ก' }) },
+{ g: 5, pg: 134, q: 'กราฟของ y = −ax² + k² เป็นดังรูป ตัดแกน X ที่ −k/3 และ k/3 ถ้า a > 0 แล้ว <b>a</b> เท่ากับเท่าใด', ch: ['3', '6', '9', '12'], a: 2,
+  why: ['ลืมยกกำลังสองตัว 3 (k/3)² = k²/9', '(k/3)² คือ k²/9 ไม่ใช่ k²/6', , 'ลองแทนจุด (k/3, 0) ลงในสมการ'],
+  steps: ['<b>เลือกจุดที่รู้</b> กราฟผ่าน (k/3, 0)', '<b>แทนในสมการ</b> 0 = −a(k/3)² + k² = −ak²/9 + k²', '<b>แก้หา a</b> ak²/9 = k² หารด้วย k² ทั้งสองข้าง (k ไม่เป็น 0) ได้ <b>a = 9</b>'],
+  vis: st => plot({ free: 1, x: [-2, 2], y: [-4, 11], sx: 9, sy: 99, f: [F(-9, 0, 9)], p: [[0, 9, 'k²', IK, 'tr'], [-1, 0, '−k/3', st ? K2 : IK, 'tl'], [1, 0, 'k/3', st ? K2 : IK, 'tr']], lb: 'พาราโบลาคว่ำ จุดยอด (0, k²) ตัดแกน X ที่ −k/3 และ k/3' }) }
+];
+/* โจทย์ฝึกเพิ่ม 18 ข้อ (BK ด้านบน = โจทย์จากหนังสือติว 11 ข้อ) · g = หมวด · a = ข้อถูก (เริ่ม 0) · why = เหตุผลที่ข้ออื่นผิด · vis(st, v) = ภาพหลังดูขั้นที่ st · sl = ตัวเลื่อนทดลอง */
+const G = ['ลักษณะกราฟ', 'จุดยอดและแกนสมมาตร', 'จุดตัดแกน', 'โจทย์ปัญหา'];
+const PR = [
+{ g: 0, q: 'กราฟของสมการใดเป็นพาราโบลา<b>คว่ำ</b>', ch: ['y = x² − 9', 'y = 4 − x²', 'y = (x − 2)² − 5', 'y = 3x² − x'], a: 1,
+  why: ['−9 แค่เลื่อนกราฟลง สัมประสิทธิ์ของ x² ยังเป็น 1', , '−5 คือค่าของจุดยอด สัมประสิทธิ์ของ x² ยังเป็น 1', 'ตัวที่ติดลบคือพจน์ x ไม่ใช่พจน์ x²'],
+  steps: ['<b>ดูเฉพาะหน้า x²</b> กราฟหงายหรือคว่ำขึ้นกับเครื่องหมายของ a เท่านั้น', '<b>จัดรูปให้เห็น a</b> y = 4 − x² คือ y = −x² + 4 ได้ a = −1', '<b>สรุป</b> a เป็นลบ กราฟจึงคว่ำ ตอบ <b>y = 4 − x²</b>'],
+  vis: st => plot({ x: [-6, 6], y: [-10, 6], lb: 'กราฟของตัวเลือกทั้งสี่', f: [F(1, 0, -9, { c: st > 1 ? MT : K1, w: st > 1 ? 2 : 3 }), F(1, 2, -5, { c: st > 1 ? MT : K3, w: st > 1 ? 2 : 3 }), F(3, 1 / 6, -1 / 12, { c: st > 1 ? MT : FV, w: st > 1 ? 2 : 3 }), F(-1, 0, 4, { c: K2, w: st > 1 ? 5 : 3 })], tx: st > 1 ? [[-4.1, 3, 'y = 4 − x²', K2]] : [] }) },
+{ g: 0, q: 'กราฟของสมการใด<b>กว้างที่สุด</b>', ch: ['y = −3x²', 'y = ½x²', 'y = −¼x²', 'y = 2x²'], a: 2,
+  why: ['ไม่คิดเครื่องหมายแล้ว 3 มากที่สุด กราฟนี้จึงแคบที่สุด', '½ ยังมากกว่า ¼ กราฟจึงแคบกว่า', , '2 มากกว่า ½ และ ¼ กราฟจึงแคบกว่า'],
+  steps: ['<b>ตัดเครื่องหมายทิ้งก่อน</b> เครื่องหมายบอกแค่หงายหรือคว่ำ ไม่เกี่ยวกับความกว้าง เหลือ 3, ½, ¼, 2', '<b>ตัวเลขยิ่งน้อย กราฟยิ่งกว้าง</b> เรียงได้ ¼ < ½ < 2 < 3', '<b>สรุป</b> ตอบ <b>y = −¼x²</b>'],
+  vis: st => plot({ x: [-7, 7], y: [-7, 7], lb: 'เปรียบเทียบความกว้างของกราฟ', f: [F(-3, 0, 0, { c: MT, t: ['−3x²', .4, -6.4, 'end'] }), F(.5, 0, 0, { c: K1, t: ['½x²', 4.1, 6, 'start'] }), F(2, 0, 0, { c: K3, t: ['2x²', 1.4, 6, 'end'] }), F(-.25, 0, 0, { c: K2, w: st > 1 ? 6 : 3.5, t: ['−¼x²', 5.4, -5.6, 'end'] })] }) },
+{ g: 1, q: '<b>จุดยอด</b>ของกราฟ y = −2(x + 3)² + 5 คือข้อใด', ch: ['(3, 5)', '(−3, 5)', '(−3, −5)', '(3, −5)'], a: 1,
+  why: ['x + 3 คือ x − (−3) ค่า h จึงเป็น −3', , 'ค่า k อ่านตามเครื่องหมายได้เลย คือ +5', 'สลับเครื่องหมายครบทั้งสองตัว ที่ถูกต้องสลับเฉพาะ h'],
+  steps: ['<b>เทียบกับรูปมาตรฐาน</b> y = a(x − h)² + k', '<b>หา h</b> x + 3 = x − (−3) ได้ h = −3', '<b>หา k</b> k = 5 จุดยอดคือ <b>(−3, 5)</b> และเป็นจุดสูงสุดเพราะ a = −2'],
+  vis: st => plot({ x: [-8, 4], y: [-5, 7], f: st ? [F(-2, -3, 5)] : [], vl: st > 1 ? [[-3, 'x = −3']] : [], p: st > 2 ? [[-3, 5, '(−3, 5)', K2, 't']] : [], lb: 'กราฟ y = −2(x + 3)² + 5' }) },
+{ g: 1, q: '<b>แกนสมมาตร</b>ของกราฟ y = x² − 6x + 5 คือเส้นตรงใด', ch: ['x = −3', 'x = 3', 'x = 5', 'x = 6'], a: 1,
+  why: ['ลืมเครื่องหมายลบในสูตร −b / 2a โดย b = −6', , '5 คือค่า c เป็นจุดตัดแกน Y', '6 ยังไม่ได้หารด้วย 2a'],
+  steps: ['<b>อ่านค่า</b> a = 1, b = −6, c = 5', '<b>ใช้สูตร</b> x = −b / 2a = −(−6) / 2 = 3', '<b>ตรวจกับจุดตัดแกน X</b> (x − 1)(x − 5) = 0 ได้ 1 กับ 5 กึ่งกลางคือ 3 ตรงกัน ตอบ <b>x = 3</b>'],
+  vis: st => plot({ x: [-2, 8], y: [-5, 7], f: [F(1, 3, -4)], vl: st > 1 ? [[3, 'x = 3']] : [], p: st > 2 ? [[1, 0, '1', K2, 'bl'], [5, 0, '5', K2, 'br']] : [], lb: 'กราฟ y = x² − 6x + 5' }) },
+{ g: 1, q: '<b>ค่าต่ำสุด</b>ของ y = x² + 4x − 1 เท่ากับเท่าใด', ch: ['−5', '−2', '−1', '11'], a: 0,
+  why: [, '−2 คือค่า x ของจุดยอด โจทย์ถามค่า y', '−1 คือค่า y เมื่อ x = 0 ไม่ใช่จุดต่ำสุด', '11 ได้จากแทน x = 2 ซึ่งลืมเครื่องหมายลบใน −b / 2a'],
+  steps: ['<b>a = 1 เป็นบวก</b> กราฟหงาย มีค่าต่ำสุดที่จุดยอด', '<b>หา x ของจุดยอด</b> x = −4 / 2 = −2', '<b>แทนค่ากลับ</b> y = (−2)² + 4(−2) − 1 = 4 − 8 − 1 = <b>−5</b>', '<b>ตรวจด้วยกำลังสองสมบูรณ์</b> x² + 4x + 4 − 4 − 1 = (x + 2)² − 5 ค่าต่ำสุดคือ −5 ตรงกัน'],
+  vis: st => plot({ x: [-7, 4], y: [-6, 6], f: [F(1, -2, -5)], vl: st > 1 ? [[-2, 'x = −2', K3, -7]] : [], p: [[0, -1, '(0, −1)', MT, 'r']].concat(st > 2 ? [[-2, -5, '(−2, −5)', K2, 'r']] : []), lb: 'กราฟ y = x² + 4x − 1' }) },
+{ g: 0, q: 'เลื่อนกราฟ y = x² ไปทาง<b>ซ้าย 4 หน่วย</b> และ<b>ขึ้น 3 หน่วย</b> ได้กราฟของสมการใด', ch: ['y = (x − 4)² + 3', 'y = (x + 4)² + 3', 'y = (x + 3)² + 4', 'y = (x + 4)² − 3'], a: 1,
+  why: ['(x − 4)² มีจุดยอดที่ x = 4 คือเลื่อนไปทางขวา', , 'สลับที่กัน เลขในวงเล็บเป็นการเลื่อนซ้ายขวา', '−3 คือเลื่อนลง'],
+  steps: ['<b>ตามจุดยอดไป</b> เริ่มที่ (0, 0) ไปซ้าย 4 ได้ (−4, 0)', '<b>ขึ้น 3</b> จุดยอดใหม่คือ (−4, 3) ดังนั้น h = −4, k = 3', '<b>แทนในรูปมาตรฐาน</b> y = (x − (−4))² + 3 = <b>(x + 4)² + 3</b>'],
+  vis: st => plot({ x: [-8, 4], y: [-1, 10], f: [F(1, 0, 0, { d: st > 0 })].concat(st > 2 ? [F(1, -4, 3, { c: K2 })] : []), sg: st ? [[[0, 0], [-4, 0]]].concat(st > 1 ? [[[-4, 0], [-4, 3]]] : []) : [], p: [[0, 0, '(0, 0)', K1, 'br']].concat(st === 1 ? [[-4, 0, '(−4, 0)', FV, 't']] : st > 1 ? [[-4, 3, '(−4, 3)', K2, 'bl']] : []), lb: 'การเลื่อนกราฟ' }) },
+{ g: 1, q: 'กราฟในรูปเป็นกราฟของสมการใด', ch: ['y = (x + 2)² − 3', 'y = (x − 2)² − 3', 'y = −(x − 2)² − 3', 'y = (x − 2)² + 3'], a: 1,
+  why: ['สมการนี้มีจุดยอด (−2, −3) อยู่ทางซ้ายของแกน Y', , 'a = −1 กราฟต้องคว่ำ แต่ในรูปหงาย', 'สมการนี้มีจุดยอด (2, 3) อยู่เหนือแกน X'],
+  steps: ['<b>อ่านจุดยอดจากรูป</b> คือ (2, −3) ได้ h = 2, k = −3', '<b>ดูทิศ</b> กราฟหงาย a เป็นบวก เหลือ y = (x − 2)² − 3', '<b>ตรวจด้วยอีกจุด</b> x = 0: (0 − 2)² − 3 = 1 ตรงกับจุด (0, 1) ในรูป ตอบ <b>y = (x − 2)² − 3</b>'],
+  vis: st => plot({ x: [-4, 8], y: [-5, 7], f: [F(1, 2, -3)], p: [[2, -3, st ? '(2, −3)' : '', K2, 'b'], [0, 1, '(0, 1)', st > 2 ? K3 : IK, 'l']], lb: 'พาราโบลาหงาย จุดยอด (2, −3) ผ่าน (0, 1)' }) },
+{ g: 1, q: 'พาราโบลามีจุดยอด (1, 8) และผ่านจุด (3, 0) ถ้าสมการคือ y = a(x − h)² + k แล้ว <b>a</b> เท่ากับเท่าใด', ch: ['−4', '−2', '2', '4'], a: 1,
+  why: ['−4 มาจากลืมยกกำลังสอง (3 − 1)² ต้องเป็น 4', , 'ย้ายข้างแล้วลืมเครื่องหมาย กราฟนี้คว่ำ a ต้องเป็นลบ', 'กราฟลงจากจุดยอดไปหา (3, 0) จึงคว่ำ a ต้องเป็นลบ'],
+  steps: ['<b>แทนจุดยอด</b> h = 1, k = 8 ได้ y = a(x − 1)² + 8', '<b>แทนจุดที่ผ่าน</b> 0 = a(3 − 1)² + 8 = 4a + 8', '<b>แก้สมการ</b> 4a = −8 ได้ <b>a = −2</b>'],
+  vis: st => plot({ x: [-4, 6], y: [-2, 10], f: st > 2 ? [F(-2, 1, 8)] : [], p: [[1, 8, '(1, 8)', K2, 'tr'], [3, 0, '(3, 0)', K3, 'tr']].concat(st > 2 ? [[-1, 0, '(−1, 0)', MT, 'tl']] : []), lb: 'จุดยอด (1, 8) และจุด (3, 0)' }) },
+{ g: 2, one: 1, q: 'กำหนด y = −x² + 2x + 3 ข้อใด<b>ไม่ถูกต้อง</b>', ch: ['จุดยอดคือ (1, 4)', 'ตัดแกน X ที่ (−1, 0) และ (3, 0)', 'ตัดแกน Y ที่ (0, 3)', 'ค่าต่ำสุดของ y คือ 4'], a: 3,
+  why: ['ถูกต้อง: x = −2 / (−2) = 1 และ y = −1 + 2 + 3 = 4', 'ถูกต้อง: −(x + 1)(x − 3) = 0', 'ถูกต้อง: แทน x = 0 ได้ y = 3', ],
+  steps: ['<b>จุดยอด</b> x = −b / 2a = −2 / (−2) = 1 แทนได้ y = 4 จุดยอด (1, 4)', '<b>จุดตัดแกน X</b> −x² + 2x + 3 = 0 → (x + 1)(x − 3) = 0 → x = −1, 3', '<b>จุดตัดแกน Y</b> x = 0 ได้ (0, 3)', '<b>ดูเครื่องหมาย a</b> a = −1 กราฟคว่ำ 4 จึงเป็น<b>ค่าสูงสุด</b> ไม่ใช่ค่าต่ำสุด ข้อที่ไม่ถูกต้องคือ <b>ค่าต่ำสุดของ y คือ 4</b>'],
+  vis: st => plot({ x: [-4, 6], y: [-5, 6], f: [F(-1, 1, 4)], hl: st > 3 ? [[4, '', FV]] : [], p: [].concat(st ? [[1, 4, '(1, 4)' + (st > 3 ? ' สูงสุด' : ''), K2, 'tr']] : [], st > 1 ? [[-1, 0, '−1', K3, 'tl'], [3, 0, '3', K3, 'tr']] : [], st > 2 ? [[0, 3, '(0, 3)', K1, 'l']] : []), lb: 'กราฟ y = −x² + 2x + 3' }) },
+{ g: 1, q: 'กราฟ y = 2(x − 3)² + 1 ผ่านจุด (1, 9) กราฟนี้ต้องผ่านจุดใดด้วย', ch: ['(−1, 9)', '(4, 9)', '(5, 9)', '(6, 9)'], a: 2,
+  why: ['(−1, 9) สะท้อนข้ามแกน Y แต่แกนสมมาตรคือ x = 3', '4 ห่างจาก 3 แค่ 1 หน่วย แต่จุด (1, 9) ห่าง 2 หน่วย', , '6 ห่างจาก 3 ถึง 3 หน่วย'],
+  steps: ['<b>หาแกนสมมาตร</b> จุดยอด (3, 1) แกนคือ x = 3', '<b>วัดระยะ</b> x = 1 อยู่ห่างแกน 2 หน่วย', '<b>ไปอีกฝั่งเท่ากัน</b> 3 + 2 = 5 ที่ความสูงเดิม ได้ <b>(5, 9)</b>'],
+  vis: st => plot({ x: [-2, 8], y: [-1, 11], f: [F(2, 3, 1)], vl: st ? [[3, 'x = 3']] : [], sg: st > 1 ? [[[1, 9], [3, 9]]].concat(st > 2 ? [[[3, 9], [5, 9]]] : []) : [], tx: st > 1 ? [[2, 9.35, '2', FV]].concat(st > 2 ? [[4, 9.35, '2', FV]] : []) : [], p: [[1, 9, '(1, 9)', K2, 'l']].concat(st > 2 ? [[5, 9, '(5, 9)', K2, 'r']] : []), lb: 'จุดสมมาตรบนกราฟ' }) },
+{ g: 2, q: 'กราฟ y = x² − 6x + c ตัดแกน X <b>เพียงจุดเดียว</b> ค่า c เท่ากับเท่าใด', ch: ['−9', '3', '6', '9'], a: 3,
+  why: ['ถ้า c = −9 จุดยอดอยู่ที่ y = −18 กราฟตัดแกน X สองจุด', '3 คือค่า x ของจุดยอด ยังไม่ใช่ c', 'ถ้า c = 6 จุดยอดอยู่ที่ y = −3 ยังตัดสองจุด', ],
+  steps: ['<b>แปลโจทย์</b> ตัดแกน X จุดเดียว แปลว่าจุดยอดอยู่บนแกน X (y = 0) ลองเลื่อน c ดูได้', '<b>หา x ของจุดยอด</b> x = 6 / 2 = 3', '<b>ให้ y = 0</b> 3² − 6(3) + c = 0 → 9 − 18 + c = 0 → <b>c = 9</b>'],
+  sl: { min: 0, max: 12, step: 1, v: 5, l: 'c' }, fix: [3, 9],
+  vis: (st, v) => plot({ x: [-2, 8], y: [-10, 8], h: 460, f: [F(1, 3, v - 9)], p: [[3, v - 9, pt(3, v - 9), K2, 'br']], vl: st > 1 ? [[3, '']] : [], lb: 'กราฟเมื่อเปลี่ยนค่า c' }),
+  rd: v => 'c = ' + v + ' · ' + (v < 9 ? 'ตัดแกน X 2 จุด' : v === 9 ? '<span style="color:var(--ok)">แตะแกน X จุดเดียวพอดี</span>' : 'ไม่ตัดแกน X') },
+{ g: 2, q: 'กราฟ y = x² − 2x − 8 ตัดแกน X ที่จุด A และ B <b>AB ยาว</b>กี่หน่วย', ch: ['2', '4', '6', '8'], a: 2,
+  why: ['2 มาจาก 4 − 2 ลืมว่าจุดหนึ่งอยู่ที่ −2', '4 เป็นระยะจากจุดกำเนิดถึงจุดตัดด้านขวาเท่านั้น', , '8 คือค่า c ไม่เกี่ยวกับระยะ AB'],
+  steps: ['<b>ให้ y = 0</b> x² − 2x − 8 = 0', '<b>แยกตัวประกอบ</b> (x + 2)(x − 4) = 0 ได้ x = −2 และ x = 4', '<b>หาระยะ</b> 4 − (−2) = <b>6 หน่วย</b>'],
+  vis: st => plot({ x: [-5, 7], y: [-10, 5], h: 440, f: [F(1, 1, -9)], sg: st > 2 ? [[[-2, 0], [4, 0]]] : [], tx: st > 2 ? [[1, .5, '6 หน่วย', FV]] : [], p: st > 1 ? [[-2, 0, 'A(−2, 0)', K2, 'tl'], [4, 0, 'B(4, 0)', K2, 'tr']] : [], lb: 'กราฟ y = x² − 2x − 8' }) },
+{ g: 2, q: 'กราฟ y = x² − 4x − 5 ตัดแกน X ที่ A และ B มีจุดยอดคือ V รูปสามเหลี่ยม ABV มี<b>พื้นที่</b>กี่ตารางหน่วย', ch: ['15', '27', '30', '54'], a: 1,
+  why: ['15 ใช้ความสูง 5 จากจุดตัดแกน Y ต้องใช้จุดยอด', , '30 มาจาก 6 × 5 ใช้ความสูงผิดและลืมคูณ ½', '54 มาจาก 6 × 9 ลืมคูณ ½'],
+  steps: ['<b>หา A, B</b> (x + 1)(x − 5) = 0 ได้ −1 กับ 5 ฐานยาว 5 − (−1) = 6', '<b>หา V</b> x = 4 / 2 = 2 และ y = 4 − 8 − 5 = −9 ได้ V(2, −9)', '<b>ความสูงคือระยะถึงแกน X</b> เท่ากับ 9 (ความยาวไม่ติดลบ)', '<b>หาพื้นที่</b> ½ × 6 × 9 = <b>27</b>'],
+  vis: st => plot({ x: [-4, 8], y: [-11, 4], h: 460, f: [F(1, 2, -9)], po: st > 3 ? [[[[-1, 0], [5, 0], [2, -9]], FV]] : [], sg: [].concat(st ? [[[-1, 0], [5, 0], FV]] : [], st > 2 ? [[[2, 0], [2, -9], K3]] : []), tx: [].concat(st ? [[3.4, .5, 'ฐาน 6', FV]] : [], st > 2 ? [[2.9, -4, 'สูง 9', K3]] : []), p: [].concat(st ? [[-1, 0, 'A', K2, 'tl'], [5, 0, 'B', K2, 'tr']] : [], st > 1 ? [[2, -9, 'V(2, −9)', K2, 'b']] : []), lb: 'สามเหลี่ยม ABV บนกราฟ' }) },
+{ g: 3, q: 'ปาลูกบอลขึ้นจากดาดฟ้า ความสูงจากพื้น h เมตร เมื่อเวลาผ่านไป t วินาที คือ h = −5t² + 20t + 25 ลูกบอลขึ้นไปได้<b>สูงที่สุดกี่เมตร</b>', ch: ['2', '20', '25', '45'], a: 3,
+  why: ['2 คือเวลา (วินาที) ที่ขึ้นถึงจุดสูงสุด', '20 คือความสูงที่เพิ่มจากดาดฟ้า ยังไม่รวม 25 เมตร', '25 คือความสูงตอนเริ่มปา (t = 0)', ],
+  steps: ['<b>a = −5 กราฟคว่ำ</b> จุดยอดคือจุดสูงสุด', '<b>หาเวลา</b> t = −20 / (2 × −5) = 2 วินาที', '<b>แทนกลับหาความสูง</b> −5(4) + 20(2) + 25 = −20 + 40 + 25 = <b>45 เมตร</b>'],
+  sl: { min: 0, max: 5, step: .5, v: 0, l: 't (วินาที)' }, fix: [2, 2],
+  vis: (st, v) => plot({ free: 1, x: [0, 6], y: [0, 50], sx: 1, sy: 10, ax: ['เวลา t (วินาที)', 'ความสูง h (เมตร)'], f: [F(-5, 2, 45, { from: 0, to: 5, d: st < 1 })], vl: st > 1 ? [[2, 't = 2']] : [], p: [[v, -5 * v * v + 20 * v + 25, N(-5 * v * v + 20 * v + 25) + ' ม.', K2, v > 3.5 ? 'tr' : v < .5 ? 'r' : 't']], lb: 'ความสูงของลูกบอลกับเวลา' }),
+  rd: v => 't = ' + N(v) + ' วินาที ลูกบอลสูง ' + N(-5 * v * v + 20 * v + 25) + ' เมตร' },
+{ g: 3, q: 'จากข้อที่แล้ว h = −5t² + 20t + 25 ลูกบอล<b>ตกถึงพื้น</b>เมื่อเวลาผ่านไปกี่วินาที', ch: ['2', '4', '5', '9'], a: 2,
+  why: ['2 คือเวลาที่ขึ้นถึงจุดสูงสุด', 'เมื่อ t = 4 ลูกบอลกลับมาสูง 25 เมตรเท่าดาดฟ้า ยังไม่ถึงพื้น', , 't = 9 แทนแล้วได้ความสูงติดลบ คือเลยเวลาตกถึงพื้นไปแล้ว'],
+  steps: ['<b>ถึงพื้น แปลว่า h = 0</b> −5t² + 20t + 25 = 0', '<b>หารด้วย −5</b> t² − 4t − 5 = 0', '<b>แยกตัวประกอบ</b> (t − 5)(t + 1) = 0 ได้ t = 5 หรือ t = −1', '<b>เลือกคำตอบ</b> เวลาติดลบไม่ได้ ตอบ <b>5 วินาที</b>'],
+  sl: { min: 0, max: 5, step: .5, v: 2, l: 't (วินาที)' }, fix: [3, 5],
+  vis: (st, v) => plot({ free: 1, x: [-1.5, 6], y: [-5, 50], sx: 1, sy: 10, ax: ['เวลา t (วินาที)', 'ความสูง h (เมตร)'], f: [F(-5, 2, 45, { from: 0, to: 5 })].concat(st > 2 ? [F(-5, 2, 45, { from: -1.2, to: 0, d: 1, c: MT })] : []), p: [[v, -5 * v * v + 20 * v + 25, st > 2 && v === 5 ? 't = 5' : '', K2, 'tr']].concat(st > 2 ? [[-1, 0, 't = −1 ใช้ไม่ได้', MT, 'tr']] : []), lb: 'ความสูงของลูกบอลกับเวลา' }),
+  rd: v => 't = ' + N(v) + ' วินาที ลูกบอลสูง ' + N(-5 * v * v + 20 * v + 25) + ' เมตร' },
+{ g: 3, q: 'ซุ้มประตูรูปพาราโบลา สูง 8 เมตรที่กึ่งกลาง และฐานกว้าง 8 เมตร ณ จุดที่<b>ห่างจากกึ่งกลางฐาน 2 เมตร</b> ซุ้มสูงกี่เมตร', ch: ['2', '4', '6', '7'], a: 2,
+  why: ['2 คือความสูงที่หายไปจากยอดซุ้ม ต้องเอาไปลบจาก 8', '4 คิดเหมือนขอบซุ้มเป็นเส้นตรง แต่ซุ้มเป็นเส้นโค้ง', , 'แทน x = 2 ใน y = −½x² + 8 ให้ครบ ½ × 4 = 2 ไม่ใช่ 1'],
+  steps: ['<b>วางแกนให้ง่าย</b> ให้กึ่งกลางฐานเป็น (0, 0) จุดยอดคือ (0, 8) ปลายฐานคือ (−4, 0) และ (4, 0)', '<b>ตั้งสมการ</b> y = ax² + 8 แทน (4, 0) ได้ 16a + 8 = 0 → a = −½', '<b>แทน x = 2</b> y = −½(4) + 8 = <b>6 เมตร</b>'],
+  vis: st => plot({ x: [-6, 6], y: [-1, 10], f: [F(-.5, 0, 8, { from: -4, to: 4, w: 6 })], sg: st > 2 ? [[[2, 0], [2, 6]]] : [], p: [].concat(st ? [[0, 8, '(0, 8)', K2, 'tr'], [4, 0, '(4, 0)', K2, 'tr'], [-4, 0, '(−4, 0)', K2, 'tl']] : [], st > 2 ? [[2, 6, '(2, 6)', K3, 'r']] : []), lb: 'ซุ้มประตูพาราโบลา' }) },
+{ g: 3, q: 'มีรั้วยาว 40 เมตร ล้อมแปลงผักสี่เหลี่ยมมุมฉาก<b>สามด้าน</b> อีกด้านติดกำแพง แปลงผักมี<b>พื้นที่มากที่สุด</b>กี่ตารางเมตร', ch: ['100', '200', '300', '400'], a: 1,
+  why: ['100 มาจาก 10 × 10 คือคิดว่าล้อมทั้งสี่ด้าน', , '300 ทำไม่ได้ ลองเลื่อน x ดู พื้นที่ไม่เคยเกิน 200', '400 มาจาก 20 × 20 ต้องใช้รั้ว 60 เมตร'],
+  steps: ['<b>ตั้งตัวแปร</b> ด้านที่ตั้งฉากกับกำแพงยาว x สองด้าน ด้านที่ขนานกำแพงยาว 40 − 2x', '<b>เขียนพื้นที่</b> A = x(40 − 2x) = −2x² + 40x', '<b>หาจุดยอด</b> x = −40 / (2 × −2) = 10 ดังนั้นอีกด้านยาว 20', '<b>หาพื้นที่</b> 10 × 20 = <b>200 ตารางเมตร</b>'],
+  sl: { min: 1, max: 19, step: 1, v: 4, l: 'x (เมตร)' }, fix: [3, 10],
+  vis: (st, v) => { const u = 40 - 2 * v, z = 7, w = 330, x0 = (w - u * z) / 2; return '<svg viewBox="0 0 330 190" width="420" role="img" aria-label="แปลงผักติดกำแพง"><rect x="5" y="4" width="320" height="16" style="fill:var(--mute)"/><text x="165" y="17" text-anchor="middle" font-size="13" font-weight="700" style="fill:var(--bg)">กำแพง</text><rect x="' + x0 + '" y="20" width="' + u * z + '" height="' + v * z + '" style="fill:var(--k3);fill-opacity:.25"/><path d="M' + x0 + ' 20V' + (20 + v * z) + 'H' + (x0 + u * z) + 'V20" style="fill:none;stroke:var(--k2);stroke-width:4"/><text x="' + Math.max(16, x0 - 14) + '" y="' + (25 + v * z / 2) + '" text-anchor="middle" font-size="15" font-weight="700">' + v + '</text><text x="165" y="' + (v * z + 38) + '" text-anchor="middle" font-size="15" font-weight="700">' + u + '</text></svg>' + (st > 1 ? plot({ free: 1, h: 270, x: [0, 21], y: [0, 230], sx: 5, sy: 50, ax: ['x (เมตร)', 'พื้นที่ (ตร.ม.)'], f: [F(-2, 10, 200, { from: 0, to: 20 })], p: [[v, v * u, '', K2, 't']], lb: 'กราฟพื้นที่' }) : ''); },
+  rd: v => 'x = ' + v + ' อีกด้าน ' + (40 - 2 * v) + ' พื้นที่ ' + v * (40 - 2 * v) + ' ตร.ม.' },
+{ g: 3, q: 'ร้านขายน้ำแก้วละ 20 บาท ขายได้วันละ 60 แก้ว ถ้าขึ้นราคาทุก 1 บาท จะขายได้น้อยลง 2 แก้ว ร้านนี้มี<b>รายได้มากที่สุด</b>วันละกี่บาท', ch: ['1,200', '1,250', '1,500', '1,800'], a: 1,
+  why: ['1,200 คือรายได้ตอนยังไม่ขึ้นราคา (20 × 60)', , '1,500 มาจาก 25 × 60 ลืมว่าขึ้นราคาแล้วขายได้น้อยลง', '1,800 มาจาก 30 × 60 ลืมว่าขึ้นราคาแล้วขายได้น้อยลง'],
+  steps: ['<b>ตั้งตัวแปร</b> ขึ้นราคา x บาท ราคาเป็น 20 + x ขายได้ 60 − 2x แก้ว', '<b>เขียนรายได้</b> R = (20 + x)(60 − 2x) = −2x² + 20x + 1,200', '<b>หาจุดยอด</b> x = −20 / (2 × −2) = 5 ขายแก้วละ 25 บาท ได้ 50 แก้ว', '<b>หารายได้</b> 25 × 50 = <b>1,250 บาท</b>'],
+  sl: { min: 0, max: 15, step: 1, v: 0, l: 'ขึ้นราคา x (บาท)' }, fix: [3, 5],
+  vis: (st, v) => plot({ free: 1, x: [0, 16], y: [0, 1500], sx: 5, sy: 500, ax: ['ขึ้นราคา x (บาท)', 'รายได้ (บาท)'], f: st > 1 ? [F(-2, 5, 1250, { from: 0, to: 15 })] : [], vl: st > 2 ? [[5, 'x = 5']] : [], p: [[v, (20 + v) * (60 - 2 * v), ((20 + v) * (60 - 2 * v)).toLocaleString('en-US'), K2, 't']], lb: 'รายได้เมื่อขึ้นราคา' }),
+  rd: v => 'แก้วละ ' + (20 + v) + ' บาท × ' + (60 - 2 * v) + ' แก้ว = ' + ((20 + v) * (60 - 2 * v)).toLocaleString('en-US') + ' บาท' }
+];
+
+// เรียงฝึกเพิ่มตามหมวด · data-r ในหน้าสรุป: b = ข้อในหนังสือ, p = ลำดับใน PR → แปลงเป็นเลขข้อจริง
+const Q = BK.concat(PR.map((q, i) => [q, i]).sort((a, b) => a[0].g - b[0].g || a[1] - b[1]).map(x => x[0]));
+document.querySelectorAll('[data-r]').forEach(e => { e.textContent = 'ใช้ในข้อ ' + e.dataset.r.split(' ').map(t => Q.indexOf((t[0] === 'b' ? BK : PR)[+t.slice(1) - 1]) + 1).sort((a, b) => a - b).join(', '); });
+
+/* ---------- ทำโจทย์ทีละข้อ ---------- */
+let S = { i: 0, st: Q.map(() => 0), pk: Q.map(() => -1), v: Q.map(q => q.sl ? q.sl.v : 0) }, V = { a: 1, h: 0, k: 0, t: null };
+UNDO.get = () => ({ S, V, tab }); UNDO.set = o => { S = o.S; V = o.V; if (tab !== o.tab && (o.tab === 'solve' || o.tab === 'see')) showTab(o.tab); else if (tab !== 'solve' && tab !== 'see') showTab(o.tab); draw(); see(); };
+let tab = 'solve';
+const SETS = [['หนังสือหน้า 20–23', 0, 8], ['ข้อสอบท้ายเล่ม', 8, 11], ['ฝึกเพิ่ม', 11, Q.length]];
+const nav = () => { const k = SETS.findIndex(x => S.i < x[2]); $('qnav').innerHTML = '<div class="set">' + SETS.map((x, i) => '<button type="button" data-i="' + x[1] + '" class="' + (i === k ? 'on' : '') + '">' + x[0] + '</button>').join('') + '</div><div>' + Q.map((q, i) => i >= SETS[k][1] && i < SETS[k][2] ? '<button type="button" data-i="' + i + '" aria-label="ข้อ ' + (i + 1) + '" class="' + (i === S.i ? 'on ' : '') + (S.pk[i] === q.a ? 'done' : '') + '">' + (i + 1) + '</button>' : '').join('') + '</div>'; };
+function board() {
+  const q = Q[S.i], st = S.st[S.i], v = S.v[S.i];
+  $('board').innerHTML = '<div id="gv">' + q.vis(st, v) + '</div>' + (q.sl ? '<label class="sl">' + q.sl.l + ' <input type="range" id="qs" min="' + q.sl.min + '" max="' + q.sl.max + '" step="' + q.sl.step + '" value="' + v + '"><b id="qsv">' + N(v) + '</b></label><div class="read" id="qr">' + q.rd(v) + '</div>' : '');
+  if (q.sl) $('qs').oninput = e => { const n = +e.target.value; S.v[S.i] = n; $('gv').innerHTML = q.vis(S.st[S.i], n); $('qsv').textContent = N(n); $('qr').innerHTML = q.rd(n); };
+}
+function draw() {
+  const q = Q[S.i], st = S.st[S.i], pk = S.pk[S.i], n = q.steps.length;
+  nav();
+  $('qh').textContent = 'ข้อ ' + (S.i + 1) + ' · ' + (q.pg ? 'หนังสือหน้า ' + q.pg : G[q.g]); $('qt').innerHTML = q.q;
+  $('ch').className = 'four' + (q.one ? ' one' : '');
+  $('ch').innerHTML = q.ch.map((c, i) => '<button type="button" data-c="' + i + '" class="' + (pk === i ? (i === q.a ? 'ok' : 'bad') : '') + '">' + (i + 1) + '. ' + c + '</button>').join('');
+  $('msg').className = 'msg ' + (pk < 0 ? '' : pk === q.a ? 'ok' : 'bad');
+  $('msg').textContent = pk < 0 ? '' : pk === q.a ? '✓ ถูกต้อง' : '✗ ' + q.why[pk] + ' ลองใหม่ได้';
+  $('nt').textContent = q.n || ''; $('nt').hidden = !q.n;
+  $('steps').innerHTML = st ? q.steps.slice(0, st).map((s, i) => '<div class="st' + (i === st - 1 ? ' cur' : '') + '">' + s + '</div>').join('') : '<p class="mute" style="margin:0">ลองคิดเองก่อน ถ้าติดให้กดดูทีละขั้น</p>';
+  $('prev').disabled = !st; $('next').textContent = st < n ? (st ? 'ขั้นต่อไป (' + st + '/' + n + ')' : 'ดูขั้นที่ 1') : S.i < Q.length - 1 ? 'ข้อต่อไป →' : 'ไปสนามสอบ →';
+  board();
+}
+const goQ = i => { UNDO.push(); S.i = i; draw(); };
+$('qnav').onclick = e => { const b = e.target.closest('button'); if (b) goQ(+b.dataset.i); };
+$('ch').onclick = e => { const b = e.target.closest('button'); if (!b) return; const c = +b.dataset.c; if (S.pk[S.i] === c) return; UNDO.push(); S.pk[S.i] = c; beep(c === Q[S.i].a); draw(); };
+function setStep(d) {
+  const q = Q[S.i], st = S.st[S.i];
+  if (d > 0 && st >= q.steps.length) { if (S.i < Q.length - 1) goQ(S.i + 1); else showTab('mock'); return; }
+  if (d < 0 && !st) return;
+  UNDO.push(); S.st[S.i] = st + d; if (q.fix && d > 0 && st + 1 === q.fix[0]) S.v[S.i] = q.fix[1]; draw();
+}
+$('next').onclick = () => setStep(1); $('prev').onclick = () => setStep(-1);
+document.addEventListener('keydown', e => { if (tab !== 'solve' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); setStep(1); } if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); setStep(-1); } });
+
+/* ---------- ปรับกราฟเอง ---------- */
+function roots(a, h, k) { const d = -k / a; if (d < 0) return []; if (!d) return [h]; const r = Math.sqrt(d); return [h - r, h + r]; }
+const ap = v => Math.abs(v * 100 - Math.round(v * 100)) < 1e-9 ? N(v) : '≈ ' + N(v);
+function see() {
+  const { a, h, k, t } = V; $('sa').value = a; $('sh').value = h; $('sk').value = k; $('sav').textContent = N(a); $('shv').textContent = N(h); $('skv').textContent = N(k);
+  const fl = a === 0, b = -2 * a * h, c = a * h * h + k;
+  $('sEq').textContent = 'y = ' + (fl ? N(k) : vf(a, h, k)); $('sEx').textContent = fl ? 'a = 0 ไม่ใช่ฟังก์ชันกำลังสอง' : 'กระจายแล้วได้ y = ' + quad(a, b, c);
+  const r = fl ? [] : roots(a, h, k);
+  $('sg').innerHTML = plot({ x: [-8, 8], y: [-8, 8], h: 520, w: 560, f: [F(1, 0, 0, { d: 1, c: MT, w: 2 })].concat(t ? [F(t.a, t.h, t.k, { d: 1, c: K2, w: 5 })] : [], [F(a, h, k)]), vl: fl ? [] : [[h, '']], p: fl ? [] : r.map(x => [x, 0, '', K3]).concat([[h, k, t ? '' : pt(h, k), K2, a > 0 ? 'b' : 't']]), lb: 'กราฟที่ปรับได้' });
+  $('sRead').innerHTML = t ? 'เส้นประสีส้มแดงคือเป้าหมาย' : 'เส้นประสีเทาคือ y = x² ไว้เทียบ';
+  $('sT').innerHTML = fl ? '<tr><td>กราฟเป็นเส้นตรง</td><td>y = ' + N(k) + '</td></tr>' : [['ลักษณะ', a > 0 ? 'หงาย' : 'คว่ำ'], ['จุดยอด (h, k)', pt(h, k)], ['แกนสมมาตร', 'x = ' + N(h)], [a > 0 ? 'ค่าต่ำสุด' : 'ค่าสูงสุด', 'y = ' + N(k)], ['ตัดแกน Y', pt(0, c)], ['ตัดแกน X', r.length ? r.map(x => 'x ' + (ap(x)[0] === '≈' ? '' : '= ') + ap(x)).join(', ') : 'ไม่ตัด']].map(x => '<tr><td>' + x[0] + '</td><td>' + x[1] + '</td></tr>').join('');
+  const hit = t && t.a === a && t.h === h && t.k === k; $('sMsg').className = 'msg ' + (hit ? 'ok' : '');
+  $('sMsg').textContent = !t ? '' : hit ? '✓ ทับกันพอดี y = ' + vf(a, h, k) : 'หาจุดยอดของเส้นประก่อน แล้วค่อยปรับ a'; $('sOff').hidden = !t; return hit;
+}
+let sFresh = true;
+[['sa', 'a'], ['sh', 'h'], ['sk', 'k']].forEach(([id, key]) => { $(id).oninput = e => { if (sFresh) { UNDO.push(); sFresh = false; } const was = V.t && V.t.a === V.a && V.t.h === V.h && V.t.k === V.k; V[key] = +e.target.value; if (see() && !was) beep(true); }; $(id).onchange = () => { sFresh = true; }; });
+$('sNew').onclick = () => { UNDO.push(); let t; do t = { a: pick([-2, -1, -.5, .5, 1, 2]), h: rnd(7) - 3, k: rnd(7) - 3 }; while (t.a === V.a && t.h === V.h && t.k === V.k); V.t = t; see(); };
+$('sOff').onclick = () => { UNDO.push(); V.t = null; see(); };
+
+/* ---------- สนามสอบ: 10 แบบ แบบละ 1 ข้อ สุ่มตัวเลข ---------- */
+const nz = (lo, hi) => { let v; do v = lo + rnd(hi - lo + 1); while (!v); return v; };
+// ตัวเลือก 4 ข้อไม่ซ้ำ: คำตอบ + ตัวลวง (ถ้าไม่พอเติมด้วย more)
+function mc(ans, wrong, more) { const o = [ans]; for (const w of wrong) if (o.length < 4 && !o.includes(w)) o.push(w); let i = 1; while (o.length < 4) { const w = more(i++); if (!o.includes(w)) o.push(w); } const ch = shuffle(o); return { ch, a: ch.indexOf(ans) }; }
+const numCh = (v, w, u) => mc(N(v) + (u || ''), w.filter(x => u ? x > 0 : true).map(x => N(x) + (u || '')), i => N(v + (i % 2 ? 1 : -1) * Math.ceil(i / 2) * (Math.abs(v) >= 100 ? 50 : 1) * (u && v - Math.ceil(i / 2) * (v >= 100 ? 50 : 1) <= 0 ? -1 : 1)) + (u || ''));
+const T = [
+ { g: 0, f() { const c = nz(-6, 6), h = nz(-4, 4), k = nz(-6, 6), up = rnd(2), s = up ? 1 : -1, a = pick([2, 3]); const mk = s => shuffle([quad(s * a, 0, c), vf(s, h, k), quad(s, nz(-5, 5), nz(-5, 5)), N(Math.abs(c)) + (s > 0 ? ' + ' : ' − ') + co(a) + 'x²']); const w = mk(-s).slice(0, 3), ans = mk(s)[0];
+   return { q: 'กราฟของสมการใดเป็นพาราโบลา<b>' + (up ? 'หงาย' : 'คว่ำ') + '</b>', ...mc('y = ' + ans, w.map(x => 'y = ' + x), i => 'y = ' + quad(-s * (3 + i), 0, i)), s: 'ดูเครื่องหมายหน้า x² อย่างเดียว ต้องเป็น' + (up ? 'บวก' : 'ลบ') + ' คือ y = ' + ans }; } },
+ { g: 1, f() { const a = pick([-3, -2, 2, 3]), h = nz(-6, 6), k = nz(-8, 8); return { q: '<b>จุดยอด</b>ของกราฟ y = ' + vf(a, h, k) + ' คือข้อใด', ...mc(pt(h, k), [pt(-h, k), pt(h, -k), pt(-h, -k)], i => pt(h + i, k)), s: 'เทียบกับ a(x − h)² + k ได้ h = ' + N(h) + ', k = ' + N(k) + ' จุดยอด ' + pt(h, k), p: [a, h, k] }; } },
+ { g: 1, f() { const a = pick([1, 1, 2, -1]), h = nz(-5, 5), k = rnd(13) - 6, b = -2 * a * h, c = a * h * h + k; return { q: '<b>แกนสมมาตร</b>ของกราฟ y = ' + quad(a, b, c) + ' คือเส้นตรงใด', ...mc('x = ' + N(h), [-h, b, 2 * h, c].map(v => 'x = ' + N(v)), i => 'x = ' + N(h + i)), s: 'x = −b / 2a โดย a = ' + N(a) + ', b = ' + N(b) + ' ได้ x = ' + N(h), p: [a, h, k] }; } },
+ { g: 1, f() { const a = pick([1, 1, 2, -1, -2]), h = nz(-4, 4), k = rnd(19) - 9, b = -2 * a * h, c = a * h * h + k; return { q: '<b>' + (a > 0 ? 'ค่าต่ำสุด' : 'ค่าสูงสุด') + '</b>ของ y = ' + quad(a, b, c) + ' เท่ากับเท่าใด', ...numCh(k, [h, c, a * h * h + b * -h + c, -k]), s: 'x ของจุดยอด = −b / 2a = ' + N(h) + ' แทนกลับในสมการได้ y = ' + N(k), p: [a, h, k] }; } },
+ { g: 0, f() { const h = nz(-6, 6), k = nz(-6, 6); return { q: 'เลื่อนกราฟ y = x² ไปทาง' + (h > 0 ? 'ขวา ' : 'ซ้าย ') + Math.abs(h) + ' หน่วย และ' + (k > 0 ? 'ขึ้น ' : 'ลง ') + Math.abs(k) + ' หน่วย ได้กราฟของสมการใด', ...mc('y = ' + vf(1, h, k), [vf(1, -h, k), vf(1, h, -k), vf(1, k, h), vf(1, -h, -k)].map(x => 'y = ' + x), i => 'y = ' + vf(1, h + i, k)), s: 'จุดยอดใหม่คือ ' + pt(h, k) + ' จึงได้ y = ' + vf(1, h, k), p: [1, h, k] }; } },
+ { g: 1, f() { const a = nz(-3, 3), h = rnd(9) - 4, d = 2, k = nz(-8, 8), y = a * d * d + k; return { q: 'พาราโบลามีจุดยอด ' + pt(h, k) + ' และผ่านจุด ' + pt(h + d, y) + ' ถ้าสมการคือ y = a(x − h)² + k แล้ว <b>a</b> เท่ากับเท่าใด', ...numCh(a, [-a, 2 * a, 4 * a]), s: N(y) + ' = a(' + N(h + d) + ' − ' + (h < 0 ? '(' + N(h) + ')' : N(h)) + ')² + ' + (k < 0 ? '(' + N(k) + ')' : N(k)) + ' → 4a = ' + N(y - k) + ' → a = ' + N(a), p: [a, h, k] }; } },
+ { g: 2, f() { const p = -(1 + rnd(5)); let q; do q = 1 + rnd(7); while (q === -p); const b = -(p + q), c = p * q; return { q: 'กราฟ y = ' + quad(1, b, c) + ' ตัดแกน X ที่จุด A และ B <b>AB ยาว</b>กี่หน่วย', ...numCh(q - p, [Math.abs(q + p), q, -p, -c], ' หน่วย'), s: 'แยกตัวประกอบได้ x = ' + N(p) + ' และ x = ' + N(q) + ' ระยะห่าง ' + N(q) + ' − (' + N(p) + ') = ' + (q - p), p: [1, (p + q) / 2, -((q - p) ** 2) / 4] }; } },
+ { g: 2, f() { const h = nz(-6, 6), b = -2 * h, c = h * h; return { q: 'กราฟ y = ' + quad(1, b, 0) + ' + c ตัดแกน X <b>เพียงจุดเดียว</b> ค่า c เท่ากับเท่าใด', ...numCh(c, [-c, Math.abs(h), Math.abs(b), 2 * c]), s: 'จุดยอดอยู่บนแกน X ที่ x = ' + N(h) + ' แทนแล้วให้ y = 0 ได้ c = (' + N(h) + ')² = ' + c, p: [1, h, 0] }; } },
+ { g: 3, f() { const t = 1 + rnd(5), h0 = pick([0, 5, 10, 15, 20]), v = 10 * t, m = 5 * t * t + h0; return { q: 'โยนลูกบอลขึ้น ความสูงจากพื้น h เมตร เมื่อเวลาผ่านไป t วินาที คือ h = −5t² + ' + v + 't' + (h0 ? ' + ' + h0 : '') + ' ลูกบอล<b>สูงที่สุด</b>กี่เมตร', ...numCh(m, [t, h0, m - h0, v, m + h0], ' เมตร'), s: 't = ' + v + ' / 10 = ' + t + ' วินาที แทนกลับได้ −5(' + t * t + ') + ' + v * t + (h0 ? ' + ' + h0 : '') + ' = ' + m + ' เมตร' }; } },
+ { g: 3, f() { const x = 5 * (1 + rnd(6)), L = 4 * x, w = rnd(2); return w ? { q: 'มีรั้วยาว ' + L + ' เมตร ล้อมที่ดินสี่เหลี่ยมมุมฉาก<b>สามด้าน</b> อีกด้านติดกำแพง ได้<b>พื้นที่มากที่สุด</b>เท่าใด', ...numCh(2 * x * x, [x * x, 4 * x * x, 3 * x * x], ' ตร.ม.'), s: 'A = x(' + L + ' − 2x) จุดยอดที่ x = ' + x + ' อีกด้านยาว ' + 2 * x + ' พื้นที่ ' + x + ' × ' + 2 * x + ' = ' + 2 * x * x } : { q: 'มีรั้วยาว ' + L + ' เมตร ล้อมที่ดินสี่เหลี่ยมมุมฉาก<b>ทั้งสี่ด้าน</b> ได้<b>พื้นที่มากที่สุด</b>เท่าใด', ...numCh(x * x, [2 * x * x, 4 * x * x, 3 * x * x], ' ตร.ม.'), s: 'A = x(' + L / 2 + ' − x) จุดยอดที่ x = ' + x + ' เป็นสี่เหลี่ยมจัตุรัส พื้นที่ ' + x + ' × ' + x + ' = ' + x * x }; } }
+];
+let M = { on: 0, qs: [], i: 0, pk: [], end: 0, tm: true, late: false, left: 0 }, mT = null;
+function mStart() { M.qs = shuffle(T).map(t => ({ g: t.g, ...t.f() })); M.pk = M.qs.map(() => -1); M.i = 0; M.on = 1; M.late = false; M.end = Date.now() + 15 * 60e3; clearInterval(mT); if (M.tm) mT = setInterval(mTick, 500); mock(); }
+function mTick() { const s = Math.max(0, Math.ceil((M.end - Date.now()) / 1000)), c = $('mClk'); if (c) { c.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); c.classList.toggle('low', s <= 60); } if (!s && M.on === 1) { M.late = true; mDone(); } }
+function mDone() { clearInterval(mT); mT = null; M.on = 2; mock(); scrollTo(0, 0); }
+function mock() {
+  const el = $('mk');
+  if (!M.on) { el.innerHTML = '<div class="card"><h3>ลองสอบ 10 ข้อ</h3><p>สุ่มตัวเลขใหม่ทุกครั้ง ครบทุกเรื่อง ตอบให้หมดก่อนแล้วดูเฉลยพร้อมวิธีคิดตอนท้าย</p><div class="seg" id="mTm"><button type="button" data-t="1" class="' + (M.tm ? 'on' : '') + '">จับเวลา 15 นาที</button><button type="button" data-t="0" class="' + (M.tm ? '' : 'on') + '">ไม่จับเวลา</button></div><div class="srow"><button type="button" class="pri" id="mGo">เริ่มทำข้อสอบ</button></div></div>';
+    $('mTm').onclick = e => { const b = e.target.closest('button'); if (b) { M.tm = b.dataset.t === '1'; mock(); } }; $('mGo').onclick = mStart; return; }
+  if (M.on === 1) { const q = M.qs[M.i], left = M.pk.filter(x => x < 0).length;
+    el.innerHTML = '<div class="row"><b class="score">ข้อ ' + (M.i + 1) + ' / 10</b><span class="sp"></span>' + (M.tm ? '<span class="clock" id="mClk"></span>' : '') + '</div><div class="qnav" style="margin:10px 0">' + M.qs.map((_, i) => '<button type="button" data-m="' + i + '" class="' + (i === M.i ? 'on' : M.pk[i] >= 0 ? 'done' : '') + '">' + (i + 1) + '</button>').join('') + '</div><div class="card"><div class="qtext" style="font-size:22px">' + q.q + '</div><div class="four" id="mCh">' + q.ch.map((c, i) => '<button type="button" data-c="' + i + '" class="' + (M.pk[M.i] === i ? 'sel' : '') + '">' + (i + 1) + '. ' + c + '</button>').join('') + '</div></div><div class="srow"><button type="button" id="mP"' + (M.i ? '' : ' disabled') + '>← ข้อก่อน</button><button type="button" id="mN"' + (M.i < 9 ? '' : ' disabled') + '>ข้อต่อไป →</button><button type="button" class="pri" id="mE">ส่งคำตอบ</button></div><p class="msg" id="mWarn" aria-live="polite">' + (M.warn ? 'ยังไม่ได้ตอบ ' + left + ' ข้อ กดส่งอีกครั้งถ้าต้องการส่งเลย' : '') + '</p>';
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { M.i = +b.dataset.m; M.warn = 0; mock(); });
+    $('mCh').onclick = e => { const b = e.target.closest('button'); if (b) { M.pk[M.i] = +b.dataset.c; M.warn = 0; mock(); } };
+    $('mP').onclick = () => { M.i--; M.warn = 0; mock(); }; $('mN').onclick = () => { M.i++; M.warn = 0; mock(); };
+    $('mE').onclick = () => { if (left && !M.warn) { M.warn = 1; mock(); return; } M.warn = 0; mDone(); };
+    if (M.tm) mTick(); return; }
+  const ok = M.qs.filter((q, i) => M.pk[i] === q.a).length;
+  el.innerHTML = '<div class="card"><h3>' + (M.late ? 'หมดเวลา · ' : '') + 'ได้ ' + ok + ' จาก 10 ข้อ</h3>' + G.map((g, gi) => { const L = M.qs.map((q, i) => [q, i]).filter(x => x[0].g === gi), n = L.filter(([q, i]) => M.pk[i] === q.a).length; return '<div style="margin:8px 0"><div class="row"><span>' + g + '</span><span class="sp"></span><b>' + n + '/' + L.length + '</b></div><div class="bar"><i style="width:' + n / L.length * 100 + '%"></i></div></div>'; }).join('') + '<div class="srow"><button type="button" class="pri" id="mAg">สอบชุดใหม่</button><button type="button" id="mSt">กลับไปทบทวนโจทย์</button></div></div>'
+    + M.qs.map((q, i) => { const r = M.pk[i] === q.a; return '<div class="rev' + (r ? ' ok' : '') + '"><p><b>ข้อ ' + (i + 1) + '</b> ' + q.q + '</p><p>' + (r ? '✓ ตอบถูก: ' : '✗ ' + (M.pk[i] < 0 ? 'ไม่ได้ตอบ' : 'ตอบ ' + q.ch[M.pk[i]]) + ' · คำตอบคือ ') + '<b>' + q.ch[q.a] + '</b></p><p class="mute">' + q.s + '</p>' + (!r && q.p ? '<div class="bd" style="margin-top:6px">' + revPlot(q.p) + '</div>' : '') + '</div>'; }).join('');
+  $('mAg').onclick = () => { M.on = 0; mock(); }; $('mSt').onclick = () => showTab('solve');
+}
+function revPlot([a, h, k]) { const x0 = Math.min(-1, Math.floor(h) - 4), x1 = Math.max(1, Math.ceil(h) + 4), y0 = Math.floor(Math.min(-1, a > 0 ? k - 2 : k - 7)), y1 = Math.ceil(Math.max(1, a > 0 ? k + 7 : k + 2)); return plot({ free: 1, h: 260, x: [x0, x1], y: [y0, y1], f: [F(a, h, k)], vl: [[h, '']], p: [[h, k, pt(h, k), K2, a > 0 ? 'b' : 't']] }); }
+
+draw(); see(); mock();
+$('undo').onclick = () => UNDO.pop();
+const showTab = initTabs(v => { tab = v; });
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { board(); see(); if (M.on === 2) mock(); }, 150); });
+</script>
+<script src="../feedback.js" defer></script>
+</body>
+</html>
