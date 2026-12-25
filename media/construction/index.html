@@ -119,6 +119,7 @@ footer{color:var(--mute);font-size:14px;padding:6px 16px 28px}
     <h3 id="dTitle"></h3>
     <ol class="steps" id="steps"></ol>
     <label class="chk"><input type="checkbox" id="optComp" checked> แสดงวงเวียน</label>
+    <label class="chk"><input type="checkbox" id="optLbl" checked> ป้ายบอกขาเข็ม/ขาดินสอ</label>
     <label class="chk"><input type="checkbox" id="optSlow"> เล่นช้า</label>
     <p class="mute" style="margin:4px 0 0">ลากจุดสีน้ำเงินเพื่อเปลี่ยนรูปโจทย์ได้ วิธีสร้างเดิมยังใช้ได้เสมอ</p>
     <div class="nav" style="margin-top:8px"><button id="tryIt">✏️ ลองสร้างเรื่องนี้เอง</button></div>
@@ -205,16 +206,16 @@ function compass(c,p,hi){ // วงเวียนเหมือนจริง
   ctx.save();ctx.setLineDash([]);ctx.lineJoin='round';ctx.lineCap='round';
   ctx.shadowColor='rgba(0,0,0,.28)';ctx.shadowBlur=6*z;ctx.shadowOffsetX=3*z;ctx.shadowOffsetY=4*z;
   // ขาปลายเหล็ก
-  const un=U(A,C),ln=Math.hypot(C[0]-A[0],C[1]-A[1]),N1=at(A,un,Math.max(ln-15*z,ln*.6));
+  const un=U(A,C),ln=Math.hypot(C[0]-A[0],C[1]-A[1]),N1=at(A,un,Math.max(ln-24*z,ln*.55));
   bar(A,N1,8*z,5.5*z,metal(A,N1,8*z));bar(at(N1,un,-9*z),at(N1,un,3*z),6.5*z,6*z,'#2f343b');
-  ctx.shadowColor='transparent';ctx.beginPath();ctx.moveTo(...at(N1,un,2*z));ctx.lineTo(C[0],C[1]);ctx.lineWidth=2.6*z;ctx.strokeStyle='#3b4148';ctx.stroke();
-  ctx.lineWidth=1.2*z;ctx.strokeStyle='#e3e7ec';ctx.stroke();ctx.shadowColor='rgba(0,0,0,.28)';
+  ctx.shadowColor='transparent';ctx.beginPath();ctx.moveTo(...at(N1,un,2*z));ctx.lineTo(C[0],C[1]);ctx.lineWidth=3.4*z;ctx.strokeStyle='#30363d';ctx.stroke();
+  ctx.lineWidth=1.6*z;ctx.strokeStyle='#eef1f5';ctx.stroke();{const K=at(N1,un,-3*z),n=[-un[1],un[0]],sg=n[0]>0?-1:1;disc(at(K,n,sg*7*z),3.6*z,'#f4f6f8','#5c646e')}ctx.shadowColor='rgba(0,0,0,.28)';
   // ขาดินสอ
   const up=U(A,P),lp=Math.hypot(P[0]-A[0],P[1]-A[1]),pl=Math.min(78*z,lp*.42),Q1=at(A,up,lp-pl),T=at(P,up,-17*z);
   bar(A,Q1,8*z,6*z,metal(A,Q1,8*z));
-  bar(at(Q1,up,-4*z),T,6*z,6*z,'#f2b51c','#8a5a00');
+  bar(at(Q1,up,-26*z),T,6*z,6*z,'#f2b51c','#8a5a00');
   ctx.shadowColor='transparent';
-  {const n=[-up[1],up[0]];ctx.beginPath();ctx.moveTo(...at(at(Q1,up,-4*z),n,1.5*z));ctx.lineTo(...at(T,n,1.5*z));ctx.lineWidth=1.3*z;ctx.strokeStyle='rgba(255,236,170,.9)';ctx.stroke();
+  {const n=[-up[1],up[0]];ctx.beginPath();ctx.moveTo(...at(at(Q1,up,-26*z),n,1.5*z));ctx.lineTo(...at(T,n,1.5*z));ctx.lineWidth=1.3*z;ctx.strokeStyle='rgba(255,236,170,.9)';ctx.stroke();
    ctx.beginPath();ctx.moveTo(T[0]+n[0]*6*z,T[1]+n[1]*6*z);ctx.lineTo(...at(P,up,-5*z));ctx.lineTo(T[0]-n[0]*6*z,T[1]-n[1]*6*z);ctx.closePath();ctx.fillStyle='#e9c48f';ctx.fill();ctx.strokeStyle='rgba(120,80,30,.6)';ctx.lineWidth=1;ctx.stroke();
    const G=at(P,up,-6*z);ctx.beginPath();ctx.moveTo(G[0]+n[0]*1.7*z,G[1]+n[1]*1.7*z);ctx.lineTo(P[0],P[1]);ctx.lineTo(G[0]-n[0]*1.7*z,G[1]-n[1]*1.7*z);ctx.closePath();ctx.fillStyle='#2b2b2b';ctx.fill()}
   ctx.shadowColor='rgba(0,0,0,.28)';
@@ -227,6 +228,9 @@ function compass(c,p,hi){ // วงเวียนเหมือนจริง
   ctx.restore();
   // จุดจับ (สำหรับเครื่องมือวงเวียนในหน้าลองสร้าง)
   CG={n:C,p:P,h:[A[0],A[1]-28*z],a:A};
+  if($('#optLbl').checked){ctx.save();ctx.font='600 '+Math.round(12+2*z)+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    let d=r>20?[(C[0]-P[0])/r,(C[1]-P[1])/r]:[-1,0];const o=16,L1=[C[0]+d[0]*o,C[1]+20+6*z],L2=[P[0]-d[0]*o,P[1]+20+6*z];
+    halo('เข็ม',L1[0],L1[1],css('--ink'),ctx.font);halo('ดินสอ',L2[0],L2[1],'#d18a00',ctx.font);ctx.restore()}
   if(hi&&CG[hi]){const q=CG[hi];ctx.save();ctx.setLineDash([]);ctx.lineWidth=3;ctx.strokeStyle=css('--res');ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(q[0],q[1],hi=='h'?20*z:14,0,7);ctx.stroke();ctx.restore()}
   return CG}
 const FAR=4000;
@@ -429,15 +433,25 @@ function drawDemo(now){
   if(derr){ctx.font='500 18px Mitr,sans-serif';ctx.textAlign='center';ctx.fillStyle=css('--bad');ctx.fillText('จุดอยู่ใกล้กันหรือเรียงกันเกินไป ลองลากจุดสีน้ำเงินออกห่างกันอีกนิด',W/2,H/2);drawHandles();return}
   const list=[];for(let i=0;i<=si&&i<steps.length;i++)for(const p of steps[i].p)list.push([p,i]);
   let tmap=new Map(),compAt=null;
-  if(anim&&anim.si==si){let e=(now||performance.now())-anim.t0,done=true;for(const p of steps[si].p){const d=primDur(p);const t=Math.max(0,Math.min(1,e/d));tmap.set(p,t);if(t<1){done=false;if(p.k=='arc'&&t>0)compAt=[p.c,pol(p.c,p.r,p.a0+(p.a1-p.a0)*t)];e=-1e9}else e-=d}
+  if(anim&&anim.si==si){let e=(now||performance.now())-anim.t0,done=true;for(const p of steps[si].p){const d=primDur(p);
+      if(e<-1e8){tmap.set(p,0);done=false;continue}
+      if(p.k=='arc'){const A=poseBefore(si,p),B={c:p.c,r:p.r,a:p.a0},md=moveDur(A,B);
+        if(e<md){tmap.set(p,0);done=false;const q=lerpPose(A,B,Math.max(0,e/md));compAt=[q.c,pol(q.c,q.r,q.a)];e=-1e9;continue}
+        e-=md;const t=Math.max(0,Math.min(1,e/d));tmap.set(p,t);if(t<1){done=false;compAt=[p.c,pol(p.c,p.r,p.a0+(p.a1-p.a0)*t)];e=-1e9}else e-=d;continue}
+      const t=Math.max(0,Math.min(1,e/d));tmap.set(p,t);if(t<1){done=false;e=-1e9}else e-=d}
     if(done){anim=null}}
-  if(!compAt&&!anim&&steps[si]){const arcs=steps[si].p.filter(p=>p.k=='arc');if(arcs.length){const p=arcs[arcs.length-1];compAt=[p.c,pol(p.c,p.r,p.a1)]}}
+  if(!compAt){const q=poseBefore(si,anim&&anim.si==si?null:'end');compAt=[q.c,pol(q.c,q.r,q.a)]}
   for(const pass of [0,1])for(const [p] of list){const t=tmap.has(p)?tmap.get(p):1;if(t>0)drawPrim(p,t,pass)}
   if(compAt&&$('#optComp').checked)compass(compAt[0],compAt[1]);
   drawHandles();
   if(anim)requestAnimationFrame(t=>draw(t));
   else if(playing){if(si<steps.length-1){if(!playing.wait)playing.wait=setTimeout(()=>{playing.wait=0;if(playing)goStep(si+1,true)},700)}else{playing=false;navUI()}}
 }
+// ตำแหน่งวงเวียนก่อนเขียนส่วนโค้ง p ในขั้น i (p='end' = หลังจบขั้น i, null = ก่อนเริ่มขั้น i) · ยังไม่ใช้ = วางพักไว้มุมขวาล่าง
+const PARK={c:[930,590],r:95,a:Math.PI};
+function poseBefore(i,p){let last=null;for(let k=0;k<=i&&k<steps.length;k++)for(const q of steps[k].p){if(k==i&&q===p)return last||PARK;if(k==i&&p==null)return last||PARK;if(q.k=='arc')last={c:q.c,r:q.r,a:q.a1}}return last||PARK}
+function moveDur(A,B){const dc=dist(A.c,B.c),dr=Math.abs(A.r-B.r),da=Math.abs(wrap(B.a-A.a))*A.r;const m=Math.max(dc,dr,da);if(m<1)return 0;return Math.min(1500,450+m*1.3)*($('#optSlow').checked?1.8:1)}
+function lerpPose(A,B,t){t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;return {c:add(A.c,mul(sub(B.c,A.c),t)),r:A.r+(B.r-A.r)*t,a:A.a+wrap(B.a-A.a)*t}}
 function drawHandles(){for(const h of demo.handles(demo.G))dotS(h.p,css('--hand'),9,css('--board'))}
 function goStep(i,animate){si=Math.max(0,Math.min(steps.length-1,i));anim=animate?{si,t0:performance.now()}:null;stepsUI();draw()}
 function stepsUI(){const ol=$('#steps');ol.innerHTML=steps.map((s,i)=>`<li class="${i<si?'done':i==si?'cur':''}" data-i="${i}">${s.t}</li>`).join('');
@@ -453,7 +467,7 @@ function renderList(){const g=view=='ex'?'ex':undefined,L=DEMOS.filter(d=>d.g==g
 $('#next').onclick=()=>{playing=false;goStep(si+1,true)};
 $('#restart').onclick=()=>{playing=false;Object.assign(demo.G,JSON.parse(JSON.stringify(demo.G0)));rebuild();goStep(0,false)};
 $('#play').onclick=()=>{if(playing){clearTimeout(playing.wait);playing=false;navUI();return}playing={};if(si>=steps.length-1)goStep(0,false);setTimeout(()=>playing&&goStep(si+1,true),400);navUI()};
-$('#optComp').onchange=()=>draw();
+$('#optComp').onchange=$('#optLbl').onchange=()=>draw();
 $('#tryIt').onclick=()=>{go('lab');setTask(demo.id)};
 
 // ================= ส่วนที่ 2: ลองสร้างเอง =================
@@ -660,7 +674,7 @@ new ResizeObserver(resize).observe(gwrap);
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>draw());
 document.fonts&&document.fonts.ready.then(()=>draw());
 pickDemo(DEMOS[0]);
-window.__c={SX:p=>SX(p),POS:()=>POS,GEO:()=>GEO,L:()=>L,CG:()=>CG,TASK:()=>TASK,inter:(a,b)=>inter(a,b)};
+window.__c={dm:()=>({si,steps,anim,poseBefore,moveDur,draw}),SX:p=>SX(p),POS:()=>POS,GEO:()=>GEO,L:()=>L,CG:()=>CG,TASK:()=>TASK,inter:(a,b)=>inter(a,b)};
 go(location.hash.slice(1));
 }
 </script>
