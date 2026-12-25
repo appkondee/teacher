@@ -275,6 +275,56 @@ body.vmode>*:not(.view):not(script){display:none!important}
 .fb-r small{color:var(--mute);font-size:13px;display:block}
 .fb-r.ok>div{opacity:.7}
 .md-it .by{font-size:12px;color:var(--mute);margin-top:4px}
+/* ---------- กิจการนักเรียน (25 ธ.ค. 2569) ---------- */
+.d8 .art{background:#e0e7ff}.d8 .go{background:#4338ca}
+.cv-in [hidden]{display:none!important}
+.sa-t{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:12px}
+.sa-t button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;min-height:44px;padding:4px;font:600 15px Prompt,Sarabun,sans-serif;cursor:pointer}
+.sa-t button.on{background:var(--band);border-color:var(--band);color:#fff}
+.sa-h{margin:16px 0 6px;font:600 16px Prompt,Sarabun,sans-serif;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.sa-h:first-child{margin-top:0}
+.sa-h small{font:400 14px Sarabun,sans-serif;color:var(--mute)}
+.sa-h button,.sa-b{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:10px;min-height:36px;padding:0 12px;font:600 14px Sarabun,sans-serif;cursor:pointer}
+.sa-ch{display:flex;flex-wrap:wrap;gap:6px}
+.sa-ch button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:99px;min-height:38px;padding:0 13px;font:600 14px Sarabun,sans-serif;cursor:pointer}
+.sa-ch button.on{background:var(--band);border-color:var(--band);color:#fff}
+.sa-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.sa-g button{display:flex;align-items:center;gap:8px;text-align:left;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:12px;min-height:46px;padding:5px 12px;font:16px/1.3 Sarabun,sans-serif;cursor:pointer}
+.sa-g button span{flex:1;min-width:0}
+.sa-g button i{font-style:normal;color:var(--mute);font-size:13px;min-width:1.4em}
+.sa-g button b{font:700 15px Prompt,Sarabun,sans-serif;white-space:nowrap}
+.sa-g button.on{border-color:var(--band);box-shadow:inset 0 0 0 1px var(--band);background:rgba(22,163,74,.12)}
+.sa-k{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
+.sa-k button{min-height:48px;border:1px solid var(--line);border-radius:12px;background:transparent;color:var(--ink);font:600 16px Prompt,Sarabun,sans-serif;cursor:pointer}
+.sa-k .g.on{background:#15803d;border-color:#15803d;color:#fff}.sa-k .b.on{background:#b45309;border-color:#b45309;color:#fff}
+.sa-p{color:#15803d}.sa-m{color:#c2410c}.sa-r{color:#dc2626}
+.sa-save{position:sticky;bottom:0;background:var(--card);border-top:1px solid var(--line);margin:14px -16px -18px;padding:10px 16px calc(12px + env(safe-area-inset-bottom));border-radius:0 0 22px 22px}
+.sa-save button{width:100%;min-height:50px;border:0;border-radius:14px;background:var(--band);color:#fff;font:600 17px Prompt,Sarabun,sans-serif;cursor:pointer}
+.sa-save button:disabled{opacity:.55;cursor:default}
+.sa-save p{margin:0 0 6px;font-size:15px}
+.sa-ok{background:#dcfce7;color:#14532d;border-radius:12px;padding:10px 14px;margin:0 0 12px;font-weight:600}
+.sa-er{color:#dc2626;font-weight:600}
+.sa-l{border:1px solid var(--line);border-left:5px solid #15803d;border-radius:12px;padding:8px 12px;margin-top:6px;font-size:15px;line-height:1.45;display:flex;gap:10px;align-items:flex-start}
+.sa-l.b{border-left-color:#c2410c}
+.sa-l>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.sa-l small{display:block;color:var(--mute);font-size:13px}
+.sa-l>b{font:700 17px Prompt,Sarabun,sans-serif;white-space:nowrap}
+.sa-hd{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}
+.sa-hd h3{margin:0;font:600 22px/1.3 Prompt,Sarabun,sans-serif;flex:1 1 220px}
+.sa-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.sa-kp div{background:var(--bg);border-radius:14px;padding:10px 12px}
+.sa-kp b{display:block;font:700 clamp(22px,5vw,30px)/1.15 Prompt,Sarabun,sans-serif}
+.sa-kp span{font-size:14px;color:var(--mute)}
+.sa-tb{width:100%;border-collapse:collapse;font-size:15px}
+.sa-tb td,.sa-tb th{border-bottom:1px solid var(--line);padding:5px 4px;text-align:left}
+.sa-tb td:last-child,.sa-tb th:last-child{text-align:right;white-space:nowrap}
+.sa-dt{border:1px solid var(--line);border-radius:12px;margin-top:6px}
+.sa-dt summary{cursor:pointer;padding:10px 12px;font-weight:600}
+.sa-dt>div{padding:0 12px 10px}
+.sa-sign{display:none}
+@media(prefers-color-scheme:dark){.d8 .art{background:#1e1b4b}.sa-t button.on,.sa-ch button.on,.sa-save button{background:#15803d;border-color:#15803d}.sa-g button.on{border-color:#22c55e;box-shadow:inset 0 0 0 1px #22c55e}.sa-p{color:#86efac}.sa-m{color:#fdba74}.sa-r,.sa-er{color:#f87171}.sa-ok{background:#14532d;color:#dcfce7}}
+@media(max-width:480px){.sa-g.one{grid-template-columns:1fr}}
+@media print{:root{--bg:#fff;--ink:#000;--mute:#444;--card:#fff;--line:#bbb}body{background:#fff}.cv-top,.np{display:none!important}.view{max-width:none;padding:0}.cv-in{border:0;margin:0;padding:0}.sa-l,.sa-kp,.sa-tb tr{break-inside:avoid}.sa-sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:46px;text-align:center;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -328,6 +378,14 @@ body.vmode>*:not(.view):not(script){display:none!important}
   <div id="md-form"></div>
   <div id="md-list"><p class="dmsg">กำลังโหลด…</p></div>
 </div>
+</section>
+<section class="view" id="affv" hidden aria-label="กิจการนักเรียน">
+<div class="cv-top"><button type="button" id="av-back">← กลับหน้าแรก</button><h2>🌱 กิจการนักเรียน</h2></div>
+<div class="cv-in" id="av-in"></div>
+</section>
+<section class="view" id="stuv" hidden aria-label="ข้อมูลนักเรียนรายคน">
+<div class="cv-top"><button type="button" id="sv-back">← กลับ</button><h2>👤 ข้อมูลรายคน</h2></div>
+<div class="cv-in" id="sv-in"></div>
 </section>
 <main class="doors">
   <a class="door d0" id="door-today" href="#today">
@@ -434,6 +492,18 @@ body.vmode>*:not(.view):not(script){display:none!important}
     <ul><li>ครูเพิ่มลิงก์สื่อเองได้ (เว็บ วิดีโอ สไลด์ ใบงาน)</li><li>ค้นหาตามวิชา/ชั้น เปิดบนจอทีวีได้ทันที</li><li>ส่งลิงก์ให้นักเรียนทาง LINE</li></ul>
     <span class="go">เปิดคลังสื่อ <span aria-hidden="true">→</span></span>
   </a>
+  <a class="door d8" id="door-aff" href="#affairs">
+    <div class="art"><svg viewBox="0 0 120 110" aria-hidden="true">
+      <circle cx="46" cy="32" r="18" fill="#4338ca"/><path d="M12 98c0-24 15-38 34-38s34 14 34 38z" fill="#4338ca"/>
+      <path d="M36 98V76l10 9 10-9v22z" fill="#fff"/>
+      <circle cx="88" cy="44" r="22" fill="#f2b705"/><path d="M88 29l4.6 9.6 10.4 1.4-7.6 7.3 1.9 10.4L88 52.7l-9.3 5 1.9-10.4-7.6-7.3 10.4-1.4z" fill="#fff"/>
+      <path d="M78 64l-4 24 14-8 14 8-4-24z" fill="#c2410c"/>
+    </svg></div>
+    <div class="t"><h2>กิจการนักเรียน</h2>
+    <p>บันทึกพฤติกรรม ความดี และดูข้อมูลรายคน</p></div>
+    <ul><li>เลือกชื่อ เลือกรายการ ระบบคิดคะแนนให้</li><li>บันทึกหลายคนพร้อมกันได้</li><li>หน้าเดียวครบ ไว้คุยกับผู้ปกครอง พิมพ์ได้</li></ul>
+    <span class="go">เปิดกิจการนักเรียน <span aria-hidden="true">→</span></span>
+  </a>
 </main>
 
 
@@ -512,7 +582,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
   }
   function homeLogout() {
     AUTH = null; LS.set('home_auth', null); LS.set('hw_cred_teacher', null); LS.set('home_risk', null); RISK = null;
-    applyLinks(); renderMe(); riskShow();
+    applyLinks(); renderMe(); riskShow(); saReset();
   }
   const fresh = () => AUTH && AUTH.ticket && Date.now() - AUTH.tAt < TICKET_MS;
   async function renewTicket() {
@@ -912,7 +982,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     window.open('https://line.me/R/share?text=' + encodeURIComponent(txt), '_blank');
   });
   // ปุ่มระบบที่เปิดเป็นหน้าแยกในไฟล์นี้: #today = ภาพรวมวันนี้, #cal = ปฏิทินโรงเรียน · ปุ่มย้อนกลับมือถือพากลับหน้าแรก
-  const VIEWS = { today: 'todayv', cal: 'calv', media: 'mediav' };
+  const VIEWS = { today: 'todayv', cal: 'calv', media: 'mediav', affairs: 'affv', student: 'stuv' };
   let viewPushed = false;
   // ย้ายแถบ การมาเรียนวันนี้ + กลุ่มเสี่ยง เข้าหน้า "ภาพรวมวันนี้" (คาบของฉัน ย้ายตอน renderMe)
   ['d-d', 'r-d'].forEach(id => $d('tv-in').appendChild($d(id)));
@@ -924,6 +994,8 @@ body.vmode>*:not(.view):not(script){display:none!important}
     if (on) window.scrollTo(0, 0);
     if (on === 'cal') { renderCal(); renderForm(); loadCal(); }
     if (on === 'media') { renderMedia(); renderMForm(); loadMedia(); loadFb(); }
+    if (on === 'affairs') { stuPushed = false; renderSa(); loadSa(); }
+    if (on === 'student') { if (!spId || !AUTH) { location.replace('#affairs'); return; } loadStu(); }
     if (on === 'today') {
       $d('d-d').open = true; if (AUTH) $d('me-d').open = true;
       renderMe(); loadMine(); loadDash(); riskShow();
@@ -1108,8 +1180,188 @@ body.vmode>*:not(.view):not(script){display:none!important}
   $d('md-fbb').addEventListener('click', () => { fbOpen = !fbOpen; renderFb(); });
   $d('md-q').addEventListener('input', renderMedia);
   $d('md-add').addEventListener('click', () => openMForm({}));
+  /* ---------- กิจการนักเรียน (25 ธ.ค. 2569) ----------
+   * #affairs = บันทึกพฤติกรรม/ความดี + รายชื่อ + รายการล่าสุด · #student = ข้อมูลรายคน
+   * POST saHome/saAdd/saDel/saStu + ตั๋ว SSO (ข้อมูลกลาง แท็บ "พฤติกรรม", "รายการพฤติกรรม") · มีข้อมูลนักเรียน จึงไม่เก็บไว้ในเครื่อง */
+  const GOOD = 'ความดี', BAD = 'ปรับปรุง';
+  let SA = null, saErr = '', saLoading = false, saSaving = false, saTab = 'rec', saC = '', saQ = '', saOk = '', saF = null, saAt = 0, saSeq = 0;
+  let SP = null, spId = '', spErr = '', stuPushed = false;
+  function saFresh() { saF = { key: 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8), ids: [], k: GOOD, t: '', other: false, ot: '', op: '', d: todayISO(), x: '' }; }
+  function saReset() { SA = null; SP = null; saErr = ''; saOk = ''; saTab = 'rec'; saC = ''; saQ = ''; saFresh(); if (!$d('affv').hidden) renderSa(); if (!$d('stuv').hidden) closeStu(); }
+  async function saPost(fn, ev) {
+    await renewTicket();
+    if (!AUTH) throw { say: 'กรุณาเข้าสู่ระบบด้วย PIN ก่อน' };
+    const who = AUTH.id;
+    const r = await fetch(HOME_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, ticket: AUTH.ticket, ev }) }).then(x => x.json());
+    if (!r.ok) throw { say: /ไม่รู้จักคำสั่ง/.test(r.error || '') ? 'เมนูนี้กำลังจะเปิดใช้ (รอผู้ดูแลอัปเดตระบบหลังบ้าน)' : r.error || 'ทำรายการไม่สำเร็จ' };
+    if (!AUTH || AUTH.id !== who) throw { say: 'เปลี่ยนผู้ใช้แล้ว กรุณาเปิดหน้านี้ใหม่' };
+    return r.data;
+  }
+  const saSay = (e, d) => (e && e.say) || d;
+  const sgn = p => p > 0 ? '+' + p : p < 0 ? '−' + (-p) : '0';
+  const scCls = (n, X) => n < X.care ? 'sa-r' : n < X.warn ? 'sa-m' : 'sa-p';
+  const saClasses = () => SA.stu.reduce((a, s) => (a.includes(s.c) || a.push(s.c), a), []);
+  const saFind = () => { const q = saQ.trim().toLowerCase(); return q ? SA.stu.filter(s => (s.n + ' ' + s.id).toLowerCase().includes(q)) : SA.stu.filter(s => s.c === saC); };
+  async function loadSa(force) {
+    if (!AUTH || saLoading || saSaving || (!force && SA && Date.now() - saAt < 60000)) return;
+    saLoading = true; if (!SA) renderSa();
+    const sq = saSeq;   // มีการบันทึก/ยกเลิกระหว่างโหลด → ทิ้งข้อมูลที่เก่ากว่า
+    try { const d = await saPost('saHome'); if (sq === saSeq) { SA = d; saAt = Date.now(); } saErr = ''; } catch (e) { if (sq === saSeq) saErr = saSay(e, 'โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่'); }
+    saLoading = false; renderSa();
+  }
+  // ช่องที่กำลังพิมพ์ เก็บลง saF ก่อนวาดหน้าใหม่ จะได้ไม่หาย
+  function saKeep() { const b = $d('av-in'), g = n => { const e = b.querySelector('[name=' + n + ']'); return e ? e.value : null; }; ['d', 'x', 'ot', 'op'].forEach(n => { const v = g(n); if (v !== null) saF[n] = v; }); }
+  function pinBox(b) {
+    b.innerHTML = '<div class="cf"><p style="margin:0">หน้านี้มีข้อมูลนักเรียน ต้องเข้าสู่ระบบด้วย PIN ก่อน</p><div class="bt"><button type="submit">🔑 ไปใส่ PIN</button></div></div>';
+    b.querySelector('button').onclick = () => { closeView(); const m = $d('me-d'); m.open = true; setTimeout(() => { m.scrollIntoView({ behavior: 'smooth', block: 'center' }); const i = $d('me-pin'); if (i) i.focus(); }, 120); };
+  }
+  const recRow = (r, name) => '<div class="sa-l' + (r.k === BAD ? ' b' : '') + '"><div>' + (name ? '<b>' + escH(r.n) + '</b> <span class="kk">' + escH(r.c) + '</span><br>' : '') + escH(r.t) + (r.x ? '<small style="white-space:pre-wrap">' + escH(r.x) + '</small>' : '')
+    + '<small>' + dShort(r.d) + ' · ' + escH(r.by) + '</small>' + (r.own ? '<button type="button" class="sa-b np" style="margin-top:4px;min-height:32px" data-x="' + escH(r.id) + '">ยกเลิกรายการ</button>' : '') + '</div><b class="' + (r.p < 0 ? 'sa-m' : 'sa-p') + '">' + sgn(r.p) + '</b></div>';
+  function bindDel(box, list, after) {
+    box.querySelectorAll('[data-x]').forEach(b => b.onclick = async () => {
+      const r = list.find(i => i.id === b.dataset.x);
+      if (!r || !confirm('ยกเลิก "' + r.t + '" (' + sgn(r.p) + ') ของ ' + r.n + '?\nคะแนนจะกลับเป็นเหมือนก่อนบันทึก')) return;
+      b.disabled = true; b.textContent = 'กำลังยกเลิก…';
+      try { const d = await saPost('saDel', { id: r.id }); saSeq++; SA = d; saAt = Date.now(); after(); } catch (e) { b.disabled = false; b.textContent = 'ยกเลิกรายการ'; alert(saSay(e, 'ยกเลิกไม่สำเร็จ ลองใหม่อีกครั้ง')); }
+    });
+  }
+  function renderSa() {
+    const b = $d('av-in');
+    if (!AUTH) { pinBox(b); return; }
+    if (!SA) {
+      b.innerHTML = saErr ? '<p class="dmsg" role="alert">' + escH(saErr) + '</p><button type="button" class="sa-b">↻ ลองใหม่</button>' : '<p class="dmsg">กำลังโหลด…</p>';
+      if (saErr) b.querySelector('button').onclick = () => { saErr = ''; loadSa(true); };
+      return;
+    }
+    saKeep();
+    const cs = saClasses(); if (!cs.includes(saC)) saC = myClasses().filter(c => cs.includes(c))[0] || cs[0] || '';
+    const y = window.scrollY, tabs = [['rec', '✍️ บันทึก'], ['list', '👤 รายคน'], ['last', '🕘 ล่าสุด']];
+    let h = '<div class="sa-t" role="tablist">' + tabs.map(t => '<button type="button" role="tab" aria-selected="' + (saTab === t[0]) + '" class="' + (saTab === t[0] ? 'on' : '') + '" data-t="' + t[0] + '">' + t[1] + '</button>').join('') + '</div>';
+    if (saErr) h += '<p class="sa-er" role="alert">' + escH(saErr) + '</p>';
+    if (saOk) h += '<p class="sa-ok" role="status">' + escH(saOk) + '</p>';
+    const search = '<div class="md-bar" style="margin-bottom:8px"><input type="search" id="sa-q" placeholder="ค้นหาชื่อหรือเลขประจำตัว ทุกชั้น" aria-label="ค้นหานักเรียน" value="' + escH(saQ) + '"></div>'
+      + '<div class="sa-ch" id="sa-cs">' + cs.map(c => '<button type="button" data-c="' + escH(c) + '" class="' + (!saQ.trim() && c === saC ? 'on' : '') + '">' + escH(c) + '</button>').join('') + '</div>';
+    if (saTab === 'rec') {
+      const its = SA.items.filter(i => i.k === saF.k);
+      h += '<div class="sa-h">1. เลือกนักเรียน <small>เลือกได้หลายคน ข้ามชั้นได้</small></div>' + search + '<div id="sa-st" style="margin-top:8px"></div>'
+        + '<div class="sa-h">2. เลือกรายการ</div><div class="sa-k"><button type="button" class="g' + (saF.k === GOOD ? ' on' : '') + '" data-k="' + GOOD + '">👍 ความดี</button><button type="button" class="b' + (saF.k === BAD ? ' on' : '') + '" data-k="' + BAD + '">⚠️ ต้องปรับปรุง</button></div>'
+        + '<div class="sa-g">' + its.map((i, n) => '<button type="button" data-i="' + n + '" aria-pressed="' + (!saF.other && saF.t === i.t) + '" class="' + (!saF.other && saF.t === i.t ? 'on' : '') + '"><span>' + escH(i.t) + '</span><b class="' + (saF.k === BAD ? 'sa-m' : 'sa-p') + '">' + sgn(saF.k === BAD ? -i.p : i.p) + '</b></button>').join('')
+        + '<button type="button" data-i="o" aria-pressed="' + saF.other + '" class="' + (saF.other ? 'on' : '') + '"><span>อื่น ๆ (พิมพ์เอง)</span></button></div>'
+        + '<div class="cf" style="border-width:1px;border-color:var(--line)">' + (saF.other ? '<div class="r2" style="grid-template-columns:2fr 1fr"><label>ชื่อรายการ<input name="ot" maxlength="100" value="' + escH(saF.ot) + '"></label><label>' + (saF.k === BAD ? 'หักกี่คะแนน' : 'เพิ่มกี่คะแนน') + '<input name="op" type="number" inputmode="numeric" min="0" max="50" step="1" value="' + escH(saF.op) + '"></label></div>' : '')
+        + '<div class="r2"><label>วันที่<input name="d" type="date" min="' + SA.from + '" max="' + todayISO() + '" value="' + escH(saF.d) + '"></label><label>รายละเอียด (ไม่บังคับ)<input name="x" maxlength="500" value="' + escH(saF.x) + '" placeholder="เกิดอะไรขึ้น ที่ไหน"></label></div></div>'
+        + '<div class="sa-save"><p id="sa-sum"></p><button type="button" id="sa-save"></button></div>';
+    } else if (saTab === 'list') {
+      h += search + '<div id="sa-st" style="margin-top:8px"></div><p class="pnote" style="margin-top:12px">ทุกคนเริ่มที่ ' + SA.base + ' คะแนน นับใหม่ทุกปีการศึกษา (ปีนี้ ' + SA.year + ')</p>';
+    } else {
+      h += '<div class="sa-h">รายการล่าสุดทั้งโรงเรียน <small>ปีการศึกษา ' + SA.year + ' รวม ' + SA.total + ' รายการ</small><button type="button" id="sa-re">รีเฟรช</button></div>'
+        + (SA.recent.length ? SA.recent.map(r => recRow(r, true)).join('') : '<p class="dmsg">ยังไม่มีรายการ</p>');
+    }
+    b.innerHTML = h;
+    b.querySelectorAll('[data-t]').forEach(q => q.onclick = () => { saTab = q.dataset.t; saOk = ''; saErr = ''; renderSa(); });
+    const q = b.querySelector('#sa-q');
+    if (q) q.oninput = () => { saQ = q.value; b.querySelectorAll('#sa-cs button').forEach(c => c.classList.toggle('on', !saQ.trim() && c.dataset.c === saC)); drawStu(); };
+    b.querySelectorAll('[data-c]').forEach(c => c.onclick = () => { saC = c.dataset.c; saQ = ''; renderSa(); });
+    b.querySelectorAll('[data-k]').forEach(k => k.onclick = () => { if (saF.k !== k.dataset.k) { saF.k = k.dataset.k; saF.t = ''; saF.other = false; } renderSa(); });
+    b.querySelectorAll('[data-i]').forEach(i => i.onclick = () => { if (i.dataset.i === 'o') { saF.other = true; saF.t = ''; } else { saF.other = false; saF.t = SA.items.filter(z => z.k === saF.k)[+i.dataset.i].t; } renderSa(); });
+    b.querySelectorAll('[name=ot],[name=op]').forEach(i => i.oninput = () => { saKeep(); drawSum(); });
+    if (b.querySelector('#sa-save')) b.querySelector('#sa-save').onclick = saveSa;
+    if (b.querySelector('#sa-re')) b.querySelector('#sa-re').onclick = e => { e.target.textContent = 'กำลังโหลด…'; loadSa(true); };
+    if (saTab === 'last') bindDel(b, SA.recent, () => { saOk = 'ยกเลิกรายการแล้ว'; renderSa(); });
+    drawStu(); window.scrollTo(0, y);
+  }
+  function drawStu() {
+    const box = $d('sa-st'); if (!box) return;
+    const l = saFind(), rec = saTab === 'rec', all = rec && !saQ.trim() && l.length, every = all && l.every(s => saF.ids.includes(s.id));
+    box.innerHTML = (all ? '<div class="sa-h" style="margin:0 0 6px"><button type="button" id="sa-all">' + (every ? 'ไม่เลือกทั้งห้อง' : 'เลือกทั้งห้อง ' + escH(saC)) + '</button></div>' : '')
+      + (l.length ? '<div class="sa-g one">' + l.map(s => '<button type="button" data-s="' + escH(s.id) + '"' + (rec ? ' aria-pressed="' + saF.ids.includes(s.id) + '"' : '') + ' class="' + (rec && saF.ids.includes(s.id) ? 'on' : '') + '"><i>' + (rec && saF.ids.includes(s.id) ? '✓' : s.no || '') + '</i><span>' + escH(s.n) + (saQ.trim() ? ' <small>' + escH(s.c) + '</small>' : '') + '</span><b class="' + scCls(s.sc, SA) + '">' + s.sc + '</b></button>').join('') + '</div>' : '<p class="dmsg">ไม่พบนักเรียน</p>');
+    box.querySelectorAll('[data-s]').forEach(q => q.onclick = () => {
+      if (!rec) { openStu(q.dataset.s); return; }
+      const i = saF.ids.indexOf(q.dataset.s); if (i < 0) saF.ids.push(q.dataset.s); else saF.ids.splice(i, 1);
+      saOk = ''; const o = $d('av-in').querySelector('.sa-ok'); if (o) o.remove(); drawStu();
+    });
+    const a = box.querySelector('#sa-all');
+    if (a) a.onclick = () => { const ids = l.map(s => s.id); saF.ids = every ? saF.ids.filter(x => !ids.includes(x)) : saF.ids.concat(ids.filter(x => !saF.ids.includes(x))); drawStu(); };
+    drawSum();
+  }
+  function saPts() { if (saF.other) { const p = saF.op === '' ? NaN : Number(saF.op); return saF.ot.trim() && Number.isInteger(p) && p >= 0 && p <= 50 ? p : null; } const i = SA.items.find(z => z.k === saF.k && z.t === saF.t); return i ? i.p : null; }
+  function drawSum() {
+    const s = $d('sa-sum'), b = $d('sa-save'); if (!s) return;
+    const n = saF.ids.length, p = saPts(), names = saF.ids.map(id => (SA.stu.find(x => x.id === id) || {}).n || id);
+    s.innerHTML = n ? '<b>' + n + ' คน:</b> ' + escH(names.slice(0, 3).join(', ')) + (n > 3 ? ' และอีก ' + (n - 3) + ' คน' : '') : 'ยังไม่ได้เลือกนักเรียน';
+    b.disabled = saSaving || !n || p === null;
+    b.textContent = saSaving ? 'กำลังบันทึก…' : !n ? 'เลือกนักเรียนก่อน' : p === null ? (saF.other ? 'ใส่ชื่อรายการและคะแนน 0–50' : 'เลือกรายการก่อน') : 'บันทึก ' + sgn(saF.k === BAD ? -p : p) + ' คะแนน ให้ ' + n + ' คน';
+  }
+  async function saveSa() {
+    if (saSaving) return; saKeep();
+    if (saF.ids.length > 60) { saErr = 'บันทึกได้ครั้งละไม่เกิน 60 คน'; renderSa(); window.scrollTo(0, 0); return; }
+    saSaving = true; saErr = ''; drawSum();
+    const f = saF, n = f.ids.length;
+    // แก้ข้อมูลในฟอร์มหลังบันทึกไม่สำเร็จ ต้องได้รหัสใหม่ · ส่งซ้ำข้อมูลเดิมใช้รหัสเดิม (หลังบ้านไม่บันทึกซ้ำ)
+    const ev = { ids: f.ids.slice(), k: f.k, t: f.other ? f.ot.trim() : f.t, other: f.other, p: f.other ? Number(f.op) : 0, d: f.d, x: f.x.trim() }, sig = JSON.stringify(ev);
+    if (f.sig && f.sig !== sig) f.key = 'b' + Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+    f.sig = sig; ev.key = f.key;
+    try { const d = await saPost('saAdd', ev); saSeq++; SA = d; saAt = Date.now(); const kk = f.k; saFresh(); saF.k = kk; $d('av-in').innerHTML = ''; saOk = '✓ บันทึก "' + ev.t + '" ให้ ' + n + ' คนแล้ว'; }
+    catch (e) { saErr = saSay(e, 'บันทึกไม่สำเร็จ ข้อมูลที่กรอกยังอยู่ กดบันทึกอีกครั้งได้เลย ไม่บันทึกซ้ำ'); }
+    saSaving = false; renderSa(); window.scrollTo(0, 0);
+  }
+  /* ข้อมูลรายคน */
+  function openStu(id) { spId = id; SP = null; spErr = ''; stuPushed = true; location.hash = 'student'; }
+  function closeStu() { if (stuPushed) { stuPushed = false; history.back(); } else location.replace('#affairs'); }
+  async function loadStu() {
+    const id = spId; spErr = ''; renderStu();
+    try { const d = await saPost('saStu', { id }); if (id !== spId) return; SP = d; } catch (e) { if (id !== spId) return; spErr = saSay(e, 'โหลดไม่สำเร็จ ตรวจอินเทอร์เน็ตแล้วลองใหม่'); }
+    renderStu();
+  }
+  function renderStu() {
+    const b = $d('sv-in');
+    if (!AUTH) { b.innerHTML = ''; return; }
+    if (!SP) {
+      const s = SA && SA.stu.find(x => x.id === spId);
+      b.innerHTML = (s ? '<div class="sa-hd"><h3>' + escH(s.n) + '</h3></div>' : '') + (spErr ? '<p class="dmsg" role="alert">' + escH(spErr) + '</p><button type="button" class="sa-b">↻ ลองใหม่</button>' : '<p class="dmsg">กำลังรวมข้อมูล…</p>');
+      if (spErr) b.querySelector('button').onclick = loadStu;
+      return;
+    }
+    const X = SP, A = X.att && !X.att.err ? X.att : null, G = X.grade && !X.grade.err ? X.grade : null, R = X.risk && !X.risk.err ? X.risk : null;
+    let h = '<div class="sa-hd"><h3>' + escH(X.n) + '</h3><span class="np"><button type="button" class="sa-b" id="sp-c">📋 คัดลอกสรุป</button> <button type="button" class="sa-b" id="sp-p">🖨️ พิมพ์</button></span></div>'
+      + '<p class="pnote" style="margin:0">ชั้น ' + escH(X.c) + ' เลขที่ ' + X.no + ' · เลขประจำตัว ' + escH(X.id) + ' · ข้อมูล ณ ' + new Date(X.today + 'T00:00:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'long', year: 'numeric' }) + '</p>'
+      + '<div class="sa-kp"><div><b class="' + (A && A.pct !== null && A.pct < 80 ? 'sa-r' : 'sa-p') + '">' + (A && A.pct !== null ? A.pct + '%' : '–') + '</b><span>มาเรียน</span></div><div><b class="' + scCls(X.sc, X) + '">' + X.sc + '</b><span>คะแนนพฤติกรรม</span></div><div><b>' + (G && G.gpax ? G.gpax : '–') + '</b><span>เกรดเฉลี่ยสะสม</span></div></div>';
+    if (R) h += '<p class="sa-er">⚠️ ' + (R.lv === 'r' ? 'กลุ่มเสี่ยงเวลาเรียน (มส.)' : 'เฝ้าระวังเวลาเรียน') + (R.streak ? ' · ขาดติดกัน ' + R.streak + ' วันล่าสุด' : '') + (R.subs.length ? ' · ' + R.subs.map(s => escH(s.s) + (s.left < 0 ? ' เกินสิทธิ์แล้ว' : ' ไม่มาได้อีก ' + s.left + ' คาบ')).join(', ') : '') + '</p>';
+    h += '<div class="sa-h">🕒 เวลาเรียนภาคนี้</div>';
+    if (!A) h += '<p class="dmsg">เปิดข้อมูลเช็คชื่อไม่ได้ในขณะนี้</p>';
+    else if (!A.days) h += '<p class="dmsg">ยังไม่มีการเช็คชื่อในภาคนี้</p>';
+    else {
+      h += '<table class="sa-tb"><tr><td>วันที่เช็คชื่อ (ตั้งแต่ ' + dShort(A.from) + ')</td><td>' + A.days + ' วัน</td></tr><tr><td>มา</td><td>' + A.ma + '</td></tr><tr><td>มาสาย</td><td>' + A.sai + '</td></tr><tr><td>ขาด</td><td>' + (A.khad ? '<b class="sa-r">' + A.khad + '</b>' : 0) + '</td></tr><tr><td>ลาป่วย / ลากิจ</td><td>' + A.sick + ' / ' + A.kij + '</td></tr></table>';
+      if (A.off.length) h += '<details class="sa-dt"><summary>วันที่ขาด ลา สาย (' + A.off.length + ' วัน)</summary><div>' + A.off.map(o => dShort(o.d) + ' <b>' + escH(o.st) + '</b>').join(' · ') + '</div></details>';
+      if (A.subs.length) h += '<details class="sa-dt"><summary>รายวิชาที่ไม่ได้เข้าหรือเข้าสาย (' + A.subs.length + ' วิชา)</summary><div><table class="sa-tb">' + A.subs.map(s => '<tr><td>' + escH(s.s) + '</td><td>ไม่เข้า ' + s.out + (s.late ? ' · สาย ' + s.late : '') + ' จาก ' + s.n + ' คาบ</td></tr>').join('') + '</table></div></details>';
+    }
+    h += '<div class="sa-h">🌱 พฤติกรรมและความดี ปีการศึกษา ' + X.year + ' <small>เริ่ม ' + X.base + ' · ความดี +' + X.g + ' · หัก ' + X.b + '</small><button type="button" class="np" id="sp-a">＋ บันทึกให้คนนี้</button></div>'
+      + (X.recs.length ? X.recs.map(r => recRow(r)).join('') : '<p class="dmsg">ยังไม่มีบันทึก</p>') + (X.old ? '<p class="pnote">มีบันทึกจากปีก่อนอีก ' + X.old + ' รายการ (ดูได้ในชีตข้อมูลกลาง แท็บ "พฤติกรรม")</p>' : '');
+    h += '<div class="sa-h">📊 ผลการเรียน</div>';
+    if (!X.gradeOk) h += '<p class="dmsg">ดูได้เฉพาะครูประจำชั้น ' + escH(X.c) + ' และผู้ดูแลระบบ</p>';
+    else if (!G) h += '<p class="dmsg">เปิดข้อมูลผลการเรียนไม่ได้ในขณะนี้</p>';
+    else if (!G.terms.length) h += '<p class="dmsg">ยังไม่มีผลการเรียนในระบบ (ตอนนี้มีเฉพาะ ม.1–ม.3 ภาคที่จบแล้ว)</p>';
+    else h += G.terms.slice().reverse().map((t, i) => '<details class="sa-dt"' + (i ? '' : ' open') + '><summary>' + escH(t.cls) + ' ภาค ' + escH(t.term) + '/' + escH(t.year) + ' · เกรดเฉลี่ย ' + (t.gpa || '–') + '</summary><div><table class="sa-tb">' + t.subs.map(s => '<tr><td>' + escH(s.s) + '</td><td>' + (/^(0|0\.0+|ร|มส|มผ)$/.test(s.g) ? '<b class="sa-r">' + escH(s.g) + '</b>' : escH(s.g)) + '</td></tr>').join('') + '</table></div></details>').join('');
+    h += '<div class="sa-sign"><div>ลงชื่อ ........................................<br>ผู้ปกครอง</div><div>ลงชื่อ ........................................<br>ครูประจำชั้น</div></div>';
+    b.innerHTML = h;
+    bindDel(b, X.recs, loadStu);
+    b.querySelector('#sp-p').onclick = () => window.print();
+    b.querySelector('#sp-a').onclick = () => { saFresh(); saF.ids = [X.id]; saC = X.c; saQ = ''; saTab = 'rec'; saOk = ''; saErr = ''; $d('av-in').innerHTML = ''; closeStu(); };
+    b.querySelector('#sp-c').onclick = e => {
+      const btn = e.currentTarget, t = 'สรุปข้อมูลนักเรียน ' + X.n + ' ชั้น ' + X.c + '\n' + (A && A.days ? 'มาเรียน ' + A.pct + '% (ขาด ' + A.khad + ' · ลา ' + (A.sick + A.kij) + ' · สาย ' + A.sai + ' จาก ' + A.days + ' วัน)\n' : '')
+        + 'คะแนนพฤติกรรม ' + X.sc + ' (ความดี +' + X.g + ' · หัก ' + X.b + ')\n' + X.recs.map(r => '• ' + dShort(r.d) + ' ' + r.t + ' ' + sgn(r.p)).join('\n') + (G && G.gpax ? '\nเกรดเฉลี่ยสะสม ' + G.gpax : '');
+      (navigator.clipboard ? navigator.clipboard.writeText(t.trim()) : Promise.reject()).then(() => { btn.textContent = 'คัดลอกแล้ว ✓'; setTimeout(() => { btn.textContent = '📋 คัดลอกสรุป'; }, 2000); }, () => prompt('คัดลอกข้อความนี้', t.trim()));
+    };
+  }
+  // ตอนพิมพ์ กางรายละเอียดทั้งหมด แล้วพับกลับ
+  let spShut = [];
+  window.addEventListener('beforeprint', () => { spShut = [...$d('sv-in').querySelectorAll('details:not([open])')]; spShut.forEach(x => { x.open = true; }); });
+  window.addEventListener('afterprint', () => { spShut.forEach(x => { x.open = false; }); spShut = []; });
+  saFresh();
+  $d('av-back').addEventListener('click', closeView);
+  $d('sv-back').addEventListener('click', closeStu);
+  $d('door-aff').addEventListener('click', e => { e.preventDefault(); saOk = ''; openView('affairs'); });
   renderMedia();
-  routeView();   // เปิดตรงหน้า #today / #cal / #media ได้
+  routeView();   // เปิดตรงหน้า #today / #cal / #media / #affairs ได้
   /* ---------- PWA ---------- */
   if ('serviceWorker' in navigator) {
     let reg = null;
