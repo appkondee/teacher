@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติว O-NET ม.3 มุมและเส้นขนาน เห็นภาพวิธีคิด</title>
+<meta name="description" content="สื่อติว O-NET ม.3 เรื่องมุมและเส้นขนาน มุมในวงกลม 15 ข้อ ไฮไลต์มุมทีละขั้น พร้อมสนามสอบ">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#e8462a,#ff6a4d);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--c0:light-dark(#2f5fe8,#7da2ff);--focus:light-dark(#2f5fe8,#8fb0ff)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.hbtn:disabled{opacity:.45;cursor:default}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,380px);gap:16px;align-items:start}
+@media(max-width:900px){.play{grid-template-columns:minmax(0,1fr)}}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button.on{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+button:disabled{opacity:.45;cursor:default}
+input,select,textarea{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.panel{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 8px;font-size:17px}
+.mute{color:var(--mute);font-size:15px}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.seg button{flex:1 1 auto}
+.seg.sm button{min-height:40px;padding:4px 10px;font-size:15px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.row .sp{flex:1}
+.msg{min-height:1.5em;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.score{font:500 18px Mitr,sans-serif}
+.big{font:500 clamp(22px,3vw,30px)/1.3 Mitr,sans-serif}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 15%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+:root{--band:light-dark(#8a1f3d,#63152b);--acc:light-dark(#8a1f3d,#c9566f);--k1:light-dark(#2f5fe8,#7da2ff);--k2:light-dark(#d63a1e,#ff7a5c);--k3:light-dark(#0f8a5f,#3fd39a);--fav:light-dark(#e08e00,#ffc24d)}
+.play{grid-template-columns:minmax(0,1fr) minmax(0,440px)}
+@media(max-width:940px){.play{grid-template-columns:minmax(0,1fr)}#v-solve .panel{display:contents}#v-solve .panel .card:first-child{order:-1}}
+@media(min-width:941px){#gv svg,#sg svg{max-height:max(300px,calc(100vh - 330px))}}
+.qnav{display:flex;gap:6px 14px;flex-wrap:wrap;margin:0 0 14px}
+.qnav div{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.qnav .set button{font-size:15px;padding:4px 12px}.qnav .set button.on{background:var(--soft);color:var(--ink)}
+@media(max-width:600px){.qnav button{min-width:40px}.qnav .set button{padding:4px 9px;font-size:14px}}
+.qnav button{min-width:44px;padding:4px 8px}
+.qnav button.done{border-color:var(--ok);color:var(--ok)}
+.qnav button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.bd{background:var(--board);border:2px solid var(--line);border-radius:14px;padding:12px}
+.bd svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.bd svg text{font-family:Sarabun,sans-serif;fill:var(--ink)}
+.bd h3{margin:0 0 8px;font-size:17px}
+.qtext{font-size:19px}.qtext b{color:var(--acc)}@media(prefers-color-scheme:dark){.qtext b{color:#ff9dbd}}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.four.one{grid-template-columns:minmax(0,1fr)}
+.four{align-items:stretch}.four button{font:600 18px/1.35 Sarabun,sans-serif;text-align:left}
+.four button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card));opacity:1}
+.four button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card));opacity:1}
+.four button.sel{border-color:var(--c0);background:color-mix(in srgb,var(--c0) 14%,var(--card))}
+.st{border-left:4px solid var(--ok);padding:4px 10px;margin-bottom:6px}
+.st.cur{border-color:var(--acc);background:var(--soft);border-radius:0 10px 10px 0}
+.st>b:first-child{display:block}.st b{font-family:Mitr,sans-serif;font-weight:500}
+.srow{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.srow button{flex:1 1 120px}
+.sl{display:grid;grid-template-columns:auto minmax(0,1fr) 3.4em;align-items:center;gap:10px;margin-top:8px;font-weight:600}
+.sl input{padding:0;border:0;background:none;accent-color:var(--acc);width:100%}.sl b{font:500 19px Mitr,sans-serif;text-align:right}
+.read{text-align:center;font-weight:600;margin:8px 0 0;min-height:1.6em}
+.eq{font:500 clamp(20px,2.4vw,28px)/1.4 Mitr,sans-serif;text-align:center;padding:8px;border-radius:12px;background:var(--soft)}
+.tbl{width:100%;border-collapse:collapse;font-size:17px}.tbl td{padding:5px 4px;border-bottom:1px solid var(--line)}.tbl td:last-child{font-weight:700;text-align:right}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.rule ul{margin:6px 0 0;padding-left:20px}.rule li{margin:4px 0}.rule p{margin:6px 0 0}
+.clock{font:500 26px/1 Mitr,sans-serif}.clock.low{color:var(--bad)}
+.rev{border:2px solid var(--line);border-left:6px solid var(--bad);border-radius:12px;padding:10px 14px;margin-top:10px}.rev.ok{border-left-color:var(--ok)}
+.rev p{margin:4px 0}
+.bar{height:12px;border-radius:6px;background:var(--soft);overflow:hidden}.bar i{display:block;height:100%;background:var(--ok)}
+.fit{max-width:820px;margin:0 auto}
+.m{white-space:nowrap}sup{font-size:.68em;line-height:0;vertical-align:.55em}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.2;font-size:.92em}.fr>span:first-child{border-bottom:2px solid currentColor;padding:0 4px 1px}.fr>span:last-child{padding:1px 4px 0}
+.rt{border-top:2px solid currentColor;padding:0 2px;margin-left:-1px}.rt3{font-size:.6em;vertical-align:.7em;margin-right:-3px}
+.wk{display:flex;flex-direction:column;gap:8px;padding:6px 0}
+.wk div{font:500 clamp(19px,2.3vw,29px)/1.5 Mitr,Sarabun,sans-serif;text-align:center;padding:6px 10px;border-radius:12px;overflow-wrap:anywhere}
+.wk .cur{background:color-mix(in srgb,var(--fav) 20%,var(--board))}.wk .old{opacity:.75}.wk .giv{background:var(--soft)}
+.tp{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;font-weight:600;font-size:17px;padding:4px 0}
+.tp .us{display:flex}.tp .us i{flex:1 1 0;max-width:96px;height:46px;border:2px solid var(--board);border-radius:7px;background:var(--c);display:flex;align-items:center;justify-content:center;color:var(--board);font:700 15px Sarabun,sans-serif;white-space:nowrap}
+.tp .us i.h{outline:3px solid var(--fav);outline-offset:-3px;z-index:1}.tp .us i.g{background:repeating-linear-gradient(45deg,color-mix(in srgb,var(--c) 38%,var(--board)) 0 6px,color-mix(in srgb,var(--c) 14%,var(--board)) 6px 12px);color:var(--ink);border-color:var(--c)}.tp .r{white-space:nowrap;text-align:right}
+.cap{text-align:center;font-weight:600;margin:8px 0 0}
+table.tb{border-collapse:collapse;margin:8px auto;font-size:17px}.tb td,.tb th{border:1px solid var(--line);padding:6px 12px;text-align:center}.tb th{background:var(--soft)}.tb .h{background:color-mix(in srgb,var(--fav) 32%,var(--card));font-weight:700}
+.nin{display:flex;gap:8px;margin-top:10px}.nin input{flex:1;font-size:22px;text-align:center}
+.scr{overflow-x:auto}
+.tp .us i.s{font-size:clamp(10px,1.1vw,15px)}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" id="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><button class="hbtn" type="button" id="undo" title="ย้อนขั้น (Ctrl+Z)" disabled>↶ ย้อนขั้น</button><span class="sp"></span>
+<button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ติว O-NET ม.3 · มุมและเส้นขนาน</h1>
+<p>โจทย์จากหนังสือติวหน้า 66–71 ทั้ง 10 ข้อ และฝึกเพิ่ม 5 ข้อ · เส้นขนาน สามเหลี่ยม และมุมในวงกลม</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="solve" role="tab">ทำโจทย์ทีละข้อ<small>15 ข้อ</small></button><button class="tab" data-v="mock" role="tab">สนามสอบ<small>สุ่มข้อ จับเวลา</small></button><button class="tab" data-v="rules" role="tab">สรุปหลักคิด<small>สิ่งที่ต้องจำ</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view" id="v-solve">
+  <div class="qnav" id="qnav"></div>
+  <div class="play">
+    <div class="bd" id="board"></div>
+    <div class="panel">
+      <div class="card"><h3 id="qh"></h3><div class="qtext" id="qt"></div><div class="four" id="ch"></div><div class="msg" id="msg" aria-live="polite" style="margin-top:8px"></div><p class="mute" id="nt" style="margin:4px 0 0"></p></div>
+      <div class="card"><h3>วิธีคิดทีละขั้น</h3><div id="steps" aria-live="polite"></div>
+        <div class="srow"><button type="button" id="prev">← ย้อน</button><button type="button" class="pri" id="next"></button></div></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-mock"><div class="fit" id="mk"></div></section>
+<section class="view" id="v-rules"><div class="rule"><div class="card t"><h3>1. เส้นขนาน</h3><ul><li>มุมแย้ง เท่ากัน (รูปตัว Z)</li><li>มุมภายนอกกับมุมภายในข้างเดียวกัน เท่ากัน (รูปตัว F)</li><li>มุมภายในข้างเดียวกัน รวมกัน 180° (รูปตัว C)</li></ul><p class="mute">ใช้ในข้อ 2, 3, 4, 10, 14</p></div>
+<div class="card t"><h3>2. ลากเส้นช่วย</h3><p>เจอเส้นหักงอระหว่างเส้นขนาน ให้ลากเส้นขนานผ่านจุดหัก มุมใหญ่จะแบ่งเป็นสองมุมที่รู้ค่า</p><p class="mute">ใช้ในข้อ 3, 10</p></div>
+<div class="card t"><h3>3. สามเหลี่ยม</h3><ul><li>มุมภายในรวมกัน 180°</li><li>มุมภายนอกเท่ากับมุมภายในสองมุมที่ไม่ติดกันรวมกัน</li><li>หน้าจั่ว มุมที่ฐานเท่ากัน</li></ul><p class="mute">ใช้ในข้อ 1, 4, 7, 12, 13</p></div>
+<div class="card t"><h3>4. มุมในวงกลม</h3><ul><li>มุมที่จุดศูนย์กลาง = 2 เท่าของมุมที่ขอบ บนส่วนโค้งเดียวกัน</li><li>มุมในครึ่งวงกลม = 90°</li><li>รัศมีเท่ากันทุกเส้น จึงเกิดสามเหลี่ยมหน้าจั่ว</li></ul><p class="mute">ใช้ในข้อ 5, 6, 8, 9, 15</p></div>
+<div class="card t"><h3>5. ความยาวส่วนโค้ง</h3><div class="eq">[[มุม|360]] × 2πr</div><p class="mute">ใช้ในข้อ 8</p></div>
+<div class="card t"><h3>6. รูปหลายเหลี่ยม n ด้าน</h3><ul><li>มุมภายในรวม (n − 2) × 180°</li><li>มุมภายนอกรวม 360° เสมอ</li></ul><p class="mute">ใช้ในข้อ 1, 11</p></div></div></section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+const escH = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const rnd = n => Math.floor(Math.random() * n);
+const pick = a => a[rnd(a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let toastT;
+function toast(m, ms) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), ms || 2200); }
+// เสียงอ่าน (ใช้เสียงของเครื่อง)
+let voiceWarned = {};
+function speak(text, lang, rate) {
+  lang = lang || 'th-TH';
+  if (!('speechSynthesis' in window)) { toast('เครื่องนี้อ่านออกเสียงไม่ได้'); return; }
+  const ss = speechSynthesis; ss.cancel();
+  const u = new SpeechSynthesisUtterance(text); u.lang = lang; u.rate = rate || (lang.startsWith('th') ? 0.85 : 0.9);
+  const vs = ss.getVoices(), pre = lang.slice(0, 2);
+  const v = vs.find(v => v.lang.replace('_', '-') === lang) || vs.find(v => v.lang.toLowerCase().startsWith(pre));
+  if (v) u.voice = v;
+  else if (vs.length && !voiceWarned[pre]) { voiceWarned[pre] = 1; toast(pre === 'th' ? 'เครื่องนี้ยังไม่มีเสียงภาษาไทย ลองเปิดใน Chrome หรือเพิ่มเสียงไทยในการตั้งค่า' : 'เครื่องนี้ยังไม่มีเสียงภาษาอังกฤษ', 4000); }
+  ss.speak(u);
+}
+if ('speechSynthesis' in window) speechSynthesis.getVoices();
+// เสียงสั้น ๆ ตอนตอบถูก/ผิด
+let actx;
+function beep(ok) {
+  try {
+    actx = actx || new (window.AudioContext || window.webkitAudioContext)();
+    const o = actx.createOscillator(), g = actx.createGain(), t = actx.currentTime;
+    o.type = 'sine'; o.frequency.setValueAtTime(ok ? 660 : 220, t); if (ok) o.frequency.setValueAtTime(880, t + .1);
+    g.gain.setValueAtTime(.18, t); g.gain.exponentialRampToValueAtTime(.001, t + .35);
+    o.connect(g).connect(actx.destination); o.start(t); o.stop(t + .36);
+  } catch (e) {}
+}
+// ย้อนขั้น: เก็บสถานะเป็น JSON (100 ขั้น) · ปุ่ม #undo + Ctrl+Z
+const UNDO = { st: [], get: null, set: null, push() { if (!this.get) return; const s = JSON.stringify(this.get()); if (this.st[this.st.length - 1] !== s) { this.st.push(s); if (this.st.length > 100) this.st.shift(); } this.ui(); },
+  pop() { if (!this.st.length) return; this.set(JSON.parse(this.st.pop())); this.ui(); }, clear() { this.st = []; this.ui(); },
+  ui() { const b = $('undo'); if (b) b.disabled = !this.st.length; } };
+document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA/.test(e.target.tagName)) { e.preventDefault(); UNDO.pop(); } });
+// แท็บ (จำแท็บไว้ใน #hash)
+function initTabs(onShow) {
+  const tabs = [...document.querySelectorAll('.tab')];
+  function show(v) {
+    if (!tabs.some(t => t.dataset.v === v)) v = tabs[0].dataset.v;
+    tabs.forEach(t => t.setAttribute('aria-selected', t.dataset.v === v));
+    document.querySelectorAll('section.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+    if (location.hash !== '#' + v) history.replaceState(null, '', '#' + v);
+    onShow && onShow(v);
+  }
+  tabs.forEach(t => t.addEventListener('click', () => show(t.dataset.v)));
+  show(location.hash.slice(1));
+  // #แท็บ ที่ชื่อซ้ำกับ id ขององค์ประกอบ ทำให้เบราว์เซอร์เลื่อนหน้าลงเองตอนเปิด → กลับขึ้นบนสุด
+  const top = () => { if (tabs.some(t => '#' + t.dataset.v === location.hash)) scrollTo(0, 0); };
+  top(); addEventListener('load', () => { top(); setTimeout(top, 0); }, { once: true });
+  return show;
+}
+// เต็มจอ (จอทีวีในห้อง)
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+// ย้อนกลับ: มาจากหน้าอื่นในแท็บนี้ → กลับหน้าเดิม · เปิดเป็นแท็บใหม่ (จากคลังสื่อ) → ปิดแท็บ ถ้าปิดไม่ได้ไปคลังสื่อการสอน
+document.getElementById('back').addEventListener('click', e => {
+  e.preventDefault();
+  const href = /[?&]from=student/.test(location.search) ? 'https://appkondee.github.io/student/#media' : e.currentTarget.href; // เปิดจากแอปนักเรียน → กลับแอปนักเรียน
+  if (history.length > 1 && document.referrer) { history.back(); return; }
+  if (window.opener) { window.close(); setTimeout(() => { location.href = href; }, 300); return; }
+  location.href = href;
+});
+/* โครงกลางสื่อติวโอเน็ต · ไฟล์เรื่อง: src/onet/<ชื่อ>.html (บรรทัดแรก JSON, แล้ว <rules> และ <script> ที่ประกาศ SETS กับ Q)
+ * โจทย์: {pg, q, ch:[4], a(เริ่ม 0), why:[...] | num:ค่าคำตอบ, unit, hint , steps:[...], vis(st, v), sl, fix, rd, n(หมายเหตุ), one}
+ * ข้อความ: [[a|b]] = เศษส่วน · ^{n} = ยกกำลัง · √{x} = ราก · ∛{x} = รากที่สาม */
+function M(t) { t = String(t); let p; do { p = t; t = t.replace(/\^\{([^{}]*)\}/g, '<sup>$1</sup>').replace(/√\{([^{}]*)\}/g, '√<span class="rt">$1</span>').replace(/∛\{([^{}]*)\}/g, '<span class="rt3">3</span>√<span class="rt">$1</span>').replace(/\[\[((?:(?!\[\[|\]\]|\|).)*)\|((?:(?!\[\[|\]\]|\|).)*)\]\]/g, '<span class="fr"><span>$1</span><span>$2</span></span>'); } while (t !== p); return t; }
+const CL = ['var(--k1)', 'var(--k3)', 'var(--k2)', 'var(--fav)', 'var(--mute)'];
+// บรรทัดคำนวณบนกระดาน: g = บรรทัดโจทย์, L[i] = บรรทัดที่ขึ้นตอนขั้นที่ i+1
+const work = (g, L, st) => '<div class="wk">' + (g ? '<div class="giv">' + M(g) + '</div>' : '') + L.slice(0, st).map((x, i) => x ? '<div class="' + (i === st - 1 ? 'cur' : 'old') + '">' + M(x) + '</div>' : '').join('') + '</div>';
+// แถบส่วนแบ่ง: rows = [ชื่อ, จำนวนช่อง, ข้อความในช่อง, ข้อความท้ายแถว, สี(0-4), ไฮไลต์กี่ช่อง, ช่องลายกี่ช่องท้าย] · ช่องทุกแถวกว้างเท่ากัน
+const tape = rows => { const mx = Math.max(...rows.map(r => r[1])); return rows.map((r, i) => '<div class="tp"><span style="min-width:4.6em">' + r[0] + '</span><span class="us" style="--c:' + CL[r[4] == null ? i % 3 : r[4]] + '">' + Array.from({ length: mx }, (_, k) => k < r[1] ? '<i class="' + (k < (r[5] || 0) ? 'h ' : '') + (k >= r[1] - (r[6] || 0) ? 'g ' : '') + (String(r[2] || '').length > 3 ? 's' : '') + '">' + (mx > 12 ? '' : r[2] || '') + '</i>' : '<i style="background:none;border-color:transparent"></i>').join('') + '</span><span class="r">' + M(r[3] || '') + '</span></div>').join(''); };
+const cap = t => '<p class="cap">' + M(t) + '</p>';
+// ตาราง: แถวแรกเป็นหัว · hl = ฟังก์ชัน (แถว, คอลัมน์) => ไฮไลต์ไหม
+const tbl = (R, hl) => '<div class="scr"><table class="tb">' + R.map((r, i) => '<tr>' + r.map((c, j) => (i ? '<td' : '<th') + (hl && hl(i, j) ? ' class="h"' : '') + '>' + M(c) + (i ? '</td>' : '</th>')).join('') + '</tr>').join('') + '</table></div>';
+const fmt = n => Number(Math.round(n * 1e4) / 1e4).toLocaleString('en-US').replace('-', '−');
+const N = n => { const r = Math.round(n * 100) / 100; return r < 0 ? '−' + (-r) : String(r === 0 ? 0 : r); };
+const pt = (x, y) => '(' + N(x) + ', ' + N(y) + ')';
+const co = a => a === 1 ? '' : a === -1 ? '−' : N(a);
+// a x² + bx + c
+const quad = (a, b, c) => co(a) + 'x²' + (b ? (b > 0 ? ' + ' : ' − ') + (Math.abs(b) === 1 ? '' : N(Math.abs(b))) + 'x' : '') + (c ? (c > 0 ? ' + ' : ' − ') + N(Math.abs(c)) : '');
+// a(x − h)² + k
+const vf = (a, h, k) => co(a) + (h ? '(x ' + (h > 0 ? '− ' : '+ ') + N(Math.abs(h)) + ')²' : 'x²') + (k ? (k > 0 ? ' + ' : ' − ') + N(Math.abs(k)) : '');
+const K1 = 'var(--k1)', K2 = 'var(--k2)', K3 = 'var(--k3)', FV = 'var(--fav)', IK = 'var(--ink)', MT = 'var(--mute)';
+let clipN = 0;
+const I_ = IK, F_ = FV, A_ = K1, B_ = K3, C_ = K2, M_ = MT;
+/* กราฟ: x,y = ช่วงแกน · f = เส้นโค้ง {a,h,k,c,d(เส้นประ),from,to} · p = จุด [x,y,ป้าย,สี,ตำแหน่ง] · vl/hl = เส้นตั้ง/นอน [ค่า,ป้าย,สี] · sg = ส่วนของเส้นตรง · po = รูปปิด */
+function plot(o) {
+  const sm = innerWidth < 600, W = sm ? 330 : (o.w || 520), H = sm ? Math.min(330, o.h || 420) : (o.h || 420), L = o.ax ? 42 : 14, R = 16, T = 16, B = o.ax ? 40 : 14;
+  const [x0, x1] = o.x, [y0, y1] = o.y; let kx = (W - L - R) / (x1 - x0), ky = (H - T - B) / (y1 - y0);
+  if (!o.free) kx = ky = Math.min(kx, ky);
+  const w = L + R + kx * (x1 - x0), h = T + B + ky * (y1 - y0), X = v => L + (v - x0) * kx, Y = v => T + (y1 - v) * ky, id = 'cp' + (++clipN), fs = sm ? 14 : 15;
+  const ln = (a, b, c, d, st) => '<line x1="' + a.toFixed(1) + '" y1="' + b.toFixed(1) + '" x2="' + c.toFixed(1) + '" y2="' + d.toFixed(1) + '" style="' + st + '"/>';
+  const tx = (x, y, t, an, c, z, wt) => '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" text-anchor="' + an + '" font-size="' + (z || fs) + '" font-weight="' + (wt || 700) + '" style="fill:' + (c || IK) + ';paint-order:stroke;stroke:var(--board);stroke-width:4px;stroke-linejoin:round">' + t + '</text>';
+  let s = '<defs><clipPath id="' + id + '"><rect x="' + L + '" y="' + T + '" width="' + (w - L - R) + '" height="' + (h - T - B) + '"/></clipPath></defs>';
+  const sx = o.sx || (kx < 13 ? 5 : kx < 21 ? 2 : 1), sy = o.sy || (ky < 13 ? 5 : ky < 21 ? 2 : 1);
+  for (let v = Math.ceil(x0 / sx) * sx; v <= x1; v += sx) s += ln(X(v), T, X(v), h - B, 'stroke:var(--line);stroke-width:1');
+  for (let v = Math.ceil(y0 / sy) * sy; v <= y1; v += sy) s += ln(L, Y(v), w - R, Y(v), 'stroke:var(--line);stroke-width:1');
+  s += ln(L, Y(0), w - R, Y(0), 'stroke:var(--ink);stroke-width:2') + ln(X(0), T, X(0), h - B, 'stroke:var(--ink);stroke-width:2');
+  for (let v = Math.ceil(x0 / sx) * sx; v <= x1; v += sx) if (v && v > x0 && v < x1) s += tx(X(v), Y(0) + fs + 3, N(v), 'middle', MT, fs - 2, 400);
+  for (let v = Math.ceil(y0 / sy) * sy; v <= y1; v += sy) if (v && v > y0 && v < y1) s += tx(X(0) - 6, Y(v) + 5, N(v), 'end', MT, fs - 2, 400);
+  if (o.ax) s += tx((L + w - R) / 2, h - 5, o.ax[0], 'middle', IK, fs, 600) + tx(X(0) + 8, T + 6, o.ax[1], 'start', IK, fs, 600);
+  else s += tx(w - 4, Y(0) - 7, 'X', 'end', IK, fs) + tx(X(0) + 9, T + 6, 'Y', 'start', IK, fs);
+  s += '<g clip-path="url(#' + id + ')">';
+  for (const q of o.po || []) s += '<polygon points="' + q[0].map(p => X(p[0]).toFixed(1) + ',' + Y(p[1]).toFixed(1)).join(' ') + '" style="fill:' + q[1] + ';fill-opacity:.25;stroke:' + q[1] + ';stroke-width:2"/>';
+  for (const q of o.vl || []) s += ln(X(q[0]), T, X(q[0]), h - B, 'stroke:' + (q[2] || K3) + ';stroke-width:2.5;stroke-dasharray:8 6');
+  for (const q of o.hl || []) s += ln(L, Y(q[0]), w - R, Y(q[0]), 'stroke:' + (q[2] || K3) + ';stroke-width:2.5;stroke-dasharray:8 6');
+  for (const q of o.f || []) { const a = q.from == null ? x0 : q.from, b = q.to == null ? x1 : q.to; let d = ''; for (let i = 0; i <= 160; i++) { const v = a + (b - a) * i / 160, u = q.fn ? q.fn(v) : q.a * (v - q.h) ** 2 + q.k; d += (i ? 'L' : 'M') + X(v).toFixed(1) + ' ' + Math.max(-2e3, Math.min(4e3, Y(u))).toFixed(1); }
+    s += '<path d="' + d + '" style="fill:none;stroke:' + (q.c || K1) + ';stroke-width:' + (q.w || 3.5) + (q.d ? ';stroke-dasharray:3 7;stroke-linecap:round' : '') + '"/>'; }
+  for (const q of o.sg || []) s += ln(X(q[0][0]), Y(q[0][1]), X(q[1][0]), Y(q[1][1]), 'stroke:' + (q[2] || FV) + ';stroke-width:4;stroke-linecap:round');
+  s += '</g>';
+  for (const q of o.vl || []) if (q[1]) s += tx(X(q[0]) + (q[3] || 7), h - B - 8, q[1], q[3] < 0 ? 'end' : 'start', q[2] || K3);
+  for (const q of o.f || []) if (q.t) s += tx(X(q.t[1]), Y(q.t[2]), q.t[0], q.t[3] || 'middle', q.c || K1);
+  for (const q of o.tx || []) s += tx(X(q[0]), Y(q[1]), q[2], 'middle', q[3]);
+  const D = { r: [10, 5, 'start'], l: [-10, 5, 'end'], t: [0, -13, 'middle'], b: [0, 24, 'middle'], tr: [9, -9, 'start'], tl: [-9, -9, 'end'], br: [9, 20, 'start'], bl: [-9, 20, 'end'] };
+  for (const q of o.p || []) { const d = D[q[4] || 'tr'], tw = String(q[2] || '').replace(/<[^>]*>/g, '').length * fs * .5; let px = X(q[0]) + d[0], an = d[2];
+    if (an === 'start' && px + tw > w) { px = w - 2; an = 'end'; } else if (an === 'end' && px - tw < 0) { px = 2; an = 'start'; } else if (an === 'middle') px = Math.max(tw / 2, Math.min(w - tw / 2, px));
+    s += '<circle cx="' + X(q[0]).toFixed(1) + '" cy="' + Y(q[1]).toFixed(1) + '" r="6" style="fill:' + (q[5] ? 'var(--board)' : q[3] || K2) + ';stroke:' + (q[5] ? q[3] || K2 : 'var(--board)') + ';stroke-width:' + (q[5] ? 3 : 2) + '"/>' + (q[2] ? tx(px, Y(q[1]) + d[1], q[2], an, q[3] || K2) : ''); }
+  return '<svg viewBox="0 0 ' + w.toFixed(0) + ' ' + h.toFixed(0) + '" width="' + (w * 1.2).toFixed(0) + '" role="img" aria-label="' + escH((o.lb || 'กราฟพาราโบลา')) + '">' + s + '</svg>';
+}
+// วาดรูปตามสัดส่วนจริง หน่วยเป็นหน่วยของโจทย์ แกน y ชี้ขึ้น
+function fig(x0, y0, x1, y1, label, draw, mw, mh) {
+  const z = innerWidth < 600 ? .62 : 1, k = Math.min((mw || 470) * z / (x1 - x0), (mh || 350) * z / (y1 - y0)), pd = 34, W = (x1 - x0) * k + pd * 2, H = (y1 - y0) * k + pd * 2;
+  const X = p => pd + (p[0] - x0) * k, Y = p => pd + (y1 - p[1]) * k; let s = '';
+  const nrm = (a, b, aw) => { let nx = -(Y(b) - Y(a)), ny = X(b) - X(a); const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L; const mx = (X(a) + X(b)) / 2, my = (Y(a) + Y(b)) / 2; if (aw && nx * (X(aw) - mx) + ny * (Y(aw) - my) > 0) { nx = -nx; ny = -ny; } return [nx, ny, mx, my]; };
+  const T = (x, y, t, c, z) => { s += '<text x="' + x + '" y="' + (y + (z || 17) * .36) + '" text-anchor="middle" font-size="' + (z || 17) + '" font-weight="700" style="fill:' + (c || I_) + ';paint-order:stroke;stroke:var(--board);stroke-width:4px">' + t + '</text>'; };
+  const g = {
+    poly(P, c, op, st) { s += '<polygon points="' + P.map(p => X(p) + ',' + Y(p)).join(' ') + '" style="fill:' + (c || 'none') + ';fill-opacity:' + (op == null ? .18 : op) + ';stroke:' + (st || 'none') + ';stroke-width:2.5;stroke-linejoin:round"/>'; return g; },
+    seg(a, b, c, w, d) { s += '<line x1="' + X(a) + '" y1="' + Y(a) + '" x2="' + X(b) + '" y2="' + Y(b) + '" style="stroke:' + (c || I_) + ';stroke-width:' + (w || 2.5) + ';stroke-linecap:round' + (d ? ';stroke-dasharray:7 6' : '') + '"/>'; return g; },
+    lab(a, b, t, aw, c, off) { const n = nrm(a, b, aw), o = off || 18; T(n[2] + n[0] * o, n[3] + n[1] * (o - 2), t, c); return g; },
+    pt(p, t, dx, dy, c) { s += '<circle cx="' + X(p) + '" cy="' + Y(p) + '" r="3.5" style="fill:' + (c || I_) + '"/>'; T(X(p) + dx, Y(p) + dy, t, c); return g; },
+    ra(v, a, b) { const u = q => { const dx = X(q) - X(v), dy = Y(q) - Y(v), L = Math.hypot(dx, dy); return [dx / L * 12, dy / L * 12]; }, p = u(a), q = u(b); s += '<path d="M' + (X(v) + p[0]) + ' ' + (Y(v) + p[1]) + 'l' + q[0] + ' ' + q[1] + 'L' + (X(v) + q[0]) + ' ' + (Y(v) + q[1]) + '" style="fill:none;stroke:' + I_ + ';stroke-width:1.8"/>'; return g; },
+    sq(a, b, aw, c, t, n) { let nx = -(b[1] - a[1]), ny = b[0] - a[0]; if (nx * (aw[0] - a[0]) + ny * (aw[1] - a[1]) > 0) { nx = -nx; ny = -ny; } const P = [a, b, [b[0] + nx, b[1] + ny], [a[0] + nx, a[1] + ny]]; g.poly(P, c, .2, c);
+      for (let i = 1; i < (n || 0); i++) { const f = i / n, at = (p, q) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]; g.seg(at(P[0], P[1]), at(P[3], P[2]), c, .8); g.seg(at(P[0], P[3]), at(P[1], P[2]), c, .8); }
+      T((X(P[0]) + X(P[2])) / 2, (Y(P[0]) + Y(P[2])) / 2, t, null, 18); return g; },
+    circ(o, r, c, op) { s += '<circle cx="' + X(o) + '" cy="' + Y(o) + '" r="' + r * k + '" style="fill:' + (c || 'none') + ';fill-opacity:' + (op || .1) + ';stroke:' + (c || I_) + ';stroke-width:2.2"/>'; return g; },
+    // มุมที่จุดยอด v จากแขน va ไป vb: t = ป้าย, r = รัศมีโค้ง, big = มุมกลับ
+    ang(v, a, b, t, c, r, big) { r = r || 26; let p = Math.atan2(Y(a) - Y(v), X(a) - X(v)), d = Math.atan2(Y(b) - Y(v), X(b) - X(v)) - p; while (d > Math.PI) d -= 2 * Math.PI; while (d <= -Math.PI) d += 2 * Math.PI; if (big) d -= Math.sign(d) * 2 * Math.PI; const at = (u, q) => (X(v) + Math.cos(u) * q).toFixed(1) + ' ' + (Y(v) + Math.sin(u) * q).toFixed(1), L = Math.abs(d) > Math.PI ? 1 : 0, S_ = d > 0 ? 1 : 0; s += '<path d="M' + X(v) + ' ' + Y(v) + 'L' + at(p, r) + 'A' + r + ' ' + r + ' 0 ' + L + ' ' + S_ + ' ' + at(p + d, r) + 'Z" style="fill:' + (c || F_) + ';fill-opacity:.35"/><path d="M' + at(p, r) + 'A' + r + ' ' + r + ' 0 ' + L + ' ' + S_ + ' ' + at(p + d, r) + '" style="fill:none;stroke:' + (c || F_) + ';stroke-width:2.5"/>'; if (t) { const q = r + 9 + String(t).length * 3.5; T(X(v) + Math.cos(p + d / 2) * q, Y(v) + Math.sin(p + d / 2) * q, t, c === FV ? I_ : c, 16); } return g; },
+    // ส่วนโค้ง/เซกเตอร์ องศานับทวนเข็มจากแกน X
+    arc(o, r, d0, d1, c, w, fill) { const P = d => X([o[0] + r * Math.cos(d * Math.PI / 180), 0]).toFixed(1) + ' ' + Y([0, o[1] + r * Math.sin(d * Math.PI / 180)]).toFixed(1); s += '<path d="' + (fill ? 'M' + X(o) + ' ' + Y(o) + 'L' : 'M') + P(d0) + 'A' + r * k + ' ' + r * k + ' 0 ' + (d1 - d0 > 180 ? 1 : 0) + ' 0 ' + P(d1) + (fill ? 'Z' : '') + '" style="fill:' + (fill ? c + ';fill-opacity:.3' : 'none') + ';stroke:' + (c || I_) + ';stroke-width:' + (w || 4) + '"/>'; return g; },
+    txt(p, t, c, z) { T(X(p), Y(p), t, c, z); return g; }
+  };
+  draw(g);
+  return '<svg viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '" style="overflow:visible;max-width:min(100%,' + Math.round(W * 1.15) + 'px)" role="img" aria-label="' + label + '">' + s + '</svg>';
+}
+const SETS = [['จากหนังสือ', 0, 10], ['ฝึกเพิ่ม', 10, 15]];
+const c_ = d => [Math.cos(d * Math.PI / 180), Math.sin(d * Math.PI / 180)];
+const cir = (lb, draw) => fig(-1.15, -1.15, 1.15, 1.15, lb, g => { g.circ([0, 0], 1, K1, .06); draw(g); g.pt([0, 0], 'O', 0, 15); }, innerWidth < 600 ? 470 : 350, innerWidth < 600 ? 470 : 350);
+const Q = [
+{ pg: 66, bn: 1, pic: 1, q: 'จากรูป สามเหลี่ยมด้านเท่าต่อด้านออกไป A, B, C เป็นมุมที่แรเงา จงหา <b>A + B + C</b>', ch: ['90 องศา', '180 องศา', '270 องศา', '360 องศา'], a: 3, n: 'ในรูปของหนังสือ ตัวอักษรอยู่ด้านนอกตรงด้านที่ต่อออกไป จึงอ่านเป็นมุมภายนอก',
+  why: ['แต่ละมุมก็ใหญ่กว่า 90° แล้ว', '180° คือผลรวมของมุมภายใน', 'มุมภายนอกมุมละ 120° มี 3 มุม', ],
+  steps: ['<b>มุมภายในของสามเหลี่ยมด้านเท่า</b> มุมละ 60°', '<b>มุมภายนอก</b> 180° − 60° = 120°', '<b>รวม 3 มุม</b> 3 × 120° = <b>360 องศา</b>'], vis: st => fig(-1.7, -1, 2.2, 2.7, 'สามเหลี่ยมต่อด้าน', g => { const A = [0, 1.732], B = [-1, 0], C = [1, 0], a = [-.5, 2.598], b = [-1.5, -.866], c = [2, 0]; g.ang(A, a, B, st > 1 ? '120°' : 'A', FV, 26).ang(B, b, C, st > 1 ? '120°' : 'B', FV, 26).ang(C, c, A, st > 1 ? '120°' : 'C', FV, 26); if (st) g.ang(A, B, C, '60°', K1, 22).ang(B, A, C, '60°', K1, 22).ang(C, A, B, '60°', K1, 22); g.seg(C, a).seg(A, b).seg(B, c); }) },
+{ pg: 66, bn: 2, pic: 1, q: 'AB // CD, EF // GH และ GF // IH จงหาค่าของ <b>[[x|2]]</b>', ch: ['40 องศา', '45 องศา', '55 องศา', '50 องศา'], a: 0, n: 'ตามมุมในรูป คำตอบคือ 40° ซึ่งไม่มีในตัวเลือกของหนังสือ จึงเปลี่ยนตัวเลือกที่ 1 จาก 25 เป็น 40',
+  why: [, '45° คือมุม EGF', '55° คือมุม IGH', 'มุม x = 180° − 45° − 55°'],
+  steps: ['<b>GF // IH</b> มุม EGF เท่ากับมุมที่ I คือ 45°', '<b>EF // GH</b> มุม IGH เท่ากับมุมที่ E คือ 55°', '<b>มุมตรงที่ G</b> x = 180° − 45° − 55° = 80°', '<b>หาร 2</b> [[x|2]] = <b>40 องศา</b>'], vis: st => fig(-.6, -.2, 7.4, 2.3, 'เส้นขนานและเส้นหัก', g => { const E = [0, 2], F = [1.4, 0], G = [3.4, 2], H = [4.8, 0], I = [6.8, 2]; g.ang(G, F, H, st > 2 ? '80°' : 'x', K2, 30).ang(E, F, G, '55°', FV, 28).ang(I, H, G, '45°', FV, 28); if (st) g.ang(G, E, F, '45°', K1, 24); if (st > 1) g.ang(G, I, H, '55°', K3, 24); g.seg([-.6, 2], [7.4, 2]).seg([-.6, 0], [7.4, 0]).seg(E, F, K3).seg(G, H, K3).seg(F, G, K1).seg(H, I, K1).pt(E, 'E', 0, -14).pt(G, 'G', 0, -14).pt(I, 'I', 0, -14).pt(F, 'F', 0, 16).pt(H, 'H', 0, 16); }) },
+{ pg: 67, bn: 3, pic: 1, q: 'AD // BE และ AB // DC มุม BAD และมุม BEC เท่ากับ 3x มุม DCE = 60° จงหาขนาดของ<b>มุม BAD</b>', ch: ['105 องศา', '110 องศา', '115 องศา', '120 องศา'], a: 3,
+  why: ['ลองลากเส้นขนานผ่าน E แล้วรวมมุมรอบจุด E ให้ได้ 360°', 'ลองลากเส้นขนานผ่าน E แล้วรวมมุมรอบจุด E ให้ได้ 360°', 'ลองลากเส้นขนานผ่าน E แล้วรวมมุมรอบจุด E ให้ได้ 360°', ],
+  steps: ['<b>ลากเส้นผ่าน E ขนานกับ DC</b>', '<b>มุมล่างซ้ายของ E</b> รวมกับ 60° ได้ 180° จึงเป็น 120°', '<b>มุมบนซ้ายของ E</b> เท่ากับมุม BAD คือ 3x (มุมตรงข้ามของสี่เหลี่ยมด้านขนาน)', '<b>รอบจุด E</b> 3x + 3x + 120° = 360° ได้ 3x = <b>120 องศา</b>'], vis: st => fig(0, 0, 6.6, 2.2, 'รูปมุมและเส้นขนาน', g => { const D = [0, 0], A = [1.155, 2], B = [5.8, 2], E = [5.223, 1], C = [5.8, 0], M = [.577, 1]; g.ang(A, D, B, st > 3 ? '120°' : '3x', FV, 28).ang(E, B, C, '3x', FV, 24, 0).ang(C, D, E, '60°', K3, 15); if (st) g.seg(M, E, MT, 2.5, 1); if (st > 1) g.ang(E, M, C, '120°', K3, 14); if (st > 2) g.ang(E, M, B, '3x', FV, 26); g.seg(A, B).seg(A, D).seg(D, C).seg(C, E).seg(E, B).pt(A, 'A', -8, -12).pt(B, 'B', 8, -12).pt(C, 'C', 12, 10).pt(D, 'D', -12, 10).pt(E, 'E', st > 1 ? 0 : -14, st > 1 ? 0 : -8); }) },
+{ pg: 67, bn: 4, pic: 1, q: 'ACDH และ BCEF เป็นสี่เหลี่ยมด้านขนาน GF = GE และมุม FGE = 40° แล้ว<b>มุม ABG</b> มีขนาดกี่องศา', ch: ['50 องศา', '60 องศา', '70 องศา', '80 องศา'], a: 2,
+  why: ['ลองหามุมที่ฐานของสามเหลี่ยมหน้าจั่ว GFE', 'ลองหามุมที่ฐานของสามเหลี่ยมหน้าจั่ว GFE', , '80 ได้จาก 2 × 40 แต่มุมที่ฐานคือ (180 − 40) ÷ 2'],
+  steps: ['<b>GF = GE เป็นหน้าจั่ว</b> มุมที่ฐาน (180° − 40°) ÷ 2 = 70°', '<b>AC // FE</b> มุม ABG กับมุม GFE เป็นมุมแย้ง', '<b>เท่ากัน</b> มุม ABG = <b>70 องศา</b>'], vis: st => fig(-.9, 0, 2.8, 3.2, 'สี่เหลี่ยมด้านขนานสองรูป', g => { const F = [0, 0], E = [1.456, 0], G = [.728, 2], B = [1.165, 3.2], C = [2.62, 3.2], D = [2.184, 2], A = [-.3, 3.2], H = [-.737, 2]; g.ang(G, F, E, '40°', FV, 34); if (st) g.poly([F, E, G], K1, .2).ang(F, G, E, '70°', K3, 24).ang(E, G, F, '70°', K3, 24); g.ang(B, A, G, st > 2 ? '70°' : '?', K2, 26).seg(A, C).seg(A, H).seg(H, D).seg(C, E).seg(B, F).seg(F, E).seg(G, E).pt(A, 'A', -8, -12).pt(B, 'B', 0, -14).pt(C, 'C', 10, -10).pt(D, 'D', 14, 2).pt(H, 'H', -12, 4).pt(G, 'G', -14, -10).pt(F, 'F', -12, 10).pt(E, 'E', 12, 10); }, 360, 360) },
+{ pg: 68, bn: 5, pic: 1, q: 'O เป็นจุดศูนย์กลางของวงกลม มุมที่จุดศูนย์กลางเท่ากับ 120° จงหา<b>มุม A</b>', ch: ['30 องศา', '40 องศา', '50 องศา', '60 องศา'], a: 3,
+  why: ['มุมที่ขอบเป็นครึ่งหนึ่งของมุมที่จุดศูนย์กลาง', 'มุมที่ขอบเป็นครึ่งหนึ่ง ไม่ใช่ 1 ใน 3', 'มุมที่ขอบเป็นครึ่งหนึ่งของมุมที่จุดศูนย์กลาง', ],
+  steps: ['<b>รองรับด้วยส่วนโค้งเดียวกัน</b> มุม A อยู่บนขอบ มุม 120° อยู่ที่จุดศูนย์กลาง', '<b>มุมที่ขอบเป็นครึ่งหนึ่ง</b> 120° ÷ 2 = <b>60 องศา</b>'], sl: { min: 40, max: 140, step: 5, v: 100, l: 'เลื่อนจุด A' }, rd: () => 'เลื่อน A ไปที่ไหนบนส่วนโค้งบน มุมก็เท่าเดิม', vis: (st, v) => cir('มุมในวงกลม', g => { const B = c_(210), C = c_(330), A = c_(v); if (st) g.arc([0, 0], 1, 210, 330, K2, 6); g.ang([0, 0], B, C, '120°', FV, 26).ang(A, B, C, st > 1 ? '60°' : 'A', K3, 34).seg(A, B).seg(A, C).seg([0, 0], B).seg([0, 0], C); }) },
+{ pg: 68, bn: 6, pic: 1, q: 'O เป็นจุดศูนย์กลาง มุม BAC = 40° มุม ABO = 18° แล้ว<b>มุม ACO</b> เท่ากับกี่องศา', ch: ['20 องศา', '22 องศา', '24 องศา', '26 องศา'], a: 1,
+  why: ['ลองลากเส้น AO จะได้สามเหลี่ยมหน้าจั่วสองรูป', , 'ลองลากเส้น AO จะได้สามเหลี่ยมหน้าจั่วสองรูป', 'ลองลากเส้น AO จะได้สามเหลี่ยมหน้าจั่วสองรูป'],
+  steps: ['<b>ลากรัศมี AO</b> OA = OB = OC ได้หน้าจั่วสองรูป', '<b>สามเหลี่ยม AOB</b> มุม OAB = มุม ABO = 18°', '<b>ส่วนที่เหลือของมุม A</b> 40° − 18° = 22°', '<b>สามเหลี่ยม AOC</b> มุม ACO = มุม OAC = <b>22 องศา</b>'], vis: st => cir('มุมในวงกลม', g => { const B = c_(215), C = c_(295), A = c_(71); if (st > 1) g.ang(A, B, [0, 0], '18°', K1, 60).poly([A, B, [0, 0]], K1, .12); if (st > 2) g.ang(A, C, [0, 0], '22°', K3, 60).poly([A, C, [0, 0]], K3, .12); if (st < 2) g.ang(A, B, C, '40°', FV, 36); g.ang(B, A, [0, 0], '18°', K1, 44).ang(C, A, [0, 0], st > 3 ? '22°' : '?', K2, 40).seg(A, B).seg(A, C).seg([0, 0], B).seg([0, 0], C); if (st) g.seg(A, [0, 0], MT, 2.5, 1); g.pt(A, 'A', 6, -14).pt(B, 'B', -14, 8).pt(C, 'C', 10, 14); }) },
+{ pg: 69, bn: 7, pic: 1, q: 'ABC เป็นสามเหลี่ยมหน้าจั่วมี BC เป็นฐาน AD แบ่งครึ่งมุม BAC และมุม BDC = 120° ข้อใด<b>ไม่ถูกต้อง</b>', one: 1, ch: ['AB = AC', 'BD = CD', 'มุม DBC = มุม DCB = 30°', 'มุม ADB = มุม ADC = 110°'], a: 3,
+  why: ['ถูกต้อง เพราะเป็นหน้าจั่วที่มี BC เป็นฐาน', 'ถูกต้อง เพราะสามเหลี่ยม ABD และ ACD เท่ากันทุกประการ', 'ถูกต้อง (180° − 120°) ÷ 2 = 30°', ],
+  steps: ['<b>สมมาตรซ้ายขวา</b> AB = AC และ BD = CD ถูกต้อง', '<b>สามเหลี่ยม DBC</b> มุมที่ฐาน (180° − 120°) ÷ 2 = 30° ถูกต้อง', '<b>รอบจุด D</b> 360° − 120° = 240° แบ่งสอง ได้มุมละ 120° ไม่ใช่ 110° ข้อที่ผิดคือ <b>มุม ADB = มุม ADC = 110°</b>'], vis: st => fig(-1.6, 0, 1.6, 2.4, 'สามเหลี่ยมหน้าจั่ว', g => { const A = [0, 2.4], B = [-1.6, 0], C = [1.6, 0], D = [0, .924]; g.ang(D, B, C, '120°', FV, 24); if (st > 1) g.ang(B, C, D, '30°', K3, 40).ang(C, B, D, '30°', K3, 40); if (st > 2) g.ang(D, A, B, '120°', K2, 20).ang(D, A, C, '120°', K2, 20); g.seg(A, B).seg(A, C).seg(B, C).seg(A, D).seg(D, B).seg(D, C).pt(A, 'A', 0, -14).pt(B, 'B', -14, 6).pt(C, 'C', 14, 6).pt(D, 'D', 12, -12); }) },
+{ pg: 69, bn: 8, pic: 1, q: 'O เป็นจุดศูนย์กลาง AD และ BC เป็นเส้นผ่านศูนย์กลาง BC ยาว 3 หน่วย มุม DAC = 30° <b>ส่วนโค้ง AB</b> ยาวกี่หน่วย', ch: ['π หน่วย', '[[π|2]] หน่วย', '[[π|4]] หน่วย', '[[π|6]] หน่วย'], a: 1,
+  why: ['π คือส่วนโค้งที่มีมุมที่จุดศูนย์กลาง 120°', , '[[π|4]] ใช้มุม 30° แต่ต้องใช้มุมที่จุดศูนย์กลาง 60°', 'เส้นรอบวงทั้งหมดคือ 3π คูณ [[60|360]]'],
+  steps: ['<b>มุมที่จุดศูนย์กลาง DOC</b> เป็น 2 เท่าของมุม DAC คือ 60°', '<b>มุม AOB</b> เป็นมุมตรงข้ามกับ DOC จึงเท่ากับ 60°', '<b>เส้นรอบวง</b> π × 3 = 3π', '<b>ส่วนโค้ง AB</b> [[60|360]] × 3π = <b>[[π|2]] หน่วย</b>'], vis: st => cir('ส่วนโค้งในวงกลม', g => { const A = c_(0), B = c_(60), C = c_(240), D = c_(180), O = [0, 0]; if (st) g.ang(O, D, C, '60°', K1, 24); if (st > 1) g.ang(O, A, B, '60°', K3, 24); g.ang(A, D, C, '30°', FV, 50).seg(A, D).seg(B, C).seg(A, C).seg(D, C).arc(O, 1, 0, 60, K2, 6).pt(A, 'A', 14, 4).pt(B, 'B', 8, -14).pt(C, 'C', -8, 16).pt(D, 'D', -14, 4); }) },
+{ pg: 70, bn: 9, pic: 1, q: 'O เป็นจุดศูนย์กลาง เส้นตรง AB ตัดวงกลมที่ C และ D มุม CEO = 35° มุม DOE = 120° <b>มุม BDE</b> มีขนาดกี่องศา', num: 125, unit: 'องศา', hint: 'หามุม COE จากหน้าจั่ว OCE แล้วหามุม CDE ที่เป็นครึ่งหนึ่ง',
+  steps: ['<b>OC = OE</b> มุม OCE = 35° ดังนั้นมุม COE = 180° − 70° = 110°', '<b>มุม CDE ที่ขอบ</b> เป็นครึ่งหนึ่งของ COE คือ 55°', '<b>มุมตรงที่ D</b> มุม BDE = 180° − 55° = <b>125 องศา</b>'], vis: st => fig(-1.25, -1.5, 1.2, 1.5, 'เส้นตรงตัดวงกลม', g => { const O = [0, 0], E = c_(0), C = c_(110), D = c_(240), u = [(C[0] - D[0]), (C[1] - D[1])], A = [C[0] + u[0] * .25, C[1] + u[1] * .25], B = [D[0] - u[0] * .3, D[1] - u[1] * .3]; g.circ(O, 1, K1, .06).ang(E, C, O, '35°', FV, 44).ang(O, D, E, '120°', FV, 22); if (st) g.ang(C, E, O, '35°', K1, 36).ang(O, C, E, '110°', K1, 26); if (st > 1) g.ang(D, C, E, '55°', K3, 34); g.ang(D, B, E, st > 2 ? '125°' : '?', K2, 24).seg(A, B).seg(C, E).seg(D, E).seg(O, C).seg(O, D).seg(O, E).pt(C, 'C', -14, -4).pt(D, 'D', -16, -2).pt(E, 'E', 14, 4).pt(A, 'A', -12, 0).pt(B, 'B', -12, 4).pt(O, 'O', 10, -12); }, innerWidth < 600 ? 540 : 400, innerWidth < 600 ? 640 : 420) },
+{ pg: 71, bn: 10, pic: 1, q: 'รูปหกเหลี่ยม ABCDEF มี AB // FE มุม B = 30° มุมที่ C = 70° แล้ว <b>x + y</b> เท่ากับกี่องศา', num: 220, unit: 'องศา', hint: 'ลากเส้นขนานกับ AB ผ่านจุด C และจุด D',
+  steps: ['<b>ลากเส้นขนานผ่าน C</b> มุม 70° แบ่งเป็น 30° (มุมแย้งกับ B) และ 40°', '<b>ลากเส้นขนานผ่าน D</b> มุม x แบ่งเป็น 40° และส่วนที่เหลือ x − 40°', '<b>มุมภายในข้างเดียวกันที่ D และ E</b> (x − 40°) + y = 180°', '<b>ย้ายข้าง</b> x + y = <b>220 องศา</b>'], vis: st => fig(0, 0, 5.6, 3, 'รูปหกเหลี่ยม', g => { const A = [1.4, 3], B = [5, 3], C = [3.44, 2.1], D = [4.59, 1.136], E = [3.934, 0], F = [0, 0]; g.poly([A, B, C, D, E, F], K1, .1); g.ang(B, A, C, '30°', FV, 44); if (st) g.seg([2.4, 2.1], [5.4, 2.1], MT, 2, 1).ang(C, B, [5.4, 2.1], '30°', FV, 40).ang(C, D, [5.4, 2.1], '40°', K3, 34); else g.ang(C, B, D, '70°', K3, 26); if (st > 1) g.seg([2.4, 1.136], [5.4, 1.136], MT, 2, 1).ang(D, C, [2.4, 1.136], '40°', K3, 34).ang(D, [2.4, 1.136], E, 'x−40°', K2, 20); else g.ang(D, C, E, 'x', K2, 22); g.ang(E, F, D, 'y', K2, 24); [A, B, C, D, E, F].forEach((p, i, a) => g.seg(p, a[(i + 1) % 6])); g.pt(A, 'A', -8, -12).pt(B, 'B', 14, 0).pt(C, 'C', -14, 0).pt(D, 'D', 14, 6).pt(E, 'E', 10, 12).pt(F, 'F', -12, 8); }, 480, 360) },
+{ q: 'รูปห้าเหลี่ยมด้านเท่ามุมเท่า <b>มุมภายในแต่ละมุม</b>มีขนาดกี่องศา', num: 108, unit: 'องศา', hint: 'มุมภายในรวมกัน (5 − 2) × 180°', steps: ['<b>แบ่งเป็นสามเหลี่ยม</b> จากจุดยอดหนึ่งได้ 5 − 2 = 3 รูป', '<b>มุมภายในรวม</b> 3 × 180° = 540°', '<b>หาร 5 มุม</b> 540° ÷ 5 = <b>108 องศา</b>'], vis: st => fig(-1, -.85, 1, 1, 'ห้าเหลี่ยมด้านเท่า', g => { const P = [90, 162, 234, 306, 18].map(c_); g.poly(P, K1, .15, IK); if (st) g.seg(P[0], P[2], K2, 2.5, 1).seg(P[0], P[3], K2, 2.5, 1); P.forEach((p, i) => { if (st > 2 || !i) g.ang(p, P[(i + 1) % 5], P[(i + 4) % 5], st > 2 ? '108°' : '?', FV, 24); }); }, 340, 320) },
+{ pic: 1, q: 'สามเหลี่ยมหน้าจั่ว มุมยอดเท่ากับ 40° <b>มุมที่ฐาน</b>แต่ละมุมมีขนาดกี่องศา', ch: ['40 องศา', '60 องศา', '70 องศา', '80 องศา'], a: 2, why: ['มุมที่ฐานเท่ากันสองมุม แต่ไม่เท่ากับมุมยอด', '60° ได้เมื่อเป็นด้านเท่า', , '140° ต้องหาร 2'], steps: ['<b>มุมที่เหลือ</b> 180° − 40° = 140°', '<b>แบ่งสองมุมเท่ากัน</b> 140° ÷ 2 = <b>70 องศา</b>'], vis: st => fig(-.8, 0, .8, 2, 'สามเหลี่ยมหน้าจั่ว', g => { const A = [0, 2], B = [-.728, 0], C = [.728, 0]; g.ang(A, B, C, '40°', FV, 34).ang(B, A, C, st > 1 ? '70°' : '?', K3, 26).ang(C, A, B, st > 1 ? '70°' : '?', K3, 26).poly([A, B, C], K1, .08, IK); }, 330, 330) },
+{ pic: 1, q: 'จากรูป มุมภายนอก x มีขนาดกี่องศา', ch: ['65 องศา', '115 องศา', '125 องศา', '130 องศา'], a: 1, why: ['65° คือมุมภายในที่ติดกัน', , 'บวก 50° กับ 65° อีกครั้ง', 'บวก 50° กับ 65° อีกครั้ง'], steps: ['<b>มุมภายนอก = มุมภายในสองมุมที่ไม่ติดกัน</b> รวมกัน', '<b>แทนค่า</b> 50° + 65° = <b>115 องศา</b>'], vis: st => { const B = [0, 0], C = [3, 0], k = 3 * Math.sin(65 * Math.PI / 180) / Math.sin(65 * Math.PI / 180), A = [k * Math.cos(50 * Math.PI / 180), k * Math.sin(50 * Math.PI / 180)]; return fig(0, 0, 4.4, 2.4, 'มุมภายนอกของสามเหลี่ยม', g => { g.ang(B, A, C, '50°', FV, 32).ang(A, B, C, '65°', K1, 28).ang(C, A, [4.4, 0], st > 1 ? '115°' : 'x', K2, 28).poly([A, B, C], K1, .08, IK).seg(C, [4.4, 0]); }); } },
+{ pic: 1, q: 'เส้นตรงสองเส้นขนานกัน มุมภายในข้างเดียวกันเป็น 2x + 10 และ 3x + 20 องศา <b>x</b> เท่ากับเท่าใด', num: 30, hint: 'มุมภายในข้างเดียวกันรวมกัน 180°', steps: ['<b>รวมกัน 180°</b> (2x + 10) + (3x + 20) = 180', '<b>แก้</b> 5x + 30 = 180 ได้ 5x = 150', '<b>หาร 5</b> x = <b>30</b>'], vis: st => fig(0, 0, 6, 2.4, 'มุมภายในข้างเดียวกัน', g => { const P = [2.2, 2.2], K = [2.2 - 2 * Math.tan(20 * Math.PI / 180), .2]; g.ang(P, [6, 2.2], K, st > 2 ? '110°' : '3x+20', K1, 30).ang(K, [6, .2], P, st > 2 ? '70°' : '2x+10', FV, 30).seg([0, 2.2], [6, 2.2]).seg([0, .2], [6, .2]).seg(P, K, K2); }) },
+{ pic: 1, q: 'AB เป็นเส้นผ่านศูนย์กลาง C อยู่บนวงกลม มุม CAB = 35° <b>มุม CBA</b> มีขนาดกี่องศา', num: 55, unit: 'องศา', hint: 'มุมในครึ่งวงกลมเท่ากับ 90°', steps: ['<b>มุมในครึ่งวงกลม</b> มุม ACB = 90°', '<b>มุมที่เหลือ</b> 180° − 90° − 35° = <b>55 องศา</b>'], vis: st => cir('มุมในครึ่งวงกลม', g => { const A = c_(180), B = c_(0), C = c_(70); g.ang(A, B, C, '35°', FV, 44).ang(B, A, C, st > 1 ? '55°' : '?', K3, 30); if (st) g.ra(C, A, B); g.poly([A, B, C], K1, .1, IK).pt(A, 'A', -14, 0).pt(B, 'B', 14, 0).pt(C, 'C', 6, -14); }) }
+];
+
+let S, tab = 'solve'; const isNum = q => q.num != null;
+const rightA = q => isNum(q) ? fmt(q.num) + (q.unit ? ' ' + q.unit : '') : q.ch[q.a];
+const okP = (q, p) => isNum(q) ? p !== '' && p != null && p !== -1 && Math.abs(parseFloat(String(p).replace(/[,\s]/g, '').replace(/[−–]/g, '-')) - q.num) < 1e-6 : p === q.a;
+S = { i: 0, st: Q.map(() => 0), pk: Q.map(() => -1), v: Q.map(q => q.sl ? q.sl.v : 0) };
+UNDO.get = () => S; UNDO.set = o => { S = o; if (tab !== 'solve') showTab('solve'); draw(); };
+const nav = () => { const k = SETS.findIndex(x => S.i < x[2]); $('qnav').innerHTML = (SETS.length > 1 ? '<div class="set">' + SETS.map((x, i) => '<button type="button" data-i="' + x[1] + '" class="' + (i === k ? 'on' : '') + '">' + x[0] + '</button>').join('') + '</div>' : '') + '<div>' + Q.map((q, i) => i >= SETS[k][1] && i < SETS[k][2] ? '<button type="button" data-i="' + i + '" aria-label="ข้อ ' + (i + 1) + '" class="' + (i === S.i ? 'on ' : '') + (okP(q, S.pk[i]) ? 'done' : '') + '">' + (i + 1) + '</button>' : '').join('') + '</div>'; };
+function board() {
+  const q = Q[S.i], st = S.st[S.i], v = S.v[S.i];
+  $('board').innerHTML = '<div id="gv">' + q.vis(st, v) + '</div>' + (q.sl ? '<label class="sl">' + q.sl.l + ' <input type="range" id="qs" min="' + q.sl.min + '" max="' + q.sl.max + '" step="' + (q.sl.step || 1) + '" value="' + v + '"><b id="qsv">' + N(v) + '</b></label><div class="read" id="qr">' + (q.rd ? M(q.rd(v)) : '') + '</div>' : '');
+  if (q.sl) $('qs').oninput = e => { const n = +e.target.value; S.v[S.i] = n; $('gv').innerHTML = q.vis(S.st[S.i], n); $('qsv').textContent = N(n); if (q.rd) $('qr').innerHTML = M(q.rd(n)); };
+}
+function say() { const q = Q[S.i], pk = S.pk[S.i], none = pk === -1, ok = okP(q, pk); $('msg').className = 'msg ' + (none ? '' : ok ? 'ok' : 'bad'); $('msg').innerHTML = none ? '' : ok ? '✓ ถูกต้อง' : '✗ ' + M(isNum(q) ? q.hint || 'ยังไม่ถูก ลองดูวิธีคิดทีละขั้น' : q.why[pk]) + ' ลองใหม่ได้'; }
+function draw() {
+  const q = Q[S.i], st = S.st[S.i], pk = S.pk[S.i], n = q.steps.length;
+  nav(); $('qh').textContent = 'ข้อ ' + (S.i + 1) + (q.pg ? ' · หนังสือหน้า ' + q.pg + (q.bn ? ' ข้อ ' + q.bn : '') : ''); $('qt').innerHTML = M(q.q);
+  $('ch').className = isNum(q) ? '' : 'four' + (q.one ? ' one' : '');
+  $('ch').innerHTML = isNum(q) ? '<div class="nin"><input id="ni" inputmode="decimal" autocomplete="off" aria-label="คำตอบ" placeholder="พิมพ์คำตอบ"' + '><button type="button" class="pri" id="nk">ตรวจ</button></div>' : q.ch.map((c, i) => '<button type="button" data-c="' + i + '" class="' + (pk === i ? (i === q.a ? 'ok' : 'bad') : '') + '">' + (i + 1) + '. ' + M(c) + '</button>').join('');
+  if (isNum(q)) { if (pk !== -1) $('ni').value = pk; const go = () => { const v = $('ni').value.trim(); if (!v) return; UNDO.push(); S.pk[S.i] = v; beep(okP(q, v)); nav(); say(); }; $('nk').onclick = go; $('ni').onkeydown = e => { if (e.key === 'Enter') go(); }; }
+  say(); $('nt').textContent = q.n || ''; $('nt').hidden = !q.n;
+  $('steps').innerHTML = st ? q.steps.slice(0, st).map((s, i) => '<div class="st' + (i === st - 1 ? ' cur' : '') + '">' + M(s) + '</div>').join('') : '<p class="mute" style="margin:0">ลองคิดเองก่อน ถ้าติดให้กดดูทีละขั้น</p>';
+  $('prev').disabled = !st; $('next').textContent = st < n ? (st ? 'ขั้นต่อไป (' + st + '/' + n + ')' : 'ดูขั้นที่ 1') : S.i < Q.length - 1 ? 'ข้อต่อไป →' : 'ไปสนามสอบ →';
+  board();
+}
+const goQ = i => { UNDO.push(); S.i = i; draw(); };
+$('qnav').onclick = e => { const b = e.target.closest('button'); if (b) goQ(+b.dataset.i); };
+$('ch').onclick = e => { const b = e.target.closest('[data-c]'); if (!b) return; const c = +b.dataset.c; if (S.pk[S.i] === c) return; UNDO.push(); S.pk[S.i] = c; beep(c === Q[S.i].a); draw(); };
+function setStep(d) {
+  const q = Q[S.i], st = S.st[S.i];
+  if (d > 0 && st >= q.steps.length) { if (S.i < Q.length - 1) goQ(S.i + 1); else showTab('mock'); return; }
+  if (d < 0 && !st) return;
+  UNDO.push(); S.st[S.i] = st + d; if (q.fix && d > 0 && st + 1 === q.fix[0]) S.v[S.i] = q.fix[1]; draw();
+}
+$('next').onclick = () => setStep(1); $('prev').onclick = () => setStep(-1);
+document.addEventListener('keydown', e => { if (tab !== 'solve' || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return; if (e.key === 'ArrowRight' || e.key === 'PageDown') { e.preventDefault(); setStep(1); } if (e.key === 'ArrowLeft' || e.key === 'PageUp') { e.preventDefault(); setStep(-1); } });
+
+/* สนามสอบ: สุ่มข้อจากชุดเดียวกัน สลับลำดับข้อและตัวเลือก */
+const MN = Math.min(10, Q.length), MIN = Math.round(MN * 1.5);
+let MK = { on: 0, qs: [], i: 0, pk: [], end: 0, tm: true, late: false, warn: 0 }, mT = null;
+function mStart() { MK.qs = shuffle(Q.map((_, i) => i)).slice(0, MN).map(i => ({ i, o: shuffle([0, 1, 2, 3]) })); MK.pk = MK.qs.map(() => -1); MK.i = 0; MK.on = 1; MK.late = false; MK.warn = 0; MK.end = Date.now() + MIN * 60e3; clearInterval(mT); if (MK.tm) mT = setInterval(mTick, 500); mock(); }
+function mTick() { const s = Math.max(0, Math.ceil((MK.end - Date.now()) / 1000)), c = $('mClk'); if (c) { c.textContent = Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); c.classList.toggle('low', s <= 60); } if (!s && MK.on === 1) { MK.late = true; mDone(); } }
+function mDone() { clearInterval(mT); mT = null; MK.on = 2; mock(); scrollTo(0, 0); }
+function mock() {
+  const el = $('mk'), B = '<button type="button" ';
+  if (!MK.on) { el.innerHTML = '<div class="card"><h3>ลองสอบ ' + MN + ' ข้อ</h3><p>สุ่มข้อและสลับตัวเลือกทุกครั้ง ตอบให้หมดก่อนแล้วดูเฉลยตอนท้าย</p><div class="seg" id="mTm">' + B + 'data-t="1" class="' + (MK.tm ? 'on' : '') + '">จับเวลา ' + MIN + ' นาที</button>' + B + 'data-t="0" class="' + (MK.tm ? '' : 'on') + '">ไม่จับเวลา</button></div><div class="srow">' + B + 'class="pri" id="mGo">เริ่มทำข้อสอบ</button></div></div>';
+    $('mTm').onclick = e => { const b = e.target.closest('button'); if (b) { MK.tm = b.dataset.t === '1'; mock(); } }; $('mGo').onclick = mStart; return; }
+  if (MK.on === 1) { const z = MK.qs[MK.i], q = Q[z.i], left = MK.pk.filter(x => x === -1).length;
+    el.innerHTML = '<div class="row"><b class="score">ข้อ ' + (MK.i + 1) + ' / ' + MN + '</b><span class="sp"></span>' + (MK.tm ? '<span class="clock" id="mClk"></span>' : '') + '</div><div class="qnav" style="margin:10px 0"><div>' + MK.qs.map((_, i) => B + 'data-m="' + i + '" class="' + (i === MK.i ? 'on' : MK.pk[i] !== -1 ? 'done' : '') + '">' + (i + 1) + '</button>').join('') + '</div></div><div class="card"><div class="qtext" style="font-size:21px">' + M(q.q) + '</div>' + (q.pic ? '<div class="bd" style="margin-top:8px">' + q.vis(0, q.sl ? q.sl.v : 0) + '</div>' : '') + (isNum(q) ? '<div class="nin"><input id="mNi" inputmode="decimal" autocomplete="off" aria-label="คำตอบ" placeholder="พิมพ์คำตอบ"></div>' : '<div class="four' + (q.one ? ' one' : '') + '" id="mCh">' + z.o.map((c, i) => B + 'data-c="' + c + '" class="' + (MK.pk[MK.i] === c ? 'sel' : '') + '">' + (i + 1) + '. ' + M(q.ch[c]) + '</button>').join('') + '</div>') + '</div><div class="srow">' + B + 'id="mP"' + (MK.i ? '' : ' disabled') + '>← ข้อก่อน</button>' + B + 'id="mN"' + (MK.i < MN - 1 ? '' : ' disabled') + '>ข้อต่อไป →</button>' + B + 'class="pri" id="mE">ส่งคำตอบ</button></div><p class="msg" aria-live="polite">' + (MK.warn ? 'ยังไม่ได้ตอบ ' + left + ' ข้อ กดส่งอีกครั้งถ้าต้องการส่งเลย' : '') + '</p>';
+    el.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { MK.i = +b.dataset.m; MK.warn = 0; mock(); });
+    if (isNum(q)) { if (MK.pk[MK.i] !== -1) $('mNi').value = MK.pk[MK.i]; $('mNi').oninput = e => { MK.pk[MK.i] = e.target.value.trim() || -1; }; } else $('mCh').onclick = e => { const b = e.target.closest('button'); if (b) { MK.pk[MK.i] = +b.dataset.c; MK.warn = 0; mock(); } };
+    $('mP').onclick = () => { MK.i--; MK.warn = 0; mock(); }; $('mN').onclick = () => { MK.i++; MK.warn = 0; mock(); };
+    $('mE').onclick = () => { const l = MK.pk.filter(x => x === -1).length; if (l && !MK.warn) { MK.warn = 1; mock(); return; } MK.warn = 0; mDone(); };
+    if (MK.tm) mTick(); return; }
+  const ok = MK.qs.filter((z, i) => okP(Q[z.i], MK.pk[i])).length;
+  el.innerHTML = '<div class="card"><h3>' + (MK.late ? 'หมดเวลา · ' : '') + 'ได้ ' + ok + ' จาก ' + MN + ' ข้อ</h3><div class="bar"><i style="width:' + ok / MN * 100 + '%"></i></div><div class="srow">' + B + 'class="pri" id="mAg">สอบชุดใหม่</button>' + B + 'id="mSt">กลับไปทบทวนโจทย์</button></div></div>'
+    + MK.qs.map((z, i) => { const q = Q[z.i], p = MK.pk[i], r = okP(q, p); return '<div class="rev' + (r ? ' ok' : '') + '"><p><b>ข้อ ' + (i + 1) + '</b> ' + M(q.q) + '</p><p>' + (r ? '✓ ตอบถูก: ' : '✗ ' + (p === -1 ? 'ไม่ได้ตอบ' : 'ตอบ ' + (isNum(q) ? escH(p) : M(q.ch[p]))) + ' · คำตอบคือ ') + '<b>' + M(rightA(q)) + '</b></p><div class="srow"><button type="button" data-g="' + z.i + '" style="flex:0 1 auto">ดูวิธีคิดข้อนี้</button></div></div>'; }).join('');
+  el.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.i = +b.dataset.g; draw(); showTab('solve'); scrollTo(0, 0); });
+  $('mAg').onclick = () => { MK.on = 0; mock(); }; $('mSt').onclick = () => showTab('solve');
+}
+document.querySelectorAll('#v-rules .t').forEach(e => { e.innerHTML = M(e.innerHTML); });
+draw(); mock(); $('undo').onclick = () => UNDO.pop();
+const showTab = initTabs(v => { tab = v; });
+let rz, rw = innerWidth; addEventListener('resize', () => { if (innerWidth === rw) return; rw = innerWidth; clearTimeout(rz); rz = setTimeout(board, 150); });
+</script>
+<script src="../feedback.js" defer></script>
+</body>
+</html>
