@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ติว O-NET ม.3 ความน่าจะเป็น เห็นภาพวิธีคิด</title>
+<meta name="description" content="สื่อติว O-NET ม.3 เรื่องความน่าจะเป็น 17 ข้อจากข้อสอบจริง ดูแซมเปิลสเปซ นับผลลัพธ์ทั้งหมด ไฮไลต์เหตุการณ์ที่สนใจ และคิดคำตอบทีละขั้น">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--band:light-dark(#5b3cc4,#3b2a85);--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#5b3cc4,#a48bff);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--fav:light-dark(#f5a300,#ffc24d);--focus:light-dark(#2f5fe8,#8fb0ff);
+--k1:light-dark(#2f5fe8,#7da2ff);--k2:light-dark(#e8462a,#ff7a5c);--k3:light-dark(#0f8a5f,#3fd39a);--k4:light-dark(#8a5a00,#e0b050);--k5:light-dark(#9b9fb4,#6c7088)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input{font:inherit;font-size:18px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:140px}
+.qnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.qnav button{min-width:46px;padding:4px 8px;min-height:42px;font-size:16px}
+.qnav button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.qnav button.done:not(.on){border-color:var(--ok);color:var(--ok)}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px;align-items:start}
+@media(max-width:940px){.play{grid-template-columns:minmax(0,1fr)}}
+.bd{background:var(--board);border:2px solid var(--line);border-radius:14px;padding:14px;min-height:260px}
+.bd h3{margin:0 0 10px;font-size:17px}
+.panel{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 6px;font-size:17px}
+.qtext{font-size:18px}.qtext b{color:var(--acc)}
+.mute{color:var(--mute);font-size:15px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.choices button{font:600 18px Sarabun,sans-serif;text-align:left}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.msg{min-height:1.5em;font-weight:600;margin-top:8px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.steps{display:flex;flex-direction:column;gap:6px}
+.st{border-left:4px solid var(--line);padding:4px 10px;color:var(--mute)}
+.st.cur{border-color:var(--acc);color:var(--ink);background:var(--soft);border-radius:0 10px 10px 0}
+.st.past{border-color:var(--ok);color:var(--ink)}
+.st b{font-family:Mitr,sans-serif;font-weight:500}
+.srow{display:flex;gap:8px;margin-top:8px}.srow button{flex:1}
+.eq{font:500 22px Mitr,sans-serif;text-align:center;padding:8px;border-radius:12px;background:var(--soft);margin-top:8px}
+.eq .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.15}
+.eq .fr span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.badge{display:inline-flex;gap:14px;flex-wrap:wrap;margin:0 0 10px;font:500 17px Mitr,sans-serif}
+.badge span{padding:4px 12px;border-radius:999px;background:var(--soft);border:2px solid var(--line)}
+.badge .e{border-color:var(--fav)}
+.note{border-left:4px solid var(--fav);background:color-mix(in srgb,var(--fav) 10%,var(--card));padding:8px 12px;border-radius:0 10px 10px 0;font-size:15px}
+.tks{display:flex;flex-wrap:wrap;gap:5px}
+.tk{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:30px;padding:0 6px;border-radius:8px;font:700 13px Sarabun,sans-serif;color:#fff;transition:opacity .3s,transform .3s,box-shadow .3s}
+.tk.s{min-width:24px;height:24px;font-size:11px;border-radius:6px;padding:0 3px}
+.tk.c1{background:var(--k1)}.tk.c2{background:var(--k2)}.tk.c3{background:var(--k3)}.tk.c4{background:var(--k4)}.tk.c5{background:var(--k5)}.tk.cw{background:#fff;color:#334;border:2px solid #b8bdd0}
+.tk.fav{box-shadow:0 0 0 3px var(--fav);transform:scale(1.06)}
+.tk.dim,.cell.dim,.chip.dim{opacity:.25}
+.tk.pop{animation:pop .35s both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.grp{margin:0 0 10px}.grp .lb{font-weight:600;margin:0 0 4px;font-size:15px}
+table.tb{border-collapse:collapse;margin:0 auto;font-size:16px}
+.tb td,.tb th{border:1px solid var(--line);text-align:center;min-width:38px;height:36px;padding:0 6px}
+.tb th{background:var(--soft);font-weight:600}
+.cell{transition:opacity .3s,background .3s}
+.cell.fav{background:color-mix(in srgb,var(--fav) 45%,var(--card));font-weight:700}
+.cell.x{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:4px 10px;background:var(--card);font-weight:600;transition:opacity .3s}
+.chip.fav{border-color:var(--fav);background:color-mix(in srgb,var(--fav) 22%,var(--card))}
+.chip small{color:var(--mute);font-weight:400}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%}
+svg{max-width:min(100%,560px);height:auto;display:block;margin:0 auto}
+svg text{font-family:Sarabun,sans-serif;fill:var(--ink)}
+.grid9{display:grid;grid-template-columns:repeat(3,64px);gap:4px}
+.g9{width:64px;height:64px;display:flex;align-items:center;justify-content:center;font:500 28px Mitr,sans-serif;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.g9.cv{background:repeating-linear-gradient(45deg,#9aa0b5,#9aa0b5 6px,#adb3c6 6px,#adb3c6 12px);color:#fff}
+.g9.cv.fav{box-shadow:0 0 0 3px var(--fav)}
+.bins{display:flex;gap:14px;flex-wrap:wrap}
+.bin{border:2px solid var(--line);border-radius:12px;padding:8px}
+.bin .sl{display:flex;gap:4px;margin-top:4px}
+.bin .sl span{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:500 18px Mitr,sans-serif;border:2px dashed var(--line)}
+.bin .sl span.seen{border-style:solid;background:var(--soft);color:var(--mute);text-decoration:line-through}
+.bin .sl span.hn{border-style:solid;background:var(--soft)}
+.bin .sl span.hid{border-style:solid;border-color:var(--fav);background:color-mix(in srgb,var(--fav) 25%,var(--card))}
+.flex{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.sum li{margin:0 0 8px}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.tk,.cell,.chip{transition:none}.tk.pop{animation:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ติว O-NET ม.3 · ความน่าจะเป็น</h1>
+<p>ข้อสอบจริง 17 ข้อ · เห็นภาพผลลัพธ์ทั้งหมด แล้วไฮไลต์สิ่งที่โจทย์ถาม · คิดทีละขั้น</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="solve" role="tab" aria-selected="true">ทำโจทย์ทีละข้อ<small>17 ข้อ</small></button>
+<button class="tab" data-v="rules" role="tab" aria-selected="false">สรุปหลักคิด<small>สูตรที่ต้องจำ</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view on" id="v-solve">
+  <div class="qnav" id="qnav" aria-label="เลือกข้อ"></div>
+  <div class="play">
+    <div class="bd" id="board" aria-live="polite"></div>
+    <div class="panel">
+      <div class="card"><h3 id="qh"></h3><div class="qtext" id="qt"></div>
+        <div class="choices" id="ch"></div>
+        <div id="fill" hidden><div class="srow" style="align-items:center"><input id="fin" inputmode="decimal" placeholder="เช่น 0.25" aria-label="คำตอบ"><button type="button" class="pri" id="fbtn">ตรวจคำตอบ</button></div></div>
+        <div class="msg" id="msg"></div></div>
+      <div class="card"><h3>วิธีคิดทีละขั้น</h3><div class="steps" id="steps"></div>
+        <div class="srow"><button type="button" id="prev">← ย้อน</button><button type="button" class="pri" id="next">ขั้นต่อไป →</button></div></div>
+      <div class="note" id="tnote" hidden></div>
+    </div>
+  </div>
+</section>
+<section class="view" id="v-rules">
+  <div class="rule">
+    <div class="card"><h3>1. สูตรหลัก</h3><div class="eq">P(E) = <span class="fr"><span>n(E)</span><span>n(S)</span></span></div>
+      <p>n(S) คือจำนวนผลลัพธ์ทั้งหมดที่เป็นไปได้ n(E) คือจำนวนผลลัพธ์ที่ตรงกับสิ่งที่โจทย์ถาม ทุกผลลัพธ์ต้องมีโอกาสเกิดเท่ากัน</p><p class="mute">ใช้ในข้อ 1, 2, 3, 4, 5</p></div>
+    <div class="card"><h3>2. เหตุการณ์ตรงข้าม</h3><div class="eq">P(ไม่เกิด E) = 1 − P(E)</div>
+      <p>ถ้าสิ่งที่ถามมีหลายกรณี ให้นับกรณีที่ไม่ต้องการแล้วลบออก เช่น "ไม่ใช่เพลงสากล" หรือ "ก้อยไม่เกิน 2 ครั้ง"</p><p class="mute">ใช้ในข้อ 2, 6, 9</p></div>
+    <div class="card"><h3>3. แผนภาพต้นไม้ / หลักการคูณ</h3><p>ทำหลายขั้นต่อกัน ให้คูณจำนวนวิธีของแต่ละขั้น เช่น โยนเหรียญ 3 ครั้ง = 2 × 2 × 2 = 8 แบบ</p><p class="mute">ใช้ในข้อ 6, 7, 10</p></div>
+    <div class="card"><h3>4. ตาราง 2 ทาง</h3><p>เลือกจาก 2 แหล่งพร้อมกัน (กล่อง 2 ใบ แป้น 2 แป้น) ให้ทำตาราง แถว × คอลัมน์ แล้วระบายช่องที่ต้องการ</p><p class="mute">ใช้ในข้อ 8, 9, 15</p></div>
+    <div class="card"><h3>5. เลือก 2 สิ่งพร้อมกัน (ไม่สนลำดับ)</h3><div class="eq">จำนวนคู่ = <span class="fr"><span>n × (n − 1)</span><span>2</span></span></div>
+      <p>หยิบพร้อมกัน จับมือ เลือกรังสีสองเส้น ลำดับไม่สำคัญ AB กับ BA นับเป็นแบบเดียว</p><p class="mute">ใช้ในข้อ 11, 12, 13, 14, 16, 17</p></div>
+    <div class="card"><h3>6. เช็กก่อนตอบ</h3><ul class="sum"><li>ความน่าจะเป็นอยู่ระหว่าง 0 ถึง 1 เสมอ</li><li>อ่านคำว่า "ไม่", "ไม่เกิน", "ไม่น้อยกว่า" ให้ดี</li><li>โจทย์ถามจำนวนแบบ หรือถามความน่าจะเป็น</li><li>ทอนเศษส่วนให้ตรงกับตัวเลือก</li></ul></div>
+  </div>
+</section>
+</main>
+<div id="toast" role="status"></div>
+<script>
+const $ = id => document.getElementById(id);
+let toastT;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+const fr = (a, b) => '<span class="fr"><span>' + a + '</span><span>' + b + '</span></span>';
+const badge = (s, e) => '<div class="badge">' + (s != null ? '<span>n(S) = ' + s + '</span>' : '') + (e != null ? '<span class="e">n(E) = ' + e + '</span>' : '') + '</div>';
+// โทเค็นกลุ่มของ (ลูกบอล ซอง บัตร) · st: 0 แสดงเฉย 1 นับทั้งหมด 2 ไฮไลต์ E
+function groups(G, st, small) {
+  let i = 0;
+  return G.map(g => '<div class="grp"><div class="lb">' + g.lb + ' · ' + g.n + (g.unit || '') + '</div><div class="tks">' +
+    Array.from({ length: g.n }, () => { i++; const c = 'tk ' + (small ? 's ' : '') + g.c + (st === 1 ? ' pop' : '') + (st >= 2 ? (g.fav ? ' fav' : ' dim') : '');
+      return '<span class="' + c + '"' + (st === 1 ? ' style="animation-delay:' + Math.min(i * 12, 900) + 'ms"' : '') + '>' + (st === 1 ? i : g.t) + '</span>'; }).join('') + '</div></div>').join('');
+}
+function table(rh, ch, cell, st, corner) {
+  return '<table class="tb"><tr><th>' + (corner || '') + '</th>' + ch.map(c => '<th>' + c + '</th>').join('') + '</tr>' +
+    rh.map((r, i) => '<tr><th>' + r + '</th>' + ch.map((c, j) => { const x = cell(i, j); if (!x) return '<td class="cell x">—</td>';
+      return '<td class="cell' + (st >= 2 ? (x.f ? ' fav' : ' dim') : '') + '">' + x.t + '</td>'; }).join('') + '</tr>').join('') + '</table>';
+}
+function chips(L, st) { return '<div class="chips">' + L.map(x => '<span class="chip' + (st >= 2 ? (x.f ? ' fav' : ' dim') : '') + '">' + x.t + '</span>').join('') + '</div>'; }
+function pairs(arr) { const o = []; for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) o.push([arr[i], arr[j]]); return o; }
+// แผนภาพต้นไม้ (ซ้ายไปขวา) · levels: [[ตัวเลือกขั้นที่ 1], fn(path)->ตัวเลือกขั้นถัดไป ...]
+function tree(next, depth, fav, st, labels) {
+  const leaves = []; (function walk(p) { if (p.length === depth) { leaves.push(p); return; } next(p).forEach(v => walk(p.concat(v))); })([]);
+  const H = 26, W = 90, top = 24, h = leaves.length * H + top + 8, w = (depth + 1) * W + 120;
+  let s = '<svg viewBox="0 0 ' + w + ' ' + h + '" role="img" aria-label="แผนภาพต้นไม้ ' + leaves.length + ' แบบ">';
+  for (let d = 0; d < depth; d++) s += '<text x="' + ((d + 1) * W) + '" y="14" text-anchor="middle" font-size="13" style="fill:var(--mute)">' + labels[d] + '</text>';
+  const ypos = {}; leaves.forEach((p, i) => { ypos[p.join()] = top + i * H + H / 2; });
+  const yOf = p => { const ks = leaves.filter(l => l.slice(0, p.length).join() === p.join()).map(l => ypos[l.join()]); return (ks[0] + ks[ks.length - 1]) / 2; };
+  const drawn = {};
+  leaves.forEach(L => {
+    const f = fav(L), cls = st >= 2 ? (f ? 'var(--fav)' : 'var(--line)') : 'var(--mute)';
+    for (let d = 0; d < depth; d++) {
+      const p = L.slice(0, d + 1), k = p.join(); const x0 = d * W + 20, y0 = d ? yOf(L.slice(0, d)) : top + (leaves.length * H) / 2, x1 = (d + 1) * W, y1 = yOf(p);
+      if (!drawn[k] || (st >= 2 && f)) { s += '<line x1="' + x0 + '" y1="' + y0 + '" x2="' + (x1 - 12) + '" y2="' + y1 + '" stroke="' + cls + '" stroke-width="' + (st >= 2 && f ? 3 : 1.5) + '"/>';
+        s += '<text x="' + x1 + '" y="' + (y1 + 5) + '" text-anchor="middle" font-size="15" font-weight="700">' + p[d] + '</text>'; drawn[k] = 1; }
+    }
+    const y = ypos[L.join()];
+    s += '<text x="' + ((depth) * W + 26) + '" y="' + (y + 5) + '" font-size="15" font-weight="700" style="' + (st >= 2 ? (f ? 'fill:var(--fav)' : 'opacity:.3') : '') + '">' + L.join('') + (st >= 2 && f ? ' ✓' : '') + '</text>';
+  });
+  return s + '</svg>';
+}
+const Q = [];
+// 1
+Q.push({ p: 99, q: 'ใช้เงิน <b>16,200 บาท</b> ใส่ซอง: ซองแบงก์พัน 10 ซอง ซองแบงก์ห้าร้อย 10 ซอง ที่เหลือเป็นซองแบงก์ร้อย สุ่มหยิบ 1 ซอง ความน่าจะเป็นที่จะได้<b>ซองแบงก์ร้อย</b>เท่ากับข้อใด',
+  ch: ['3/8', '3/5', '1/3', '1/12'], a: 0,
+  steps: ['<b>หาจำนวนซองแบงก์ร้อย</b> เงินพัน 10 ซอง = 10,000 · ห้าร้อย 10 ซอง = 5,000 · เหลือ 16,200 − 15,000 = 1,200 บาท = แบงก์ร้อย <b>12 ซอง</b>',
+    '<b>นับซองทั้งหมด</b> n(S) = 10 + 10 + 12 = 32 ซอง', '<b>ไฮไลต์ซองแบงก์ร้อย</b> n(E) = 12', '<b>คำนวณ</b> P = 12/32 = <b>3/8</b>'],
+  vis(st) { const G = [{ lb: 'แบงก์พัน', n: 10, c: 'c4', t: '1000', unit: ' ซอง' }, { lb: 'แบงก์ห้าร้อย', n: 10, c: 'c1', t: '500', unit: ' ซอง' }, { lb: 'แบงก์ร้อย', n: st ? 12 : 0, c: 'c3', t: '100', unit: ' ซอง', fav: 1 }];
+    return '<h3>ซองเงินรางวัล</h3>' + badge(st >= 2 ? 32 : null, st >= 3 ? 12 : null) + groups(G.filter(g => g.n), st >= 3 ? 2 : st === 2 ? 1 : 0) + (st ? '' : '<p class="mute">ซองแบงก์ร้อยมีกี่ซอง? ต้องคิดจากเงินที่เหลือก่อน</p>') + (st >= 4 ? '<div class="eq">P = ' + fr(12, 32) + ' = ' + fr(3, 8) + '</div>' : ''); }, n: 4 });
+// 2
+Q.push({ p: 99, q: 'โปรแกรมมีเพลงลูกทุ่ง 45 เพลง เพลงเพื่อชีวิต 50 เพลง เพลงสากล 25 เพลง สุ่มเล่น 1 เพลง ความน่าจะเป็นที่เพลงแรก<b>ไม่ใช่เพลงสากล</b>เท่ากับข้อใด',
+  ch: ['1/3', '2/3', '5/24', '19/24'], a: 3,
+  steps: ['<b>นับเพลงทั้งหมด</b> n(S) = 45 + 50 + 25 = 120 เพลง', '<b>"ไม่ใช่สากล"</b> = ลูกทุ่ง + เพื่อชีวิต = 45 + 50 = 95 เพลง', '<b>คำนวณ</b> P = 95/120 = <b>19/24</b> (หรือ 1 − 25/120)'],
+  vis(st) { const G = [{ lb: 'ลูกทุ่ง', n: 45, c: 'c3', t: 'ท', fav: 1 }, { lb: 'เพื่อชีวิต', n: 50, c: 'c4', t: 'ช', fav: 1 }, { lb: 'สากล', n: 25, c: 'c2', t: 'ส' }];
+    return '<h3>เพลงในโปรแกรม (1 ช่อง = 1 เพลง)</h3>' + badge(st >= 1 ? 120 : null, st >= 2 ? 95 : null) + groups(G, st >= 2 ? 2 : st, 1) + (st >= 3 ? '<div class="eq">P = ' + fr(95, 120) + ' = ' + fr(19, 24) + '</div>' : ''); }, n: 3 });
+// 3
+Q.push({ p: 100, q: 'กล่องมีบัตรส่วนลด 800 บาท 15 ใบ · 500 บาท 15 ใบ · 300 บาท 26 ใบ · 100 บาท 24 ใบ จับ 1 ใบ ความน่าจะเป็นที่จะได้บัตร<b>ไม่น้อยกว่า 300 บาท</b>',
+  ch: ['3/8', '3/10', '7/10', '13/40'], a: 2,
+  steps: ['<b>นับบัตรทั้งหมด</b> n(S) = 15 + 15 + 26 + 24 = 80 ใบ', '<b>"ไม่น้อยกว่า 300"</b> คือ 300 ขึ้นไป = 800, 500, 300 → 15 + 15 + 26 = 56 ใบ', '<b>คำนวณ</b> P = 56/80 = <b>7/10</b>'],
+  vis(st) { const G = [{ lb: '800 บาท', n: 15, c: 'c4', t: '800', fav: 1 }, { lb: '500 บาท', n: 15, c: 'c1', t: '500', fav: 1 }, { lb: '300 บาท', n: 26, c: 'c3', t: '300', fav: 1 }, { lb: '100 บาท', n: 24, c: 'c5', t: '100' }];
+    return '<h3>บัตรส่วนลดในกล่อง</h3>' + badge(st >= 1 ? 80 : null, st >= 2 ? 56 : null) + groups(G, st >= 2 ? 2 : st, 1) + (st >= 3 ? '<div class="eq">P = ' + fr(56, 80) + ' = ' + fr(7, 10) + '</div>' : ''); }, n: 3 });
+// 4
+Q.push({ p: 100, q: 'ตาราง 9 ช่อง มี A, B, C อย่างละ 3 ช่อง ปิดไว้ 5 ช่อง (ดูรูป) สุ่มเปิด 1 แผ่น ความน่าจะเป็นที่จะได้ <b>A</b>',
+  ch: ['2/5', '2/9', '1/5', '1/2'], a: 0,
+  steps: ['<b>ผลลัพธ์ที่เป็นไปได้</b> คือแผ่นที่ปิดอยู่เท่านั้น n(S) = 5 แผ่น (ไม่ใช่ 9)', '<b>นับ A ที่ซ่อนอยู่</b> A มี 3 ตัว เห็นแล้ว 1 ตัว ซ่อนใต้แผ่น 3 − 1 = 2 ตัว n(E) = 2', '<b>คำนวณ</b> P = <b>2/5</b>'],
+  vis(st) { const G = ['', 'C', '', 'C', '', 'B', '', 'A', ''];
+    const grid = '<div class="grid9">' + G.map(x => '<div class="g9' + (x ? '' : ' cv' + (st >= 1 ? ' fav' : '')) + '">' + (x || (st >= 1 ? '?' : '')) + '</div>').join('') + '</div>';
+    const seen = { A: 1, B: 1, C: 2 };
+    const bins = st >= 2 ? '<div class="bins">' + ['A', 'B', 'C'].map(L => '<div class="bin"><b>' + L + '</b> มี 3 ตัว<div class="sl">' + [0, 1, 2].map(i => '<span class="' + (i < seen[L] ? 'seen' : L === 'A' ? 'hid' : 'hn') + '">' + L + '</span>').join('') + '</div><small class="mute">ซ่อน ' + (3 - seen[L]) + '</small></div>').join('') + '</div>' : '';
+    return '<h3>ตาราง 9 ช่อง</h3>' + badge(st >= 1 ? 5 : null, st >= 2 ? 2 : null) + '<div class="flex">' + grid + bins + '</div>' + (st >= 2 ? '<p class="mute">ใต้แผ่นปิดมี A 2 ตัว (สีส้ม) B 2 ตัว C 1 ตัว รวม 5 แผ่นพอดี</p>' : '') + (st >= 3 ? '<div class="eq">P(A) = ' + fr(2, 5) + '</div>' : ''); }, n: 3 });
+// 5
+Q.push({ p: 101, q: 'กล่องมีลูกบอลสีขาว 4 ลูก สีฟ้า 8 ลูก และสีแดงจำนวนหนึ่ง ถ้าความน่าจะเป็นที่จะหยิบได้สีขาว = <b>1/5</b> มีลูกบอลสีแดงกี่ลูก',
+  ch: ['3 ลูก', '5 ลูก', '8 ลูก', '12 ลูก'], a: 2,
+  steps: ['<b>ตีความ 1/5</b> ลูกบอลทุก 5 ลูก เป็นสีขาว 1 ลูก', '<b>สีขาว 4 ลูก</b> จึงมีทั้งหมด 4 × 5 = 20 ลูก (n(S) = 20)', '<b>หาสีแดง</b> 20 − 4 − 8 = <b>8 ลูก</b>'],
+  vis(st) {
+    if (!st) return '<h3>ลูกบอลในกล่อง</h3>' + groups([{ lb: 'สีขาว', n: 4, c: 'cw', t: 'ข' }, { lb: 'สีฟ้า', n: 8, c: 'c1', t: 'ฟ' }], 0) + '<div class="grp"><div class="lb">สีแดง · ? ลูก</div><span class="tk c2">?</span></div>';
+    const rows = st >= 2 ? 4 : 1; let blue = 0, html = '';
+    for (let r = 0; r < rows; r++) { html += '<div class="tks" style="margin-bottom:6px"><span class="tk cw">ข</span>'; for (let k = 0; k < 4; k++) { if (st >= 3) { const isB = blue < 8; blue += isB ? 1 : 0; html += '<span class="tk ' + (isB ? 'c1">ฟ' : 'c2 fav">ด') + '</span>'; } else html += '<span class="tk c5">?</span>'; } html += '<span class="mute" style="margin-left:8px">ชุดที่ ' + (r + 1) + '</span></div>'; }
+    return '<h3>จัดเป็นชุด ชุดละ 5 ลูก (ขาว 1 ลูก)</h3>' + badge(st >= 2 ? 20 : null) + html + (st === 1 ? '<p class="mute">ขาว 4 ลูก ต้องมีกี่ชุด?</p>' : '') + (st >= 3 ? '<div class="eq">สีแดง = 20 − 4 − 8 = 8 ลูก</div>' : ''); }, n: 3 });
+// 6
+Q.push({ p: 101, q: 'โยนเหรียญ 1 เหรียญ 3 ครั้ง ความน่าจะเป็นที่จะออก<b>ก้อยไม่เกิน 2 ครั้ง</b>',
+  ch: ['7/8', '3/4', '1/2', '3/8'], a: 0,
+  steps: ['<b>วาดแผนภาพต้นไม้</b> แต่ละครั้งออก ห (หัว) หรือ ก (ก้อย) → 2 × 2 × 2 = 8 แบบ', '<b>"ไม่เกิน 2"</b> = ก้อย 0, 1, 2 ครั้ง · ที่ไม่ได้มีแบบเดียวคือ กกก → n(E) = 8 − 1 = 7', '<b>คำนวณ</b> P = <b>7/8</b>'],
+  vis(st) { return '<h3>แผนภาพต้นไม้ โยน 3 ครั้ง</h3>' + badge(st >= 1 ? 8 : null, st >= 2 ? 7 : null) + tree(() => ['ห', 'ก'], 3, L => L.filter(x => x === 'ก').length <= 2, st, ['ครั้งที่ 1', 'ครั้งที่ 2', 'ครั้งที่ 3']) + (st >= 3 ? '<div class="eq">P = ' + fr(7, 8) + ' = 1 − ' + fr(1, 8) + '</div>' : ''); }, n: 3 });
+// 7
+Q.push({ p: 101, q: 'ครอบครัวหนึ่งมีบุตร 3 คน โอกาสที่จะมี<b>บุตรเพศเดียวกันสองคน</b>เท่ากับเท่าใด',
+  ch: ['1/8', '1/4', '3/8', '3/4'], a: 3,
+  steps: ['<b>แผนภาพต้นไม้</b> บุตรแต่ละคนเป็น ช หรือ ญ → 8 แบบ', '<b>เพศเดียวกัน 2 คน</b> (อีก 1 คนต่างเพศ) ตัด ชชช และ ญญญ ออก → n(E) = 6', '<b>คำนวณ</b> P = 6/8 = <b>3/4</b>'],
+  vis(st) { return '<h3>แผนภาพต้นไม้ บุตร 3 คน</h3>' + badge(st >= 1 ? 8 : null, st >= 2 ? 6 : null) + tree(() => ['ช', 'ญ'], 3, L => new Set(L).size === 2, st, ['คนที่ 1', 'คนที่ 2', 'คนที่ 3']) + (st >= 3 ? '<div class="eq">P = ' + fr(6, 8) + ' = ' + fr(3, 4) + '</div>' : ''); }, n: 3 });
+// 8
+Q.push({ p: 102, q: 'เลขท้าย 2 ตัว (00–99) ความน่าจะเป็นที่<b>หลักหน่วยเป็นเลขคี่</b> และ<b>หลักสิบมากกว่าหลักหน่วยอยู่ 1</b>',
+  ch: ['0.04', '0.05', '0.20', '0.25'], a: 0,
+  steps: ['<b>ผลลัพธ์ทั้งหมด</b> 00 ถึง 99 → n(S) = 100', '<b>หลักหน่วยคี่</b> 1, 3, 5, 7, 9 · หลักสิบ = หลักหน่วย + 1 → 21, 43, 65, 87 (หลักหน่วย 9 ต้องเป็นหลักสิบ 10 ซึ่งไม่ได้) → n(E) = 4', '<b>คำนวณ</b> P = 4/100 = <b>0.04</b>'],
+  vis(st) { const F = [21, 43, 65, 87]; const d = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+    return '<h3>ตาราง 00–99 (แถว = หลักสิบ · คอลัมน์ = หลักหน่วย)</h3>' + badge(st >= 1 ? 100 : null, st >= 2 ? 4 : null) + table(d, d, (i, j) => ({ t: i + '' + j, f: F.includes(i * 10 + j) }), st, 'สิบ\\หน่วย') + (st >= 3 ? '<div class="eq">P = ' + fr(4, 100) + ' = 0.04</div>' : ''); }, n: 3 });
+// 9
+Q.push({ p: 102, q: 'กล่อง 2 ใบ แต่ละใบมีลูกบอลหมายเลข 1–5 หยิบกล่องละ 1 ลูก ความน่าจะเป็นที่จะได้<b>หมายเลขต่างกัน</b>',
+  ch: ['0.2', '0.2', '0.8', '0.9'], a: 2,
+  steps: ['<b>ทำตาราง</b> กล่องใบที่ 1 (แถว) × กล่องใบที่ 2 (คอลัมน์) → n(S) = 5 × 5 = 25', '<b>หมายเลขเหมือนกัน</b> อยู่บนเส้นทแยง 5 ช่อง → ต่างกัน = 25 − 5 = 20 ช่อง', '<b>คำนวณ</b> P = 20/25 = <b>0.8</b>'],
+  note: 'ตัวเลือกข้อ 1 และ 2 ในหนังสือพิมพ์ซ้ำเป็น 0.2 ทั้งคู่ คำตอบที่ถูกคือข้อ 3 (0.8)',
+  vis(st) { const d = [1, 2, 3, 4, 5]; return '<h3>ตารางผลลัพธ์ (กล่อง 1 × กล่อง 2)</h3>' + badge(st >= 1 ? 25 : null, st >= 2 ? 20 : null) + table(d, d, (i, j) => ({ t: (i + 1) + ',' + (j + 1), f: i !== j }), st, '1\\2') + (st >= 3 ? '<div class="eq">P = ' + fr(20, 25) + ' = 0.8</div>' : ''); }, n: 3 });
+// 10
+Q.push({ p: 102, q: 'บัตรเลขโดด 1, 2, 3, 4 นำมาเรียงเป็นจำนวนสามหลักไม่ซ้ำกัน ที่<b>มากกว่า 200 แต่น้อยกว่า 400</b> ได้กี่จำนวน',
+  ch: ['6 จำนวน', '10 จำนวน', '12 จำนวน', '18 จำนวน'], a: 2,
+  steps: ['<b>หลักร้อย</b> ต้องเป็น 2 หรือ 3 เท่านั้น → 2 วิธี', '<b>หลักสิบ</b> เหลือบัตร 3 ใบ → 3 วิธี · <b>หลักหน่วย</b> เหลือ 2 ใบ → 2 วิธี', '<b>หลักการคูณ</b> 2 × 3 × 2 = <b>12 จำนวน</b>'],
+  vis(st) { const all = [1, 2, 3, 4]; if (!st) return '<h3>บัตรเลขโดด</h3><div class="tks">' + all.map(x => '<span class="tk c1" style="min-width:56px;height:64px;font-size:28px">' + x + '</span>').join('') + '</div><p class="mute">จำนวนที่มากกว่า 200 แต่น้อยกว่า 400 หลักร้อยต้องเป็นเลขอะไรได้บ้าง?</p>';
+    return '<h3>แผนภาพต้นไม้ เลือกทีละหลัก</h3>' + badge(null, st >= 2 ? 12 : null) +
+    tree(p => all.filter(x => !p.includes(x) && (p.length || x === 2 || x === 3)), 3, () => true, st >= 2 ? 2 : 0, ['หลักร้อย', 'หลักสิบ', 'หลักหน่วย']) + (st >= 3 ? '<div class="eq">2 × 3 × 2 = 12</div>' : ''); }, n: 3 });
+// 11
+Q.push({ p: 103, q: 'คน 10 คน ทุกคนจับมือกันคนละครั้ง มีการ<b>จับมือทั้งหมด</b>กี่ครั้ง',
+  ch: ['20', '45', '90', '100'], a: 1,
+  steps: ['<b>คนที่ 1</b> จับมือกับอีก 9 คน → 9 ครั้ง', '<b>คนต่อไป</b> ไม่นับคนที่จับแล้ว → 8, 7, 6, …, 1 ครั้ง', '<b>รวม</b> 9 + 8 + … + 1 = <b>45 ครั้ง</b> หรือ 10 × 9 ÷ 2 = 45 (หาร 2 เพราะ A จับ B กับ B จับ A คือครั้งเดียวกัน)'],
+  vis(st) { const n = 10, R = 120, cx = 160, cy = 150, P = Array.from({ length: n }, (_, i) => [cx + R * Math.sin(i * 2 * Math.PI / n), cy - R * Math.cos(i * 2 * Math.PI / n)]);
+    const upto = st === 1 ? 1 : st >= 2 ? n : 0; let s = '<svg viewBox="0 0 320 300" style="max-width:380px" role="img" aria-label="จุด 10 จุด แทนคน ลากเส้นแทนการจับมือ">', cnt = 0;
+    for (let i = 0; i < upto; i++) for (let j = i + 1; j < n; j++) { cnt++; s += '<line x1="' + P[i][0] + '" y1="' + P[i][1] + '" x2="' + P[j][0] + '" y2="' + P[j][1] + '" stroke="' + (i === 0 ? 'var(--fav)' : 'var(--k1)') + '" stroke-width="' + (i === 0 ? 2.5 : 1.2) + '" opacity="' + (i === 0 ? 1 : .55) + '"/>'; }
+    P.forEach((p, i) => { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="15" fill="' + (i === 0 && st ? 'var(--fav)' : 'var(--acc)') + '"/><text x="' + p[0] + '" y="' + (p[1] + 5) + '" text-anchor="middle" font-size="14" font-weight="700" style="fill:#fff">' + (i + 1) + '</text>'; });
+    s += '</svg>';
+    return '<h3>10 คน = 10 จุด · 1 เส้น = จับมือ 1 ครั้ง</h3>' + (cnt ? '<div class="badge"><span class="e">นับเส้นได้ ' + cnt + '</span></div>' : '') + s + (st >= 2 ? '<p style="text-align:center">9 + 8 + 7 + 6 + 5 + 4 + 3 + 2 + 1 = 45</p>' : ''); }, n: 3 });
+// 12
+Q.push({ p: 103, q: 'ถุงมีลูกกวาดสีเหลือง 4 เม็ด สีส้ม 3 เม็ด หยิบ 2 เม็ดพร้อมกัน ความน่าจะเป็นที่จะได้<b>เหลือง 1 ส้ม 1</b>',
+  ch: ['2/7', '7/12', '11/20', '12/21'], a: 3,
+  steps: ['<b>ตั้งชื่อลูกกวาด</b> เหลือง ล1–ล4 ส้ม ส1–ส3 แล้วจับคู่ทุกแบบ (ไม่สนลำดับ) → n(S) = 7 × 6 ÷ 2 = 21 คู่', '<b>คู่ที่ได้คนละสี</b> เลือกเหลือง 4 วิธี × ส้ม 3 วิธี = 12 คู่', '<b>คำนวณ</b> P = <b>12/21</b> (= 4/7)'],
+  vis(st) { const C = ['ล1', 'ล2', 'ล3', 'ล4', 'ส1', 'ส2', 'ส3'], dot = x => '<span class="dot" style="background:' + (x[0] === 'ล' ? '#f2c200' : '#ff7a1a') + '"></span>';
+    return '<h3>คู่ลูกกวาดที่หยิบได้ทั้งหมด</h3>' + badge(st >= 1 ? 21 : null, st >= 2 ? 12 : null) + chips(pairs(C).map(([a, b]) => ({ t: dot(a) + dot(b) + ' ' + a + '–' + b, f: a[0] !== b[0] })), st) + (st >= 3 ? '<div class="eq">P = ' + fr(12, 21) + ' = ' + fr(4, 7) + '</div>' : ''); }, n: 3 });
+// 13
+Q.push({ p: 103, q: 'นักเรียนชาย 3 คน หญิง 2 คน สุ่มเลือก 2 คนพร้อมกัน ความน่าจะเป็นที่จะได้<b>ชาย 1 คน หญิง 1 คน</b>',
+  ch: ['5/9', '6/9', '5/10', '6/10'], a: 3,
+  steps: ['<b>จับคู่ทุกแบบ</b> 5 × 4 ÷ 2 = n(S) = 10 คู่', '<b>คู่ชาย–หญิง</b> ชาย 3 × หญิง 2 = 6 คู่', '<b>คำนวณ</b> P = <b>6/10</b>'],
+  vis(st) { const C = ['ช1', 'ช2', 'ช3', 'ญ1', 'ญ2'], dot = x => '<span class="dot" style="background:' + (x[0] === 'ช' ? 'var(--k1)' : '#e0479e') + '"></span>';
+    return '<h3>คู่นักเรียนที่เลือกได้ทั้งหมด</h3>' + badge(st >= 1 ? 10 : null, st >= 2 ? 6 : null) + chips(pairs(C).map(([a, b]) => ({ t: dot(a) + dot(b) + ' ' + a + '–' + b, f: a[0] !== b[0] })), st) + (st >= 3 ? '<div class="eq">P = ' + fr(6, 10) + '</div>' : ''); }, n: 3 });
+// 14
+Q.push({ p: 104, q: 'บัตรเลขโดด 1, 2, 3, 4 เลือก 2 ใบ นำมาบวกกัน ได้<b>จำนวนที่แตกต่างกัน</b>กี่จำนวน',
+  ch: ['4', '5', '6', '12'], a: 1,
+  steps: ['<b>คู่บัตรทั้งหมด</b> 4 × 3 ÷ 2 = 6 คู่', '<b>หาผลบวกแต่ละคู่</b> 3, 4, 5, 5, 6, 7 · ผลบวก 5 ซ้ำกัน 2 คู่ (1+4 และ 2+3)', '<b>นับเฉพาะค่าที่ไม่ซ้ำ</b> {3, 4, 5, 6, 7} = <b>5 จำนวน</b>'],
+  note: 'โจทย์ถาม "จำนวนที่แตกต่างกัน" ไม่ได้ถามจำนวนคู่ ตัวลวงคือ 6 ซึ่งเป็นจำนวนคู่บัตร',
+  vis(st) { const P = pairs([1, 2, 3, 4]); const cnt = {}; P.forEach(([a, b]) => { cnt[a + b] = (cnt[a + b] || 0) + 1; });
+    return '<h3>คู่บัตรและผลบวก</h3>' + badge(st >= 1 ? '6 คู่' : null) + chips(P.map(([a, b]) => ({ t: a + ' + ' + b + (st >= 2 ? ' = ' + (a + b) : ''), f: st >= 2 && cnt[a + b] > 1 })), st >= 2 ? 1 : 0) +
+      (st >= 3 ? '<h3 style="margin-top:14px">ผลบวกที่ไม่ซ้ำ</h3>' + chips(Object.keys(cnt).map(k => ({ t: k, f: 1 })), 2) + '<div class="eq">ได้ 5 จำนวน</div>' : ''); }, n: 3 });
+// 15
+Q.push({ p: 104, q: 'แป้นที่ 1 มี 1, −2, −3 · แป้นที่ 2 มี −4, −5, 6 หมุนพร้อมกันแล้วนำผลมาบวกกัน <b>ผลบวกเป็นจำนวนลบ</b>มีกี่แบบ',
+  ch: ['3 แบบ', '4 แบบ', '5 แบบ', '6 แบบ'], a: 3,
+  steps: ['<b>ทำตาราง</b> แป้น 1 (แถว) × แป้น 2 (คอลัมน์) → 3 × 3 = 9 แบบ', '<b>บวกทุกช่อง</b> แล้วระบายช่องที่ติดลบ', '<b>นับ</b> ได้ −3, −4, −6, −7, −7, −8 = <b>6 แบบ</b>'],
+  note: 'ถ้านับเป็น "ค่าผลบวก" ที่ไม่ซ้ำ จะได้ 5 ค่า (−7 ซ้ำ 2 แบบ) แต่โจทย์ถามจำนวน "แบบ" ของเหตุการณ์ จึงนับ 6 แบบ ควรชี้จุดนี้ให้นักเรียนเห็น',
+  vis(st) { const A = [1, -2, -3], B = [-4, -5, 6], fm = x => x < 0 ? '−' + (-x) : '' + x;
+    const sp = (L, x) => { let s = '<svg viewBox="0 0 120 120" width="120" role="img" aria-label="แป้นหมุน ' + L.map(fm).join(' ') + '"><circle cx="60" cy="60" r="54" fill="var(--card)" stroke="var(--ink)" stroke-width="2"/>';
+      [0, 120, 240].forEach(a => { const r = a * Math.PI / 180; s += '<line x1="60" y1="60" x2="' + (60 + 54 * Math.sin(r)) + '" y2="' + (60 - 54 * Math.cos(r)) + '" stroke="var(--ink)" stroke-width="2"/>'; });
+      L.forEach((v, i) => { const r = (60 + i * 120) * Math.PI / 180; s += '<text x="' + (60 + 32 * Math.sin(r)) + '" y="' + (66 - 32 * Math.cos(r)) + '" text-anchor="middle" font-size="18" font-weight="700">' + fm(v) + '</text>'; }); return s + '</svg>'; };
+    return '<h3>แป้น 2 แป้น → ตารางผลบวก</h3><div class="flex" style="justify-content:center">' + sp(A) + sp(B) + '</div>' + badge(st >= 1 ? 9 : null, st >= 2 ? 6 : null) +
+      table(A.map(fm), B.map(fm), (i, j) => ({ t: st >= 1 ? fm(A[i] + B[j]) : '?', f: A[i] + B[j] < 0 }), st, 'แป้น1\\2'); }, n: 3 });
+// 16
+Q.push({ p: 105, q: 'สลาก 5 แผ่น หมายเลข 1–5 หยิบ 2 แผ่นพร้อมกัน ความน่าจะเป็นที่<b>ผลคูณเป็นจำนวนคี่</b> (ตอบเป็นทศนิยม)',
+  fill: 0.3, show: '0.30 (= 3/10)',
+  steps: ['<b>คู่สลากทั้งหมด</b> 5 × 4 ÷ 2 = n(S) = 10 คู่', '<b>ผลคูณเป็นคี่</b> ได้เมื่อ<b>ทั้งสองแผ่นเป็นเลขคี่</b> (1, 3, 5) → คู่ 1×3, 1×5, 3×5 = 3 คู่', '<b>คำนวณ</b> P = 3/10 = <b>0.30</b>'],
+  vis(st) { return '<h3>คู่สลากและผลคูณ</h3>' + badge(st >= 1 ? 10 : null, st >= 2 ? 3 : null) + chips(pairs([1, 2, 3, 4, 5]).map(([a, b]) => ({ t: a + ' × ' + b + (st >= 1 ? ' = ' + a * b : ''), f: (a * b) % 2 === 1 })), st) +
+      (st >= 2 ? '<p class="mute">มีเลขคู่ (2 หรือ 4) อยู่ในคู่ไหน ผลคูณจะเป็นเลขคู่ทันที</p>' : '') + (st >= 3 ? '<div class="eq">P = ' + fr(3, 10) + ' = 0.30</div>' : ''); }, n: 3 });
+// 17
+Q.push({ p: 105, q: 'รังสี 5 เส้นจากจุดเดียวกัน ทำมุมต่อกัน 20°, 30°, 40°, 25° (ดูรูป) สุ่มเลือกรังสี 2 เส้น ความน่าจะเป็นที่จะได้<b>มุมแหลม</b> (ตอบเป็นทศนิยม)',
+  fill: 0.7, show: '0.70 (= 7/10)',
+  steps: ['<b>เลือกรังสี 2 เส้นจาก 5 เส้น</b> 5 × 4 ÷ 2 = n(S) = 10 มุม', '<b>หาขนาดทุกมุม</b> โดยบวกมุมย่อยที่อยู่ระหว่างรังสีสองเส้น · มุมแหลม (น้อยกว่า 90°) มี 7 มุม · 90° เป็นมุมฉาก ไม่นับ', '<b>คำนวณ</b> P = 7/10 = <b>0.70</b>'],
+  vis(st) { const g = [20, 30, 40, 25], acc = [0]; g.forEach(x => acc.push(acc[acc.length - 1] + x)); const nm = ['A', 'B', 'C', 'D', 'E'];
+    let s = '<svg viewBox="0 0 360 210" role="img" aria-label="รังสี 5 เส้น" style="max-width:420px">'; const ox = 150, oy = 190;
+    acc.forEach((a, i) => { const r = (a + 10) * Math.PI / 180, x = ox + 150 * Math.cos(r), y = oy - 150 * Math.sin(r); s += '<line x1="' + ox + '" y1="' + oy + '" x2="' + x + '" y2="' + y + '" stroke="var(--ink)" stroke-width="2.5"/><text x="' + (ox + 165 * Math.cos(r)) + '" y="' + (oy - 165 * Math.sin(r) + 5) + '" text-anchor="middle" font-size="16" font-weight="700">' + nm[i] + '</text>'; });
+    g.forEach((x, i) => { const r = (acc[i] + x / 2 + 10) * Math.PI / 180; s += '<text x="' + (ox + 95 * Math.cos(r)) + '" y="' + (oy - 95 * Math.sin(r) + 5) + '" text-anchor="middle" font-size="14" style="fill:var(--k2)" font-weight="700">' + x + '°</text>'; });
+    s += '</svg>';
+    const L = []; for (let i = 0; i < 5; i++) for (let j = i + 1; j < 5; j++) { const v = acc[j] - acc[i]; L.push({ t: '∠' + nm[i] + nm[j] + (st >= 2 ? ' = ' + v + '°' : ''), f: v < 90 }); }
+    return '<h3>รังสี 5 เส้น (ตั้งชื่อ A–E)</h3>' + s + badge(st >= 1 ? 10 : null, st >= 2 ? 7 : null) + chips(L, st) + (st >= 3 ? '<div class="eq">P = ' + fr(7, 10) + ' = 0.70</div>' : ''); }, n: 3 });
+
+let cur = 0, step = 0; const done = new Set();
+function stepsN() { return Q[cur].steps.length; }
+function render() {
+  const q = Q[cur];
+  $('qnav').innerHTML = Q.map((_, i) => '<button type="button" class="' + (i === cur ? 'on' : '') + (done.has(i) ? ' done' : '') + '" data-i="' + i + '" aria-label="ข้อ ' + (i + 1) + '">' + (i + 1) + '</button>').join('');
+  $('qh').textContent = 'ข้อ ' + (cur + 1) + ' · หนังสือหน้า ' + q.p;
+  $('qt').innerHTML = q.q;
+  $('ch').hidden = !q.ch; $('fill').hidden = !q.fill;
+  if (q.ch) $('ch').innerHTML = q.ch.map((c, i) => '<button type="button" data-c="' + i + '">' + (i + 1) + '. ' + c + '</button>').join('');
+  $('fin').value = ''; $('msg').textContent = ''; $('msg').className = 'msg';
+  $('tnote').hidden = !q.note; $('tnote').innerHTML = q.note ? '<b>หมายเหตุสำหรับครู:</b> ' + q.note : '';
+  drawStep();
+}
+function drawStep() {
+  const q = Q[cur], n = stepsN();
+  $('steps').innerHTML = q.steps.map((t, i) => '<div class="st ' + (i + 1 === step ? 'cur' : i + 1 < step ? 'past' : '') + '"' + (i + 1 > step ? ' hidden' : '') + '>ขั้นที่ ' + (i + 1) + ': ' + t + '</div>').join('') + (step ? '' : '<p class="mute" style="margin:0">ลองคิดเองก่อน แล้วกด "ขั้นต่อไป" เพื่อดูวิธีคิดทีละขั้น</p>');
+  $('board').innerHTML = q.vis(Math.min(step, q.n));
+  $('prev').disabled = step === 0; $('next').disabled = step >= n;
+  $('next').textContent = step >= n ? 'ครบทุกขั้นแล้ว' : step === 0 ? 'เริ่มดูวิธีคิด →' : 'ขั้นต่อไป →';
+}
+function answer(ok, txt) {
+  const m = $('msg'); m.className = 'msg ' + (ok ? 'ok' : 'bad'); m.textContent = txt;
+  if (ok) { done.add(cur); $('qnav').querySelector('[data-i="' + cur + '"]').classList.add('done'); }
+}
+$('qnav').addEventListener('click', e => { const b = e.target.closest('[data-i]'); if (!b) return; cur = +b.dataset.i; step = 0; render(); });
+$('ch').addEventListener('click', e => {
+  const b = e.target.closest('[data-c]'); if (!b) return; const q = Q[cur], i = +b.dataset.c;
+  $('ch').querySelectorAll('button').forEach(x => x.classList.remove('ok', 'bad'));
+  const ok = i === q.a;
+  b.classList.add(ok ? 'ok' : 'bad');
+  answer(ok, ok ? 'ถูกต้อง! กดดูวิธีคิดเพื่อทบทวนได้' : 'ยังไม่ถูก ลองดูภาพผลลัพธ์ทีละขั้นแล้วคิดใหม่');
+});
+function parseAns(s) { s = s.trim().replace(/\s/g, ''); const m = s.match(/^(\d+)\/(\d+)$/); if (m) return +m[1] / +m[2]; const v = parseFloat(s); return isNaN(v) ? null : v; }
+function checkFill() {
+  const q = Q[cur], v = parseAns($('fin').value);
+  if (v === null) { answer(false, 'พิมพ์คำตอบก่อน เช่น 0.25 หรือ 1/4'); return; }
+  const ok = Math.abs(v - q.fill) < 1e-6; answer(ok, ok ? 'ถูกต้อง! คำตอบคือ ' + q.show : 'ยังไม่ถูก ลองดูวิธีคิดทีละขั้น');
+}
+$('fbtn').addEventListener('click', checkFill);
+$('fin').addEventListener('keydown', e => { if (e.key === 'Enter') checkFill(); });
+$('fin').addEventListener('input', () => { $('msg').textContent = ''; });
+$('next').addEventListener('click', () => { if (step < stepsN()) { step++; drawStep(); } });
+$('prev').addEventListener('click', () => { if (step > 0) { step--; drawStep(); } });
+document.addEventListener('keydown', e => {
+  if (e.target.tagName === 'INPUT') return;
+  if (e.key === 'ArrowRight') $('next').click(); else if (e.key === 'ArrowLeft') $('prev').click();
+});
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => {
+  document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t));
+  document.querySelectorAll('section.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t.dataset.v));
+}));
+const qi = parseInt(new URLSearchParams(location.search).get('q'), 10); if (qi >= 1 && qi <= Q.length) cur = qi - 1;
+render();
+</script>
+<script src="../feedback.js" defer></script>
+</body>
+</html>
