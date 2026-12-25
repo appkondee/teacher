@@ -193,10 +193,11 @@ function angS(v,a,b,col,r,txt){const a0=ang(v,a),d=wrap(ang(v,b)-a0),rr=(r||40)/
   const m=pol(v,rr+20/V.k,a0+d/2),s=SX(m);ctx.font='600 '+FS()+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';halo(txt==null?deg(d)+'°':txt,s[0],s[1],col,ctx.font)}
 function tickS(a,b,n,col){const m=mid(a,b),u=unit(sub(b,a)),nn=perp(u),h=7/V.k,g=5/V.k;stroke(col,2.5);for(let i=0;i<n;i++){const c=add(m,mul(u,(i-(n-1)/2)*g));lineS(add(c,mul(nn,h)),add(c,mul(nn,-h)),col,2.5)}}
 function lenS(a,b,txt,col,side){const m=mid(a,b),n=perp(unit(sub(b,a)));ctx.font='600 '+FS()+'px Mitr,sans-serif';const off=14+Math.abs(n[0])*ctx.measureText(txt).width/2+Math.abs(n[1])*8;let s=SX(add(m,mul(n,(side?off:-off)/V.k)));ctx.textAlign='center';ctx.textBaseline='middle';halo(txt,s[0],s[1],col,ctx.font)}
-let CG=null; // ตำแหน่งบนจอของส่วนต่าง ๆ ของวงเวียนที่วาดล่าสุด
+let CG=null;const LEG=260; // ความยาวขาวงเวียน (คงที่)
+ // ตำแหน่งบนจอของส่วนต่าง ๆ ของวงเวียนที่วาดล่าสุด
 function compass(c,p,hi){ // วงเวียนเหมือนจริง: ปลายเหล็กที่ c ปลายดินสอที่ p (ภาพเอียงเหมือนวงเวียนตั้งบนกระดาษ)
   const C=SX(c),P=SX(p),k=V.k,z=Math.max(.8,Math.min(1.5,k)),r=Math.hypot(P[0]-C[0],P[1]-C[1]);
-  const Lg=Math.max(270*k,r*.56,90),M=[(C[0]+P[0])/2,(C[1]+P[1])/2],hgt=Math.sqrt(Math.max(Lg*Lg-r*r/4,0))*.8,A=[M[0],M[1]-hgt];
+  const Lg=Math.max(LEG*k,r/2+2),M=[(C[0]+P[0])/2,(C[1]+P[1])/2],ux=r>.5?[(P[0]-C[0])/r,(P[1]-C[1])/r]:[1,0],nx=[ux[1],-ux[0]],hgt=Math.sqrt(Math.max(Lg*Lg-r*r/4,0)),A=[M[0]+nx[0]*hgt,M[1]+nx[1]*hgt];
   const U=(a,b)=>{const d=Math.hypot(b[0]-a[0],b[1]-a[1])||1;return [(b[0]-a[0])/d,(b[1]-a[1])/d]},at=(a,u,t)=>[a[0]+u[0]*t,a[1]+u[1]*t];
   const metal=(a,b,w)=>{const u=U(a,b),n=[-u[1],u[0]],g=ctx.createLinearGradient(a[0]+n[0]*w,a[1]+n[1]*w,a[0]-n[0]*w,a[1]-n[1]*w);
     g.addColorStop(0,'#59606a');g.addColorStop(.35,'#f2f4f7');g.addColorStop(.6,'#b7bec7');g.addColorStop(1,'#4b525b');return g};
@@ -221,15 +222,15 @@ function compass(c,p,hi){ // วงเวียนเหมือนจริง
   ctx.shadowColor='rgba(0,0,0,.28)';
   disc(Q1,8.5*z,'#ffffff','#7c848e');{const n=[-up[1],up[0]],sgn=n[0]>0?1:-1,K=at(Q1,n,sgn*10*z);bar(Q1,K,1.8*z,1.8*z,'#6b737d');disc(K,4*z,'#f4f6f8','#5c646e')}
   // ที่จับ + บานพับ
-  const H0=[A[0],A[1]-6*z],H1=[A[0],A[1]-42*z];bar(H0,H1,6.5*z,6.5*z,metal(H0,H1,6.5*z));
-  ctx.shadowColor='transparent';ctx.strokeStyle='rgba(40,44,50,.55)';ctx.lineWidth=1;for(let t=12;t<=38;t+=4){ctx.beginPath();ctx.moveTo(A[0]-6.5*z,A[1]-t*z);ctx.lineTo(A[0]+6.5*z,A[1]-(t+2)*z);ctx.stroke()}
-  ctx.beginPath();ctx.ellipse(H1[0],H1[1],6.5*z,2.6*z,0,0,7);ctx.fillStyle='#d7dce2';ctx.fill();ctx.stroke();
+  const H0=at(A,nx,6*z),H1=at(A,nx,42*z);bar(H0,H1,6.5*z,6.5*z,metal(H0,H1,6.5*z));
+  ctx.shadowColor='transparent';ctx.strokeStyle='rgba(40,44,50,.55)';ctx.lineWidth=1;for(let t=12;t<=38;t+=4){const q=at(A,nx,t*z);ctx.beginPath();ctx.moveTo(...at(q,ux,-6.5*z));ctx.lineTo(...at(at(q,ux,6.5*z),nx,2*z));ctx.stroke()}
+  disc(H1,6.5*z,'#eef1f4','#8a929b');
   ctx.shadowColor='rgba(0,0,0,.28)';disc(A,12.5*z,'#ffffff','#6b737d');disc(A,4*z,'#9aa2ab','#3c434b');
   ctx.restore();
   // จุดจับ (สำหรับเครื่องมือวงเวียนในหน้าลองสร้าง)
-  CG={n:C,p:P,h:[A[0],A[1]-28*z],a:A};
+  CG={n:C,p:P,h:at(A,nx,28*z),a:A};
   if($('#optLbl').checked){ctx.save();ctx.font='600 '+Math.round(12+2*z)+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
-    let d=r>20?[(C[0]-P[0])/r,(C[1]-P[1])/r]:[-1,0];const o=16,L1=[C[0]+d[0]*o,C[1]+20+6*z],L2=[P[0]-d[0]*o,P[1]+20+6*z];
+    const o=20+6*z,L1=[C[0]-nx[0]*o-ux[0]*10,C[1]-nx[1]*o-ux[1]*10],L2=[P[0]-nx[0]*o+ux[0]*10,P[1]-nx[1]*o+ux[1]*10];
     halo('เข็ม',L1[0],L1[1],css('--ink'),ctx.font);halo('ดินสอ',L2[0],L2[1],'#d18a00',ctx.font);ctx.restore()}
   if(hi&&CG[hi]){const q=CG[hi];ctx.save();ctx.setLineDash([]);ctx.lineWidth=3;ctx.strokeStyle=css('--res');ctx.globalAlpha=.85;ctx.beginPath();ctx.arc(q[0],q[1],hi=='h'?20*z:14,0,7);ctx.stroke();ctx.restore()}
   return CG}
@@ -417,7 +418,8 @@ function rebuild(){try{steps=demo.build(demo.G);derr=false;if(steps.flat().some(
 function colOf(s){return s=='g'||s=='k'?css('--ink'):s=='r'?css('--res'):s=='m'?css('--ok'):s=='c'?css('--pt'):css('--arc')}
 function drawPrim(p,t,pass){
   if(pass==0){
-    if(p.k=='seg')lineS(p.a,add(p.a,mul(sub(p.b,p.a),t)),p.s=='h'?css('--arc'):colOf(p.s),p.s=='r'?4.5:p.s=='h'?2:3,p.dash);
+    if(t<1&&(p.k=='ray'||p.k=='line')){const [a,b]=visSeg(p);lineS(a,add(a,mul(sub(b,a),t)),colOf(p.s),p.s=='r'?4:3)}
+    else if(p.k=='seg')lineS(p.a,add(p.a,mul(sub(p.b,p.a),t)),p.s=='h'?css('--arc'):colOf(p.s),p.s=='r'?4.5:p.s=='h'?2:3,p.dash);
     else if(p.k=='ray'){const u=unit(sub(p.b,p.a));lineS(p.a,add(p.a,mul(u,FAR*t)),colOf(p.s),p.s=='r'?4:3)}
     else if(p.k=='line'){const u=unit(sub(p.b,p.a)),e1=add(p.a,mul(u,-FAR)),e2=add(p.b,mul(u,FAR));lineS(e1,add(e1,mul(sub(e2,e1),t)),colOf(p.s),p.s=='r'?4:3)}
     else if(p.k=='arc')arcS(p.c,p.r,p.a0,p.a0+(p.a1-p.a0)*t,css('--arc'),2.5);
@@ -432,26 +434,61 @@ function drawPrim(p,t,pass){
 function drawDemo(now){
   if(derr){ctx.font='500 18px Mitr,sans-serif';ctx.textAlign='center';ctx.fillStyle=css('--bad');ctx.fillText('จุดอยู่ใกล้กันหรือเรียงกันเกินไป ลองลากจุดสีน้ำเงินออกห่างกันอีกนิด',W/2,H/2);drawHandles();return}
   const list=[];for(let i=0;i<=si&&i<steps.length;i++)for(const p of steps[i].p)list.push([p,i]);
-  let tmap=new Map(),compAt=null;
+  let tmap=new Map(),compAt=null,rulAt=null,penAt=null;
   if(anim&&anim.si==si){let e=(now||performance.now())-anim.t0,done=true;for(const p of steps[si].p){const d=primDur(p);
       if(e<-1e8){tmap.set(p,0);done=false;continue}
       if(p.k=='arc'){const A=poseBefore(si,p),B={c:p.c,r:p.r,a:p.a0},md=moveDur(A,B);
         if(e<md){tmap.set(p,0);done=false;const q=lerpPose(A,B,Math.max(0,e/md));compAt=[q.c,pol(q.c,q.r,q.a)];e=-1e9;continue}
         e-=md;const t=Math.max(0,Math.min(1,e/d));tmap.set(p,t);if(t<1){done=false;compAt=[p.c,pol(p.c,p.r,p.a0+(p.a1-p.a0)*t)];e=-1e9}else e-=d;continue}
+      if(isRuled(p)){const A=rulerBefore(si,p),B=rulerFor(p),md=rulerDur(A,B);
+        if(e<md){tmap.set(p,0);done=false;const q=e/md;rulAt=A?lerpRuler(A,B,q):Object.assign({},B,{fade:q});e=-1e9;continue}
+        e-=md;const t=Math.max(0,Math.min(1,e/d));tmap.set(p,t);rulAt=B;if(t<1){done=false;const [a,b]=visSeg(p);penAt=[add(a,mul(sub(b,a),t)),B];e=-1e9}else e-=d;continue}
       const t=Math.max(0,Math.min(1,e/d));tmap.set(p,t);if(t<1){done=false;e=-1e9}else e-=d}
     if(done){anim=null}}
+  if(!rulAt&&!(anim&&anim.si==si)&&steps[si]){const ls=steps[si].p.filter(isRuled);if(ls.length)rulAt=Object.assign(rulerFor(ls[ls.length-1]),{alpha:.55})}
   if(!compAt){const q=poseBefore(si,anim&&anim.si==si?null:'end');compAt=[q.c,pol(q.c,q.r,q.a)]}
   for(const pass of [0,1])for(const [p] of list){const t=tmap.has(p)?tmap.get(p):1;if(t>0)drawPrim(p,t,pass)}
+  if(rulAt&&$('#optComp').checked)ruler(rulAt);
+  if(penAt&&$('#optComp').checked)pencilAt(penAt[0],penAt[1]);
   if(compAt&&$('#optComp').checked)compass(compAt[0],compAt[1]);
   drawHandles();
   if(anim)requestAnimationFrame(t=>draw(t));
   else if(playing){if(si<steps.length-1){if(!playing.wait)playing.wait=setTimeout(()=>{playing.wait=0;if(playing)goStep(si+1,true)},700)}else{playing=false;navUI()}}
 }
 // ตำแหน่งวงเวียนก่อนเขียนส่วนโค้ง p ในขั้น i (p='end' = หลังจบขั้น i, null = ก่อนเริ่มขั้น i) · ยังไม่ใช้ = วางพักไว้มุมขวาล่าง
-const PARK={c:[930,590],r:95,a:Math.PI};
+const PARK={c:[800,600],r:110,a:0};
 function poseBefore(i,p){let last=null;for(let k=0;k<=i&&k<steps.length;k++)for(const q of steps[k].p){if(k==i&&q===p)return last||PARK;if(k==i&&p==null)return last||PARK;if(q.k=='arc')last={c:q.c,r:q.r,a:q.a1}}return last||PARK}
 function moveDur(A,B){const dc=dist(A.c,B.c),dr=Math.abs(A.r-B.r),da=Math.abs(wrap(B.a-A.a))*A.r;const m=Math.max(dc,dr,da);if(m<1)return 0;return Math.min(1500,450+m*1.3)*($('#optSlow').checked?1.8:1)}
 function lerpPose(A,B,t){t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;return {c:add(A.c,mul(sub(B.c,A.c),t)),r:A.r+(B.r-A.r)*t,a:A.a+wrap(B.a-A.a)*t}}
+// ---------- สันตรง ----------
+const RLEN=1300,RW=44; // สันตรงยาวคงที่ (หน่วยกระดาน)
+const isRuled=p=>(p.k=='seg'||p.k=='ray'||p.k=='line')&&!p.dash&&p.s!='g';
+function visSeg(p){if(p.k=='seg')return [p.a,p.b];const u=unit(sub(p.b,p.a));let lo=-1e9,hi=1e9;const m=40;
+  for(const [i,mn,mx] of [[0,-m,BW+m],[1,-m,BH+m]]){if(Math.abs(u[i])<1e-9){if(p.a[i]<mn||p.a[i]>mx)return [p.a,p.a];continue}let t1=(mn-p.a[i])/u[i],t2=(mx-p.a[i])/u[i];if(t1>t2)[t1,t2]=[t2,t1];lo=Math.max(lo,t1);hi=Math.min(hi,t2)}
+  if(p.k=='ray')lo=0;if(hi<lo)hi=lo;return [add(p.a,mul(u,lo)),add(p.a,mul(u,hi))]}
+function rulerFor(p){const [a,b]=visSeg(p);let u=unit(sub(b,a));if(!isFinite(u[0]))u=[1,0];let n=[-u[1],u[0]];if(n[1]<-1e-6||(Math.abs(n[1])<1e-6&&n[0]<0))n=[-n[0],-n[1]];
+  const L=dist(a,b),m=L<RLEN-80?mid(a,b):add(a,mul(u,RLEN/2-40));return {m,ang:Math.atan2(u[1],u[0]),n}}
+function rulerBefore(i,p){let last=null;for(let k=0;k<=i&&k<steps.length;k++)for(const q of steps[k].p){if(k==i&&q===p)return last;if(isRuled(q))last=rulerFor(q)}return last}
+function rulerDur(A,B){const f=$('#optSlow').checked?1.8:1;if(!A)return 550*f;const dm=Math.max(dist(A.m,B.m),Math.abs(wrap(B.ang-A.ang))*300);return dm<1?250*f:Math.min(1400,450+dm*1.1)*f}
+function lerpRuler(A,B,t){t=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;const a=A.ang+wrap(B.ang-A.ang)*t,u=[Math.cos(a),Math.sin(a)];let n=[-u[1],u[0]];
+  const want=add(mul(A.n,1-t),mul(B.n,t));if(dot(n,want)<0)n=[-n[0],-n[1]];return {m:add(A.m,mul(sub(B.m,A.m),t)),ang:a,n}}
+function ruler(R){const u=[Math.cos(R.ang),Math.sin(R.ang)],n=R.n,h=RLEN/2,off=(R.fade!=null?(1-R.fade)*70:0);
+  const e0=add(add(R.m,mul(u,-h)),mul(n,off)),e1=add(add(R.m,mul(u,h)),mul(n,off));
+  const q=[e0,e1,add(e1,mul(n,RW)),add(e0,mul(n,RW))].map(SX);
+  ctx.save();ctx.globalAlpha=(R.fade!=null?R.fade:1)*(R.alpha||1);ctx.setLineDash([]);ctx.shadowColor='rgba(0,0,0,.22)';ctx.shadowBlur=8;ctx.shadowOffsetX=3;ctx.shadowOffsetY=4;
+  ctx.beginPath();q.forEach((s,i)=>i?ctx.lineTo(s[0],s[1]):ctx.moveTo(s[0],s[1]));ctx.closePath();
+  const g=ctx.createLinearGradient(q[0][0],q[0][1],q[3][0],q[3][1]);g.addColorStop(0,'rgba(190,225,245,.78)');g.addColorStop(1,'rgba(150,195,225,.62)');ctx.fillStyle=g;ctx.fill();
+  ctx.shadowColor='transparent';ctx.lineWidth=1.5;ctx.strokeStyle='rgba(40,90,130,.7)';ctx.stroke();
+  ctx.beginPath();ctx.moveTo(...q[0]);ctx.lineTo(...q[1]);ctx.lineWidth=2.5;ctx.strokeStyle='rgba(30,70,110,.85)';ctx.stroke(); // สันที่ใช้ขีด
+  const t1=add(add(R.m,mul(u,-h*.15)),mul(n,off+RW*.62)),s1=SX(t1);ctx.save();ctx.translate(s1[0],s1[1]);let a=R.ang;if(Math.cos(a)<0)a+=Math.PI;ctx.rotate(a);
+  ctx.font='600 '+Math.max(11,Math.round(14*Math.min(1.3,V.k)))+'px Mitr,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillStyle='rgba(30,70,110,.8)';ctx.fillText('สันตรง',0,0);ctx.restore();
+  ctx.restore()}
+function pencilAt(P,R){ // ดินสอขีดตามสันตรง ปลายอยู่ที่ P เอียงออกจากสันตรง
+  const S=SX(P),z=Math.max(.8,Math.min(1.5,V.k)),u=[Math.cos(R.ang),Math.sin(R.ang)],n=R.n;let d=[-n[0]*.8-u[0]*.6,-n[1]*.8-u[1]*.6];const dl=Math.hypot(...d);d=[d[0]/dl,d[1]/dl];
+  const w=[-d[1],d[0]],at=(t,s)=>[S[0]+d[0]*t*z+w[0]*s*z,S[1]+d[1]*t*z+w[1]*s*z],poly=(pts,f)=>{ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(...p):ctx.moveTo(...p));ctx.closePath();ctx.fillStyle=f;ctx.fill();ctx.stroke()};
+  ctx.save();ctx.setLineDash([]);ctx.lineWidth=1;ctx.strokeStyle='rgba(90,60,20,.6)';ctx.shadowColor='rgba(0,0,0,.25)';ctx.shadowBlur=5;ctx.shadowOffsetX=3;ctx.shadowOffsetY=3;
+  poly([at(18,-6),at(95,-6),at(95,6),at(18,6)],'#f2b51c');poly([at(95,-6),at(108,-6),at(108,6),at(95,6)],'#e58a9a');ctx.shadowColor='transparent';
+  poly([at(0,0),at(18,-6),at(18,6)],'#e9c48f');poly([at(0,0),at(6,-2),at(6,2)],'#2b2b2b');ctx.restore()}
 function drawHandles(){for(const h of demo.handles(demo.G))dotS(h.p,css('--hand'),9,css('--board'))}
 function goStep(i,animate){si=Math.max(0,Math.min(steps.length-1,i));anim=animate?{si,t0:performance.now()}:null;stepsUI();draw()}
 function stepsUI(){const ol=$('#steps');ol.innerHTML=steps.map((s,i)=>`<li class="${i<si?'done':i==si?'cur':''}" data-i="${i}">${s.t}</li>`).join('');
@@ -535,7 +572,7 @@ function labClick(p){
 // ---------- วงเวียน (เครื่องมือ 🧭) ----------
 // L.cmp = {c:[x,y] ตำแหน่งปลายเหล็กเมื่อไม่ได้วางบนจุด, np: id จุดที่ปลายเหล็กวางอยู่, r: รัศมี, rs:[id,id] กางเท่าระยะสองจุดนี้, a: มุมของปลายดินสอ}
 const RMAX=480;
-function cmp(){if(!L.cmp)L.cmp={c:[905,575],np:null,r:110,rs:null,a:Math.PI};return L.cmp}
+function cmp(){if(!L.cmp)L.cmp={c:[790,600],np:null,r:110,rs:null,a:0};return L.cmp}
 function cmpNow(){const m=cmp(),c=m.np!=null&&POS[m.np]?POS[m.np]:m.c;let r=m.r;if(m.rs&&POS[m.rs[0]]&&POS[m.rs[1]])r=dist(POS[m.rs[0]],POS[m.rs[1]]);return {c,r,p:pol(c,r,m.a)}}
 function gripAt(s){if(!CG||tool!='comp'||mode!='lab')return null;const R=matchMedia('(pointer:coarse)').matches?26:16;let best=null,bd=R;
   for(const k of ['p','n','h']){const q=CG[k],d=Math.hypot(q[0]-s[0],q[1]-s[1])-(k=='p'?2:0);if(d<bd){bd=d;best=k}}return best}
