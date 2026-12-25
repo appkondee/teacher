@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ทฤษฎีบทพีทาโกรัส สื่อโต้ตอบ ม.2</title>
+<meta name="description" content="สื่อการสอนทฤษฎีบทพีทาโกรัส ม.2 รู้จักด้านของสามเหลี่ยมมุมฉาก ค้นพบความสัมพันธ์จากพื้นที่ พิสูจน์ หาด้านทีละขั้น บทกลับ โจทย์ในชีวิตจริง และแบบฝึก">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mitr:wght@400;500&family=Sarabun:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#10121b);--ink:light-dark(#151830,#eef0fa);--mute:light-dark(#5b6078,#a3a8c0);
+--band:light-dark(#1e4b9b,#173a78);--bandink:#fff;--board:light-dark(#fbfcff,#151826);
+--line:light-dark(#dfe3ef,#2a2e40);--card:light-dark(#ffffff,#161927);--soft:light-dark(#f3f5fb,#1b1f30);
+--acc:light-dark(#1e4b9b,#3f6fd0);--ok:light-dark(#0f8a5f,#3fd39a);--bad:light-dark(#c62841,#ff6b81);
+--fav:light-dark(#f5a300,#ffc24d);--focus:light-dark(#2f5fe8,#8fb0ff);
+--k1:light-dark(#2f5fe8,#7da2ff);--k2:light-dark(#e8462a,#ff7a5c);--k3:light-dark(#0f8a5f,#3fd39a);--k4:light-dark(#8a5a00,#e0b050);--k5:light-dark(#9b9fb4,#6c7088)}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Sarabun,"Noto Sans Thai",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,button,.tab{font-family:Mitr,Sarabun,system-ui,sans-serif;font-weight:500}
+header{background:var(--band);color:var(--bandink);padding:16px 16px 0}
+.wrap{max-width:1280px;margin:0 auto}
+.hrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.hrow .sp{flex:1}
+h1{margin:0;font-size:clamp(24px,3.2vw,38px);line-height:1.15}
+header p{margin:4px 0 12px;opacity:.9;font-size:16px}
+.back,.hbtn{display:inline-flex;align-items:center;gap:6px;margin:0 0 10px;min-height:40px;padding:0 14px;border-radius:10px;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:inherit;font:500 15px Mitr,Sarabun,sans-serif;text-decoration:none;cursor:pointer}
+.tabs{display:flex;gap:4px;flex-wrap:wrap}
+.tab{appearance:none;border:0;background:transparent;color:var(--bandink);font-size:16px;padding:9px 14px;min-height:44px;border-radius:12px 12px 0 0;cursor:pointer;opacity:.85}
+.tab small{display:block;font:400 12px Sarabun,sans-serif;opacity:.85;line-height:1.1}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink);opacity:1}
+button:focus-visible,input:focus-visible,.tab:focus-visible,.back:focus-visible,.hbtn:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+main{padding:14px 16px 40px}
+section.view{display:none}section.view.on{display:block}
+button{font-size:16px;min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+button:disabled{opacity:.45;cursor:default}
+input{font:inherit;font-size:18px;min-height:44px;padding:6px 10px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);width:140px}
+.qnav{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px}
+.qnav button{min-width:46px;padding:4px 8px;min-height:42px;font-size:16px}
+.qnav button.on{border-color:var(--acc);background:var(--acc);color:#fff}
+.qnav button.done:not(.on){border-color:var(--ok);color:var(--ok)}
+.play{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:16px;align-items:start}
+@media(max-width:940px){.play{grid-template-columns:minmax(0,1fr)}}
+.bd{background:var(--board);border:2px solid var(--line);border-radius:14px;padding:14px;min-height:260px}
+.bd h3{margin:0 0 10px;font-size:17px}
+.panel{display:flex;flex-direction:column;gap:12px}
+.card{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:12px 14px}
+.card h3{margin:0 0 6px;font-size:17px}
+.qtext{font-size:18px}.qtext b{color:light-dark(#1e4b9b,#9dbdff)}
+.mute{color:var(--mute);font-size:15px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px}
+.choices button{font:600 18px Sarabun,sans-serif;text-align:left}
+.choices button.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,var(--card))}
+.choices button.bad{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
+.msg{min-height:1.5em;font-weight:600;margin-top:8px}.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.steps{display:flex;flex-direction:column;gap:6px}
+.st{border-left:4px solid var(--line);padding:4px 10px;color:var(--mute)}
+.st.cur{border-color:var(--acc);color:var(--ink);background:var(--soft);border-radius:0 10px 10px 0}
+.st.past{border-color:var(--ok);color:var(--ink)}
+.st b{font-family:Mitr,sans-serif;font-weight:500}
+.srow{display:flex;gap:8px;margin-top:8px}.srow button{flex:1}
+.eq{font:500 22px Mitr,sans-serif;text-align:center;padding:8px;border-radius:12px;background:var(--soft);margin-top:8px}
+.eq .fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 4px;line-height:1.15}
+.eq .fr span:first-child{border-bottom:2px solid currentColor;padding:0 4px}
+.badge{display:inline-flex;gap:14px;flex-wrap:wrap;margin:0 0 10px;font:500 17px Mitr,sans-serif}
+.badge span{padding:4px 12px;border-radius:999px;background:var(--soft);border:2px solid var(--line)}
+.badge .e{border-color:var(--fav)}
+.note{border-left:4px solid var(--fav);background:color-mix(in srgb,var(--fav) 10%,var(--card));padding:8px 12px;border-radius:0 10px 10px 0;font-size:15px}
+.tks{display:flex;flex-wrap:wrap;gap:5px}
+.tk{display:inline-flex;align-items:center;justify-content:center;min-width:42px;height:30px;padding:0 6px;border-radius:8px;font:700 13px Sarabun,sans-serif;color:#fff;transition:opacity .3s,transform .3s,box-shadow .3s}
+.tk.s{min-width:24px;height:24px;font-size:11px;border-radius:6px;padding:0 3px}
+.tk.c1{background:var(--k1)}.tk.c2{background:var(--k2)}.tk.c3{background:var(--k3)}.tk.c4{background:var(--k4)}.tk.c5{background:var(--k5)}.tk.cw{background:#fff;color:#334;border:2px solid #b8bdd0}
+.tk.fav{box-shadow:0 0 0 3px var(--fav);transform:scale(1.06)}
+.tk.dim,.cell.dim,.chip.dim{opacity:.25}
+.tk.pop{animation:pop .35s both}
+@keyframes pop{from{transform:scale(.3);opacity:0}to{transform:none;opacity:1}}
+.grp{margin:0 0 10px}.grp .lb{font-weight:600;margin:0 0 4px;font-size:15px}
+table.tb{border-collapse:collapse;margin:0 auto;font-size:16px}
+.tb td,.tb th{border:1px solid var(--line);text-align:center;min-width:38px;height:36px;padding:0 6px}
+.tb th{background:var(--soft);font-weight:600}
+.cell{transition:opacity .3s,background .3s}
+.cell.fav{background:color-mix(in srgb,var(--fav) 45%,var(--card));font-weight:700}
+.cell.x{color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:6px;border:2px solid var(--line);border-radius:12px;padding:4px 10px;background:var(--card);font-weight:600;transition:opacity .3s}
+.chip.fav{border-color:var(--fav);background:color-mix(in srgb,var(--fav) 22%,var(--card))}
+.chip small{color:var(--mute);font-weight:400}
+.dot{display:inline-block;width:16px;height:16px;border-radius:50%}
+svg{max-width:min(100%,560px);height:auto;display:block;margin:0 auto}
+svg text{font-family:Sarabun,sans-serif;fill:var(--ink)}
+.grid9{display:grid;grid-template-columns:repeat(3,64px);gap:4px}
+.g9{width:64px;height:64px;display:flex;align-items:center;justify-content:center;font:500 28px Mitr,sans-serif;border:2px solid var(--line);border-radius:8px;background:var(--card)}
+.g9.cv{background:repeating-linear-gradient(45deg,#9aa0b5,#9aa0b5 6px,#adb3c6 6px,#adb3c6 12px);color:#fff}
+.g9.cv.fav{box-shadow:0 0 0 3px var(--fav)}
+.bins{display:flex;gap:14px;flex-wrap:wrap}
+.bin{border:2px solid var(--line);border-radius:12px;padding:8px}
+.bin .sl{display:flex;gap:4px;margin-top:4px}
+.bin .sl span{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font:500 18px Mitr,sans-serif;border:2px dashed var(--line)}
+.bin .sl span.seen{border-style:solid;background:var(--soft);color:var(--mute);text-decoration:line-through}
+.bin .sl span.hn{border-style:solid;background:var(--soft)}
+.bin .sl span.hid{border-style:solid;border-color:var(--fav);background:color-mix(in srgb,var(--fav) 25%,var(--card))}
+.flex{display:flex;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.sum li{margin:0 0 8px}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+#toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:600;z-index:99;max-width:90vw;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){.tk,.cell,.chip{transition:none}.tk.pop{animation:none}}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px}
+.sl2{display:flex;align-items:center;gap:10px;margin-top:10px;font-weight:600}.sl2 input{flex:1;padding:0;border:0;background:none;accent-color:var(--acc)}
+.bal{display:flex;align-items:flex-end;justify-content:center;gap:12px;margin-top:12px;font:500 18px Mitr,sans-serif}.bal i{font-style:normal;font-size:24px;padding-bottom:28px}
+.bx{display:flex;flex-direction:column;align-items:center;gap:4px}.bx small{font:600 14px Sarabun,sans-serif;color:var(--mute);white-space:nowrap}
+.sqr{display:flex;align-items:center;justify-content:center;border:2px solid var(--c);background:color-mix(in srgb,var(--c) 20%,var(--card));white-space:nowrap}
+.sqr.q{border:3px dashed var(--fav);background:color-mix(in srgb,var(--fav) 28%,var(--card))}
+.cmp{display:grid;gap:6px;margin-top:8px}.cmp div{color:#fff;font-weight:700;padding:4px 10px;border-radius:8px;white-space:nowrap}
+.choices.one{grid-template-columns:minmax(0,1fr)}
+.c1{color:var(--k1)}.c2{color:var(--k2)}.c3{color:var(--k3)}
+.seg{display:flex;gap:6px;flex-wrap:wrap}.seg button{font:600 15px Sarabun,sans-serif;padding:6px 12px}.seg button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.chips button{font:600 15px Sarabun,sans-serif;padding:4px 12px}
+input.sm3{width:84px}.sl2 b{min-width:1.6em}ul.sum{margin:0;padding-left:20px}
+@media(max-width:760px){.tabs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.tab{flex:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="hrow"><a class="back" href="https://appkondee.github.io/teacher/#media">← ย้อนกลับ</a><span class="sp"></span>
+<button class="hbtn" type="button" onclick="toggleFull()">⛶ เต็มจอ</button></div>
+<h1>ทฤษฎีบทพีทาโกรัส</h1>
+<p>ลองเอง สังเกตเอง แล้วค่อยสรุปเป็นสูตร</p>
+<nav class="tabs" role="tablist">
+<button class="tab" data-v="side" role="tab" aria-selected="true">1. รู้จักด้าน<small>ด้านไหนคือด้านไหน</small></button>
+<button class="tab" data-v="find" role="tab" aria-selected="false">2. ค้นพบ<small>พื้นที่บนด้าน</small></button>
+<button class="tab" data-v="proof" role="tab" aria-selected="false">3. พิสูจน์<small>ทำไมถึงจริง</small></button>
+<button class="tab" data-v="calc" role="tab" aria-selected="false">4. หาด้าน<small>ทีละขั้น</small></button>
+<button class="tab" data-v="conv" role="tab" aria-selected="false">5. บทกลับ<small>มุมฉากหรือไม่</small></button>
+<button class="tab" data-v="use" role="tab" aria-selected="false">6. ใช้จริง<small>4 สถานการณ์</small></button>
+<button class="tab" data-v="ex" role="tab" aria-selected="false">7. แบบฝึก<small>ชุดละ 10 ข้อ</small></button>
+</nav></div></header>
+<main class="wrap">
+<section class="view on" id="v-side"><div class="play">
+  <div class="bd" id="s-fig"></div>
+  <div class="panel">
+    <div class="card"><h3 id="s-h"></h3><div class="qtext" id="s-q"></div><div class="choices one" id="s-ch"></div><div class="msg" id="s-msg" aria-live="polite"></div>
+      <div class="srow"><button type="button" class="pri" id="s-new">รูปต่อไป →</button></div></div>
+    <div class="card"><h3>จำให้ได้ก่อนใช้สูตร</h3><ul class="sum"><li><b class="c2">ด้านตรงข้ามมุมฉาก</b> อยู่ตรงข้ามกับเครื่องหมายมุมฉาก และยาวที่สุดเสมอ</li><li><b class="c1">ด้านประกอบมุมฉาก</b> คือสองด้านที่มาพบกันเป็นมุมฉาก</li></ul></div>
+    <div class="note"><b>ชวนคิด:</b> หมุนรูปแล้ว ด้านตรงข้ามมุมฉากเปลี่ยนเป็นด้านอื่นหรือไม่ เพราะอะไร</div>
+  </div></div></section>
+<section class="view" id="v-find"><div class="play">
+  <div class="bd"><div id="f-fig"></div>
+    <label class="sl2">ด้าน a <input type="range" id="f-a" min="1" max="15" value="3"><b id="f-av"></b></label>
+    <label class="sl2">ด้าน b <input type="range" id="f-b" min="1" max="15" value="4"><b id="f-bv"></b></label></div>
+  <div class="panel">
+    <div class="card"><h3>บันทึกแล้วหาความสัมพันธ์</h3><div class="chips" id="f-pre"></div>
+      <div class="srow"><button type="button" class="pri" id="f-add">＋ บันทึกลงตาราง</button><button type="button" id="f-clr">ล้าง</button></div>
+      <div style="overflow-x:auto;margin-top:10px"><table class="tb"><thead><tr><th>a</th><th>b</th><th class="c1">a²</th><th class="c3">b²</th><th class="c2">พื้นที่บนด้าน c</th></tr></thead><tbody id="f-tb"></tbody></table></div>
+      <div class="msg" id="f-msg" aria-live="polite"></div>
+      <div class="srow"><button type="button" id="f-show">เฉลยความสัมพันธ์</button></div><div id="f-ans" hidden><div class="eq">a² + b² = c²</div><p class="mute" style="margin:8px 0 0">พื้นที่สี่เหลี่ยมจัตุรัสบนด้านตรงข้ามมุมฉาก เท่ากับผลบวกของพื้นที่สี่เหลี่ยมจัตุรัสบนด้านประกอบมุมฉาก</p></div></div>
+    <div class="note"><b>ชวนคิด:</b> บันทึกอย่างน้อย 3 แถว แล้วดูว่าสามช่องท้ายเกี่ยวข้องกันอย่างไร</div>
+  </div></div></section>
+<section class="view" id="v-proof"><div class="play">
+  <div class="bd"><div id="p-fig"></div>
+    <label class="sl2">ย้ายสามเหลี่ยม <input type="range" id="p-t" min="0" max="100" value="0"></label>
+    <label class="sl2">เปลี่ยนรูปร่าง <input type="range" id="p-a" min="15" max="35" value="30"></label></div>
+  <div class="panel"><div class="card"><h3>พิสูจน์ด้วยการย้ายที่</h3><div class="steps" id="p-st"></div>
+      <div class="srow"><button type="button" id="p-prev">← ย้อน</button><button type="button" class="pri" id="p-next">ขั้นต่อไป →</button></div></div>
+    <div class="note"><b>ชวนคิด:</b> ลองเปลี่ยนรูปร่างสามเหลี่ยม ข้อสรุปยังเหมือนเดิมหรือไม่</div></div></div></section>
+<section class="view" id="v-calc"><div class="play">
+  <div class="bd"><div id="c-fig"></div><div id="c-bal"></div></div>
+  <div class="panel"><div class="card"><h3>ตั้งโจทย์เองได้</h3>
+      <div class="seg" id="c-mode"><button type="button" data-m="c" class="on">หา c (ด้านยาวสุด)</button><button type="button" data-m="b">หา b (ด้านประกอบมุมฉาก)</button></div>
+      <div class="flex" style="margin-top:10px"><label><b id="c-l1"></b> = <input type="number" id="c-i1" min="0.1" max="999" step="any" inputmode="decimal" value="6"></label><label><b id="c-l2"></b> = <input type="number" id="c-i2" min="0.1" max="999" step="any" inputmode="decimal" value="8"></label></div>
+      <div class="srow"><button type="button" id="c-rnd">🎲 สุ่มโจทย์</button></div><div class="msg bad" id="c-err" aria-live="polite"></div></div>
+    <div class="card"><h3>วิธีทำทีละขั้น</h3><div class="steps" id="c-st" aria-live="polite"></div><div class="srow"><button type="button" id="c-prev">← ย้อน</button><button type="button" class="pri" id="c-next">ขั้นต่อไป →</button></div></div>
+  </div></div></section>
+<section class="view" id="v-conv"><div class="two">
+  <div class="bd"><h3>1. กางมุมแล้วดูพื้นที่</h3><div id="v-fig"></div><label class="sl2">มุม C <input type="range" id="v-ang" min="40" max="140" value="70"><b id="v-av"></b></label><div id="v-cmp"></div><div class="msg" id="v-msg" aria-live="polite"></div></div>
+  <div class="bd"><h3>2. ให้มาสามด้าน เป็นมุมฉากหรือไม่</h3><div class="flex"><label>ด้าน 1 <input type="number" class="sm3" id="t1" min="1" max="99" value="9"></label><label>ด้าน 2 <input type="number" class="sm3" id="t2" min="1" max="99" value="12"></label><label>ด้าน 3 <input type="number" class="sm3" id="t3" min="1" max="99" value="15"></label></div>
+    <div class="chips" id="t-pre" style="margin-top:10px"></div><div id="t-out"></div>
+    <div class="note" style="margin-top:12px"><b>บทกลับของทฤษฎีบทพีทาโกรัส:</b> ถ้า c² = a² + b² แล้วสามเหลี่ยมนั้นเป็นสามเหลี่ยมมุมฉาก โดยมุมฉากอยู่ตรงข้ามด้าน c</div></div>
+</div></section>
+<section class="view" id="v-use"><div class="qnav" id="u-nav"></div><div class="play">
+  <div class="bd"><div id="u-fig"></div><div id="u-sl"></div></div>
+  <div class="panel"><div class="card"><h3 id="u-h"></h3><div class="qtext" id="u-q"></div><div class="srow"><button type="button" class="pri" id="u-show">ดูวิธีคิด</button></div><div id="u-ans" aria-live="polite"></div></div><div class="note" id="u-n"></div></div></div></section>
+<section class="view" id="v-ex"><div class="play">
+  <div class="bd"><div id="x-fig"></div></div>
+  <div class="panel"><div class="card"><div class="seg" id="x-type"></div><h3 id="x-h" style="margin-top:10px"></h3><div class="qtext" id="x-q"></div><div class="choices" id="x-ch"></div><div class="msg" id="x-msg" aria-live="polite"></div><div id="x-sol"></div>
+    <div class="srow"><button type="button" class="pri" id="x-next">ข้อต่อไป →</button></div></div></div></div></section>
+</main>
+<script>
+const $ = id => document.getElementById(id);
+function toggleFull() { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen && document.documentElement.requestFullscreen().catch(() => {}); }
+const eq = t => '<div class="eq">' + t + '</div>';
+const A_ = 'var(--k1)', B_ = 'var(--k3)', C_ = 'var(--k2)', F_ = 'var(--fav)', I_ = 'var(--ink)', M_ = 'var(--mute)';
+function fig(x0, y0, x1, y1, label, draw, mw, mh) {
+  const z = innerWidth < 600 ? .62 : 1, k = Math.min((mw || 470) * z / (x1 - x0), (mh || 350) * z / (y1 - y0)), pd = 34, W = (x1 - x0) * k + pd * 2, H = (y1 - y0) * k + pd * 2;
+  const X = p => pd + (p[0] - x0) * k, Y = p => pd + (y1 - p[1]) * k; let s = '';
+  const nrm = (a, b, aw) => { let nx = -(Y(b) - Y(a)), ny = X(b) - X(a); const L = Math.hypot(nx, ny) || 1; nx /= L; ny /= L; const mx = (X(a) + X(b)) / 2, my = (Y(a) + Y(b)) / 2; if (aw && nx * (X(aw) - mx) + ny * (Y(aw) - my) > 0) { nx = -nx; ny = -ny; } return [nx, ny, mx, my]; };
+  const T = (x, y, t, c, z) => { s += '<text x="' + x + '" y="' + (y + (z || 17) * .36) + '" text-anchor="middle" font-size="' + (z || 17) + '" font-weight="700" style="fill:' + (c || I_) + ';paint-order:stroke;stroke:var(--board);stroke-width:4px">' + t + '</text>'; };
+  const g = {
+    poly(P, c, op, st) { s += '<polygon points="' + P.map(p => X(p) + ',' + Y(p)).join(' ') + '" style="fill:' + (c || 'none') + ';fill-opacity:' + (op == null ? .18 : op) + ';stroke:' + (st || 'none') + ';stroke-width:2.5;stroke-linejoin:round"/>'; return g; },
+    seg(a, b, c, w, d) { s += '<line x1="' + X(a) + '" y1="' + Y(a) + '" x2="' + X(b) + '" y2="' + Y(b) + '" style="stroke:' + (c || I_) + ';stroke-width:' + (w || 2.5) + ';stroke-linecap:round' + (d ? ';stroke-dasharray:7 6' : '') + '"/>'; return g; },
+    lab(a, b, t, aw, c, off) { const n = nrm(a, b, aw), o = off || 18; T(n[2] + n[0] * o, n[3] + n[1] * (o - 2), t, c); return g; },
+    pt(p, t, dx, dy, c) { s += '<circle cx="' + X(p) + '" cy="' + Y(p) + '" r="3.5" style="fill:' + (c || I_) + '"/>'; T(X(p) + dx, Y(p) + dy, t, c); return g; },
+    ra(v, a, b) { const u = q => { const dx = X(q) - X(v), dy = Y(q) - Y(v), L = Math.hypot(dx, dy); return [dx / L * 12, dy / L * 12]; }, p = u(a), q = u(b); s += '<path d="M' + (X(v) + p[0]) + ' ' + (Y(v) + p[1]) + 'l' + q[0] + ' ' + q[1] + 'L' + (X(v) + q[0]) + ' ' + (Y(v) + q[1]) + '" style="fill:none;stroke:' + I_ + ';stroke-width:1.8"/>'; return g; },
+    sq(a, b, aw, c, t, n) { let nx = -(b[1] - a[1]), ny = b[0] - a[0]; if (nx * (aw[0] - a[0]) + ny * (aw[1] - a[1]) > 0) { nx = -nx; ny = -ny; } const P = [a, b, [b[0] + nx, b[1] + ny], [a[0] + nx, a[1] + ny]]; g.poly(P, c, .2, c);
+      for (let i = 1; i < (n || 0); i++) { const f = i / n, at = (p, q) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f]; g.seg(at(P[0], P[1]), at(P[3], P[2]), c, .8); g.seg(at(P[0], P[3]), at(P[1], P[2]), c, .8); }
+      T((X(P[0]) + X(P[2])) / 2, (Y(P[0]) + Y(P[2])) / 2, t, null, 18); return g; },
+    circ(o, r, c, op) { s += '<circle cx="' + X(o) + '" cy="' + Y(o) + '" r="' + r * k + '" style="fill:' + (c || 'none') + ';fill-opacity:' + (op || .1) + ';stroke:' + (c || I_) + ';stroke-width:2.2"/>'; return g; },
+    hit(a, b, k) { s += '<line data-k="' + k + '" x1="' + X(a) + '" y1="' + Y(a) + '" x2="' + X(b) + '" y2="' + Y(b) + '" style="stroke:transparent;stroke-width:30;cursor:pointer"/>'; return g; },
+    txt(p, t, c, z) { T(X(p), Y(p), t, c, z); return g; }
+  };
+  draw(g);
+  return '<svg viewBox="0 0 ' + W.toFixed(1) + ' ' + H.toFixed(1) + '" style="max-width:min(100%,' + Math.round(W * 1.15) + 'px)" role="img" aria-label="' + label + '">' + s + '</svg>';
+}
+
+function bal(a, b, c, miss, solved) {
+  const m = Math.sqrt(c[1]), box = (d, i, col) => { const h = i === miss, z = Math.sqrt(d[1]) / m * 92; return '<span class="bx"><span class="sqr' + (h ? ' q' : '') + '" style="width:' + z + 'px;height:' + z + 'px;--c:' + col + '">' + (h && !solved ? '?' : d[1]) + '</span><small>' + d[0] + '²</small></span>'; };
+  return '<div class="bal">' + box(a, 0, A_) + '<i>+</i>' + box(b, 1, B_) + '<i>=</i>' + box(c, 2, C_) + '</div>';
+}
+
+const ri = (a, b) => a + Math.floor(Math.random() * (b - a + 1)), pick = a => a[ri(0, a.length - 1)];
+const shuf = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = ri(0, i); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const num = x => String(Math.round(x * 100) / 100);
+// √n อย่างง่าย เช่น 72 → 6√2
+function rt(n) { const r = Math.sqrt(n); if (Math.abs(r - Math.round(r)) < 1e-9) return String(Math.round(r)); if (!Number.isInteger(n)) return '√' + num(n); let k = 1; for (let i = Math.floor(r); i > 1; i--) if (n % (i * i) === 0) { k = i; break; } return (k > 1 ? k : '') + '√' + n / (k * k); }
+const perfect = n => Math.abs(Math.sqrt(n) - Math.round(Math.sqrt(n))) < 1e-9;
+const stepper = (el, arr, k) => { $(el).innerHTML = arr.slice(0, k).map((t, i) => '<div class="st ' + (i + 1 === k ? 'cur' : 'past') + '">' + t + '</div>').join('') || '<p class="mute" style="margin:0">ลองคิดก่อน แล้วกดขั้นต่อไป</p>'; };
+
+/* 1. รู้จักด้าน */
+const S = { n: 0, ok: 0 };
+function sNew() {
+  const L = pick([['A', 'B', 'C'], ['P', 'Q', 'R'], ['X', 'Y', 'Z'], ['D', 'E', 'F']]), a = ri(3, 6), b = ri(3, 7), th = ri(0, 23) * Math.PI / 12, fl = pick([1, -1]);
+  const rot = p => [p[0] * Math.cos(th) - p[1] * Math.sin(th), p[0] * Math.sin(th) + p[1] * Math.cos(th)], O = shuf(L);
+  Object.assign(S, { V: [[0, 0], rot([a * fl, 0]), rot([0, b])], L: O, kind: S.n % 3, got: new Set(), done: false, miss: false }); S.n++;
+  const nm = (i, j) => [O[i], O[j]].sort().join(''); S.sd = { h: nm(1, 2), p: nm(0, 1), q: nm(0, 2) };
+  $('s-h').textContent = 'รูปที่ ' + S.n + (S.n > 1 ? ' · ถูกตั้งแต่ครั้งแรก ' + S.ok + ' รูป' : ''); $('s-msg').textContent = ''; $('s-msg').className = 'msg';
+  const Q = ['แตะ<b>ด้านตรงข้ามมุมฉาก</b>ในรูป', 'แตะ<b>ด้านประกอบมุมฉาก</b>ให้ครบ 2 ด้าน', 'สมการใดถูกต้องสำหรับรูปนี้']; $('s-q').innerHTML = Q[S.kind];
+  const s = S.sd, f = (x, y, z) => x + '² = ' + y + '² + ' + z + '²';
+  $('s-ch').innerHTML = S.kind === 2 ? shuf([['h', f(s.h, s.p, s.q)], ['p', f(s.p, s.h, s.q)], ['q', f(s.q, s.h, s.p)]]).map(x => '<button type="button" data-k="' + x[0] + '">' + x[1] + '</button>').join('') : shuf(['h', 'p', 'q']).map(k => '<button type="button" data-k="' + k + '">ด้าน ' + s[k] + '</button>').join('');
+  sDraw();
+}
+function sDraw() {
+  const [O, P, R] = S.V, xs = S.V.map(p => p[0]), ys = S.V.map(p => p[1]), G = [(O[0] + P[0] + R[0]) / 3, (O[1] + P[1] + R[1]) / 3], col = { h: C_, p: A_, q: A_ }, seg = { h: [P, R], p: [O, P], q: [O, R] };
+  $('s-fig').innerHTML = fig(Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys), 'สามเหลี่ยมมุมฉาก แตะเลือกด้าน', g => {
+    g.poly(S.V, I_, .05, I_).ra(O, P, R); if (S.done) { const m = [(P[0] + R[0]) / 2, (P[1] + R[1]) / 2]; g.seg(O, m, F_, 3, 1); }
+    ['h', 'p', 'q'].forEach(k => { if (S.done || S.got.has(k)) g.seg(seg[k][0], seg[k][1], col[k], 6); });
+    S.V.forEach((v, i) => { const d = Math.hypot(v[0] - G[0], v[1] - G[1]); g.pt(v, S.L[i], (v[0] - G[0]) / d * 19, -(v[1] - G[1]) / d * 19); });
+    if (S.kind !== 2) ['h', 'p', 'q'].forEach(k => g.hit(seg[k][0], seg[k][1], k)); }, 440, 340) + (S.done ? '<p class="mute" style="text-align:center;margin:10px 0 0">เส้นประลากจากมุมฉากไปยังด้านที่อยู่ตรงข้าม</p>' : '');
+}
+function sAns(k) {
+  if (S.done) return; const want = S.kind === 1 ? k !== 'h' : k === 'h', m = $('s-msg'), b = $('s-ch').querySelector('[data-k="' + k + '"]');
+  if (b) b.classList.add(want ? 'ok' : 'bad');
+  if (!want) { S.miss = true; m.className = 'msg bad'; m.textContent = S.kind === 1 ? 'ด้านนี้ไม่ได้แตะมุมฉาก จึงเป็นด้านตรงข้ามมุมฉาก' : S.kind === 2 ? 'ด้านที่อยู่ลำพังต้องเป็นด้านตรงข้ามมุมฉาก' : 'ด้านนี้แตะมุมฉากอยู่ จึงเป็นด้านประกอบมุมฉาก'; return; }
+  S.got.add(k); if (S.kind === 1 && S.got.size < 2) { m.className = 'msg ok'; m.textContent = 'ถูก! เหลืออีก 1 ด้าน'; sDraw(); return; }
+  S.done = true; if (!S.miss) S.ok++; m.className = 'msg ok'; m.textContent = 'ถูกต้อง! ' + S.sd.h + ' คือด้านตรงข้ามมุมฉาก'; sDraw();
+}
+$('s-ch').onclick = e => { const b = e.target.closest('[data-k]'); if (b) sAns(b.dataset.k); };
+$('s-fig').onclick = e => { const b = e.target.closest('[data-k]'); if (b) sAns(b.dataset.k); };
+$('s-new').onclick = sNew;
+
+/* 2. ค้นพบ */
+let rows = [];
+function fDraw() { const a = +$('f-a').value, b = +$('f-b').value, c2 = a * a + b * b, P = [0, 0], U = [b, 0], V = [0, a]; $('f-av').textContent = a; $('f-bv').textContent = b;
+  $('f-fig').innerHTML = fig(-a, -b, a + b, a + b, 'สี่เหลี่ยมจัตุรัสบนด้านทั้งสาม', g => g.sq(P, V, U, A_, a * a, a).sq(P, U, V, B_, b * b, b).sq(U, V, P, C_, c2, perfect(c2) ? Math.sqrt(c2) : 0).poly([P, U, V], 'var(--card)', 1, I_).ra(P, U, V), 460, 380); }
+function fTb() { $('f-tb').innerHTML = rows.length ? rows.map(r => '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td><td>' + r[0] * r[0] + '</td><td>' + r[1] * r[1] + '</td><td><b>' + (r[0] * r[0] + r[1] * r[1]) + '</b></td></tr>').join('') : '<tr><td colspan="5" class="mute">ยังไม่มีข้อมูล</td></tr>'; }
+$('f-pre').innerHTML = [[3, 4], [6, 8], [5, 12], [8, 15]].map(p => '<button type="button" data-p="' + p + '">' + p.join(' กับ ') + '</button>').join('');
+$('f-pre').onclick = e => { const b = e.target.closest('[data-p]'); if (!b) return; [$('f-a').value, $('f-b').value] = b.dataset.p.split(','); fDraw(); };
+$('f-a').oninput = $('f-b').oninput = fDraw;
+$('f-add').onclick = () => { const r = [+$('f-a').value, +$('f-b').value], d = rows.some(x => x[0] === r[0] && x[1] === r[1]); $('f-msg').textContent = d ? 'มีแถวนี้แล้ว ลองเปลี่ยนความยาวด้าน' : ''; if (!d) { rows.push(r); if (rows.length > 8) rows.shift(); fTb(); } };
+$('f-clr').onclick = () => { rows = []; $('f-msg').textContent = ''; fTb(); };
+$('f-show').onclick = () => { const h = $('f-ans').hidden = !$('f-ans').hidden; $('f-show').textContent = h ? 'เฉลยความสัมพันธ์' : 'ซ่อนเฉลย'; };
+
+/* 3. พิสูจน์ */
+let ps = 1, pt; const PS = ['<b>กรอบใหญ่ด้าน a + b</b> วางสามเหลี่ยมมุมฉากที่เท่ากันทุกประการ 4 รูป ช่องว่างตรงกลางเป็นสี่เหลี่ยมจัตุรัสด้าน c จึงมีพื้นที่ <b>c²</b>', '<b>เลื่อนสามเหลี่ยม</b> ในกรอบเดิม ไม่ได้ตัด ไม่ได้เพิ่ม พื้นที่ช่องว่างจึงเท่าเดิม', '<b>ช่องว่างกลายเป็นสองช่อง</b> คือสี่เหลี่ยมจัตุรัสด้าน a และด้าน b มีพื้นที่ <b>a² + b²</b>', '<b>สรุป</b> ช่องว่างก่อนและหลังเท่ากัน ดังนั้น <b>c² = a² + b²</b>'];
+function pDraw() { const t = $('p-t').value / 100, s = 7, a = $('p-a').value / 10, b = s - a, ph = i => Math.min(1, Math.max(0, t * 3 - i)), mv = (P, dx, dy, k) => P.map(p => [p[0] + dx * k, p[1] + dy * k]);
+  $('p-fig').innerHTML = fig(0, 0, s, s, 'สามเหลี่ยมสี่รูปในกรอบสี่เหลี่ยมจัตุรัส', g => { g.poly([[0, 0], [s, 0], [s, s], [0, s]], F_, .4, I_);
+    [[[[0, 0], [a, 0], [0, b]], 0, 0, 0], [[[s, a], [s, s], [b, s]], -b, -a, 0], [[[a, 0], [s, 0], [s, a]], 0, b, 1], [[[0, b], [0, s], [b, s]], a, 0, 2]].forEach(q => { const T = mv(q[0], q[1], q[2], ph(q[3])); g.poly(T, 'var(--board)', 1).poly(T, A_, .55, I_); });
+    g.lab([0, 0], [a, 0], 'a', [0, s]).lab([0, 0], [0, b], 'b', [s, 0]);
+    if (t === 0) g.lab([0, b], [a, 0], 'c', [0, 0], null, 14).txt([s / 2, s / 2], 'c²', null, 28); if (t === 1) g.txt([a / 2, b + a / 2], 'a²', null, 26).txt([a + b / 2, b / 2], 'b²', null, 28); }, 400, 400); }
+function pStep(k, anim) { ps = k; stepper('p-st', PS, ps); $('p-prev').disabled = ps <= 1; $('p-next').disabled = ps >= 4; clearInterval(pt); const to = ps === 1 ? 0 : 100, r = $('p-t'); if (!anim) { r.value = to; pDraw(); return; }
+  pt = setInterval(() => { const v = +r.value; if (v === to) { clearInterval(pt); return; } r.value = v + Math.sign(to - v); pDraw(); }, 28); }
+$('p-t').oninput = () => { clearInterval(pt); pDraw(); }; $('p-a').oninput = pDraw;
+$('p-next').onclick = () => { if (ps < 4) pStep(ps + 1, true); }; $('p-prev').onclick = () => { if (ps > 1) pStep(ps - 1, true); };
+
+/* 4. หาด้าน */
+let cm = 'c', cs = 0, CD = null;
+function cCalc() { const x = +$('c-i1').value, y = +$('c-i2').value, er = $('c-err'); $('c-l1').textContent = 'a'; $('c-l2').textContent = cm === 'c' ? 'b' : 'c'; er.textContent = ''; CD = null;
+  if (!(x > 0 && y > 0)) er.textContent = 'ใส่ความยาวที่มากกว่า 0'; else if (cm === 'b' && y <= x) er.textContent = 'c คือด้านตรงข้ามมุมฉาก ต้องยาวกว่า a';
+  else { const x2 = +num(x * x), y2 = +num(y * y), n = +num(cm === 'c' ? x * x + y * y : y * y - x * x), v = Math.sqrt(n), pf = perfect(n), res = rt(n), z = cm === 'c' ? 'c' : 'b';
+    CD = { x, y, x2, y2, n, v, a: x, b: cm === 'c' ? y : v, c: cm === 'c' ? v : y, res, st: ['<b>ดูว่าหาด้านไหน</b> ' + (cm === 'c' ? 'c อยู่ตรงข้ามมุมฉาก เป็นด้านยาวที่สุด' : 'รู้ด้านตรงข้ามมุมฉาก c แล้ว ต้องหาด้านประกอบมุมฉาก b'), '<b>เขียนสูตร</b> ' + (cm === 'c' ? 'c² = a² + b²' : 'a² + b² = c² → b² = c² − a²'), '<b>แทนค่า</b> ' + z + '² = ' + (cm === 'c' ? num(x) + '² + ' + num(y) + '² = ' + x2 + ' + ' + y2 : num(y) + '² − ' + num(x) + '² = ' + y2 + ' − ' + x2) + ' = ' + n, '<b>ถอดราก</b> ' + z + ' = √' + n + (pf ? ' = <b>' + res + '</b>' : (res !== '√' + n ? ' = <b>' + res + '</b>' : '') + ' ≈ <b>' + num(v) + '</b>'), '<b>ตรวจคำตอบ</b> ' + (cm === 'c' ? num(v) + ' ยาวกว่าทั้ง ' + num(x) + ' และ ' + num(y) : num(v) + ' สั้นกว่า c = ' + num(y)) + ' จึงสมเหตุสมผล'] }; }
+  cDraw(); }
+function cDraw() { $('c-next').disabled = !CD || cs >= 5; $('c-prev').disabled = cs === 0; if (!CD) { $('c-fig').innerHTML = $('c-bal').innerHTML = $('c-st').innerHTML = ''; return; } const d = CD, P = [0, 0], U = [d.b, 0], V = [0, d.a], kn = cs >= 4;
+  $('c-fig').innerHTML = fig(-Math.max(d.a, d.b) * .16, 0, d.b, d.a, 'สามเหลี่ยมมุมฉากด้าน a b c', g => g.poly([P, U, V], I_, .05, I_).seg(P, V, A_, 5).seg(P, U, B_, 5).seg(U, V, C_, 5).ra(P, U, V).lab(P, V, 'a = ' + num(d.a), U, A_, 34).lab(P, U, cm === 'b' ? 'b = ' + (kn ? d.res : '?') : 'b = ' + num(d.b), V, B_).lab(U, V, cm === 'c' ? 'c = ' + (kn ? d.res : '?') : 'c = ' + num(d.c), P, C_, 30), 400, 280);
+  $('c-bal').innerHTML = cs >= 2 && Math.max(d.a, d.b) / Math.min(d.a, d.b) < 8 ? bal(['a', d.x2], ['b', cm === 'c' ? d.y2 : d.n], ['c', cm === 'c' ? d.n : d.y2], cm === 'c' ? 2 : 1, cs >= 3) : ''; stepper('c-st', d.st, cs); }
+$('c-mode').onclick = e => { const b = e.target.closest('[data-m]'); if (!b) return; cm = b.dataset.m; $('c-mode').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); $('c-i1').value = 6; $('c-i2').value = cm === 'c' ? 8 : 10; cs = 0; cCalc(); };
+$('c-i1').oninput = $('c-i2').oninput = () => { cs = 0; cCalc(); };
+const TR = []; [[3, 4, 5], [5, 12, 13], [8, 15, 17], [7, 24, 25], [20, 21, 29]].forEach(t => { for (let k = 1; t[2] * k <= 40; k++) TR.push(t.map(x => x * k)); });
+$('c-rnd').onclick = () => { let x, y; if (Math.random() < .65) { const t = pick(TR); x = t[0]; y = cm === 'c' ? t[1] : t[2]; } else { x = ri(2, 9); y = cm === 'c' ? ri(2, 9) : x + ri(1, 6); } $('c-i1').value = x; $('c-i2').value = y; cs = 0; cCalc(); };
+$('c-next').onclick = () => { if (cs < 5) { cs++; cDraw(); } }; $('c-prev').onclick = () => { if (cs > 0) { cs--; cDraw(); } };
+
+/* 5. บทกลับ */
+const cmp = (c2, s, l) => { const m = Math.max(c2, s) * 1.02; return '<div class="cmp"><div style="width:' + Math.max(c2 / m * 100, 42) + '%;background:light-dark(#c93a20,#b5432c)">c² = ' + num(c2) + '</div><div style="width:' + Math.max(s / m * 100, 42) + '%;background:light-dark(#0f8a5f,#17795a)">' + l + ' = ' + num(s) + '</div></div>'; };
+function vDraw() { const d = +$('v-ang').value, r = d * Math.PI / 180, a = 3, b = 4, P = [0, 0], U = [b, 0], V = [a * Math.cos(r), a * Math.sin(r)], c2 = a * a + b * b - 2 * a * b * Math.cos(r); $('v-av').textContent = d + '°';
+  $('v-fig').innerHTML = fig(-5.4, -4, 8.7, 8.2, 'สามเหลี่ยมด้าน 3 และ 4 ที่กางมุมได้', g => { g.sq(P, V, U, A_, 9).sq(P, U, V, B_, 16).sq(U, V, P, C_, num(Math.round(c2 * 10) / 10)).poly([P, U, V], 'var(--card)', 1, I_); if (d === 90) g.ra(P, U, V); }, 420, 330);
+  $('v-cmp').innerHTML = cmp(Math.round(c2 * 10) / 10, 25, 'a² + b²'); $('v-msg').className = 'msg' + (d === 90 ? ' ok' : ''); $('v-msg').textContent = d === 90 ? 'มุม 90° พอดี → c² เท่ากับ a² + b²' : d < 90 ? 'มุมแหลม → c² น้อยกว่า a² + b²' : 'มุมป้าน → c² มากกว่า a² + b²'; }
+$('v-ang').oninput = vDraw;
+$('t-pre').innerHTML = ['9,12,15', '5,6,8', '7,8,9', '7,24,25', '2,3,6'].map(p => '<button type="button" data-p="' + p + '">' + p.replace(/,/g, ', ') + '</button>').join('');
+$('t-pre').onclick = e => { const b = e.target.closest('[data-p]'); if (b) { b.dataset.p.split(',').forEach((v, i) => $('t' + (i + 1)).value = v); tDraw(); } };
+function tDraw() { const s = [1, 2, 3].map(i => +$('t' + i).value).sort((x, y) => x - y), [a, b, c] = s, o = $('t-out'); if (!(a > 0)) { o.innerHTML = '<p class="msg bad">ใส่ความยาวให้ครบทั้งสามด้าน</p>'; return; }
+  if (a + b <= c) { o.innerHTML = '<p class="msg bad">สร้างสามเหลี่ยมไม่ได้ เพราะ ' + num(a) + ' + ' + num(b) + ' = ' + num(a + b) + ' ไม่มากกว่า ' + num(c) + '</p>'; return; }
+  const c2 = +num(c * c), q = +num(a * a + b * b), x = (b * b + c * c - a * a) / (2 * c), y = Math.sqrt(b * b - x * x), P = [0, 0], U = [c, 0], V = [x, y], k = c2 === q ? 'มุมฉาก' : c2 < q ? 'มุมแหลม' : 'มุมป้าน';
+  o.innerHTML = fig(0, 0, c, y, 'สามเหลี่ยมจากความยาวสามด้าน', g => { g.poly([P, U, V], c2 === q ? F_ : I_, c2 === q ? .3 : .05, I_).seg(P, U, C_, 5).lab(P, U, 'c = ' + num(c), V, C_).lab(U, V, num(a), P, A_, 22).lab(P, V, num(b), U, B_, 22); if (c2 === q) g.ra(V, P, U); }, 380, 200) + cmp(c2, q, num(a) + '² + ' + num(b) + '²') + '<p class="msg ' + (c2 === q ? 'ok' : '') + '">' + num(c2) + (c2 === q ? ' = ' : c2 < q ? ' < ' : ' > ') + num(q) + ' → เป็นสามเหลี่ยม' + k + '</p>'; }
+['t1', 't2', 't3'].forEach(i => $(i).oninput = tDraw);
+
+/* 6. ใช้จริง */
+const line = (g, x0, x1) => g.seg([x0, 0], [x1, 0], M_, 3);
+const U6 = [
+  { n: '🪜 บันได', s: [['ความยาวบันได', 'L', 3, 8, .5, 5, 'ม.'], ['โคนบันไดห่างกำแพง', 'd', 1, 2.5, .5, 1.5, 'ม.']], q: v => 'บันไดยาว ' + v.L + ' เมตร โคนบันไดห่างกำแพง ' + v.d + ' เมตร ปลายบันได<b>สูงจากพื้นเท่าไร</b>', note: '<b>ชวนคิด:</b> ถ้าขยับโคนบันไดออกห่างกำแพง ปลายบันไดจะสูงขึ้นหรือต่ำลง ลองเลื่อนดู',
+    c: v => [v.d, 'ระยะพื้น', Math.sqrt(v.L * v.L - v.d * v.d), 'ความสูง', v.L, 'บันได', 1], f: (v, k) => { const h = k[2]; return fig(-1.8, 0, 3.4, 8.2, 'บันไดพิงกำแพง', g => { g.poly([[-.5, 0], [0, 0], [0, 8.2], [-.5, 8.2]], M_, .3, M_); line(g, -1.8, 3.4); g.ra([0, 0], [1, 0], [0, 1]).seg([v.d, 0], [0, h], C_, 7).seg([0, 0], [v.d, 0], A_, 5).seg([0, 0], [0, h], B_, 5).lab([0, 0], [v.d, 0], num(v.d), [0, 9], A_).lab([v.d, 0], [0, h], num(v.L), [0, 0], C_, 20).txt([-1.25, h / 2], sh ? num(h) : '?', B_, 19); }, 300, 380); } },
+  { n: '📺 จอทีวี', s: [['ความกว้างจอ', 'w', 20, 60, 1, 48, 'นิ้ว'], ['ความสูงจอ', 'h', 12, 36, 1, 27, 'นิ้ว']], q: v => 'จอกว้าง ' + v.w + ' นิ้ว สูง ' + v.h + ' นิ้ว จะเรียกว่าทีวี<b>กี่นิ้ว</b>', note: '<b>รู้หรือไม่:</b> ขนาดทีวีที่ขายวัดตามเส้นทแยงมุมของจอ ไม่ใช่ความกว้าง ลองวัดจอในห้องเรียนแล้วใส่ค่าดู',
+    c: v => [v.w, 'กว้าง', v.h, 'สูง', Math.hypot(v.w, v.h), 'ทแยง', 2], f: (v, k) => fig(0, -10, 60, 36, 'จอทีวีและเส้นทแยงมุม', g => g.poly([[0, 0], [v.w, 0], [v.w, v.h], [0, v.h]], I_, .12, I_).seg([v.w * .3, -9], [v.w * .7, -9], M_, 5).seg([0, 0], [v.w, 0], A_, 5).seg([v.w, 0], [v.w, v.h], B_, 5).seg([0, 0], [v.w, v.h], C_, 5).ra([v.w, 0], [0, 0], [v.w, v.h]).lab([0, 0], [v.w, 0], v.w + '', [0, 40], A_).lab([v.w, 0], [v.w, v.h], v.h + '', [0, 0], B_).lab([0, 0], [v.w, v.h], sh ? num(k[4]) : '?', [v.w, 0], C_, 22), 440, 320) },
+  { n: '🏃 ทางลัด', s: [['ความยาวสนาม', 'l', 20, 100, 5, 80, 'ม.'], ['ความกว้างสนาม', 'w', 10, 60, 5, 60, 'ม.']], q: v => 'สนามยาว ' + v.l + ' เมตร กว้าง ' + v.w + ' เมตร เดินตัดสนามจาก A ไป C <b>ใกล้กว่าเดินตามขอบกี่เมตร</b>', note: '<b>ชวนคิด:</b> ทำไมเดินตัดสนามถึงใกล้กว่าเดินตามขอบเสมอ',
+    c: v => [v.l, 'ยาว', v.w, 'กว้าง', Math.hypot(v.l, v.w), 'ทางลัด', 2], ex: (v, k) => 'เดินตามขอบ ' + v.l + ' + ' + v.w + ' = ' + (v.l + v.w) + ' ม. → ใกล้กว่า ' + (v.l + v.w) + ' − ' + num(k[4]) + ' = <b>' + num(v.l + v.w - k[4]) + ' ม.</b>', f: (v, k) => fig(0, 0, 100, 60, 'สนามและทางลัด', g => { const B = [v.l, 0], C = [v.l, v.w]; g.poly([[0, 0], B, C, [0, v.w]], B_, .14, B_).seg([0, 0], B, A_, 5).seg(B, C, A_, 5).seg([0, 0], C, C_, 5).ra(B, [0, 0], C).pt([0, 0], 'A', -13, 10).pt(B, 'B', 13, 12).pt(C, 'C', 13, -10).lab([0, 0], B, v.l + '', [0, 99], A_).lab(B, C, v.w + '', [0, 0], A_).lab([0, 0], C, sh ? num(k[4]) : '?', B, C_, 22); }, 460, 320) },
+  { n: '🚩 ลวดยึดเสา', s: [['ความสูงเสา', 'h', 3, 12, 1, 8, 'ม.'], ['หมุดห่างโคนเสา', 'd', 2, 9, 1, 6, 'ม.']], q: v => 'เสาธงสูง ' + v.h + ' เมตร ขึงลวดจากยอดเสาลงมาที่หมุดซึ่งห่างโคนเสา ' + v.d + ' เมตร ลวด<b>ยาวอย่างน้อยเท่าไร</b>', note: '<b>ชวนคิด:</b> ซื้อลวดจริงควรเผื่อความยาวหรือไม่ เพราะอะไร',
+    c: v => [v.d, 'ระยะพื้น', v.h, 'เสา', Math.hypot(v.d, v.h), 'ลวด', 2], f: (v, k) => fig(-3, 0, 9.5, 12, 'เสาธงและลวดยึด', g => { line(g, -3, 9.5); g.poly([[0, v.h], [-2.4, v.h - .7], [0, v.h - 1.4]], C_, .7, C_).seg([0, 0], [0, v.h], B_, 6).seg([0, 0], [v.d, 0], A_, 5).seg([0, v.h], [v.d, 0], C_, 4).ra([0, 0], [1, 0], [0, 1]).lab([0, 0], [0, v.h], v.h + '', [9, 0], B_).lab([0, 0], [v.d, 0], v.d + '', [0, 9], A_).lab([0, v.h], [v.d, 0], sh ? num(k[4]) : '?', [0, 0], C_, 22); }, 380, 370) }];
+let ui = 0, sh = false; U6.forEach(u => { u.v = {}; u.s.forEach(s => u.v[s[1]] = s[5]); });
+function uFig() { const u = U6[ui], k = u.c(u.v), hyp = k[6] === 2, sq = x => num(x * x), un = u.s[0][6], n = hyp ? k[0] * k[0] + k[2] * k[2] : k[4] * k[4] - k[0] * k[0], r = hyp ? k[4] : k[2];
+  $('u-fig').innerHTML = u.f(u.v, k); $('u-q').innerHTML = u.q(u.v); $('u-show').textContent = sh ? 'ซ่อนวิธีคิด' : 'ดูวิธีคิด';
+  $('u-ans').innerHTML = sh ? '<div class="steps" style="margin-top:10px"><div class="st past">' + (hyp ? k[5] + ' เป็นด้านตรงข้ามมุมฉาก' : 'บันไดเป็นด้านตรงข้ามมุมฉาก จึงต้องลบ') + '</div><div class="st past">' + (hyp ? k[5] + '² = ' + num(k[0]) + '² + ' + num(k[2]) + '² = ' + sq(k[0]) + ' + ' + sq(k[2]) : k[3] + '² = ' + num(k[4]) + '² − ' + num(k[0]) + '² = ' + sq(k[4]) + ' − ' + sq(k[0])) + ' = ' + num(n) + '</div><div class="st cur">' + (hyp ? k[5] : k[3]) + ' = √' + num(n) + (perfect(n) ? ' = ' : ' ≈ ') + '<b>' + num(r) + ' ' + un + '</b></div>' + (u.ex ? '<div class="st cur">' + u.ex(u.v, k) + '</div>' : '') + '</div>' : ''; }
+function uDraw() { const u = U6[ui]; $('u-nav').innerHTML = U6.map((x, i) => '<button type="button" data-i="' + i + '" class="' + (i === ui ? 'on' : '') + '">' + x.n + '</button>').join(''); $('u-h').textContent = u.n; $('u-n').innerHTML = u.note;
+  $('u-sl').innerHTML = u.s.map(s => '<label class="sl2">' + s[0] + ' <input type="range" data-k="' + s[1] + '" min="' + s[2] + '" max="' + s[3] + '" step="' + s[4] + '" value="' + u.v[s[1]] + '"><b style="min-width:4.2em;text-align:right">' + u.v[s[1]] + ' ' + s[6] + '</b></label>').join('');
+  $('u-sl').querySelectorAll('input').forEach((r, i) => r.oninput = () => { u.v[r.dataset.k] = +r.value; r.nextElementSibling.textContent = r.value + ' ' + u.s[i][6]; uFig(); }); uFig(); }
+$('u-nav').onclick = e => { const b = e.target.closest('[data-i]'); if (b) { ui = +b.dataset.i; sh = false; uDraw(); } }; $('u-show').onclick = () => { sh = !sh; uFig(); };
+
+/* 7. แบบฝึก */
+const XT = ['คละทุกแบบ', 'หาด้านยาวสุด', 'หาด้านประกอบ', 'ตอบติดราก', 'มุมฉากหรือไม่', 'โจทย์ปัญหา']; const X = { t: 0, i: 0, ok: 0 };
+const opts = (ans, bad) => { const o = [String(ans)]; bad.map(String).forEach(x => { if (o.length < 4 && !o.includes(x) && !/^-|^0$|NaN/.test(x)) o.push(x); }); for (let d = 1; o.length < 4; d++) { const x = String(+ans + d); if (!o.includes(x)) o.push(x); } return shuf(o); };
+function tri(d, la, lb, lc, done) { const P = [0, 0], Q = [d[1], 0], V = [0, d[0]]; return fig(0, 0, d[1], d[0], 'สามเหลี่ยมมุมฉากประกอบโจทย์', g => g.poly([P, Q, V], done ? F_ : I_, done ? .28 : .05, I_).seg(P, V, A_, 5).seg(P, Q, B_, 5).seg(Q, V, C_, 5).ra(P, Q, V).lab(P, V, la, Q, A_, 22).lab(P, Q, lb, V, B_).lab(Q, V, lc, P, C_, 26), 400, 300); }
+function xGen(t) {
+  const T = pick(TR), sw = Math.random() < .5, a = sw ? T[1] : T[0], b = sw ? T[0] : T[1], c = T[2], hs = a + '² + ' + b + '² = ' + a * a + ' + ' + b * b + ' = ' + c * c + ' → √' + c * c + ' = ' + c, ls = c + '² − ' + a + '² = ' + c * c + ' − ' + a * a + ' = ' + b * b + ' → √' + b * b + ' = ' + b;
+  const oh = () => opts(c, shuf([a + b, c + 1, c - 1, c + 2])), ol = () => opts(b, shuf([c - a, b + 1, b - 1, b + 2, Math.round(Math.hypot(a, c))]));
+  if (t === 1) return { q: 'ด้านประกอบมุมฉากยาว ' + a + ' และ ' + b + ' หน่วย <b>ด้านตรงข้ามมุมฉาก</b>ยาวกี่หน่วย', o: oh(), a: String(c), s: hs, f: d => tri([a, b], '' + a, '' + b, d ? '' + c : '?', d) };
+  if (t === 2) return { q: 'ด้านตรงข้ามมุมฉากยาว ' + c + ' หน่วย ด้านประกอบมุมฉากด้านหนึ่งยาว ' + a + ' หน่วย <b>อีกด้าน</b>ยาวกี่หน่วย', o: ol(), a: String(b), s: ls, f: d => tri([a, b], '' + a, d ? '' + b : '?', '' + c, d) };
+  if (t === 3) { let x, y; do { x = ri(2, 9); y = ri(2, 9); } while (perfect(x * x + y * y)); const n = x * x + y * y, r = rt(n), bad = [x + y, rt(x + y), rt(Math.abs(x * x - y * y)), rt(n + 1), rt(n + 3), rt(n - 1)]; return { q: 'ด้านประกอบมุมฉากยาว ' + x + ' และ ' + y + ' หน่วย ด้านตรงข้ามมุมฉากยาวกี่หน่วย <b>(ตอบเป็นรากที่สอง)</b>', o: opts(r, bad), a: r, s: x + '² + ' + y + '² = ' + n + ' → √' + n + (r !== '√' + n ? ' = ' + r : '') + ' ≈ ' + num(Math.sqrt(n)), f: d => tri([x, y], '' + x, '' + y, d ? r : '?', d) }; }
+  if (t === 4) { const y = Math.random() < .5, z = y ? c : c + (Math.random() < .5 && c - 1 > Math.max(a, b) ? -1 : 1), s = shuf([a, b, z]), k = 'เป็นสามเหลี่ยมมุมฉาก', n = 'ไม่เป็นสามเหลี่ยมมุมฉาก'; return { q: 'สามเหลี่ยมที่มีด้านยาว ' + s.join(', ') + ' หน่วย <b>เป็นสามเหลี่ยมมุมฉากหรือไม่</b>', o: [k, n], a: y ? k : n, s: 'ด้านยาวสุด ' + z + '² = ' + z * z + ' · ' + a + '² + ' + b + '² = ' + (a * a + b * b) + ' → ' + (y ? 'เท่ากัน' : 'ไม่เท่ากัน'), f: () => { const x = (b * b + z * z - a * a) / (2 * z), h = Math.sqrt(b * b - x * x), V = [x, h]; return fig(0, 0, z, h, 'สามเหลี่ยมจากสามด้าน', g => g.poly([[0, 0], [z, 0], V], I_, .05, I_).lab([0, 0], [z, 0], '' + z, V, C_).lab([z, 0], V, '' + a, [0, 0], A_, 22).lab([0, 0], V, '' + b, [z, 0], B_, 22), 420, 260); } }; }
+  return pick([
+    { q: 'สี่เหลี่ยมผืนผ้ากว้าง ' + Math.min(a, b) + ' ซม. ยาว ' + Math.max(a, b) + ' ซม. <b>เส้นทแยงมุม</b>ยาวกี่เซนติเมตร', o: oh(), a: String(c), s: hs, f: d => { const w = Math.max(a, b), h = Math.min(a, b); return fig(0, 0, w, h, 'สี่เหลี่ยมผืนผ้า', g => { g.poly([[0, 0], [w, 0], [w, h], [0, h]], I_, .05, I_); if (d) g.poly([[0, 0], [w, 0], [w, h]], F_, .3).ra([w, 0], [0, 0], [w, h]); g.seg([0, 0], [w, h], C_, 5).lab([0, 0], [w, 0], '' + w, [0, h], B_).lab([w, 0], [w, h], '' + h, [0, 0], A_).lab([0, 0], [w, h], d ? '' + c : '?', [w, 0], C_, 22); }, 420, 300); } },
+    { q: 'เรือแล่นไปทิศตะวันออก ' + b + ' กม. แล้วแล่นไปทิศเหนือ ' + a + ' กม. เรืออยู่<b>ห่างจากจุดเริ่มต้น</b>กี่กิโลเมตร', o: oh(), a: String(c), s: hs, f: d => fig(0, 0, b, a, 'เส้นทางเรือ', g => { if (d) g.poly([[0, 0], [b, 0], [b, a]], F_, .3).ra([b, 0], [0, 0], [b, a]); g.seg([0, 0], [b, 0], B_, 5).seg([b, 0], [b, a], A_, 5).seg([0, 0], [b, a], C_, 4, 1).lab([0, 0], [b, 0], '' + b, [0, a], B_).lab([b, 0], [b, a], '' + a, [0, 0], A_).lab([0, 0], [b, a], d ? '' + c : '?', [b, 0], C_, 22); }, 400, 300) },
+    { q: 'ลวดยาว ' + c + ' ม. ขึงจากยอดเสามายังหมุดบนพื้นที่ห่างโคนเสา ' + a + ' ม. <b>เสาสูง</b>กี่เมตร', o: ol(), a: String(b), s: ls, f: d => tri([b, a], d ? '' + b : '?', '' + a, '' + c, d) }]);
+}
+function xNew(reset) { if (reset) { X.i = 0; X.ok = 0; } X.i++;
+  if (X.i > 10) { $('x-h').textContent = 'จบชุด'; $('x-q').innerHTML = 'ได้ <b>' + X.ok + ' จาก 10 ข้อ</b>'; $('x-ch').innerHTML = $('x-sol').innerHTML = $('x-msg').textContent = ''; $('x-fig').innerHTML = '<div style="display:grid;place-items:center;min-height:230px;text-align:center;font:500 64px Mitr,sans-serif"><div>' + X.ok + ' / 10<div class="mute" style="font:400 18px Sarabun,sans-serif">' + (X.ok >= 8 ? 'แม่นมาก ลองเปลี่ยนแบบฝึกดู' : 'ดูแท็บ "4. หาด้าน" อีกรอบ แล้วลองใหม่ได้') + '</div></div></div>'; $('x-next').textContent = 'เริ่มชุดใหม่'; $('x-next').disabled = false; return; }
+  X.q = xGen(X.t || 1 + (X.i - 1) % 5); X.miss = false; X.done = false; $('x-type').innerHTML = XT.map((n, i) => '<button type="button" data-t="' + i + '" class="' + (i === X.t ? 'on' : '') + '">' + n + '</button>').join('');
+  $('x-h').textContent = 'ข้อ ' + X.i + ' จาก 10 · ถูกตั้งแต่ครั้งแรก ' + X.ok; $('x-q').innerHTML = X.q.q; $('x-ch').className = 'choices' + (X.q.o.length === 2 ? ' one' : ''); $('x-ch').innerHTML = X.q.o.map((o, i) => '<button type="button" data-o="' + i + '">' + o + '</button>').join(''); $('x-msg').textContent = ''; $('x-msg').className = 'msg'; $('x-sol').innerHTML = ''; $('x-fig').innerHTML = X.q.f(false); $('x-next').textContent = X.i === 10 ? 'ดูคะแนน →' : 'ข้อต่อไป →'; $('x-next').disabled = true; }
+$('x-ch').onclick = e => { const b = e.target.closest('[data-o]'); if (!b || X.done) return; const ok = X.q.o[+b.dataset.o] === X.q.a; b.classList.add(ok ? 'ok' : 'bad'); $('x-msg').className = 'msg ' + (ok ? 'ok' : 'bad');
+  if (ok || X.q.o.length === 2) { X.done = true; if (ok && !X.miss) X.ok++; $('x-msg').textContent = ok ? 'ถูกต้อง!' : 'ยังไม่ถูก ดูการเปรียบเทียบด้านล่าง'; $('x-sol').innerHTML = '<div class="steps"><div class="st cur">' + X.q.s + '</div></div>'; $('x-fig').innerHTML = X.q.f(true); $('x-next').disabled = false; }
+  else { X.miss = true; $('x-msg').textContent = 'ยังไม่ถูก ดูก่อนว่าด้านที่หาอยู่ตรงข้ามมุมฉากหรือไม่ แล้วลองอีกครั้ง'; } };
+$('x-type').onclick = e => { const b = e.target.closest('[data-t]'); if (b) { X.t = +b.dataset.t; xNew(true); } }; $('x-next').onclick = () => xNew(X.i > 10);
+
+document.querySelectorAll('.tab').forEach(t => t.addEventListener('click', () => { document.querySelectorAll('.tab').forEach(x => x.setAttribute('aria-selected', x === t)); document.querySelectorAll('section.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + t.dataset.v)); t.scrollIntoView({ block: 'nearest', inline: 'nearest' }); }));
+document.addEventListener('keydown', e => { if (e.target.tagName === 'INPUT') return; const p = $('v-proof').classList.contains('on') ? 'p' : $('v-calc').classList.contains('on') ? 'c' : ''; if (p && e.key === 'ArrowRight') $(p + '-next').click(); if (p && e.key === 'ArrowLeft') $(p + '-prev').click(); });
+sNew(); fDraw(); fTb(); pStep(1); cCalc(); vDraw(); tDraw(); uDraw(); xNew(true);
+const qt = document.querySelector('.tab[data-v="' + (new URLSearchParams(location.search).get('tab') || '').replace(/\W/g, '') + '"]'); if (qt) qt.click();
+</script>
+<script src="../feedback.js" defer></script>
+</body>
+</html>
