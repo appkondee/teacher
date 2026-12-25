@@ -321,10 +321,29 @@ body.vmode>*:not(.view):not(script){display:none!important}
 .sa-dt{border:1px solid var(--line);border-radius:12px;margin-top:6px}
 .sa-dt summary{cursor:pointer;padding:10px 12px;font-weight:600}
 .sa-dt>div{padding:0 12px 10px}
-.sa-sign{display:none}
 @media(prefers-color-scheme:dark){.d8 .art{background:#1e1b4b}.sa-t button.on,.sa-ch button.on,.sa-save button{background:#15803d;border-color:#15803d}.sa-g button.on{border-color:#22c55e;box-shadow:inset 0 0 0 1px #22c55e}.sa-p{color:#86efac}.sa-m{color:#fdba74}.sa-r,.sa-er{color:#f87171}.sa-ok{background:#14532d;color:#dcfce7}}
 @media(max-width:480px){.sa-g.one{grid-template-columns:1fr}}
-@media print{:root{--bg:#fff;--ink:#000;--mute:#444;--card:#fff;--line:#bbb}body{background:#fff}.cv-top,.np{display:none!important}.view{max-width:none;padding:0}.cv-in{border:0;margin:0;padding:0}.sa-l,.sa-kp,.sa-tb tr{break-inside:avoid}.sa-sign{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:46px;text-align:center;break-inside:avoid}}
+/* ใบสรุปรายคน A4 แผ่นเดียว: วาดไว้นอกจอเพื่อวัดความสูง (fitSheet) แล้วแสดงเฉพาะตอนพิมพ์ */
+.sps{position:absolute;left:-9999px;top:0;visibility:hidden;width:190mm;height:264mm;overflow:hidden;background:#fff;color:#000;font:13px/1.4 Sarabun,"TH SarabunPSK",sans-serif}
+.sps-b{display:flex;flex-direction:column;gap:.6em;min-height:100%}
+.sps .hd{display:flex;gap:1em;align-items:center;border-bottom:2px solid #0f5132;padding-bottom:.5em}
+.sps .hd img{width:4.2em;height:4.2em;object-fit:contain}
+.sps .hd div{flex:1}.sps .hd h1{font:700 1.45em/1.3 Prompt,Sarabun,sans-serif;margin:0}
+.sps .nm{font:700 1.35em/1.3 Prompt,Sarabun,sans-serif}
+.sps .kp4{display:grid;grid-template-columns:repeat(4,1fr);gap:.6em}
+.sps .kp4 div{border:1px solid #999;border-radius:.5em;padding:.35em .7em}
+.sps .kp4 b{display:block;font:700 1.6em/1.2 Prompt,Sarabun,sans-serif}
+.sps .c2{display:grid;grid-template-columns:1fr 1fr;gap:1.2em;align-items:start}
+.sps h2{font:600 1.08em/1.4 Prompt,Sarabun,sans-serif;margin:0 0 .2em;border-bottom:1px solid #0f5132;color:#0f5132}
+.sps table{width:100%;border-collapse:collapse}
+.sps td{border-bottom:1px solid #ddd;padding:.12em .2em;vertical-align:top}
+.sps td.n{text-align:right;white-space:nowrap}
+.sps p{margin:.2em 0}.sps .mu{color:#444;font-size:.92em}.sps .al{border:1px solid #b91c1c;border-radius:.4em;padding:.25em .7em;color:#b91c1c;font-weight:600;margin:0}
+.sps .g2{columns:2;column-gap:1.2em}.sps .g2 div{display:flex;gap:.6em;border-bottom:1px solid #ddd;padding:.12em .2em;break-inside:avoid}.sps .g2 span{flex:1}
+.sps .sg3{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1em;text-align:center;padding-top:1.6em}
+.sps .ln{border-bottom:1px dotted #000;height:1.5em}
+@page{size:A4;margin:10mm}
+@media print{html,body{background:#fff}.cv-top,.np{display:none!important}.view{max-width:none;padding:0}.cv-in{border:0;margin:0;padding:0;background:#fff}#sv-in>*:not(.sps){display:none!important}#sv-in>.sps{position:static;visibility:visible;width:100%;break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -1341,10 +1360,10 @@ body.vmode>*:not(.view):not(script){display:none!important}
     else if (!G) h += '<p class="dmsg">เปิดข้อมูลผลการเรียนไม่ได้ในขณะนี้</p>';
     else if (!G.terms.length) h += '<p class="dmsg">ยังไม่มีผลการเรียนในระบบ (ตอนนี้มีเฉพาะ ม.1–ม.3 ภาคที่จบแล้ว)</p>';
     else h += G.terms.slice().reverse().map((t, i) => '<details class="sa-dt"' + (i ? '' : ' open') + '><summary>' + escH(t.cls) + ' ภาค ' + escH(t.term) + '/' + escH(t.year) + ' · เกรดเฉลี่ย ' + (t.gpa || '–') + '</summary><div><table class="sa-tb">' + t.subs.map(s => '<tr><td>' + escH(s.s) + '</td><td>' + (/^(0|0\.0+|ร|มส|มผ)$/.test(s.g) ? '<b class="sa-r">' + escH(s.g) + '</b>' : escH(s.g)) + '</td></tr>').join('') + '</table></div></details>').join('');
-    h += '<div class="sa-sign"><div>ลงชื่อ ........................................<br>ผู้ปกครอง</div><div>ลงชื่อ ........................................<br>ครูประจำชั้น</div></div>';
+    h += '<div class="sps" id="sp-sheet" aria-hidden="true"></div>';
     b.innerHTML = h;
-    bindDel(b, X.recs, loadStu);
-    b.querySelector('#sp-p').onclick = () => window.print();
+    bindDel(b, X.recs, loadStu); fitSheet();
+    b.querySelector('#sp-p').onclick = () => { fitSheet(); window.print(); };
     b.querySelector('#sp-a').onclick = () => { saFresh(); saF.ids = [X.id]; saC = X.c; saQ = ''; saTab = 'rec'; saOk = ''; saErr = ''; $d('av-in').innerHTML = ''; closeStu(); };
     b.querySelector('#sp-c').onclick = e => {
       const btn = e.currentTarget, t = 'สรุปข้อมูลนักเรียน ' + X.n + ' ชั้น ' + X.c + '\n' + (A && A.days ? 'มาเรียน ' + A.pct + '% (ขาด ' + A.khad + ' · ลา ' + (A.sick + A.kij) + ' · สาย ' + A.sai + ' จาก ' + A.days + ' วัน)\n' : '')
@@ -1352,10 +1371,51 @@ body.vmode>*:not(.view):not(script){display:none!important}
       (navigator.clipboard ? navigator.clipboard.writeText(t.trim()) : Promise.reject()).then(() => { btn.textContent = 'คัดลอกแล้ว ✓'; setTimeout(() => { btn.textContent = '📋 คัดลอกสรุป'; }, 2000); }, () => prompt('คัดลอกข้อความนี้', t.trim()));
     };
   }
-  // ตอนพิมพ์ กางรายละเอียดทั้งหมด แล้วพับกลับ
-  let spShut = [];
-  window.addEventListener('beforeprint', () => { spShut = [...$d('sv-in').querySelectorAll('details:not([open])')]; spShut.forEach(x => { x.open = true; }); });
-  window.addEventListener('afterprint', () => { spShut.forEach(x => { x.open = false; }); spShut = []; });
+  /* ใบสรุป A4 แผ่นเดียว: ผลการเรียนแสดงรายวิชาเฉพาะภาคล่าสุด ภาคก่อนหน้าเป็นเกรดเฉลี่ย + วิชาที่ติด 0/ร/มส
+   * ถ้าไม่พอหน้า ลดขนาดตัวอักษรก่อน (13 → 11px) แล้วจึงตัดรายการเก่า พร้อมบอกว่ามีอีกกี่รายการ */
+  function sheetHtml(m) {
+    const X = SP, A = X.att && !X.att.err ? X.att : null, G = X.grade && !X.grade.err ? X.grade : null, R = X.risk && !X.risk.err ? X.risk : null;
+    const more = (n, u) => n > 0 ? '<p class="mu">และอีก ' + n + ' ' + u + ' (ดูครบในระบบ)</p>' : '', row = (a, b) => '<tr><td>' + a + '</td><td class="n">' + b + '</td></tr>';
+    const lv = X.sc < X.care ? 'ต้องดูแล' : X.sc < X.warn ? 'เฝ้าระวัง' : 'ปกติ', bad = g => /^(0|0\.0+|ร|มส|มผ)$/.test(g);
+    let h = '<div class="sps-b"><div class="hd"><img src="icons/logo.png" alt=""><div><h1>แบบสรุปข้อมูลนักเรียนรายบุคคล</h1>โรงเรียนบ้านห้วยสะแก สพป.เพชรบูรณ์ เขต 1 · ปีการศึกษา ' + X.year + '</div><span class="mu">ข้อมูล ณ ' + new Date(X.today + 'T00:00:00').toLocaleDateString('th-TH', { day: 'numeric', month: 'short', year: 'numeric' }) + '</span></div>'
+      + '<div><span class="nm">' + escH(X.n) + '</span> &nbsp; ชั้น ' + escH(X.c) + ' เลขที่ ' + X.no + ' · เลขประจำตัว ' + escH(X.id) + '</div>'
+      + '<div class="kp4"><div><b>' + (A && A.pct !== null ? A.pct + '%' : '–') + '</b>มาเรียนภาคนี้</div><div><b>' + X.sc + '</b>คะแนนพฤติกรรม (' + lv + ')</div><div><b>' + (G && G.gpax || '–') + '</b>เกรดเฉลี่ยสะสม</div><div><b>+' + X.g + ' / −' + X.b + '</b>ความดี / หัก</div></div>';
+    if (R) h += '<p class="al">' + (R.lv === 'r' ? 'กลุ่มเสี่ยงเวลาเรียน (มส.)' : 'เฝ้าระวังเวลาเรียน') + (R.streak ? ' · ขาดติดกัน ' + R.streak + ' วันล่าสุด' : '') + (R.subs.length ? ' · ' + R.subs.slice(0, m.risk).map(s => escH(s.s) + (s.left < 0 ? ' เกินสิทธิ์แล้ว' : ' ไม่มาได้อีก ' + s.left + ' คาบ')).join(', ') + (R.subs.length > m.risk ? ' และอีก ' + (R.subs.length - m.risk) + ' วิชา' : '') : '') + '</p>';
+    h += '<div class="c2"><div><h2>เวลาเรียนภาคนี้</h2>';
+    if (!A) h += '<p>เปิดข้อมูลเช็คชื่อไม่ได้ในขณะนี้</p>'; else if (!A.days) h += '<p>ยังไม่มีการเช็คชื่อในภาคนี้</p>';
+    else h += '<table>' + row('วันที่เช็คชื่อ (ตั้งแต่ ' + dShort(A.from) + ')', A.days + ' วัน') + row('มา / มาสาย', A.ma + ' / ' + A.sai) + row('ขาด', A.khad) + row('ลาป่วย / ลากิจ', A.sick + ' / ' + A.kij) + '</table>'
+      + (A.off.length ? '<p><b>วันที่ไม่มา/สาย:</b> ' + A.off.slice(0, m.off).map(o => dShort(o.d) + ' ' + escH(o.st)).join(', ') + '</p>' + more(A.off.length - m.off, 'วัน') : '');
+    h += '</div><div><h2>รายวิชาที่ไม่ได้เข้าหรือเข้าสาย</h2>' + (A && A.subs.length ? '<table>' + A.subs.slice(0, m.subs).map(s => row(escH(s.s), 'ไม่เข้า ' + s.out + (s.late ? ' · สาย ' + s.late : '') + ' / ' + s.n + ' คาบ')).join('') + '</table>' + more(A.subs.length - m.subs, 'วิชา') : '<p>' + (A && A.days ? 'ไม่มี' : '–') + '</p>') + '</div></div>';
+    h += '<div><h2>พฤติกรรมและความดี</h2>' + (X.recs.length ? '<table>' + X.recs.slice(0, m.recs).map(r => '<tr><td style="white-space:nowrap">' + dShort(r.d) + '</td><td>' + escH(r.t) + (r.x ? ' <span class="mu">(' + escH(r.x.length > m.txt ? r.x.slice(0, m.txt) + '…' : r.x) + ')</span>' : '') + '</td><td class="n"><b>' + sgn(r.p) + '</b></td></tr>').join('') + '</table>' + more(X.recs.length - m.recs, 'รายการ') : '<p>ยังไม่มีบันทึก</p>') + '</div>';
+    if (X.gradeOk) {
+      h += '<div><h2>ผลการเรียน</h2>';
+      if (!G) h += '<p>เปิดข้อมูลผลการเรียนไม่ได้ในขณะนี้</p>'; else if (!G.terms.length) h += '<p>ยังไม่มีผลการเรียนในระบบ</p>';
+      else {
+        const T = G.terms[G.terms.length - 1], old = G.terms.slice(0, -1), tn = t => escH(t.cls) + ' ภาค ' + escH(t.term) + '/' + escH(t.year);
+        const stuck = old.reduce((a, t) => a.concat(t.subs.filter(s => bad(s.g)).map(s => escH(s.s) + ' ' + escH(s.g) + ' (' + escH(t.term) + '/' + escH(t.year) + ')')), []);
+        h += '<p><b>' + tn(T) + '</b> เกรดเฉลี่ย ' + (T.gpa || '–') + '</p><div class="g2">' + T.subs.map(s => '<div><span>' + escH(s.s) + '</span><b>' + escH(s.g) + '</b></div>').join('') + '</div>'
+          + (old.length ? '<p><b>ภาคก่อนหน้า:</b> ' + old.map(t => tn(t) + ' = ' + (t.gpa || '–')).join(' · ') + '</p>' : '')
+          + (stuck.length ? '<p><b>วิชาที่ได้ 0 / ร / มส / มผ ในภาคก่อนหน้า:</b> ' + stuck.slice(0, m.stuck).join(', ') + (stuck.length > m.stuck ? ' และอีก ' + (stuck.length - m.stuck) + ' วิชา' : '') + '</p>' : '');
+      }
+      h += '</div>';
+    }
+    return h + '<div><h2>บันทึกการพูดคุยกับผู้ปกครอง</h2><div class="ln"></div><div class="ln"></div>' + (m.line > 2 ? '<div class="ln"></div>' : '') + '</div>'
+      + '<div class="sg3">' + ['ผู้ปกครอง', 'ครูประจำชั้น', 'ผู้อำนวยการโรงเรียน'].map(x => '<div>ลงชื่อ ..............................<br>(..............................)<br>' + x + '</div>').join('') + '</div></div>';
+  }
+  function fitSheet() {
+    const b = $d('sp-sheet'); if (!b || !SP) return;
+    const m = { recs: 20, off: 30, subs: 12, risk: 6, stuck: 12, txt: 120, line: 3 }, floor = { recs: 4, off: 8, subs: 4, risk: 2, stuck: 4, txt: 40, line: 2 };
+    const over = fs => { b.style.fontSize = fs + 'px'; return b.scrollHeight > b.clientHeight + 1; };
+    for (let n = 0; n < 40; n++) {
+      b.innerHTML = sheetHtml(m);
+      for (let fs = 13; fs >= 11; fs -= .5) if (!over(fs)) return;
+      let cut = false;
+      Object.keys(m).forEach(k => { if (m[k] > floor[k]) { m[k] = Math.max(floor[k], k === 'txt' ? m[k] - 20 : m[k] - (k === 'off' ? 3 : 1)); cut = true; } });
+      if (!cut) break;
+    }
+    for (let fs = 10.5; fs >= 7; fs -= .5) if (!over(fs)) return;
+  }
+  window.addEventListener('beforeprint', fitSheet);
   saFresh();
   $d('av-back').addEventListener('click', closeView);
   $d('sv-back').addEventListener('click', closeStu);
