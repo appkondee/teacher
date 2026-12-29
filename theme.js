@@ -93,6 +93,9 @@
 
   const get = k => { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } };
   const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+  // ค่าเริ่มต้น = เปิดธีมทุกเครื่อง · อยากให้ทุกเครื่องกลับมาเปิดอีกครั้ง ให้เปลี่ยนชื่อคีย์นี้ (คีย์เก่า home_fest_off เลิกใช้ 29 ธ.ค. 2569)
+  const OFF_KEY = 'home_fest_off2';
+  put('home_fest_off', null);
   const dayNo = (y, m, d) => Math.round(Date.UTC(y, m - 1, d) / 864e5);
   const isoNo = s => { const a = String(s || '').split('-').map(Number); return a.length === 3 && a.every(n => n > 0) ? dayNo(a[0], a[1], a[2]) : NaN; };
 
@@ -146,7 +149,7 @@
 
   function barColor() { if (meta) meta.content = band && !document.body.classList.contains('vmode') ? band : BASE.meta; }
   function apply() {
-    const c = pick(), id = c ? c.key + c.y : '', off = !!c && get('home_fest_off') === id, want = id + (off ? '-off' : '');
+    const c = pick(), id = c ? c.key + c.y : '', off = !!c && get(OFF_KEY) === id, want = id + (off ? '-off' : '');
     if (want === shown) return;
     shown = want;
     if (art) { art.remove(); art = null; }
@@ -166,7 +169,7 @@
     barColor();
   }
   const safe = () => { try { apply(); } catch (e) { console.warn('theme', e); } };
-  btn.addEventListener('click', () => { const c = pick(); if (!c) return; const id = c.key + c.y; put('home_fest_off', get('home_fest_off') === id ? null : id); safe(); });
+  btn.addEventListener('click', () => { const c = pick(); if (!c) return; const id = c.key + c.y; put(OFF_KEY, get(OFF_KEY) === id ? null : id); safe(); });
   window.addEventListener('hashchange', () => setTimeout(barColor));
   // ปุ่มปิด/เปิดอยู่ท้ายหน้าแบบไม่เด่น (ครูขอ 29 ธ.ค. 2569: ไม่อยากให้ปิดง่าย) · แถบบนไม่มีปุ่ม
   document.addEventListener('DOMContentLoaded', () => { const ft = document.querySelector('footer'); if (ft) ft.appendChild(btn); barColor(); });
