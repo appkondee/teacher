@@ -116,7 +116,8 @@
 
   const css = document.createElement('style');
   css.textContent = `
-.top.fest{position:relative;overflow:hidden}
+/* ห้ามใส่ position ที่ .top: จะไปบังกล่องเตือน/การ์ดที่เกยขึ้นมาบนแถบบน */
+.top.fest{overflow:hidden}
 .top.fest .wrap{position:relative}
 .top.fest .school,.top.fest h1,.top.fest p,.fest-row{position:relative;z-index:1}
 .top.fest p{opacity:1;max-width:min(60ch,60%)}
