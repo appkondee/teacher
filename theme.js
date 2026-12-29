@@ -124,9 +124,11 @@
 .top.fest p b{display:block;color:#ffe08a;font:600 clamp(20px,2.4vw,26px)/1.35 Prompt,Sarabun,sans-serif}
 .fest-art{position:absolute;right:0;top:-8px;height:calc(100% + 12px);width:min(38%,400px);display:grid;place-items:center;pointer-events:none}
 .fest-art svg{width:100%;height:100%;overflow:visible}
-.fest-row{display:flex;flex-wrap:wrap;align-items:center;gap:0 6px}
-.fest-off{margin-top:16px;min-height:44px;padding:0 10px;border:0;background:none;color:#fff;font:15px Sarabun,sans-serif;text-decoration:underline;text-underline-offset:4px;cursor:pointer}
-.fest-off:focus-visible{outline:3px solid var(--gold);outline-offset:-2px;border-radius:10px}
+.fest-row{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
+.fest-off{margin-top:16px;min-height:44px;padding:0 16px;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;background:none;color:#fff;font:600 15px Sarabun,sans-serif;cursor:pointer}
+.fest-off:hover{background:rgba(255,255,255,.14)}
+.top:not(.fest) .fest-off{background:var(--gold);border-color:var(--gold);color:#14231b}
+.fest-off:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .fx-pop{animation:fxPop 2.6s ease-out 3 backwards}
 .fx-float{animation:fxFloat 4s ease-in-out 4}
 .fx-sway{transform-origin:206px 236px;animation:fxSway 5s ease-in-out 3}
@@ -136,15 +138,13 @@
 @keyframes fxSway{25%{transform:rotate(1.6deg)}75%{transform:rotate(-1.6deg)}}
 @keyframes fxGlow{50%{transform:scale(.88);opacity:.8}}
 @media(prefers-reduced-motion:reduce){.fest-art *{animation:none!important}}
-@media(max-width:720px){.fest-art{top:-4px;right:-14px;height:92px;width:clamp(0px,calc(100vw - 276px),190px)}.top.fest p{max-width:none}.top .fest-off{margin-top:2px;padding:0}}
-footer .fest-off{display:block;margin:4px auto 0;color:inherit}
+@media(max-width:720px){.fest-art{top:-4px;right:-14px;height:92px;width:clamp(0px,calc(100vw - 276px),190px)}.top.fest p{max-width:none}.top .fest-off{margin-top:10px}}
 @media print{.fest-art,.fest-off{display:none}}`;
   document.head.appendChild(css);
 
   const meta = document.querySelector('meta[name="theme-color"]'), BASE = { p: p.innerHTML, meta: meta ? meta.content : '' };
   const row = document.createElement('div'); row.className = 'fest-row';
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fest-off'; btn.hidden = true;
-  const foot = document.getElementsByTagName('footer');   // ปิดธีมแล้ว ปุ่มเปิดกลับไปอยู่ท้ายหน้า แถบบนจึงเหมือนเดิมทุกอย่าง
   let art = null, shown = '', band = '';
 
   function barColor() { if (meta) meta.content = band && !document.body.classList.contains('vmode') ? band : BASE.meta; }
@@ -154,10 +154,12 @@ footer .fest-off{display:block;margin:4px auto 0;color:inherit}
     shown = want;
     if (art) { art.remove(); art = null; }
     btn.hidden = !c;
+    // ปุ่มปิด/เปิดอยู่ที่เดิมในแถบบนเสมอ · นอกช่วงเทศกาลแถบบนเหมือนเดิมทุกอย่าง
+    if (c && !row.isConnected) { now.before(row); row.append(now, btn); }
+    if (!c && row.isConnected) row.replaceWith(now);
     if (!c || off) {
       top.classList.remove('fest'); top.style.background = ''; p.innerHTML = BASE.p; band = '';
-      if (row.isConnected) row.replaceWith(now);
-      if (c) { btn.textContent = 'เปิดธีม' + FEST[c.key].name; if (foot[0]) foot[0].appendChild(btn); }
+      if (c) btn.textContent = '🎉 เปิดธีม' + FEST[c.key].name;
     } else {
       const F = FEST[c.key];
       art = document.createElement('div'); art.className = 'fest-art'; art.setAttribute('aria-hidden', 'true');
@@ -166,15 +168,13 @@ footer .fest-off{display:block;margin:4px auto 0;color:inherit}
       top.classList.add('fest'); top.style.background = band = F.band;
       p.innerHTML = '<b></b><span></span>'; p.firstChild.textContent = F.hi(c.y); p.lastChild.textContent = F.msg;
       btn.textContent = 'ปิดธีม' + F.name;
-      if (!row.isConnected) { now.before(row); row.append(now); }
-      row.append(btn);
     }
     barColor();
   }
   const safe = () => { try { apply(); } catch (e) { console.warn('theme', e); } };
   btn.addEventListener('click', () => { const c = pick(); if (!c) return; const id = c.key + c.y; put('home_fest_off', get('home_fest_off') === id ? null : id); safe(); });
   window.addEventListener('hashchange', () => setTimeout(barColor));
-  window.addEventListener('load', () => { barColor(); if (shown.endsWith('-off') && foot[0]) foot[0].appendChild(btn); });   // ตอนเริ่มโหลดยังไม่มีท้ายหน้า
+  window.addEventListener('load', barColor);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) safe(); });   // เปิดค้างข้ามวัน
   window.festTheme = safe;   // index.html เรียกเมื่อปฏิทินโหลดใหม่
   safe();
