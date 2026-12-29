@@ -360,6 +360,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     <div class="now"><span id="today">วันนี้</span><b id="term">ภาคเรียนที่ 2/2569</b></div>
   </div>
 </header>
+<script src="theme.js"></script>
 
 <section class="dash" id="dash">
 <div class="cal-al" id="cal-al" hidden></div>
@@ -889,7 +890,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     if (calBusy) return; calBusy = true;
     fetch(HOME_API + '?api=cal', { cache: 'no-store' }).then(r => r.json()).then(x => {
       if (!x || !Array.isArray(x.events)) throw new Error('no cal');
-      CAL = x; calOff = false; LS.set('home_cal', x); calAll();
+      CAL = x; calOff = false; LS.set('home_cal', x); if (window.festTheme) festTheme(); calAll();
     }).catch(() => { if (!CAL) { calOff = true; calAll(); } }).finally(() => { calBusy = false; });
   }
   function calAll() { renderAlert(); renderCal(); renderMe(); if (DLAST) renderDash(DLAST); }
@@ -987,7 +988,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
       if (!AUTH) throw new Error('กรุณาเข้าสู่ระบบด้วย PIN ก่อน');
       const r = await fetch(HOME_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn, ticket: AUTH.ticket, ev }) }).then(x => x.json());
       if (!r.ok) throw new Error(/ไม่รู้จักคำสั่ง/.test(r.error || '') ? 'ระบบปฏิทินยังบันทึกไม่ได้ (รอผู้ดูแลอัปเดตระบบหลังบ้าน)' : r.error || 'บันทึกไม่สำเร็จ');
-      CAL = r.data; calOff = false; LS.set('home_cal', CAL); calEdit = null; calErr = '';
+      CAL = r.data; calOff = false; LS.set('home_cal', CAL); if (window.festTheme) festTheme(); calEdit = null; calErr = '';
       return true;
     } catch (er) { calErr = er.message || 'บันทึกไม่สำเร็จ ลองใหม่อีกครั้ง'; return false; }
     finally { calSaving = false; calAll(); renderForm(); }
