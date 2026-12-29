@@ -5,8 +5,8 @@
    - ไฟล์นี้เสียหรือโหลดไม่ได้ หน้าแรกยังใช้ได้ตามปกติ */
 (() => {
   'use strict';
-  const top = document.querySelector('header.top'), p = top && top.querySelector('.wrap > p'), now = top && top.querySelector('.now');
-  if (!top || !p || !now) return;
+  const top = document.querySelector('header.top'), p = top && top.querySelector('.wrap > p');
+  if (!top || !p) return;
 
   /* ---------- ตัวช่วยวาด ---------- */
   const R = Math.PI / 180, f = n => Math.round(n * 10) / 10;
@@ -119,16 +119,14 @@
 /* ห้ามใส่ position ที่ .top: จะไปบังกล่องเตือน/การ์ดที่เกยขึ้นมาบนแถบบน */
 .top.fest{overflow:hidden}
 .top.fest .wrap{position:relative}
-.top.fest .school,.top.fest h1,.top.fest p,.fest-row{position:relative;z-index:1}
+.top.fest .school,.top.fest h1,.top.fest p{position:relative;z-index:1}
 .top.fest p{opacity:1;max-width:min(60ch,60%)}
 .top.fest p b{display:block;color:#ffe08a;font:600 clamp(20px,2.4vw,26px)/1.35 Prompt,Sarabun,sans-serif}
 .fest-art{position:absolute;right:0;top:-8px;height:calc(100% + 12px);width:min(38%,400px);display:grid;place-items:center;pointer-events:none}
 .fest-art svg{width:100%;height:100%;overflow:visible}
-.fest-row{display:flex;flex-wrap:wrap;align-items:center;gap:0 12px}
-.fest-off{margin-top:16px;min-height:44px;padding:0 16px;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;background:none;color:#fff;font:600 15px Sarabun,sans-serif;cursor:pointer}
-.fest-off:hover{background:rgba(255,255,255,.14)}
-.top:not(.fest) .fest-off{background:var(--gold);border-color:var(--gold);color:#14231b}
-.fest-off:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.fest-off{display:block;margin:18px auto 0;min-height:44px;padding:0 12px;border:0;background:none;color:inherit;font:13px Sarabun,sans-serif;cursor:pointer}
+.fest-off[hidden]{display:none}
+.fest-off:focus-visible{outline:3px solid var(--gold);border-radius:10px}
 .fx-pop{animation:fxPop 2.6s ease-out 3 backwards}
 .fx-float{animation:fxFloat 4s ease-in-out 4}
 .fx-sway{transform-origin:206px 236px;animation:fxSway 5s ease-in-out 3}
@@ -138,12 +136,11 @@
 @keyframes fxSway{25%{transform:rotate(1.6deg)}75%{transform:rotate(-1.6deg)}}
 @keyframes fxGlow{50%{transform:scale(.88);opacity:.8}}
 @media(prefers-reduced-motion:reduce){.fest-art *{animation:none!important}}
-@media(max-width:720px){.fest-art{top:-4px;right:-14px;height:92px;width:clamp(0px,calc(100vw - 276px),190px)}.top.fest p{max-width:none}.top .fest-off{margin-top:10px}}
+@media(max-width:720px){.fest-art{top:-4px;right:-14px;height:92px;width:clamp(0px,calc(100vw - 276px),190px)}.top.fest p{max-width:none}}
 @media print{.fest-art,.fest-off{display:none}}`;
   document.head.appendChild(css);
 
   const meta = document.querySelector('meta[name="theme-color"]'), BASE = { p: p.innerHTML, meta: meta ? meta.content : '' };
-  const row = document.createElement('div'); row.className = 'fest-row';
   const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'fest-off'; btn.hidden = true;
   let art = null, shown = '', band = '';
 
@@ -154,12 +151,9 @@
     shown = want;
     if (art) { art.remove(); art = null; }
     btn.hidden = !c;
-    // ปุ่มปิด/เปิดอยู่ที่เดิมในแถบบนเสมอ · นอกช่วงเทศกาลแถบบนเหมือนเดิมทุกอย่าง
-    if (c && !row.isConnected) { now.before(row); row.append(now, btn); }
-    if (!c && row.isConnected) row.replaceWith(now);
     if (!c || off) {
       top.classList.remove('fest'); top.style.background = ''; p.innerHTML = BASE.p; band = '';
-      if (c) btn.textContent = '🎉 เปิดธีม' + FEST[c.key].name;
+      if (c) btn.textContent = 'เปิดธีม' + FEST[c.key].name;
     } else {
       const F = FEST[c.key];
       art = document.createElement('div'); art.className = 'fest-art'; art.setAttribute('aria-hidden', 'true');
@@ -174,7 +168,8 @@
   const safe = () => { try { apply(); } catch (e) { console.warn('theme', e); } };
   btn.addEventListener('click', () => { const c = pick(); if (!c) return; const id = c.key + c.y; put('home_fest_off', get('home_fest_off') === id ? null : id); safe(); });
   window.addEventListener('hashchange', () => setTimeout(barColor));
-  window.addEventListener('load', barColor);
+  // ปุ่มปิด/เปิดอยู่ท้ายหน้าแบบไม่เด่น (ครูขอ 29 ธ.ค. 2569: ไม่อยากให้ปิดง่าย) · แถบบนไม่มีปุ่ม
+  document.addEventListener('DOMContentLoaded', () => { const ft = document.querySelector('footer'); if (ft) ft.appendChild(btn); barColor(); });
   document.addEventListener('visibilitychange', () => { if (!document.hidden) safe(); });   // เปิดค้างข้ามวัน
   window.festTheme = safe;   // index.html เรียกเมื่อปฏิทินโหลดใหม่
   safe();
