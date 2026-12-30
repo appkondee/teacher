@@ -54,11 +54,12 @@
    * mc ข้อละ [โจทย์, ตัวเลือกถูก, ผิด, ผิด, ผิด] · match/an ข้อละ [โจทย์, คำตอบ] · ck ข้อละ [โจทย์, 1/0]
    * sort {หัวตาราง: [คำ..]} · open [[โจทย์, แนวคำตอบ]] · hide = ข้อที่ช่องตอบอยู่ในรูป/ตาราง (pre) */
   const AB = [...'กขคงจฉชซฌญฎฏฐฑฒ'];
-  function kit(w, set, R) {
+  function kit(w, set, R, ord) {
     const si = SETS.indexOf(set); let k = 0;
-    const take = (pool, n) => { const a = rng(w.id + '|คลัง' + (k++)).shuffle(pool); n = Math.min(n, a.length); return R.shuffle(Array.from({ length: n }, (_, i) => a[(si * n + i) % a.length])); };
+    let take = (pool, n) => { const a = rng(w.id + '|คลัง' + (k++)).shuffle(pool); n = Math.min(n, a.length); return R.shuffle(Array.from({ length: n }, (_, i) => a[(si * n + i) % a.length])); };
+    if (ord) take = p => p.slice();
     const P = (t, pt, items, o) => Object.assign({ t, pt, items, auto: 1 }, o);
-    return { take, si,
+    return { take, si, get keep() { return kit(w, set, R, 1); },
       mc: (t, pool, n, o) => P(t, 1, take(pool, n).map(([q, ...c]) => { const s = o && o.keep ? c : R.shuffle(c); return { q, c: s, a: AB[s.indexOf(c[0])] + '. ' + c[0] }; }), Object.assign({ k: 'mc', cols: 1 }, o)),
       an: (t, pool, n, o) => P(t, 1, take(pool, n).map(([q, a]) => ({ q, a })), Object.assign({ k: 'an' }, o)),
       fill: (t, pool, n, o) => P(t, 1, take(pool, n).map(([q, a]) => ({ q, a })), Object.assign({ cols: 1 }, o)),
@@ -112,21 +113,21 @@
    * # p1-1 | ชื่อเรื่อง | คำอธิบาย [| ชั้น]      > ทบทวน      --- ขึ้นหน้า 2
    * @m จับคู่ (โจทย์ = คำตอบ)  @c ถูกผิด (+ / -)  @q เลือกตอบ (โจทย์ | ถูก | ผิด..)  @f เติมคำ (โจทย์ ___ | คำตอบ)
    * @a เขียนคำตอบท้ายข้อ (โจทย์ | คำตอบ)  @s แยกกลุ่ม (หัว: คำ, คำ)  @o เขียนอธิบาย (โจทย์ | แนวคำตอบ)  @p บทอ่าน  @n = ข้อความของคำสั่งเดิม
-   * ต่อท้ายชนิดด้วยตัวเลือกได้ เช่น @f2 = 2 คอลัมน์ · @o3 = เส้นเขียน 3 บรรทัด · ข้อความหลังชนิด = คำสั่งแทนค่าเริ่มต้น */
+   * ต่อท้ายชนิดด้วยตัวเลือกได้ เช่น @f! = ไม่สลับลำดับข้อ · @f2 = 2 คอลัมน์ · @o3 = เส้นเขียน 3 บรรทัด · ข้อความหลังชนิด = คำสั่งแทนค่าเริ่มต้น */
   const TT = { m: 'จับคู่โดยนำตัวอักษรมาเติมหน้าข้อที่สัมพันธ์กัน', c: 'ใส่ ✓ หน้าข้อที่ถูก และใส่ ✗ หน้าข้อที่ผิด', q: 'กา ✗ ทับหน้าคำตอบที่ถูกต้อง', f: 'เติมคำหรือข้อความลงในช่องว่าง', a: 'เขียนคำตอบ', s: 'นำคำในกรอบไปเขียนลงในตารางให้ถูกต้อง', o: 'ตอบคำถาม', w: 'เลือกคำในกรอบเติมลงในช่องว่าง' };
   function text(s, pre, src, base) {
     src.trim().split(/^# /m).filter(x => x.trim()).forEach(b => {
       const L = b.split('\n').map(x => x.trim()).filter(Boolean), [no, t, d, gg] = L[0].split('|').map(x => x.trim()), rv = [], P = [[]]; let c = null;
       L.slice(1).forEach(x => {
         if (x === '---') { P.push([]); c = null; } else if (x[0] === '>') rv.push(x.slice(1).trim());
-        else if (x[0] === '@') { const m = x.match(/^@([a-z])(\d*)\s*(.*)$/); c = { k: m[1], n: +m[2] || 0, t: m[3], L: [] }; P[P.length - 1].push(c); }
+        else if (x[0] === '@') { const m = x.match(/^@([a-z])(!?)(\d*)\s*(.*)$/); c = { k: m[1], keep: m[2], n: +m[3] || 0, t: m[4], L: [] }; P[P.length - 1].push(c); }
         else c.L.push(x);
       });
       const g = (no[0] === 'p' ? 'ป.' : 'ม.') + no[1], sp = x => x.split('|').map(y => y.trim());
       const w = { id: pre + '-' + no, s, g: gg || g, n: /^0/.test(gg || '') ? 1 : 2, t, d, big: /^p[123]/.test(no) };
       if (P.flat().every(c => 'op'.includes(c.k))) w.n = 1;
-      w.make = (R, K) => ({ review: rv.length ? rv : 0, pages: P.map(cs => cs.map(c => {
-        const T = c.t || TT[c.k], I = c.L.map(sp), n = I.length;
+      w.make = (R, K0) => ({ review: rv.length ? rv : 0, pages: P.map(cs => cs.map(c => {
+        const T = c.t || TT[c.k], I = c.L.map(sp), n = I.length, K = c.keep ? K0.keep : K0;
         if (c.k === 'm') return K.match(T, c.L.map(x => { const i = x.lastIndexOf(' = '); return [x.slice(0, i), x.slice(i + 3)]; }), n);
         if (c.k === 'c') return K.ck(T, c.L.map(x => [x.slice(1).trim(), x[0] === '+' ? 1 : 0]), n, { cols: c.n || 1 });
         if (c.k === 'q') return K.mc(T, I, n, { cols: c.n || 1 });
