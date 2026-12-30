@@ -10,7 +10,7 @@
 
 /* แถบบน */
 .look2 .top{padding-top:calc(18px + env(safe-area-inset-top));padding-bottom:70px}
-.look2 .cal-al:not([hidden])~.top{padding-top:18px}
+.look2 .cal-al:not([hidden])~.top{padding-top:calc(var(--calh) + 14px)}
 .look2 .top .wrap{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:16px;align-content:center;max-width:1240px}
 .look2 .top .school{display:contents}
 .look2 .top .school>div,.look2 .top:not(.fest) p{display:none}

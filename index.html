@@ -244,15 +244,17 @@ body.offline .off-note{display:block}
 @media(prefers-color-scheme:dark){.hc-b.on{background:#4a3508;color:#fde68a}.hc .ok,.hc-k .c1{color:#86efac}.hc .bad,.hc-k .c2{color:#fca5a5}.hc-k .c3{color:#93c5fd}.hc-k .c4{color:#fde047}.hc-m a,#hc-al .rk1{background:#5f1d1d;color:#fecaca}.hc-a a.pri{background:#15803d;border-color:#15803d}}
 /* ---------- ปฏิทินโรงเรียน (18 ธ.ค. 2569) ---------- */
 /* แถบเตือนบรรทัดเดียวบนสุด (30 ธ.ค. 2569) สลับทีละเรื่อง */
-.cal-al{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;border:0;background:#fde68a;color:#14231b;padding:calc(6px + env(safe-area-inset-top)) max(5vw,16px) 6px;font:16px/1.4 Sarabun,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+/* แถบเตือนโปร่งแสง ซ้อนบนแถบหัว เห็นสีธีมข้างหลัง (ครูขอ 30 ธ.ค. 2569) */
+:root{--calh:calc(46px + env(safe-area-inset-top))}
+.cal-al{display:flex;align-items:center;gap:8px;width:100%;height:var(--calh);margin:0 0 calc(-1*var(--calh));position:relative;z-index:2;border:0;border-bottom:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.13);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;padding:calc(4px + env(safe-area-inset-top)) max(5vw,16px) 4px;font:16px/1.4 Sarabun,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cal-al[hidden]{display:none}
-.cal-al:not([hidden])~.top{padding-top:clamp(22px,3.5vw,44px)}
-.cal-al:focus-visible{outline:3px solid #0f5132;outline-offset:-4px}
+.cal-al:not([hidden])~.top{padding-top:calc(var(--calh) + clamp(18px,2.6vw,34px))}
+.cal-al:focus-visible{outline:3px solid var(--gold);outline-offset:-4px}
 .cal-al>*{flex:none;white-space:nowrap}
-.cal-al .wh{font:600 14px Prompt,Sarabun,sans-serif;padding:1px 10px;border-radius:99px;background:#fff}
-.cal-al .wh.t{background:#14231b;color:#fde68a}
+.cal-al .wh{font:600 14px Prompt,Sarabun,sans-serif;padding:1px 10px;border-radius:99px;background:#fff;color:#14231b}
+.cal-al .wh.t{background:#fde68a}
 .cal-al .tx{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
-.cal-al .n{margin-left:auto;font-size:14px;color:#4a4120}
+.cal-al .n{margin-left:auto;font-size:14px}
 .cal-al.sw>:not(.bell):not(.n){animation:calIn .35s ease-out}
 @keyframes calIn{from{opacity:0;transform:translateY(8px)}}
 @media(prefers-reduced-motion:reduce){.cal-al.sw>*{animation:none!important}}
