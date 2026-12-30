@@ -173,6 +173,51 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 .off-note{display:none;text-align:center;background:#c2410c;color:#fff;padding:8px 16px;font-size:15px}
 body.offline .off-note{display:block}
 
+/* ---------- การ์ดแจ้งสองใบบนหน้าแรก: กำลังสอนตอนนี้ + ภาพรวมวันนี้ (30 ธ.ค. 2569 · แบบจาก Stitch) ---------- */
+.hc{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px;max-width:calc(1240px + 10vw);margin:calc(-1 * clamp(50px,7vw,80px)) auto 0;padding:0 max(5vw,16px)}
+.hc-c{display:flex;flex-direction:column;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(16px,2vw,24px);box-shadow:0 14px 34px -18px rgba(0,40,20,.45)}
+.hc-c[hidden],#hc-login[hidden]{display:none}
+#hc-now{border:2px solid var(--gold)}
+#dash{margin-top:0;gap:0}
+#hc-login.dash:not([hidden]){display:block;margin:0;padding:0;max-width:none}
+.hc-h{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 12px}
+.hc-b{font:600 14px/1.5 Sarabun,sans-serif;border-radius:99px;padding:3px 12px;background:var(--bg);color:var(--mute)}
+.hc-b.on{background:#fef3c7;color:#78350f}
+.hc-t{font-size:15px;font-weight:600;color:var(--mute);font-variant-numeric:tabular-nums}
+.hc h2{font-size:clamp(20px,2.2vw,26px);line-height:1.3}
+.hc-c p{margin:4px 0 0;color:var(--mute);font-size:16px;line-height:1.5}
+.hc .ok{color:#15803d;font-weight:600}.hc .bad{color:#dc2626;font-weight:600}
+.hc-s{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:2px 12px;background:var(--bg);border-radius:12px;padding:8px 12px;font-size:15px;font-weight:600}
+.hc-s span+span{color:var(--mute)}
+.hc-m{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:15px}
+.hc-m a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:99px;background:#fee2e2;color:#b91c1c;font-weight:600;text-decoration:none}
+.hc-a{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.hc-a:empty{display:none}
+.hc-a a{flex:0 1 auto;display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:12px;border:1px solid var(--line);color:var(--ink);text-decoration:none;font:600 16px Prompt,Sarabun,sans-serif}
+.hc-a a.pri{background:#0f5132;border-color:#0f5132;color:#fff}
+#hc-re{border:0;background:var(--bg);color:var(--ink);border-radius:12px;width:44px;height:44px;flex:none;font-size:20px;line-height:1;cursor:pointer}
+#hc-re:disabled{opacity:.5}
+.hc-r{display:block;width:100%;border:0;text-align:left;color:inherit;font:inherit;cursor:pointer;background:var(--bg);border-radius:16px;padding:12px}
+.hc-r .l{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:15px;color:var(--mute)}
+.hc-r .l b{font:700 22px/1.2 Prompt,Sarabun,sans-serif;color:var(--ink)}
+.hc-r .br{display:block;height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0}
+.hc-r .br i{display:block;height:100%;background:#16a34a}
+.hc-k{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;text-align:center}
+.hc-k span{background:var(--card);border-radius:10px;padding:5px 2px;font-size:13px;line-height:1.35;color:var(--mute)}
+.hc-k b{display:block;font:700 19px/1.25 Prompt,Sarabun,sans-serif}
+.hc-k .c1{color:#15803d}.hc-k .c2{color:#dc2626}.hc-k .c3{color:#1d4ed8}.hc-k .c4{color:#a16207}
+.hc-r small{display:block;margin-top:8px;font-size:13px;color:var(--mute)}
+#hc-al{display:flex;flex-direction:column;gap:8px;margin-top:auto}
+#hc-al:empty{display:none}
+#hc-al button{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;border:0;border-radius:12px;padding:6px 12px;background:var(--bg);color:var(--ink);font:600 15px/1.4 Sarabun,sans-serif;text-align:left;cursor:pointer}
+#hc-al .tx{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#hc-al .rk1{background:#fee2e2;color:#991b1b}
+#hc-al .rk1 b{background:#b91c1c;color:#fff;border-radius:99px;min-width:26px;padding:1px 8px;text-align:center}
+#r-d{scroll-margin-top:84px}
+.hc a:focus-visible,.hc button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){.hc{grid-template-columns:minmax(0,1fr);gap:12px}}
+@media(max-width:600px){.hc-a a{flex:1 1 auto;padding:0 12px}}
+@media(prefers-color-scheme:dark){.hc-b.on{background:#4a3508;color:#fde68a}.hc .ok,.hc-k .c1{color:#86efac}.hc .bad,.hc-k .c2{color:#fca5a5}.hc-k .c3{color:#93c5fd}.hc-k .c4{color:#fde047}.hc-m a,#hc-al .rk1{background:#5f1d1d;color:#fecaca}.hc-a a.pri{background:#15803d;border-color:#15803d}}
 /* ---------- ปฏิทินโรงเรียน (18 ธ.ค. 2569) ---------- */
 /* แถบเตือนบรรทัดเดียวบนสุด (30 ธ.ค. 2569) สลับทีละเรื่อง */
 .cal-al{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;border:0;background:#fde68a;color:#14231b;padding:calc(6px + env(safe-area-inset-top)) max(5vw,16px) 6px;font:16px/1.4 Sarabun,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -374,6 +419,15 @@ body.vmode>*:not(.view):not(script){display:none!important}
 </header>
 <script src="theme.js"></script>
 
+<section class="hc" id="hc" aria-label="คาบสอนตอนนี้และภาพรวมวันนี้">
+<div class="dash" id="hc-login" hidden></div>
+<article class="hc-c" id="hc-now" hidden></article>
+<article class="hc-c" id="hc-day">
+  <div class="hc-h" style="flex-wrap:nowrap"><div><h2>ภาพรวมวันนี้</h2><span class="hc-t" id="hc-at">กำลังโหลด…</span></div><button type="button" id="hc-re" aria-label="รีเฟรชข้อมูล">↻</button></div>
+  <button type="button" class="hc-r" id="hc-sum" aria-label="เปิดภาพรวมวันนี้ ดูรายห้อง"></button>
+  <div id="hc-al"></div>
+</article>
+</section>
 <section class="dash" id="dash">
 <details class="me" id="me-d"><summary><span id="me-sum">🔑 เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in" id="me"></div></details>
 <details id="d-d"><summary><span id="d-sum">📊 การมาเรียนวันนี้</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in">
@@ -545,7 +599,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
   const HOME_API = 'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec';
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
   const escH = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  let AUTH = LS.get('home_auth'), TTD = LS.get('home_tt'), LAST = null, meErr = '', meNote = '';
+  let AUTH = LS.get('home_auth'), TTD = LS.get('home_tt'), LAST = null, hcOn = false, dashErr = false, meErr = '', meNote = '';
   // ปฏิทินโรงเรียน: CAL = { events:[{id,a,b,t,k,nc,w,d,rm,by}] } จาก ?api=cal (ข้อมูลกลาง แท็บ "ปฏิทิน")
   let CAL = LS.get('home_cal'), calOff = false, DLAST = null;
   function evOn(iso) { return ((CAL && CAL.events) || []).filter(e => e.a <= iso && iso <= e.b); }
@@ -602,11 +656,13 @@ body.vmode>*:not(.view):not(script){display:none!important}
   const tMin = s => { const m = String(s || '').match(/(\d{1,2})[.:](\d{2})/g); return m ? m.map(x => { const [h, mm] = x.split(/[.:]/).map(Number); return h * 60 + mm; }) : null; };
   // เข้าระบบแล้ว → "คาบของฉันวันนี้" อยู่ในหน้า "ภาพรวมวันนี้" · ยังไม่เข้าระบบ → ช่องใส่ PIN อยู่หน้าแรก
   function placeMe() {
-    const me = document.getElementById('me-d'), tv = document.getElementById('tv-in'), dash = document.getElementById('dash');
+    const me = document.getElementById('me-d'), tv = document.getElementById('tv-in'), dash = document.getElementById('hc-login');
+    dash.hidden = !!AUTH;
     if (AUTH) { if (me.parentNode !== tv) tv.insertBefore(me, tv.firstChild); }
-    else if (me.parentNode !== dash) dash.appendChild(me);
+    else if (me.parentNode !== dash) { dash.appendChild(me); me.open = true; }
   }
   function todaySum() {
+    if (hcOn) renderCards();
     const t = id => { const e = document.getElementById(id); return e ? e.innerHTML.replace(/^\S+\s*/, '') : ''; };
     const parts = [];
     if (AUTH) parts.push(t('me-sum'));
@@ -689,10 +745,11 @@ body.vmode>*:not(.view):not(script){display:none!important}
     // ส่งวันที่ของเครื่องไปเสมอ → ได้ข้อมูล "วันนี้" จริง ๆ (ไม่ย้อนไปวันล่าสุดที่มีข้อมูล) และแคชฝั่งเซิร์ฟเวอร์แค่ 2 นาที
     fetch(DASH_API + '&date=' + (want || todayISO()), { cache: 'no-store' }).then(r => r.json()).then(x => {
       if (want !== DASH_DATE) return;   // เปลี่ยนวันระหว่างโหลด
+      dashErr = false;
       if (!want) LS.set('home_dash', x);
       renderDash(x);
     }).catch(() => {
-      $d('d-at').textContent = 'โหลดไม่สำเร็จ';
+      $d('d-at').textContent = 'โหลดไม่สำเร็จ'; dashErr = true; if (hcOn) renderCards();
       if (!$d('d-body').dataset.ok) $d('d-body').innerHTML = '<p class="dmsg">ดึงข้อมูลการเช็คชื่อไม่ได้ ลองกดรีเฟรชอีกครั้ง</p>';
     }).finally(() => { dashBusy = false; if (want !== DASH_DATE) loadDash(); });
   }
@@ -983,6 +1040,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     document.body.classList.toggle('vmode', !!on);
     Object.keys(VIEWS).forEach(k => { $d(VIEWS[k]).hidden = k !== on; });
     if (on) window.scrollTo(0, 0);
+    else if (DASH_DATE) $d('d-hist').click();   // กลับหน้าแรก → เลิกดูย้อนหลัง ให้การ์ดหน้าแรกเป็นของวันนี้
     if (on === 'cal') { renderCal(); renderForm(); loadCal(); }
     if (on === 'media') { renderMedia(); renderMForm(); loadMedia(); loadFb(); }
     if (on === 'affairs') { stuPushed = false; renderSa(); loadSa(); }
@@ -1003,10 +1061,107 @@ body.vmode>*:not(.view):not(script){display:none!important}
   $d('mv-back').addEventListener('click', closeView);
   $d('door-media').addEventListener('click', e => { e.preventDefault(); mSub = ''; mOnet = false; $d('md-q').value = ''; openView('media'); });
   window.addEventListener('hashchange', () => { if (!VIEWS[location.hash.slice(1)]) viewPushed = false; routeView(); });
+  /* ---------- การ์ดแจ้งสองใบบนหน้าแรก (30 ธ.ค. 2569) ----------
+   * ใบซ้าย: คาบที่กำลังสอน/คาบถัดไปของครูที่เข้าระบบ (ตารางสอน + เช็คแล้วหรือยัง) · ใบขวา: ยอดมาเรียนวันนี้ กลุ่มเสี่ยง ปฏิทิน
+   * ใช้ข้อมูลที่หน้าแรกโหลดอยู่แล้ว (TTD, LAST, RISK, CAL) ไม่เรียก API เพิ่ม · แสดงแต่จำนวน ไม่มีชื่อนักเรียน */
+  const hcPut = (el, h) => { if (el._h !== h) { el._h = h; el.innerHTML = h; } };
+  // วันหยุด/งดเช็คชื่อ = ไม่มีคาบสอน
+  const dayOff = iso => evOn(iso).filter(e => e.nc || e.k === 'วันหยุด')[0] || null;
+  // คาบของฉันในวันนั้น รวมชั้นที่เรียนด้วยกัน (เช่น ป.1+ป.2) เป็นคาบเดียว
+  function myPeriods(d) {
+    const by = {}, times = (TTD && TTD.times) || [];
+    ((TTD && TTD.rows) || []).filter(r => r.d === DAYS[d.getDay()] && mine(r.t)).sort((a, b) => a.p - b.p || a.c.localeCompare(b.c, 'th')).forEach(r => {
+      const p = Number(r.p), tm = times[p - 1] || '', t = tMin(tm);
+      if (!t) return;
+      const g = by[p] || (by[p] = { p, tm, a: t[0], b: t[1] || t[0] + 60, s: [], cls: [] });
+      if (!g.s.includes(r.s)) g.s.push(r.s);
+      if (!g.cls.includes(r.c)) g.cls.push(r.c);
+    });
+    return Object.values(by).sort((a, b) => a.a - b.a);
+  }
+  const hcName = g => escH(g.s.join(' / ')) + ' · ชั้น ' + escH(g.cls.join(' + '));
+  function nextTeach() {
+    for (let i = 1; i <= 21; i++) {
+      const d = new Date(); d.setDate(d.getDate() + i);
+      if (d.getDay() % 6 === 0 || dayOff(isoOf(d))) continue;
+      const g = myPeriods(d)[0];
+      if (g) return '<div class="hc-s"><span>คาบถัดไป: ' + (i === 1 ? 'พรุ่งนี้' : escH(thDate(isoOf(d)))) + ' คาบ ' + g.p + ' ' + hcName(g) + '</span><span>' + escH(g.tm) + ' น.</span></div>';
+    }
+    return '';
+  }
+  function hcNow() {
+    const el = $d('hc-now'); el.hidden = !AUTH;
+    if (!AUTH) return;
+    const now = new Date(), iso = isoOf(now), wk = now.getDay() % 6 === 0, off = dayOff(iso), nm = nowMin();
+    const head = (b, on, t) => '<div class="hc-h"><span class="hc-b' + (on ? ' on' : '') + '">' + b + '</span>' + (t ? '<span class="hc-t">' + escH(t) + '</span>' : '') + '</div>';
+    const sub = '<a href="sub/">หาครูสอนแทน</a>';
+    if (wk || off) {
+      hcPut(el, head(off ? '🚫 ' + (off.k === 'วันหยุด' ? 'วันหยุด' : 'งดเช็คชื่อ') : 'วันหยุด') + '<div><h2>' + (off ? escH(off.t) : 'วันนี้วัน' + DAYS[now.getDay()]) + '</h2><p>วันนี้ไม่ต้องเช็คชื่อ</p></div>' + nextTeach());
+      return;
+    }
+    if (!TTD) { hcPut(el, head('คาบสอนของฉัน') + '<p>กำลังโหลดตารางสอน…</p>'); return; }
+    const L = LAST && LAST.date === iso ? LAST : null, chk = (L && L.chk) || {};   // L = null: ยังไม่รู้ว่าเช็คหรือยัง จึงไม่เตือน
+    const P = myPeriods(now), done = (c, p) => p ? ((chk[c] || {}).p || []).includes(p) : !!(chk[c] || {}).h;
+    const link = (c, p, txt, cls) => { const q = p ? 'cls=' + encodeURIComponent(c) + '&p=' + p : 'type=h&cls=' + encodeURIComponent(c);
+      return '<a' + (cls ? ' class="' + cls + '"' : '') + ' target="_blank" rel="noopener" data-sso="' + escH(q) + '" href="' + escH(ssoUrl(LINKS.check, q)) + '">' + txt + '</a>'; };
+    const roll = c => { const x = L && (L.classes || []).find(k => k.c === c); if (!x || x.tot == null) return '';
+      return (x.src === 'เข้าแถว' ? 'เช้านี้' : 'จาก' + escH(x.src) + ' ') + 'มาเรียน ' + (x.ma + x.sai) + ' จาก ' + x.tot + ' คน' + (x.khad ? ' ขาด ' + x.khad : '') + (x.sick + x.kij ? ' ลา ' + (x.sick + x.kij) : ''); };
+    const stat = g => '<p>' + g.cls.map(c => (g.cls.length > 1 ? '<b>' + escH(c) + '</b> ' : '') + [L ? (done(c, g.p) ? '<span class="ok">✓ เช็คชื่อแล้ว</span>' : '<span class="bad">ยังไม่ได้เช็คชื่อ' + (g.p ? 'คาบนี้' : '') + '</span>') : '', g.p || (L && done(c, 0)) ? roll(c) : ''].filter(Boolean).join(' · ')).join('<br>') + '</p>';
+    const btns = g => g.cls.map(c => link(c, g.p, (L && done(c, g.p) ? 'ดูการเช็คชื่อ' : 'เช็คชื่อ' + (g.p ? 'คาบนี้' : 'ตอนเช้า')) + (g.cls.length > 1 ? ' ' + escH(c) : ''), L && done(c, g.p) ? '' : 'pri')).join('');
+    const strip = g => g ? '<div class="hc-s"><span>คาบถัดไป: คาบ ' + g.p + ' ' + hcName(g) + '</span><span>' + escH(g.tm) + ' น.</span></div>' : '';
+    const HR = myClasses(), cur = P.find(g => nm >= g.a && nm < g.b), next = P.find(g => g.a > nm), H = HR.length ? { p: 0, a: 480, b: 510, cls: HR } : null;
+    // คาบที่ผ่านไปแล้ววันนี้แต่ยังไม่ได้เช็ค
+    const miss = [];
+    if (L) {
+      if (H && nm >= H.b) H.cls.forEach(c => { if (!done(c, 0)) miss.push(link(c, 0, 'เข้าแถว ' + escH(c))); });
+      P.filter(g => g.b <= nm).forEach(g => g.cls.forEach(c => { if (!done(c, g.p)) miss.push(link(c, g.p, 'คาบ ' + g.p + ' ' + escH(c))); }));
+    }
+    const missH = miss.length ? '<div class="hc-m"><span class="bad">ยังไม่ได้เช็คชื่อ</span>' + miss.join('') + '</div>' : '';
+    let h;
+    if (cur) h = head('🕘 กำลังสอนตอนนี้', 1, 'คาบ ' + cur.p + ' · ' + cur.tm + ' น.') + '<div><h2>' + hcName(cur) + '</h2>' + stat(cur) + '</div>' + strip(next) + missH + '<div class="hc-a">' + btns(cur) + sub + '</div>';
+    else if (H && nm >= H.a && nm < H.b) h = head('🕗 เข้าแถวตอนนี้', 1, '08.00–08.30 น.') + '<div><h2>เช็คชื่อตอนเช้า · ชั้น ' + escH(HR.join(' + ')) + '</h2>' + stat(H) + '</div>' + strip(next) + '<div class="hc-a">' + btns(H) + sub + '</div>';
+    else if (next) { const w = next.a - nm;
+      h = head('คาบถัดไป' + (w <= 90 ? ' · อีก ' + w + ' นาที' : ''), w <= 10, 'คาบ ' + next.p + ' · ' + next.tm + ' น.') + '<div><h2>' + hcName(next) + '</h2><p>' + next.cls.map(c => { const r = roll(c); return r ? (next.cls.length > 1 ? '<b>' + escH(c) + '</b> ' : '') + r : ''; }).filter(Boolean).join('<br>') + '</p></div>' + strip(P[P.indexOf(next) + 1]).replace('คาบถัดไป:', 'ต่อด้วย:') + missH + '<div class="hc-a">' + sub + '</div>'; }
+    else h = head(P.length ? 'สอนครบแล้ววันนี้' : 'ไม่มีคาบสอน') + '<div><h2>' + (P.length ? 'วันนี้สอนครบ ' + P.length + ' คาบแล้ว' : 'วันนี้ไม่มีคาบสอนในตารางของคุณ') + '</h2>' + (L && !miss.length && (P.length || H) ? '<p class="ok">✓ เช็คชื่อครบแล้ว</p>' : '') + '</div>' + nextTeach() + missH;
+    hcPut(el, h);
+  }
+  function hcDay() {
+    const iso = todayISO(), L = LAST && LAST.date === iso ? LAST : null, off = dayOff(iso), wk = new Date().getDay() % 6 === 0, box = $d('hc-sum');
+    $d('hc-at').textContent = dashErr ? 'โหลดข้อมูลล่าสุดไม่สำเร็จ' : L ? 'ข้อมูล ณ ' + L.at + ' น.' : 'กำลังโหลด…';
+    if (L && L.sum.done) {
+      const S = L.sum, pr = S.ma + S.sai, q = pct(pr, S.tot);
+      hcPut(box, '<span class="l"><span>นักเรียนมาเรียน</span><b>' + q + '%</b></span><span class="br"><i style="width:' + q + '%"></i></span><span class="hc-k">'
+        + [['c1', pr, 'มาเรียน'], ['c2', S.khad, 'ขาด'], ['c3', S.sick + S.kij, 'ลา'], ['c4', S.sai, 'มาสาย']].map(k => '<span><b class="' + k[0] + '">' + k[1] + '</b>' + k[2] + '</span>').join('') + '</span>'
+        + '<small>' + (S.done < S.all ? 'นับจาก ' + S.done + ' ใน ' + S.all + ' ห้องที่เช็คชื่อแล้ว' : 'เช็คชื่อครบทั้ง ' + S.all + ' ห้องแล้ว') + ' · ดูรายห้อง ›</small>');
+    } else hcPut(box, '<span class="l"><span>' + (off ? '🚫 วันนี้งดเช็คชื่อ · ' + escH(off.t) : wk ? 'วันนี้วันหยุด ไม่มีการเช็คชื่อ' : L ? 'วันนี้ยังไม่มีห้องไหนเช็คชื่อ' : dashErr ? 'ดึงข้อมูลการเช็คชื่อไม่ได้ ลองกด ↻' : 'กำลังโหลดข้อมูลการเช็คชื่อ…') + '</span></span>');
+    let h = '';
+    if (AUTH && RISK) {
+      const my = myClasses(), m = riskMine && my.length, li = RISK.list.filter(p => !m || my.includes(p.c)), nr = li.filter(p => p.lv === 'r').length, ny = li.length - nr, wh = m ? ' (ห้องของฉัน)' : '';
+      h += nr ? '<button type="button" class="rk1" data-go="risk"><span aria-hidden="true">⚠️</span><span class="tx">เสี่ยงเวลาเรียนไม่พอ' + wh + '</span><b>' + nr + '</b></button>'
+        : '<button type="button" data-go="risk"><span aria-hidden="true">' + (ny ? '👀' : '✅') + '</span><span class="tx">' + (ny ? 'เฝ้าระวังเวลาเรียน ' + ny + ' คน' : 'ไม่มีนักเรียนเสี่ยงเวลาเรียน') + wh + '</span><span aria-hidden="true">›</span></button>';
+    }
+    // กิจกรรมถัดไปที่ยังไม่ขึ้นแถบเหลืองบนสุด (ไม่ให้ซ้ำกัน)
+    const nx = calOff ? null : calEv().filter(e => e.a > iso && !alList.includes(e)).sort((a, b) => a.a < b.a ? -1 : 1)[0];
+    if (nx) h += '<button type="button" data-go="cal" data-d="' + escH(nx.a) + '"><span aria-hidden="true">🗓️</span><span class="tx">' + dShort(nx.a) + ': ' + escH(nx.t) + (nx.w ? ' (' + escH(nx.w) + ')' : '') + '</span><span aria-hidden="true">›</span></button>';
+    hcPut($d('hc-al'), h);
+  }
+  function renderCards() { hcNow(); hcDay(); }
+  $d('hc-sum').addEventListener('click', () => openView('today'));
+  $d('hc-al').addEventListener('click', e => {
+    const b = e.target.closest('[data-go]'); if (!b) return;
+    if (b.dataset.go === 'cal') { calSel = b.dataset.d; calMon = calSel.slice(0, 7); openCal(); return; }
+    openView('today'); setTimeout(() => { $d('r-d').open = true; $d('r-d').scrollIntoView(); }, 200);
+  });
+  $d('hc-re').addEventListener('click', () => {
+    const b = $d('hc-re'); b.disabled = true; setTimeout(() => { b.disabled = false; }, 3000);
+    $d('hc-at').textContent = 'กำลังโหลด…'; loadDash(); loadMine(); loadCal(); if (AUTH) loadRisk(true);
+  });
+  setInterval(() => { if (!document.hidden) renderCards(); }, 30000);
+  hcOn = true;
   // สรุปบนการ์ด "ภาพรวมวันนี้" ตามตัวเลขล่าสุด
   { const mo = new MutationObserver(todaySum); ['me-sum', 'd-sum', 'r-sum'].forEach(id => mo.observe($d(id), { childList: true, characterData: true, subtree: true })); mo.observe($d('r-d'), { attributes: true, attributeFilter: ['hidden'] }); }
   todaySum();
-  if (CAL) { renderAlert(); renderCal(); }
+  if (CAL) { renderAlert(); renderCal(); renderCards(); }
   loadCal();
   setInterval(() => { if (!document.hidden) loadCal(); }, 600000);
   document.addEventListener('visibilitychange', () => { if (!document.hidden) { renderAlert(); loadCal(); } });
