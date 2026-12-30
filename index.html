@@ -354,6 +354,9 @@ body.vmode>*:not(.view):not(script){display:none!important}
 .fb-r small{color:var(--mute);font-size:13px;display:block}
 .fb-r.ok>div{opacity:.7}
 .md-it .by{font-size:12px;color:var(--mute);margin-top:4px}
+/* ---------- ใบงาน (30 ธ.ค. 2569) หน้าแยก sheet/ ---------- */
+.d10 .art{background:#fae8ff}.d10 .go{background:#a21caf}
+@media(prefers-color-scheme:dark){.d10 .art{background:#3b0a45}}
 /* ---------- เกียรติบัตร (30 ธ.ค. 2569) หน้าแยก cert/ ---------- */
 .d9 .art{background:#cffafe}.d9 .go{background:#0e7490}
 @media(prefers-color-scheme:dark){.d9 .art{background:#0b2f38}}
@@ -556,6 +559,13 @@ body.vmode>*:not(.view):not(script){display:none!important}
     <p id="media-sum">รวมลิงก์สื่อการสอนของครูทุกคน</p></div>
     <ul><li>ครูเพิ่มลิงก์สื่อเองได้ (เว็บ วิดีโอ สไลด์ ใบงาน)</li><li>ค้นหาตามวิชา/ชั้น เปิดบนจอทีวีได้ทันที</li><li>ส่งลิงก์ให้นักเรียนทาง LINE</li></ul>
     <span class="go">เปิดคลังสื่อ <span aria-hidden="true">→</span></span>
+  </a>
+  <a class="door d10" id="door-sheet" href="sheet/">
+    <div class="art"><img src="icons/fn/sheet.webp" alt="" width="122" height="122"></div>
+    <div class="t"><h2>ใบงาน</h2>
+    <p>แบบฝึกหัดพร้อมพิมพ์ให้นักเรียนทำ</p></div>
+    <ul><li>พิมพ์ลงกระดาษ A4 ได้ทันที</li><li>เรื่องละ 4 ชุด ตัวเลขต่างกัน กันลอก</li><li>มีเฉลยสำหรับครู</li></ul>
+    <span class="go">เปิดใบงาน <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d8" id="door-aff" href="#affairs">
     <div class="art"><img src="icons/fn/aff.webp" alt="" width="122" height="122"></div>
