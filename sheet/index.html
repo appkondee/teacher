@@ -31,6 +31,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .ch{display:flex;flex-wrap:wrap;gap:6px}
 .ch button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:46px;min-width:46px;padding:0 14px;font-weight:600;font-size:16px}
 .ch button.on{background:var(--btn);border-color:var(--btn);color:#fff}
+.sbj{flex-basis:100%}@media(max-width:600px){.sbj{flex-wrap:nowrap;overflow-x:auto;margin:0 -10px;padding:0 10px 4px}.sbj button{white-space:nowrap;flex:none}}
 .sj{font-size:19px;font-weight:600;margin:18px 0 10px}
 .gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;display:flex;flex-direction:column}
@@ -71,8 +72,8 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .rv{border:.3mm solid #000;border-radius:2mm;padding:1.6mm 3mm;margin-top:3mm;font-size:4.2mm;line-height:1.5;flex:none}
 .a4 section{display:flex;flex-direction:column;min-height:0;margin-top:3.2mm}
 .a4 h4{margin:0 0 1.2mm;font-weight:600;font-size:4.7mm;line-height:1.4;flex:none}
-.a4 h4 b{background:#000;color:#fff;border-radius:1mm;padding:.2mm 2mm;margin-right:1mm;font-weight:600}
-.a4 h4 small{font-size:4mm;font-weight:400}
+.a4 h4>b:first-child{background:#000;color:#fff;border-radius:1mm;padding:.2mm 2mm;margin-right:1mm;font-weight:600}
+.a4 h4 small{white-space:nowrap;font-size:4mm;font-weight:400}
 .a4 ol{list-style:none;margin:0;padding:0;display:grid;gap:0 7mm;grid-auto-rows:1fr;flex:1}
 .mk{display:inline-block;width:.95em;height:.95em;vertical-align:-.12em;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .a4 li{display:grid;grid-template-columns:8.5mm minmax(0,1fr);align-content:start;align-items:baseline;padding-top:.8mm;font-size:4.9mm;line-height:1.5}
@@ -85,6 +86,15 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .a4 .ck{display:grid;margin:0;cursor:auto;align-items:stretch}
 .a4 .ck .n::before{content:'';display:inline-block;width:8.5mm;border-bottom:.3mm dotted #333;margin-right:2mm}
 .a4 .sm li{font-size:4.5mm}.a4 .sm{column-gap:4mm}.a4 .sm .op{margin:0 .13em}
+.a4 .bl{height:1em}
+.a4 .an{min-width:14mm}.a4 li .q{line-height:1.5}.a4 ol.an .q{display:flex;flex-wrap:wrap}.a4 ol.an{min-width:0}.a4 ol.an .q .an{flex:1;margin-left:1.5mm}
+.a4 .cc{display:grid;gap:0 3mm}.a4 .cc span{padding-left:5.2mm;text-indent:-5.2mm}
+.a4 .mt{display:grid;grid-template-columns:1.6fr 1fr;gap:0 5mm;flex:1}.a4 .mt li{align-content:center}
+.a4 .wb{border:.3mm solid #000;border-radius:2mm;padding:1mm 3mm;display:flex;flex-wrap:wrap;gap:0 6mm;justify-content:center;font-size:4.9mm;margin-bottom:1.5mm;flex:none}
+.a4 .tb{border-collapse:collapse;width:100%;font-size:4.5mm;flex:none}.a4 .tb th,.a4 .tb td{border:.3mm solid #000;padding:.9mm 2mm;text-align:center;font-weight:400}.a4 .tb th{font-weight:600;background:#eee}.a4 .tb .l{text-align:left}.a4 .so{table-layout:fixed;flex:1 0 auto}.a4 ol.mc{grid-auto-rows:auto;align-content:space-between}
+.a4 .ps{border:.3mm solid #000;border-radius:2mm;padding:2mm 4mm;font-size:4.8mm;line-height:1.65;display:block;max-width:none;margin:0}.a4 .ps p{margin:0;text-indent:10mm}
+.a4 .pic{display:block;margin:1mm auto;flex:none}.a4 .hw{display:grid;grid-template-columns:auto 1fr;gap:0 8mm;align-items:center}.a4 .hw ol{grid-auto-rows:9.5mm}
+.a4 .nt{height:8mm;vertical-align:-2mm}
 .a4 .ln{grid-column:2;align-self:stretch;display:flex;flex-direction:column}
 .a4 .ln i{display:block;border-bottom:.3mm dotted #555;height:7.2mm}
 .a4 .wf{grid-template-columns:8.5mm minmax(0,1fr) 50mm;align-items:start}
@@ -120,6 +130,15 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 <script src="ws.js"></script>
 <script src="math/mono-add.js"></script>
 <script src="math/poly-add.js"></script>
+<script src="data/thai.js"></script>
+<script src="data/math.js"></script>
+<script src="data/sci.js"></script>
+<script src="data/social.js"></script>
+<script src="data/health.js"></script>
+<script src="data/art.js"></script>
+<script src="data/work.js"></script>
+<script src="data/eng.js"></script>
+<script src="data/act.js"></script>
 <script>
 (() => {
   const $ = i => document.getElementById(i), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -129,6 +148,8 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
   let links = pick(LS.get('home_media')), sub = '', q = '', cur = '', on = ['ก'], key = teacher;
   // ใบงานที่ครูเพิ่มเป็นลิงก์ในคลังสื่อ (ประเภท "ใบงาน") นำมาแสดงรวมที่นี่ด้วย
   function pick(m) { return ((m && m.items) || []).filter(x => x.k === 'ใบงาน' && /^https:\/\//.test(x.u)); }
+  const SJ = ['ภาษาไทย', 'คณิตศาสตร์', 'วิทยาศาสตร์และเทคโนโลยี', 'สังคมศึกษา ศาสนาและวัฒนธรรม', 'สุขศึกษาและพลศึกษา', 'ศิลปะ', 'การงานอาชีพ', 'ภาษาต่างประเทศ', 'กิจกรรมพัฒนาผู้เรียน'];
+  const rk = s => { const i = SJ.indexOf(s); return i < 0 ? 99 : i; }, bySubj = (a, b) => rk(a) - rk(b);
   const all = () => WS.LIST.map(w => ({ id: w.id, s: w.s, g: w.g, t: w.t, d: w.d, w })).concat(links.map(x => ({ s: x.s || 'อื่น ๆ', g: x.g, t: x.t, d: x.d, u: x.u })));
 
   function fit() {
@@ -136,10 +157,10 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
   }
   function list() {
     $('hh').textContent = 'ใบงาน'; $('bkt').textContent = 'หน้าแรก'; $('bk').href = '../';
-    const A = all(), subs = [...new Set(A.map(x => x.s))];
+    const A = all(), subs = [...new Set(A.map(x => x.s))].sort(bySubj);
     if (!subs.includes(sub)) sub = '';
     $('app').innerHTML = '<div class="bar"><input id="q" type="search" placeholder="ค้นหาเรื่อง วิชา หรือชั้น" aria-label="ค้นหาใบงาน">' +
-      (subs.length > 1 ? '<div class="ch">' + ['', ...subs].map(s => '<button type="button" data-s="' + esc(s) + '"' + (s === sub ? ' class="on"' : '') + '>' + (s ? esc(s) : 'ทุกวิชา') + '</button>').join('') + '</div>' : '') + '</div><div id="ls"></div>' +
+      (subs.length > 1 ? '<div class="ch sbj">' + ['', ...subs].map(s => '<button type="button" data-s="' + esc(s) + '"' + (s === sub ? ' class="on"' : '') + '>' + (s ? esc(s) : 'ทุกวิชา') + '</button>').join('') + '</div>' : '') + '</div><div id="ls"></div>' +
       '<p class="mu">มีใบงานของตัวเองอยู่แล้ว เพิ่มลิงก์ได้ที่ <a href="../#media">สื่อการสอน</a> แล้วเลือกประเภท “ใบงาน” จะมาแสดงที่หน้านี้ด้วย</p>';
     $('q').value = q; $('q').oninput = e => { q = e.target.value; cards(); };
     document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sub = b.dataset.s; list(); });
@@ -147,7 +168,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
   }
   function cards() {
     const k = q.trim().toLowerCase(), A = all().filter(x => (!sub || x.s === sub) && (!k || [x.t, x.s, x.g, x.d].join(' ').toLowerCase().includes(k)));
-    $('ls').innerHTML = [...new Set(A.map(x => x.s))].map(s => '<h2 class="sj">' + esc(s) + '</h2><div class="gd">' + A.filter(x => x.s === s).map(x =>
+    $('ls').innerHTML = [...new Set(A.map(x => x.s))].sort(bySubj).map(s => '<h2 class="sj">' + esc(s) + '</h2><div class="gd">' + A.filter(x => x.s === s).map(x =>
       '<a class="it" ' + (x.w ? 'href="#' + x.id + '"' : 'href="' + esc(x.u) + '" target="_blank" rel="noopener"') + '>' +
       (x.w ? '<div class="th" aria-hidden="true"><div class="pv">' + first(x.w) + '</div></div>' : '<div class="th em" aria-hidden="true">📝</div>') +
       '<div class="t"><h2>' + esc(x.t) + '</h2><p>' + esc([x.g, x.d].filter(Boolean).join(' · ')) + '</p></div></a>').join('') + '</div>').join('') || '<p class="mu">ไม่พบใบงานที่ค้นหา</p>';
@@ -157,16 +178,16 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
   function show(w) {
     $('hh').textContent = w.t; $('bkt').textContent = 'ใบงาน'; $('bk').href = '#';
     $('app').innerHTML = '<div class="two"><div class="card"><h2>' + esc(w.t) + '</h2><p class="mu" style="margin:2px 0 0">' + esc(w.s + ' · ' + w.g) + '</p>' +
-      '<span class="lb">ชุดโจทย์<small>แต่ละชุดตัวเลขต่างกัน เลือกได้หลายชุด</small></span><div class="ch">' + WS.SETS.map(s => '<button type="button" data-n="' + s + '" aria-pressed="' + on.includes(s) + '"' + (on.includes(s) ? ' class="on"' : '') + '>' + s + '</button>').join('') + '</div>' +
-      (teacher ? '<label class="ck"><input type="checkbox" id="ky"' + (key ? ' checked' : '') + '> พิมพ์เฉลยต่อท้าย</label>' : '<p class="mu" style="margin-top:12px">เฉลยแสดงเมื่อครู<a href="../">เข้าระบบ</a>แล้ว</p>') +
-      '<button type="button" class="pri" id="go"></button><p class="mu" style="margin-top:10px">พิมพ์สองหน้าได้ใบงานชุดละ 1 แผ่นพอดี ตั้งจำนวนสำเนาในหน้าต่างพิมพ์</p></div><div class="ps" id="ps"></div></div>';
+      (WS.setsOf(w).length > 1 ? '<span class="lb">ชุดโจทย์<small>แต่ละชุดโจทย์หรือลำดับข้อต่างกัน เลือกได้หลายชุด</small></span>' : '') + '<div class="ch"' + (WS.setsOf(w).length > 1 ? '' : ' hidden') + '>' + WS.setsOf(w).map(s => '<button type="button" data-n="' + s + '" aria-pressed="' + on.includes(s) + '"' + (on.includes(s) ? ' class="on"' : '') + '>' + s + '</button>').join('') + '</div>' +
+      (!WS.total(WS.build(w, 'ก')) ? '' : teacher ? '<label class="ck"><input type="checkbox" id="ky"' + (key ? ' checked' : '') + '> พิมพ์เฉลยต่อท้าย</label>' : '<p class="mu" style="margin-top:12px">เฉลยแสดงเมื่อครู<a href="../">เข้าระบบ</a>แล้ว</p>') +
+      '<button type="button" class="pri" id="go"></button><p class="mu" style="margin-top:10px">' + (WS.build(w, 'ก').pages.length > 1 ? 'พิมพ์สองหน้าได้ใบงานชุดละ 1 แผ่นพอดี ' : '') + 'ตั้งจำนวนสำเนาในหน้าต่างพิมพ์</p></div><div class="ps" id="ps"></div></div>';
     document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const s = b.dataset.n; on = on.includes(s) ? (on.length > 1 ? on.filter(x => x !== s) : on) : WS.SETS.filter(x => x === s || on.includes(x)); show(w); });
     if ($('ky')) $('ky').onchange = e => { key = e.target.checked; draw(w); };
     $('go').onclick = () => go(w);
     draw(w);
   }
   // เรียง: ใบงานทุกชุดก่อน (หน้า-หลังอยู่แผ่นเดียวกัน) แล้วเฉลยรวมไว้ท้าย
-  const sheets = w => on.flatMap(s => WS.pages(w, s)).concat(teacher && key ? on.map(s => WS.keyPage(w, s)) : []);
+  const sheets = w => on.flatMap(s => WS.pages(w, s)).concat(teacher && key && WS.total(WS.build(w, 'ก')) ? on.map(s => WS.keyPage(w, s)) : []);
   function draw(w) {
     const P = sheets(w); $('go').textContent = 'พิมพ์ ' + P.length + ' หน้า';
     $('ps').innerHTML = P.map(p => '<div class="pv">' + p + '</div>').join(''); fit();
@@ -181,7 +202,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
     } finally { b.disabled = false; setTimeout(() => { document.title = t; }, 1000); }
   }
   function route() {
-    const w = WS.LIST.find(x => '#' + x.id === location.hash); if (!w || w.id !== cur) scrollTo(0, 0); cur = w ? w.id : '';
+    const w = WS.LIST.find(x => '#' + x.id === location.hash); if (!w || w.id !== cur) { scrollTo(0, 0); on = ['ก']; } cur = w ? w.id : '';
     w ? show(w) : list();
   }
   addEventListener('hashchange', route); addEventListener('resize', fit); route();

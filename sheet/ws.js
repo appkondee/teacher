@@ -48,14 +48,36 @@
     return out;
   }
   const MARK = d => '<svg class="mk" viewBox="0 0 20 20"><path d="' + d + '"/></svg>', OK = MARK('M3 11l5 5L17 4'), NO = MARK('M4 4l12 12M16 4L4 16');
-  const tx = s => String(s).replace(/✓/g, OK).replace(/✗/g, NO).replace(/\$([^$]+)\$/g, (_, m) => '<span class="m">' + math(m) + '</span>');
+  const tx = s => String(s).replace(/_{3,}/g, m => '<u class="bl" style="width:' + m.length * 4 + 'mm"></u>').replace(/✓/g, OK).replace(/✗/g, NO).replace(/\$([^$]+)\$/g, (_, m) => '<span class="m">' + math(m) + '</span>');
   /* ---------- หน้ากระดาษ A4 ---------- */
-  function build(w, set) { return w.make(rng(w.id + (w.v || '') + '|' + set)); }
+  /* ---------- ตัวช่วยเขียนโจทย์แบบคลังข้อ (วิชาที่ไม่ใช่การคำนวณ) ----------
+   * mc ข้อละ [โจทย์, ตัวเลือกถูก, ผิด, ผิด, ผิด] · match/an ข้อละ [โจทย์, คำตอบ] · ck ข้อละ [โจทย์, 1/0]
+   * sort {หัวตาราง: [คำ..]} · open [[โจทย์, แนวคำตอบ]] · hide = ข้อที่ช่องตอบอยู่ในรูป/ตาราง (pre) */
+  const AB = [...'กขคงจฉชซฌญฎฏฐฑฒ'];
+  function kit(w, set, R) {
+    const si = SETS.indexOf(set); let k = 0;
+    const take = (pool, n) => { const a = rng(w.id + '|คลัง' + (k++)).shuffle(pool); n = Math.min(n, a.length); return R.shuffle(Array.from({ length: n }, (_, i) => a[(si * n + i) % a.length])); };
+    const P = (t, pt, items, o) => Object.assign({ t, pt, items, auto: 1 }, o);
+    return { take, si,
+      mc: (t, pool, n, o) => P(t, 1, take(pool, n).map(([q, ...c]) => { const s = o && o.keep ? c : R.shuffle(c); return { q, c: s, a: AB[s.indexOf(c[0])] + '. ' + c[0] }; }), Object.assign({ k: 'mc', cols: 1 }, o)),
+      an: (t, pool, n, o) => P(t, 1, take(pool, n).map(([q, a]) => ({ q, a })), Object.assign({ k: 'an' }, o)),
+      fill: (t, pool, n, o) => P(t, 1, take(pool, n).map(([q, a]) => ({ q, a })), Object.assign({ cols: 1 }, o)),
+      ck: (t, pool, n, o) => P(t, 1, take(pool, n).map(([q, y]) => ({ q, a: y ? '✓' : '✗' })), Object.assign({ k: 'ck', cols: 1, kc: 10 }, o)),
+      match: (t, pool, n, o) => { const x = take(pool, n), rest = pool.filter(p => !x.includes(p) && !x.some(z => z[1] === p[1])), ex = R.shuffle(rest).slice(0, (o && o.extra) || 0), ro = R.shuffle([...new Set(x.concat(ex).map(z => z[1]))]);
+        return P(t, 1, x.map(([q, a]) => ({ q, a: AB[ro.indexOf(a)] + '. ' + a })), Object.assign({ k: 'match', right: ro }, o)); },
+      sort: (t, G, n, o) => { const hs = Object.keys(G), it = hs.flatMap(h => take(G[h], n).map(q => ({ q, h }))); return P(t, 1, R.shuffle(it).map(x => ({ q: x.q, a: x.h })), Object.assign({ k: 'sort', heads: hs }, o)); },
+      open: (t, qs, lines, pt, o) => P(t, pt, qs.map(([q, a]) => ({ q, a: a || 'พิจารณาตามคำตอบของนักเรียน' })), Object.assign({ cols: 1, kc: 1, lines }, o)),
+      hide: (t, pre, ans, o) => P(t, 1, ans.map(a => ({ q: '', a })), Object.assign({ k: 'hide', pre }, o)),
+      raw: (t, pre, o) => P(t, 0, [], Object.assign({ k: 'hide', pre }, o)) };
+  }
+  function build(w, set) { const R = rng(w.id + (w.v || '') + '|' + set); return w.make(R, kit(w, set, R), SETS.indexOf(set)); }
+  const setsOf = w => SETS.slice(0, w.n || 4);
+  const len = s => String(s).replace(/<[^>]+>|\$|[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e{}^\\]/g, '').length;
   function total(D) { return D.pages.flat().reduce((s, p) => s + p.items.length * p.pt, 0); }
   function head(w, set, D, no, of) {
-    if (no > 1) return '<div class="hd2"><span>' + w.t + ' <b>ชุด ' + set + '</b></span><span>ชื่อ <u style="width:62mm"></u> เลขที่ <u style="width:12mm"></u></span></div>';
-    return '<div class="hd"><img src="../icons/logo.png" alt=""><div class="ti"><small>ใบงาน วิชา' + w.s + ' · ' + w.g + '</small><b>' + w.t + '</b></div>' +
-      '<div class="sc"><span>ชุด ' + set + '</span><div>ได้ <u></u> / ' + total(D) + '</div></div></div>' +
+    if (no > 1) return '<div class="hd2"><span>' + w.t + (total(D) ? ' <b>ชุด ' + set + '</b>' : '') + '</span><span>ชื่อ <u style="width:62mm"></u> เลขที่ <u style="width:12mm"></u></span></div>';
+    return '<div class="hd"><img src="../icons/logo.png" alt=""><div class="ti"><small>ใบงาน ' + (/^กิจกรรม/.test(w.s) ? '' : 'วิชา') + w.s + ' · ' + w.g + '</small><b>' + w.t + '</b></div>' +
+      (total(D) ? '<div class="sc"><span>ชุด ' + set + '</span><div>ได้ <u></u> / ' + total(D) + '</div></div>' : '') + '</div>' +
       '<div class="nm"><span class="gr">ชื่อ <u></u></span><span>ชั้น <u style="width:18mm"></u></span><span>เลขที่ <u style="width:13mm"></u></span><span>วันที่ <u style="width:36mm"></u></span></div>';
   }
   function pages(w, set) {   // ใบงานสำหรับนักเรียน
@@ -64,20 +86,27 @@
       (i === 0 && D.review ? '<div class="rv"><b>ทบทวน</b>' + D.review.map(x => '<div>' + tx(x) + '</div>').join('') + '</div>' : '') +
       ps.map(p => {
         const c = p.cols || 2, n = Math.ceil(p.items.length / c); part++;
-        return '<section style="flex:' + (n * p.h) + ' 1 0"><h4><b>ตอนที่ ' + part + '</b> ' + tx(p.t) + ' <small>(ข้อละ ' + p.pt + ' คะแนน)</small></h4>' +
-          '<ol class="' + (p.k || '') + '" style="grid-template-columns:repeat(' + c + ',1fr)">' +
-          p.items.map((q, j) => '<li' + (q.fig ? ' class="wf"' : '') + '><span class="n">' + (j + 1) + '.</span><div class="q">' + tx(q.q) +
-            (p.k === 'eq' ? ' <span class="m"><span class="op">=</span></span><u class="an"></u>' : '') + '</div>' + (q.fig || '') +
-            (p.lines ? '<div class="ln">' + '<i></i>'.repeat(p.lines) + '</div>' : '') + '</li>').join('') + '</ol></section>';
+        const pts = p.pt ? ' <small>(ข้อละ ' + p.pt + ' คะแนน)</small>' : '';
+        const h4 = '<h4><b>ตอนที่ ' + part + '</b> ' + tx(p.t) + pts + '</h4>' + (p.box ? '<div class="wb">' + p.box.map(x => '<span>' + tx(x) + '</span>').join('') + '</div>' : '') + (p.pre || '');
+        const sec = x => '<section style="flex:' + (p.auto ? (p.g || n + (p.lines || 0)) + ' 0 auto' : n * p.h + ' 1 0') + '">' + h4 + x + '</section>';
+        if (p.k === 'hide') return sec('');
+        if (p.k === 'sort') return sec('<div class="wb">' + p.items.map(q => '<span>' + tx(q.q) + '</span>').join('') + '</div><table class="tb so"><thead><tr>' + p.heads.map(h => '<th>' + tx(h) + '</th>').join('') + '</tr></thead><tbody><tr style="height:' + (p.th || Math.ceil(p.items.length / p.heads.length) * 8 + 4) + 'mm">' + '<td></td>'.repeat(p.heads.length) + '</tr></tbody></table>');
+        if (p.k === 'match') return sec('<div class="mt"><ol class="ck" style="grid-template-columns:1fr">' + p.items.map((q, j) => '<li><span class="n">' + (j + 1) + '.</span><div class="q">' + tx(q.q) + '</div></li>').join('') + '</ol><ol style="grid-template-columns:1fr">' + p.right.map((x, j) => '<li><span class="n">' + AB[j] + '.</span><div class="q">' + tx(x) + '</div></li>').join('') + '</ol></div>');
+        const ccOf = q => { const need = Math.max(...q.c.map(len)) * 2.5 + (q.c.length === 3 ? 7 : 9), wd = 182 / c - 9; if (q.c.length === 3) return need * 3 <= wd ? 3 : 1; return need * 4 <= wd ? 4 : need * 2 <= wd ? 2 : 1; };
+        return sec('<ol class="' + (p.k || '') + '" style="grid-template-columns:repeat(' + c + ',1fr)">' +
+          p.items.map((q, j) => '<li' + (q.fig ? ' class="wf"' : '') + '><span class="n">' + (j + 1) + '.</span><div class="q">' + (p.k === 'an' ? '<span>' + tx(q.q) + '</span>' : tx(q.q)) +
+            (p.k === 'eq' ? ' <span class="m"><span class="op">=</span></span><u class="an"></u>' : p.k === 'an' ? ' <u class="an"></u>' : '') +
+            (q.c ? '<div class="cc" style="grid-template-columns:repeat(' + ccOf(q) + ',1fr)">' + q.c.map((x, m) => '<span>' + AB[m] + '. ' + tx(x) + '</span>').join('') + '</div>' : '') + '</div>' + (q.fig || '') +
+            (p.lines ? '<div class="ln">' + '<i></i>'.repeat(p.lines) + '</div>' : '') + '</li>').join('') + '</ol>');
       }).join('') +
       '<div class="ft"><span>โรงเรียนบ้านห้วยสะแก</span><span>หน้า ' + (i + 1) + '/' + D.pages.length + '</span></div></div>');
   }
   function keyPage(w, set) {   // เฉลย 1 หน้า
     const D = build(w, set);
     return '<div class="a4 key"><div class="hd"><img src="../icons/logo.png" alt=""><div class="ti"><small>เฉลยสำหรับครู · ' + w.s + ' · ' + w.g + '</small><b>' + w.t + '</b></div><div class="sc"><span>ชุด ' + set + '</span><div>เต็ม ' + total(D) + '</div></div></div>' +
-      D.pages.flat().map((p, i) => '<section><h4><b>ตอนที่ ' + (i + 1) + '</b> <small>(ข้อละ ' + p.pt + ' คะแนน)</small></h4><ol style="grid-template-columns:repeat(' + (p.kc || 2) + ',1fr)">' +
-        p.items.map((q, j) => '<li><span class="n">' + (j + 1) + '.</span><div class="q">' + tx(q.a) + '</div></li>').join('') + '</ol></section>').join('') +
+      D.pages.flat().map((p, i) => p.pt ? '<section><h4><b>ตอนที่ ' + (i + 1) + '</b> <small>(ข้อละ ' + p.pt + ' คะแนน)</small></h4><ol style="grid-template-columns:repeat(' + (p.k === 'sort' ? 1 : p.kc || 2) + ',1fr)">' +
+        (p.k === 'sort' ? p.heads.map(h => ({ h, a: '<b>' + h.replace(/ตะวันออก<br>/, 'ตะวันออก').replace(/<br>/g, ' ') + '</b> : ' + p.items.filter(q => q.a === h).map(q => q.q).join(', ') })) : p.items).map((q, j) => '<li><span class="n">' + (j + 1) + '.</span><div class="q">' + tx(q.a) + '</div></li>').join('') + '</ol></section>' : '').join('') +
       '<div class="ft"><span>โรงเรียนบ้านห้วยสะแก</span><span>เฉลย ชุด ' + set + '</span></div></div>';
   }
-  G.WS = { LIST, SETS, add: w => LIST.push(w), rng, sum, neg, term, poly, par, math, tx, build, total, pages, keyPage };
+  G.WS = { LIST, SETS, add: w => LIST.push(w), rng, sum, neg, term, poly, par, math, tx, build, setsOf, total, pages, keyPage };
 })(typeof window !== 'undefined' ? window : globalThis);
