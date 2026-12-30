@@ -93,7 +93,7 @@
         if (p.k === 'hide') return sec('');
         if (p.k === 'sort') return sec('<div class="wb">' + p.items.map(q => '<span>' + tx(q.q) + '</span>').join('') + '</div><table class="tb so"><thead><tr>' + p.heads.map(h => '<th>' + tx(h) + '</th>').join('') + '</tr></thead><tbody><tr style="height:' + (p.th || Math.ceil(p.items.length / p.heads.length) * 8 + 4) + 'mm">' + '<td></td>'.repeat(p.heads.length) + '</tr></tbody></table>');
         if (p.k === 'match') return sec('<div class="mt"><ol class="ck" style="grid-template-columns:1fr">' + p.items.map((q, j) => '<li><span class="n">' + (j + 1) + '.</span><div class="q">' + tx(q.q) + '</div></li>').join('') + '</ol><ol style="grid-template-columns:1fr">' + p.right.map((x, j) => '<li><span class="n">' + AB[j] + '.</span><div class="q">' + tx(x) + '</div></li>').join('') + '</ol></div>');
-        const ccOf = q => { const need = Math.max(...q.c.map(len)) * 2.5 + (q.c.length === 3 ? 7 : 9), wd = 182 / c - 9; if (q.c.length === 3) return need * 3 <= wd ? 3 : 1; return need * 4 <= wd ? 4 : need * 2 <= wd ? 2 : 1; };
+        const ccOf = q => { const need = Math.max(...q.c.map(len)) * (w.big ? 3 : 2.5) + (w.big ? 10 : q.c.length === 3 ? 7 : 9), wd = 182 / c - 9; if (q.c.length === 3) return need * 3 <= wd ? 3 : 1; return need * 4 <= wd ? 4 : need * 2 <= wd ? 2 : 1; };
         return sec('<ol class="' + (p.k || '') + '" style="grid-template-columns:repeat(' + c + ',1fr)">' +
           p.items.map((q, j) => '<li' + (q.fig ? ' class="wf"' : '') + '><span class="n">' + (j + 1) + '.</span><div class="q">' + (p.k === 'an' ? '<span>' + tx(q.q) + '</span>' : tx(q.q)) +
             (p.k === 'eq' ? ' <span class="m"><span class="op">=</span></span><u class="an"></u>' : p.k === 'an' ? ' <u class="an"></u>' : '') +
@@ -136,7 +136,7 @@
         if (c.k === 'a') return K.an(T, I, n, { cols: c.n || 2 });
         if (c.k === 's') return K.sort(T, Object.fromEntries(c.L.map(x => { const i = x.indexOf(':'); return [x.slice(0, i).trim(), x.slice(i + 1).split(',').map(y => y.trim())]; })), 99);
         if (c.k === 'p') return K.raw(T || 'อ่านเรื่องต่อไปนี้', '<div class="ps">' + c.L.map(x => '<p>' + x + '</p>').join('') + '</div>');
-        return K.open(T, I, c.n || 2, 2);
+        return K.open(T, I.map(([q, a]) => [/^\d$/.test(q) ? '' : q, a]), c.n || 2, 2);
       })) });
       LIST.push(w);
     });
