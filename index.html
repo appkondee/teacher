@@ -550,7 +550,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     <div class="art"><img src="icons/fn/cal.webp" alt="" width="122" height="122"></div>
     <div class="t"><h2>ปฏิทินโรงเรียน</h2>
     <p id="cal-next">วันสำคัญ กิจกรรม วันงดเช็คชื่อ</p></div>
-    <ul><li>ลงกิจกรรม/วันสำคัญ เตือนครูล่วงหน้า</li><li>ติ๊ก "งดเช็คชื่อ" ระบบไม่เตือนยังไม่เช็ค</li><li>ส่งรายการกิจกรรมเข้า LINE</li></ul>
+    <ul><li>ลงกิจกรรม/วันสำคัญ เตือนครูล่วงหน้า</li><li>ตั้งวันงดเช็คชื่อ หรือวันกิจกรรมที่เช็คแค่เข้าแถว</li><li>ส่งรายการกิจกรรมเข้า LINE</li></ul>
     <span class="go">เปิดปฏิทิน <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d7" id="door-media" href="#media">
@@ -648,6 +648,9 @@ body.vmode>*:not(.view):not(script){display:none!important}
   let CAL = LS.get('home_cal'), calOff = false, DLAST = null;
   function evOn(iso) { return ((CAL && CAL.events) || []).filter(e => e.a <= iso && iso <= e.b); }
   function ncOn(iso) { return evOn(iso).filter(e => e.nc)[0] || null; }
+  // วันกิจกรรม: เช็คชื่อเฉพาะเข้าแถว ไม่ต้องเช็ครายคาบ (ปฏิทิน คอลัมน์งดเช็คชื่อ = "เข้าแถว")
+  function hrOn(iso) { return ncOn(iso) ? null : evOn(iso).filter(e => e.hr)[0] || null; }
+  const ncTag = e => e.nc ? 'งดเช็คชื่อ' : e.hr ? 'เช็คเฉพาะเข้าแถว' : '';
   const TICKET_MS = 8 * 60 * 1000;   // ตั๋วมีอายุ 10 นาที ต่ออายุทุก 8 นาที
   async function homeLogin(pin) {
     const r = await fetch(HOME_API, { method: 'POST', redirect: 'follow', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ fn: 'login', pin }) }).then(x => x.json());
@@ -740,8 +743,12 @@ body.vmode>*:not(.view):not(script){display:none!important}
     let nAll = 0, nMiss = 0;
     const nc = ncOn(today);   // วันงดเช็คชื่อ (จากปฏิทินโรงเรียน) → ไม่เตือน "ยังไม่เช็ค"
     if (nc && d.getDay() % 6) h += '<p class="hint" style="color:#b91c1c;font-weight:600">🚫 วันนี้งดเช็คชื่อ · ' + escH(nc.t) + ' (ไม่ต้องเช็คชื่อ)</p>';
+    const hr = d.getDay() % 6 ? hrOn(today) : null;   // วันกิจกรรม → เตือนเฉพาะเข้าแถว
+    if (hr) h += '<p class="hint" style="color:#b45309;font-weight:600">🏃 ' + escH(hr.t) + ' · เช็คชื่อเฉพาะเข้าแถว ไม่ต้องเช็ครายคาบ</p>';
     const item = (link, top, title, sub, ok, tm) => {
       const t = tMin(tm), past = t && nm > t[0] + 10, now = t && nm >= t[0] && nm < (t[1] || t[0] + 60);
+      const free = hr && !/^type=h/.test(link);
+      if (free) return '<div class="mp"><b>' + escH(top) + '</b><span class="tm">' + escH(tm || '') + '</span><span class="sb">' + escH(title) + '<small>' + escH(sub) + '</small></span><span class="pl wait">ไม่ต้องเช็ค</span></div>';
       const pl = ok ? '<span class="pl ok">✓ เช็คแล้ว</span>' : nc ? '<span class="pl wait">งดเช็คชื่อ</span>' : past ? '<span class="pl no">ยังไม่เช็ค</span>' : '<span class="pl wait">ยังไม่ถึงเวลา</span>';
       nAll++; if (!ok && past && !nc) nMiss++;
       return '<a class="mp' + (now && !ok ? ' now' : '') + '" target="_blank" rel="noopener" data-sso="' + escH(link) + '" href="' + escH(ssoUrl(LINKS.check, link)) + '"><b>' + escH(top) + '</b><span class="tm">' + escH(tm || '') + '</span><span class="sb">' + escH(title) + '<small>' + escH(sub) + '</small></span>' + pl + '</a>';
@@ -758,7 +765,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     });
     box.innerHTML = h;
     const wk = d.getDay() === 0 || d.getDay() === 6;
-    document.getElementById('me-sum').innerHTML = '📅 คาบของฉันวันนี้' + (wk ? ' · วันหยุด' : nc ? ' · 🚫 งดเช็คชื่อ (' + escH(nc.t) + ')' : !TTD ? '' : nMiss ? ' · <b class="bad">ยังไม่เช็ค ' + nMiss + '</b>' : nAll ? ' · ' + nAll + ' รายการ' : ' · ไม่มีคาบ');
+    document.getElementById('me-sum').innerHTML = '📅 คาบของฉันวันนี้' + (wk ? ' · วันหยุด' : nc ? ' · 🚫 งดเช็คชื่อ (' + escH(nc.t) + ')' : hr ? ' · 🏃 ' + escH(hr.t) + (nMiss ? ' · <b class="bad">ยังไม่เช็คเข้าแถว ' + nMiss + '</b>' : ' · เช็คเฉพาะเข้าแถว') : !TTD ? '' : nMiss ? ' · <b class="bad">ยังไม่เช็ค ' + nMiss + '</b>' : nAll ? ' · ' + nAll + ' รายการ' : ' · ไม่มีคาบ');
     document.getElementById('me-out').addEventListener('click', homeLogout);
     todaySum();
   }
@@ -968,7 +975,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     alId = key(e);
     const wh = n <= 0 ? 'วันนี้' + (e.b > t ? '–' + dShort(e.b) : '') : n === 1 ? 'พรุ่งนี้' : 'อีก ' + n + ' วัน';
     const html = '<span class="bell" aria-hidden="true">🔔</span><span class="wh' + (n <= 0 ? ' t' : '') + '">' + wh + '</span><span class="tx"><i>' + (KI[e.k] || '📌') + ' </i><b>' + escH(e.t) + '</b>'
-      + (n > 0 ? ' <small>' + rangeTxt(e) + '</small>' : '') + (e.w ? ' <small>· ' + escH(e.w) + '</small>' : '') + '</span>' + (e.nc ? '<span class="ncb">งดเช็คชื่อ</span>' : '')
+      + (n > 0 ? ' <small>' + rangeTxt(e) + '</small>' : '') + (e.w ? ' <small>· ' + escH(e.w) + '</small>' : '') + '</span>' + (ncTag(e) ? '<span class="ncb">' + ncTag(e) + '</span>' : '')
       + '<span class="n">' + (alList.length > 1 ? (i + 1) + '/' + alList.length + ' ' : '') + '›</span>';
     box.dataset.d = n <= 0 ? t : e.a;
     if (html === alHtml) return;
@@ -1003,7 +1010,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     let h = '<div class="cl-h">' + (calSel ? thDate(calSel) : 'ทั้งเดือน') + ' · ' + (list.length ? list.length + ' รายการ' : 'ไม่มีรายการ')
       + (calSel ? ' <button type="button" id="c-all">ดูทั้งเดือน</button> <button type="button" id="c-addd">＋ เพิ่มวันนี้</button>' : '') + '</div>';
     h += list.map(e => '<div class="ce" style="--k:' + (KC[e.k] || '#64748b') + '"><div class="dd">' + rangeTxt(e) + (e.w ? ' · ' + escH(e.w) : '') + '</div>'
-      + '<b>' + (KI[e.k] || '📌') + ' ' + escH(e.t) + '</b> <span class="kk">' + escH(e.k) + '</span>' + (e.nc ? ' <span class="ncb">งดเช็คชื่อ</span>' : '')
+      + '<b>' + (KI[e.k] || '📌') + ' ' + escH(e.t) + '</b> <span class="kk">' + escH(e.k) + '</span>' + (ncTag(e) ? ' <span class="ncb">' + ncTag(e) + '</span>' : '')
       + (e.d ? '<div class="ds">' + escH(e.d) + '</div>' : '')
       + '<div class="by">บันทึกโดย ' + escH(e.by || '-') + (canEdit(e) ? ' <button type="button" data-e="' + escH(e.id) + '">แก้ไข</button><button type="button" data-x="' + escH(e.id) + '">ลบ</button>' : '') + '</div></div>').join('');
     $d('c-list').innerHTML = h;
@@ -1017,7 +1024,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
       if (!await calPost('calDel', { id: e.id })) alert(calErr);
     });
     const nx = calEv().filter(e => e.b >= t)[0];
-    $d('cal-next').innerHTML = nx ? '<b>' + (nx.a <= t ? 'วันนี้' : 'ถัดไป ' + dShort(nx.a)) + ':</b> ' + escH(nx.t) + (nx.nc ? ' (งดเช็คชื่อ)' : '') : 'วันสำคัญ กิจกรรม วันงดเช็คชื่อ';
+    $d('cal-next').innerHTML = nx ? '<b>' + (nx.a <= t ? 'วันนี้' : 'ถัดไป ' + dShort(nx.a)) + ':</b> ' + escH(nx.t) + (ncTag(nx) ? ' (' + ncTag(nx) + ')' : '') : 'วันสำคัญ กิจกรรม วันงดเช็คชื่อ';
   }
   function openForm(e) {
     calEdit = Object.assign({ a: calSel || todayISO(), k: 'กิจกรรม', rm: 3 }, e); calErr = ''; renderForm();
@@ -1040,14 +1047,14 @@ body.vmode>*:not(.view):not(script){display:none!important}
       + '<label>เตือนล่วงหน้า<select name="rm">' + [0, 1, 3, 7, 14, 30].map(n => '<option value="' + n + '"' + (n === rm ? ' selected' : '') + '>' + (n ? n + ' วัน' : 'เฉพาะวันนั้น') + '</option>').join('') + '</select></label></div>'
       + '<label>เวลา / สถานที่ <small>(ไม่บังคับ)</small><input name="w" maxlength="120" value="' + escH(e.w || '') + '" placeholder="เช่น 08.30 น. สนามโรงเรียน"></label>'
       + '<label>รายละเอียด <small>(ไม่บังคับ)</small><textarea name="d" rows="2" maxlength="500">' + escH(e.d || '') + '</textarea></label>'
-      + '<label class="ck"><input type="checkbox" name="nc"' + (e.nc ? ' checked' : '') + '> 🚫 งดเช็คชื่อ (ทั้งโรงเรียน ช่วงวันนี้)</label>'
+      + '<label>การเช็คชื่อ <small>(ทั้งโรงเรียน ช่วงวันนี้)</small><select name="ck">' + [['', 'เช็คตามปกติ'], ['hr', '🏃 วันกิจกรรม เช็คเฉพาะเข้าแถว'], ['nc', '🚫 งดเช็คชื่อทั้งวัน']].map(x => '<option value="' + x[0] + '"' + (x[0] === (e.nc ? 'nc' : e.hr ? 'hr' : '') ? ' selected' : '') + '>' + x[1] + '</option>').join('') + '</select></label>'
       + (calErr ? '<p class="err">' + escH(calErr) + '</p>' : '')
       + '<div class="bt"><button type="submit">' + (calSaving ? 'กำลังบันทึก…' : 'บันทึก') + '</button><button type="button" id="c-cancel">ยกเลิก</button></div></form>';
     f.querySelector('#c-cancel').onclick = () => { calEdit = null; calErr = ''; renderForm(); };
     f.querySelector('#c-f').addEventListener('submit', async ev => {
       ev.preventDefault(); if (calSaving) return;
       const F = ev.target, v = n => F.elements[n].value.trim();
-      calEdit = { id: e.id || '', t: v('t'), a: v('a'), b: v('b'), k: v('k'), rm: +v('rm'), w: v('w'), d: v('d'), nc: F.elements.nc.checked };
+      calEdit = { id: e.id || '', t: v('t'), a: v('a'), b: v('b'), k: v('k'), rm: +v('rm'), w: v('w'), d: v('d'), nc: v('ck') === 'nc', hr: v('ck') === 'hr' };
       if (calEdit.b && calEdit.b < calEdit.a) { calErr = 'วันสิ้นสุดต้องไม่ก่อนวันเริ่ม'; renderForm(); return; }
       calSaving = true; calErr = ''; renderForm();
       const a = calEdit.a, ok = await calPost('calSave', calEdit);
@@ -1070,7 +1077,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
   $d('c-add').addEventListener('click', () => openForm({}));
   $d('c-line').addEventListener('click', () => {
     const t = todayISO(), up = calEv().filter(e => e.b >= t && dDiff(t, e.a) <= 30);
-    const txt = '📅 ปฏิทินโรงเรียนบ้านห้วยสะแก (30 วันข้างหน้า)\n' + (up.length ? up.map(e => '• ' + rangeTxt(e) + ' ' + e.t + (e.w ? ' (' + e.w + ')' : '') + (e.nc ? ' — งดเช็คชื่อ' : '')).join('\n') : 'ยังไม่มีกิจกรรม');
+    const txt = '📅 ปฏิทินโรงเรียนบ้านห้วยสะแก (30 วันข้างหน้า)\n' + (up.length ? up.map(e => '• ' + rangeTxt(e) + ' ' + e.t + (e.w ? ' (' + e.w + ')' : '') + (ncTag(e) ? ' — ' + ncTag(e) : '')).join('\n') : 'ยังไม่มีกิจกรรม');
     window.open('https://line.me/R/share?text=' + encodeURIComponent(txt), '_blank');
   });
   // ปุ่มระบบที่เปิดเป็นหน้าแยกในไฟล์นี้: #today = ภาพรวมวันนี้, #cal = ปฏิทินโรงเรียน · ปุ่มย้อนกลับมือถือพากลับหน้าแรก
@@ -1127,7 +1134,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
   function nextTeach() {
     for (let i = 1; i <= 21; i++) {
       const d = new Date(); d.setDate(d.getDate() + i);
-      if (d.getDay() % 6 === 0 || dayOff(isoOf(d))) continue;
+      if (d.getDay() % 6 === 0 || dayOff(isoOf(d)) || hrOn(isoOf(d))) continue;
       const g = myPeriods(d)[0];
       if (g) return '<div class="hc-s"><span>คาบถัดไป: ' + (i === 1 ? 'พรุ่งนี้' : escH(thDate(isoOf(d)))) + ' คาบ ' + g.p + ' ' + hcName(g) + '</span><span>' + escH(g.tm) + ' น.</span></div>';
     }
@@ -1144,7 +1151,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     }
     if (!TTD) { hcPut(el, head('คาบสอนของฉัน') + '<p>กำลังโหลดตารางสอน…</p>'); return; }
     const L = LAST && LAST.date === iso ? LAST : null, chk = (L && L.chk) || {};   // L = null: ยังไม่รู้ว่าเช็คหรือยัง จึงไม่เตือน
-    const P = myPeriods(now), done = (c, p) => p ? ((chk[c] || {}).p || []).includes(p) : !!(chk[c] || {}).h;
+    const hr = hrOn(iso), P = hr ? [] : myPeriods(now), done = (c, p) => p ? ((chk[c] || {}).p || []).includes(p) : !!(chk[c] || {}).h;
     const link = (c, p, txt, cls) => { const q = p ? 'cls=' + encodeURIComponent(c) + '&p=' + p : 'type=h&cls=' + encodeURIComponent(c);
       return '<a' + (cls ? ' class="' + cls + '"' : '') + ' target="_blank" rel="noopener" data-sso="' + escH(q) + '" href="' + escH(ssoUrl(LINKS.check, q)) + '">' + txt + '</a>'; };
     const roll = c => { const x = L && (L.classes || []).find(k => k.c === c); if (!x || x.tot == null) return '';
@@ -1161,7 +1168,11 @@ body.vmode>*:not(.view):not(script){display:none!important}
     }
     const missH = miss.length ? '<div class="hc-m"><span class="bad">ยังไม่ได้เช็คชื่อ</span>' + miss.join('') + '</div>' : '';
     let h;
-    if (cur) h = head('🕘 กำลังสอนตอนนี้', 1, 'คาบ ' + cur.p + ' · ' + cur.tm + ' น.') + '<div class="hc-x"><div><h2>' + hcName(cur) + '</h2>' + stat(cur) + '</div><div class="hc-a">' + btns(cur) + '</div></div>' + strip(next) + missH;
+    if (hr) {   // วันกิจกรรม: เหลือแค่เช็คเข้าแถวของครูประจำชั้น
+      const ok = H && L && HR.every(c => done(c, 0));
+      h = head('🏃 เช็คเฉพาะเข้าแถว', 1, H ? 'เข้าแถว 08.00–08.30 น.' : '') + '<div class="hc-x"><div><h2>' + escH(hr.t) + (H ? ' · ชั้น ' + escH(HR.join(' + ')) : '') + '</h2>' + (H ? stat(H) : '') + '<p>วันนี้ไม่ต้องเช็ครายคาบ</p></div>' + (H ? '<div class="hc-a">' + btns(H) + '</div>' : '') + '</div>' + (!H || ok ? nextTeach() : '');
+    }
+    else if (cur) h = head('🕘 กำลังสอนตอนนี้', 1, 'คาบ ' + cur.p + ' · ' + cur.tm + ' น.') + '<div class="hc-x"><div><h2>' + hcName(cur) + '</h2>' + stat(cur) + '</div><div class="hc-a">' + btns(cur) + '</div></div>' + strip(next) + missH;
     else if (H && nm >= H.a && nm < H.b) h = head('🕗 เข้าแถวตอนนี้', 1, '08.00–08.30 น.') + '<div class="hc-x"><div><h2>เช็คชื่อตอนเช้า · ชั้น ' + escH(HR.join(' + ')) + '</h2>' + stat(H) + '</div><div class="hc-a">' + btns(H) + '</div></div>' + strip(next);
     else if (next) { const w = next.a - nm;
       h = head('คาบถัดไป' + (w <= 90 ? ' · อีก ' + w + ' นาที' : ''), w <= 10, 'คาบ ' + next.p + ' · ' + next.tm + ' น.') + '<h2>' + hcName(next) + '</h2>' + missH; }
