@@ -174,13 +174,23 @@ footer{padding-bottom:max(34px,env(safe-area-inset-bottom))}
 body.offline .off-note{display:block}
 
 /* ---------- ปฏิทินโรงเรียน (18 ธ.ค. 2569) ---------- */
-.cal-al{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--gold);border-radius:18px;padding:10px 14px 8px;box-shadow:0 14px 34px -18px rgba(0,40,20,.45)}
-.cal-al.nc{border-left-color:#dc2626}
-.cal-al .ah{font:600 14px Prompt,Sarabun,sans-serif;color:var(--mute);margin-bottom:2px}
-.cal-al .ai{display:flex;gap:8px;align-items:baseline;padding:4px 0;font-size:16px;line-height:1.35;cursor:pointer}
-.cal-al .ai small{color:var(--mute)}
-.cal-al .wh{font:600 13px Prompt,Sarabun,sans-serif;white-space:nowrap;padding:1px 9px;border-radius:99px;background:var(--bg);color:var(--mute);flex:none}
-.cal-al .wh.t{background:var(--gold);color:#14231b}
+/* แถบเตือนบรรทัดเดียวบนสุด (30 ธ.ค. 2569) สลับทีละเรื่อง */
+.cal-al{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;margin:0;border:0;background:#fde68a;color:#14231b;padding:calc(6px + env(safe-area-inset-top)) max(5vw,16px) 6px;font:16px/1.4 Sarabun,sans-serif;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.cal-al[hidden]{display:none}
+.cal-al:not([hidden])~.top{padding-top:clamp(22px,3.5vw,44px)}
+.cal-al:focus-visible{outline:3px solid #0f5132;outline-offset:-4px}
+.cal-al>*{flex:none;white-space:nowrap}
+.cal-al .wh{font:600 14px Prompt,Sarabun,sans-serif;padding:1px 10px;border-radius:99px;background:#fff}
+.cal-al .wh.t{background:#14231b;color:#fde68a}
+.cal-al .tx{flex:0 1 auto;overflow:hidden;text-overflow:ellipsis}
+.cal-al .n{margin-left:auto;font-size:14px;color:#4a4120}
+.cal-al.sw>:not(.bell):not(.n){animation:calIn .35s ease-out}
+@keyframes calIn{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){.cal-al.sw>*{animation:none!important}}
+@media(max-width:600px){.cal-al{gap:6px;padding-left:12px;padding-right:12px}.cal-al .tx small,.cal-al .tx i{display:none}}
+.cal-al .tx i{font-style:normal}
+@media(max-width:350px){.cal-al .bell{display:none}}
+@media print{.cal-al{display:none}}
 .ncb{font-size:12px;font-weight:700;border-radius:99px;padding:1px 8px;background:#fee2e2;color:#b91c1c;white-space:nowrap}
 .cnav{display:flex;align-items:center;gap:6px}
 .cnav b{font:600 17px Prompt,Sarabun,sans-serif;min-width:9.5em;text-align:center}
@@ -350,6 +360,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
 <body>
 <div class="off-note">ไม่มีสัญญาณอินเทอร์เน็ต — เปิดหน้านี้ได้ แต่เข้าระบบต่าง ๆ ไม่ได้จนกว่าจะออนไลน์</div>
 
+<button type="button" class="cal-al" id="cal-al" hidden></button>
 <header class="top">
   <div class="wrap">
     <div class="school">
@@ -364,7 +375,6 @@ body.vmode>*:not(.view):not(script){display:none!important}
 <script src="theme.js"></script>
 
 <section class="dash" id="dash">
-<div class="cal-al" id="cal-al" hidden></div>
 <details class="me" id="me-d"><summary><span id="me-sum">🔑 เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in" id="me"></div></details>
 <details id="d-d"><summary><span id="d-sum">📊 การมาเรียนวันนี้</span><i class="chev" aria-hidden="true">▾</i></summary><div class="in">
   <div class="dh"><h2 id="d-title">การมาเรียนวันนี้</h2><span><small id="d-at">กำลังโหลด…</small> <button type="button" id="d-hist">📅 ดูย้อนหลัง</button> <button type="button" id="d-re">รีเฟรช</button></span></div>
@@ -843,22 +853,34 @@ body.vmode>*:not(.view):not(script){display:none!important}
     }).catch(() => { if (!CAL) { calOff = true; calAll(); } }).finally(() => { calBusy = false; });
   }
   function calAll() { renderAlert(); renderCal(); renderMe(); if (DLAST) renderDash(DLAST); }
-  // แถบเตือนบนสุด: กิจกรรมที่กำลังเกิด + ที่ถึงช่วงเตือนล่วงหน้า (ตั้งได้รายการละกี่วัน)
-  function renderAlert() {
+  // แถบเตือนบรรทัดเดียวบนสุดของหน้า: กิจกรรมที่กำลังเกิด + ที่ถึงช่วงเตือนล่วงหน้า (ตั้งได้รายการละกี่วัน) · หลายเรื่องสลับทีละเรื่องทุก 5 วินาที
+  let alList = [], alId = '', alHtml = '';
+  function renderAlert(next) {
     const box = $d('cal-al'), t = todayISO();
-    const list = calEv().filter(e => e.b >= t && dDiff(t, e.a) <= e.rm).slice(0, 6);
-    box.hidden = calOff || !list.length;
-    if (box.hidden) return;
-    box.classList.toggle('nc', !!ncOn(t));
-    box.innerHTML = '<div class="ah">🔔 เตือนจากปฏิทินโรงเรียน</div>' + list.map(e => {
-      const n = dDiff(t, e.a), wh = n <= 0 ? 'วันนี้' + (e.b > t ? '–' + dShort(e.b) : '') : n === 1 ? 'พรุ่งนี้' : 'อีก ' + n + ' วัน';
-      return '<div class="ai" data-d="' + (n <= 0 ? t : e.a) + '"><span class="wh' + (n <= 0 ? ' t' : '') + '">' + wh + '</span><span>' + (KI[e.k] || '📌') + ' <b>' + escH(e.t) + '</b>'
-        + (n > 0 ? ' <small>' + rangeTxt(e) + '</small>' : '') + (e.w ? ' <small>· ' + escH(e.w) + '</small>' : '') + (e.nc ? ' <span class="ncb">งดเช็คชื่อ</span>' : '') + '</span></div>';
-    }).join('');
-    box.querySelectorAll('.ai').forEach(a => a.addEventListener('click', () => {
-      calSel = a.dataset.d; calMon = calSel.slice(0, 7); openCal();
-    }));
+    alList = calEv().filter(e => e.b >= t && dDiff(t, e.a) <= e.rm).slice(0, 6);
+    box.hidden = calOff || !alList.length;
+    if (box.hidden) { alId = alHtml = ''; return; }
+    const key = e => e.id + '|' + e.a + '|' + e.t;
+    let i = Math.max(0, alList.findIndex(e => key(e) === alId));
+    if (next === true) i = (i + 1) % alList.length;
+    const e = alList[i], n = dDiff(t, e.a);
+    alId = key(e);
+    const wh = n <= 0 ? 'วันนี้' + (e.b > t ? '–' + dShort(e.b) : '') : n === 1 ? 'พรุ่งนี้' : 'อีก ' + n + ' วัน';
+    const html = '<span class="bell" aria-hidden="true">🔔</span><span class="wh' + (n <= 0 ? ' t' : '') + '">' + wh + '</span><span class="tx"><i>' + (KI[e.k] || '📌') + ' </i><b>' + escH(e.t) + '</b>'
+      + (n > 0 ? ' <small>' + rangeTxt(e) + '</small>' : '') + (e.w ? ' <small>· ' + escH(e.w) + '</small>' : '') + '</span>' + (e.nc ? '<span class="ncb">งดเช็คชื่อ</span>' : '')
+      + '<span class="n">' + (alList.length > 1 ? (i + 1) + '/' + alList.length + ' ' : '') + '›</span>';
+    box.dataset.d = n <= 0 ? t : e.a;
+    if (html === alHtml) return;
+    alHtml = html; box.innerHTML = html; box.title = e.t;
+    box.classList.remove('sw');
+    if (next === true) { void box.offsetWidth; box.classList.add('sw'); }
   }
+  $d('cal-al').addEventListener('click', () => { calSel = $d('cal-al').dataset.d; calMon = calSel.slice(0, 7); openCal(); });
+  // หยุดสลับตอนชี้เมาส์/โฟกัสอยู่ หรือไม่ได้อยู่หน้าแรก
+  setInterval(() => {
+    if (document.hidden || alList.length < 2 || document.body.classList.contains('vmode') || $d('cal-al').matches(':focus-visible') || (matchMedia('(hover:hover)').matches && $d('cal-al').matches(':hover'))) return;
+    renderAlert(true);
+  }, 5000);
   function renderCal() {
     const t = todayISO();
     if (calOff) { $d('c-list').innerHTML = '<p class="dmsg">ปฏิทินกำลังโหลด หรือยังเปิดใช้ไม่ได้ ลองใหม่อีกครั้ง</p>'; return; }
