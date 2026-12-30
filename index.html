@@ -431,6 +431,8 @@ body.vmode>*:not(.view):not(script){display:none!important}
 @page{size:A4;margin:10mm}
 @media print{html,body{background:#fff}.cv-top,.np{display:none!important}.view{max-width:none;padding:0}.cv-in{border:0;margin:0;padding:0;background:#fff}#sv-in>*:not(.sps){display:none!important}#sv-in>.sps{position:static;visibility:visible;width:100%;break-inside:avoid}}
 </style>
+<link rel="stylesheet" href="look.css">
+<script>try{if(localStorage.getItem('home_look')==='2')document.documentElement.classList.add('look2')}catch(e){}</script>
 </head>
 <body>
 <div class="off-note">ไม่มีสัญญาณอินเทอร์เน็ต — เปิดหน้านี้ได้ แต่เข้าระบบต่าง ๆ ไม่ได้จนกว่าจะออนไลน์</div>
@@ -599,6 +601,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
   <div><h3>จะลา?</h3><p>เช็คว่าคาบที่ลามีครูคนไหนว่างสอนแทน <a class="sublink" href="sub/">หาครูสอนแทน →</a></p></div>
 </section>
 <footer>โรงเรียนบ้านห้วยสะแก · ตำบลห้วยสะแก อำเภอเมืองเพชรบูรณ์<div class="pay" id="pay" hidden></div></footer>
+<script src="look.js"></script>
 
 <script>
 {
@@ -1184,7 +1187,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     $d('hc-at').textContent = dashErr ? 'โหลดข้อมูลล่าสุดไม่สำเร็จ' : L ? 'ข้อมูล ณ ' + L.at + ' น.' : 'กำลังโหลด…';
     if (L && L.sum.done) {
       const S = L.sum, pr = S.ma + S.sai, q = pct(pr, S.tot);
-      hcPut(box, '<span class="l"><span>นักเรียนมาเรียน</span><b>' + q + '%</b></span><span class="br"><i style="width:' + q + '%"></i></span><span class="hc-k">'
+      hcPut(box, '<span class="l"><span>นักเรียนมาเรียน</span><b>' + q + '%</b></span><span class="br"><i style="width:' + q + '%"></i></span><span class="b2">' + [[1, S.ma], [4, S.sai], [3, S.sick + S.kij], [2, S.khad]].map(k => k[1] ? '<i class="q' + k[0] + '" style="flex:' + k[1] + '"></i>' : '').join('') + '</span><span class="hc-k">'
         + [['c1', pr, 'มาเรียน'], ['c2', S.khad, 'ขาด'], ['c3', S.sick + S.kij, 'ลา'], ['c4', S.sai, 'มาสาย']].map(k => '<span><b class="' + k[0] + '">' + k[1] + '</b>' + k[2] + '</span>').join('') + '</span>'
         + '<small>' + (S.done < S.all ? 'นับจาก ' + S.done + ' ใน ' + S.all + ' ห้องที่เช็คชื่อแล้ว' : 'เช็คชื่อครบทั้ง ' + S.all + ' ห้องแล้ว') + ' · ดูรายห้อง ›</small>');
     } else hcPut(box, '<span class="l"><span>' + (off ? '🚫 วันนี้งดเช็คชื่อ · ' + escH(off.t) : wk ? 'วันนี้วันหยุด ไม่มีการเช็คชื่อ' : L ? 'วันนี้ยังไม่มีห้องไหนเช็คชื่อ' : dashErr ? 'ดึงข้อมูลการเช็คชื่อไม่ได้ ลองกด ↻' : 'กำลังโหลดข้อมูลการเช็คชื่อ…') + '</span></span>');

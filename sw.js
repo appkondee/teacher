@@ -1,6 +1,6 @@
 // เปลี่ยนเลขเวอร์ชันทุกครั้งที่แก้ไฟล์ เพื่อให้มือถือครูโหลดของใหม่
-const CACHE = 'งานครู-v109';
-const FILES = ['./', 'index.html', 'theme.js', 'hw/', 'hw/index.html', 'media/feedback.js', 'manifest.webmanifest',
+const CACHE = 'งานครู-v110';
+const FILES = ['./', 'index.html', 'theme.js', 'look.css', 'look.js', 'hw/', 'hw/index.html', 'media/feedback.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/logo.png',
   'icons/fn/today.webp', 'icons/fn/check.webp', 'icons/fn/pp5.webp', 'icons/fn/score.webp', 'icons/fn/tt.webp',
