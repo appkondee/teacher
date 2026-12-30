@@ -1,5 +1,5 @@
 // เปลี่ยนเลขเวอร์ชันทุกครั้งที่แก้ไฟล์ เพื่อให้มือถือครูโหลดของใหม่
-const CACHE = 'งานครู-v116';
+const CACHE = 'งานครู-v117';
 const FILES = ['./', 'index.html', 'theme.js', 'look.css', 'look.js', 'hw/', 'hw/index.html', 'media/feedback.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/logo.png',
@@ -8,7 +8,8 @@ const FILES = ['./', 'index.html', 'theme.js', 'look.css', 'look.js', 'hw/', 'hw
   'sheet/data/thai.js', 'sheet/data/math.js', 'sheet/data/sci.js', 'sheet/data/social.js', 'sheet/data/health.js', 'sheet/data/art.js', 'sheet/data/work.js', 'sheet/data/eng.js', 'sheet/data/act.js',
   'sheet/data/math-p.js', 'sheet/data/math-m.js',
   'sheet/data/thai-p.js', 'sheet/data/thai-m.js',
-  'sheet/data/eng-p.js', 'sheet/data/eng-m.js'];
+  'sheet/data/eng-p.js', 'sheet/data/eng-m.js',
+  'sheet/data/sci-p.js', 'sheet/data/sci-m.js', 'sheet/data/soc-p.js', 'sheet/data/soc-m.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

@@ -98,7 +98,7 @@
           p.items.map((q, j) => '<li' + (q.fig ? ' class="wf"' : '') + '><span class="n">' + (j + 1) + '.</span><div class="q">' + (p.k === 'an' ? '<span>' + tx(q.q) + '</span>' : tx(q.q)) +
             (p.k === 'eq' ? ' <span class="m"><span class="op">=</span></span><u class="an"></u>' : p.k === 'an' ? ' <u class="an"></u>' : '') +
             (q.c ? '<div class="cc" style="grid-template-columns:repeat(' + ccOf(q) + ',1fr)">' + q.c.map((x, m) => '<span>' + AB[m] + '. ' + tx(x) + '</span>').join('') + '</div>' : '') + '</div>' + (q.fig || '') +
-            (p.lines ? '<div class="ln">' + '<i></i>'.repeat(p.lines) + '</div>' : '') + '</li>').join('') + '</ol>');
+            (p.lines ? '<div class="ln' + (p.draw || /^วาด/.test(q.q) ? ' bx' : '') + '">' + '<i></i>'.repeat(p.lines) + '</div>' : '') + '</li>').join('') + '</ol>');
       }).join('') +
       '<div class="ft"><span>โรงเรียนบ้านห้วยสะแก</span><span>หน้า ' + (i + 1) + '/' + D.pages.length + '</span></div></div>');
   }
@@ -112,9 +112,9 @@
   /* ---------- เขียนใบงานแบบข้อความ (ดูตัวอย่างใน data/ และ README) ----------
    * # p1-1 | ชื่อเรื่อง | คำอธิบาย [| ชั้น]      > ทบทวน      --- ขึ้นหน้า 2
    * @m จับคู่ (โจทย์ = คำตอบ)  @c ถูกผิด (+ / -)  @q เลือกตอบ (โจทย์ | ถูก | ผิด..)  @f เติมคำ (โจทย์ ___ | คำตอบ)
-   * @a เขียนคำตอบท้ายข้อ (โจทย์ | คำตอบ)  @s แยกกลุ่ม (หัว: คำ, คำ)  @o เขียนอธิบาย (โจทย์ | แนวคำตอบ)  @p บทอ่าน  @n = ข้อความของคำสั่งเดิม
+   * @a เขียนคำตอบท้ายข้อ (โจทย์ | คำตอบ)  @s แยกกลุ่ม (หัว: คำ, คำ)  @o เขียนอธิบาย (โจทย์ | แนวคำตอบ)  @d กรอบวาดภาพ (5 คะแนน @d8 = สูง 8 บรรทัด)  @p บทอ่าน  @n = ข้อความของคำสั่งเดิม
    * ต่อท้ายชนิดด้วยตัวเลือกได้ เช่น @f! = ไม่สลับลำดับข้อ · @f2 = 2 คอลัมน์ · @o3 = เส้นเขียน 3 บรรทัด · ข้อความหลังชนิด = คำสั่งแทนค่าเริ่มต้น */
-  const TT = { m: 'จับคู่โดยนำตัวอักษรมาเติมหน้าข้อที่สัมพันธ์กัน', c: 'ใส่ ✓ หน้าข้อที่ถูก และใส่ ✗ หน้าข้อที่ผิด', q: 'กา ✗ ทับหน้าคำตอบที่ถูกต้อง', f: 'เติมคำหรือข้อความลงในช่องว่าง', a: 'เขียนคำตอบ', s: 'นำคำในกรอบไปเขียนลงในตารางให้ถูกต้อง', o: 'ตอบคำถาม', w: 'เลือกคำในกรอบเติมลงในช่องว่าง' };
+  const TT = { m: 'จับคู่โดยนำตัวอักษรมาเติมหน้าข้อที่สัมพันธ์กัน', c: 'ใส่ ✓ หน้าข้อที่ถูก และใส่ ✗ หน้าข้อที่ผิด', q: 'กา ✗ ทับหน้าคำตอบที่ถูกต้อง', f: 'เติมคำหรือข้อความลงในช่องว่าง', a: 'เขียนคำตอบ', s: 'นำคำในกรอบไปเขียนลงในตารางให้ถูกต้อง', o: 'ตอบคำถาม', d: 'วาดภาพลงในกรอบ', w: 'เลือกคำในกรอบเติมลงในช่องว่าง' };
   function text(s, pre, src, base) {
     src.trim().split(/^# /m).filter(x => x.trim()).forEach(b => {
       const L = b.split('\n').map(x => x.trim()).filter(Boolean), [no, t, d, gg] = L[0].split('|').map(x => x.trim()), rv = [], P = [[]]; let c = null;
@@ -125,9 +125,9 @@
       });
       const g = (no[0] === 'p' ? 'ป.' : 'ม.') + no[1], sp = x => x.split('|').map(y => y.trim());
       const w = { id: pre + '-' + no, s, g: gg || g, n: /^0/.test(gg || '') ? 1 : 2, t, d, big: /^p[123]/.test(no) };
-      if (P.flat().every(c => 'op'.includes(c.k))) w.n = 1;
+      if (P.flat().every(c => 'dop'.includes(c.k))) w.n = 1;
       w.make = (R, K0) => ({ review: rv.length ? rv : 0, pages: P.map(cs => cs.map(c => {
-        const T = c.t || TT[c.k], I = c.L.map(sp), n = I.length, K = c.keep ? K0.keep : K0;
+        const T = c.t || TT[c.k], I = c.L.map(sp), n = I.length, K = c.keep || c.L.some(x => /จากข้อ|ควรซื้อแบบใด/.test(x)) ? K0.keep : K0;   // ข้อที่อ้างข้อก่อนหน้า ห้ามสลับลำดับ
         if (c.k === 'm') return K.match(T, c.L.map(x => { const i = x.lastIndexOf(' = '); return [x.slice(0, i), x.slice(i + 3)]; }), n);
         if (c.k === 'c') return K.ck(T, c.L.map(x => [x.slice(1).trim(), x[0] === '+' ? 1 : 0]), n, { cols: c.n || 1 });
         if (c.k === 'q') return K.mc(T, I, n, { cols: c.n || 1 });
@@ -136,6 +136,7 @@
         if (c.k === 'a') return K.an(T, I, n, { cols: c.n || 2 });
         if (c.k === 's') return K.sort(T, Object.fromEntries(c.L.map(x => { const i = x.indexOf(':'); return [x.slice(0, i).trim(), x.slice(i + 1).split(',').map(y => y.trim())]; })), 99);
         if (c.k === 'p') return K.raw(T || 'อ่านเรื่องต่อไปนี้', '<div class="ps">' + c.L.map(x => '<p>' + x + '</p>').join('') + '</div>');
+        if (c.k === 'd') return K.open(T, I, c.n || 6, 5, { draw: 1 });
         return K.open(T, I.map(([q, a]) => [/^\d$/.test(q) ? '' : q, a]), c.n || 2, 2);
       })) });
       LIST.push(w);

@@ -97,7 +97,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .a4 .pic{display:block;margin:1mm auto;flex:none}.a4 .hw{display:grid;grid-template-columns:auto 1fr;gap:0 8mm;align-items:center}.a4 .hw ol{grid-auto-rows:9.5mm}
 .a4 .nt{height:8mm;vertical-align:-2mm}
 .a4 .ln{grid-column:2;align-self:stretch;display:flex;flex-direction:column}
-.a4 .ln i{display:block;border-bottom:.3mm dotted #555;height:7.2mm;flex:1 0 7.2mm;max-height:11mm}.a4 li:has(>.ln):not(.wf){grid-template-rows:auto 1fr;align-content:stretch}
+.a4 .ln i{display:block;border-bottom:.3mm dotted #555;height:7.2mm;flex:1 0 7.2mm;max-height:11mm}.a4 li:has(>.ln):not(.wf){grid-template-rows:auto 1fr;align-content:stretch}.a4 .ln.bx{border:.35mm solid #333;border-radius:2mm;margin-top:1.5mm}.a4 .ln.bx i{border:0;max-height:none}
 .a4 .wf{grid-template-columns:8.5mm minmax(0,1fr) 50mm;align-items:start}
 .a4 .fg{grid-column:3;grid-row:1/3;width:48mm;height:26mm;justify-self:end;font-family:"STIX Two Text","Times New Roman",serif}
 .a4 .fg .s{fill:none;stroke:#000;stroke-width:1.2}
@@ -150,6 +150,10 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 <script src="data/thai-m.js"></script>
 <script src="data/eng-p.js"></script>
 <script src="data/eng-m.js"></script>
+<script src="data/sci-p.js"></script>
+<script src="data/sci-m.js"></script>
+<script src="data/soc-p.js"></script>
+<script src="data/soc-m.js"></script>
 <script>
 (() => {
   const $ = i => document.getElementById(i), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
