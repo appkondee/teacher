@@ -32,6 +32,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .ch button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:46px;min-width:46px;padding:0 14px;font-weight:600;font-size:16px}
 .ch button.on{background:var(--btn);border-color:var(--btn);color:#fff}
 .sbj{flex-basis:100%;gap:8px}.sbj button{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:5px 16px 5px 8px;border-radius:16px;text-align:left}.sbj .em{flex:none;font:normal 30px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}@media(max-width:600px){.sbj{flex-wrap:nowrap;overflow-x:auto;flex-basis:calc(100% + 20px);margin:0 -10px;padding:0 10px 4px}.sbj button{white-space:nowrap;flex:none}}
+.grd{flex-basis:100%}.grd button{min-height:44px}@media(max-width:600px){.grd{display:grid;grid-template-columns:repeat(5,1fr)}.grd button{padding:0 4px}}
 .sj{font-size:19px;font-weight:600;margin:18px 0 10px}
 .gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;display:flex;flex-direction:column}
@@ -112,6 +113,9 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .key section{margin-top:4mm}
 .key .m{white-space:normal}
 
+.a4 .em{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.25em;line-height:1;font-weight:400}.a4 .big .em{font-size:1.5em}
+.a4.big li{font-size:5.5mm;grid-template-columns:10.5mm minmax(0,1fr)}.a4.big .ck li{grid-template-columns:21mm minmax(0,1fr)}.a4.big h4{font-size:5mm}.a4.big .wb{font-size:5.4mm}.a4.big .ck li{font-size:5.4mm}
+.a4 .fgw{grid-template-columns:8.5mm minmax(0,1fr)}.a4 .q svg.pc{display:block;margin:1mm auto 0}
 #pr{display:none}
 @page{size:A4 portrait;margin:0}
 @media print{
@@ -139,13 +143,16 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 <script src="data/work.js"></script>
 <script src="data/eng.js"></script>
 <script src="data/act.js"></script>
+<!-- ป.1–ม.3 ครบทุกชั้น -->
+<script src="data/math-p.js"></script>
+<script src="data/math-m.js"></script>
 <script>
 (() => {
   const $ = i => document.getElementById(i), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } } };
   const API = 'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec';
   const teacher = !!LS.get('home_auth');   // เข้าระบบ PIN แล้วจึงเห็นปุ่มเฉลย (กันนักเรียนเปิดเจอ ไม่ใช่ความลับจริงจัง)
-  let links = pick(LS.get('home_media')), sub = '', q = '', cur = '', on = ['ก'], key = teacher;
+  let io, links = pick(LS.get('home_media')), sub = '', gr = LS.get('ws_grade') || '', q = '', cur = '', on = ['ก'], key = teacher;
   // ใบงานที่ครูเพิ่มเป็นลิงก์ในคลังสื่อ (ประเภท "ใบงาน") นำมาแสดงรวมที่นี่ด้วย
   function pick(m) { return ((m && m.items) || []).filter(x => x.k === 'ใบงาน' && /^https:\/\//.test(x.u)); }
   const SJ = ['ภาษาไทย', 'คณิตศาสตร์', 'วิทยาศาสตร์และเทคโนโลยี', 'สังคมศึกษา ศาสนาและวัฒนธรรม', 'สุขศึกษาและพลศึกษา', 'ศิลปะ', 'การงานอาชีพ', 'ภาษาต่างประเทศ', 'กิจกรรมพัฒนาผู้เรียน'];
@@ -154,28 +161,36 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
   const rk = s => { const i = SJ.indexOf(s); return i < 0 ? 99 : i; }, bySubj = (a, b) => rk(a) - rk(b);
   const all = () => WS.LIST.map(w => ({ id: w.id, s: w.s, g: w.g, t: w.t, d: w.d, w })).concat(links.map(x => ({ s: x.s || 'อื่น ๆ', g: x.g, t: x.t, d: x.d, u: x.u })));
 
+  const GR = ['ป.1', 'ป.2', 'ป.3', 'ป.4', 'ป.5', 'ป.6', 'ม.1', 'ม.2', 'ม.3'];
+  const inG = (g, x) => { const m = String(g || '').match(/[ปม]\.\s*\d/g); if (!m) return true; const n = m.map(y => GR.indexOf(y.replace(/\s/g, ''))), r = String(g).match(/([ปม])\.\s*\d\s*[-–]\s*(\d)/), b = r ? GR.indexOf(r[1] + '.' + r[2]) : n[n.length - 1], i = GR.indexOf(x); return i >= n[0] && i <= Math.max(b, n[n.length - 1]); };
+  const byG = (a, b) => GR.indexOf((String(a.g).match(/[ปม]\.\d/) || [''])[0]) - GR.indexOf((String(b.g).match(/[ปม]\.\d/) || [''])[0]);
   function fit() {
-    document.querySelectorAll('.pv').forEach(p => { const a = p.firstElementChild; a.style.transform = 'scale(' + p.clientWidth / a.offsetWidth + ')'; });
+    document.querySelectorAll('.pv').forEach(p => { const a = p.firstElementChild; if (a) a.style.transform = 'scale(' + p.clientWidth / a.offsetWidth + ')'; });
   }
   function list() {
     $('hh').textContent = 'ใบงาน'; $('bkt').textContent = 'หน้าแรก'; $('bk').href = '../';
     const A = all(), subs = [...new Set(A.map(x => x.s))].sort(bySubj);
     if (!subs.includes(sub)) sub = '';
     $('app').innerHTML = '<div class="bar"><input id="q" type="search" placeholder="ค้นหาเรื่อง วิชา หรือชั้น" aria-label="ค้นหาใบงาน">' +
-      (subs.length > 1 ? '<div class="ch sbj">' + ['', ...subs].map(s => '<button type="button" data-s="' + esc(s) + '"' + (s === sub ? ' class="on"' : '') + ' aria-pressed="' + (s === sub) + '">' + logo(s) + '<span>' + (s ? esc(s) : 'ทุกวิชา') + '</span></button>').join('') + '</div>' : '') + '</div><div id="ls"></div>' +
+      (subs.length > 1 ? '<div class="ch sbj">' + ['', ...subs].map(s => '<button type="button" data-s="' + esc(s) + '"' + (s === sub ? ' class="on"' : '') + ' aria-pressed="' + (s === sub) + '">' + logo(s) + '<span>' + (s ? esc(s) : 'ทุกวิชา') + '</span></button>').join('') + '</div>' : '') + '<div class="ch grd">' + ['', ...GR].map(g => '<button type="button" data-g="' + g + '"' + (g === gr ? ' class="on"' : '') + ' aria-pressed="' + (g === gr) + '">' + (g || 'ทุกชั้น') + '</button>').join('') + '</div></div><div id="ls"></div>' +
       '<p class="mu">มีใบงานของตัวเองอยู่แล้ว เพิ่มลิงก์ได้ที่ <a href="../#media">สื่อการสอน</a> แล้วเลือกประเภท “ใบงาน” จะมาแสดงที่หน้านี้ด้วย</p>';
     $('q').value = q; $('q').oninput = e => { q = e.target.value; cards(); };
     document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sub = b.dataset.s; const x = document.querySelector('.sbj').scrollLeft; list(); const n = document.querySelector('.sbj'), o = n.querySelector('.on'); n.scrollLeft = x; if (n.scrollWidth > n.clientWidth) n.scrollLeft = o.offsetLeft - n.offsetLeft - (n.clientWidth - o.offsetWidth) / 2; });
+    document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { gr = b.dataset.g; try { localStorage.setItem('ws_grade', JSON.stringify(gr)); } catch (e) {} document.querySelectorAll('[data-g]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); cards(); });
     cards();
   }
   function cards() {
-    const k = q.trim().toLowerCase(), A = all().filter(x => (!sub || x.s === sub) && (!k || [x.t, x.s, x.g, x.d].join(' ').toLowerCase().includes(k)));
-    $('ls').innerHTML = [...new Set(A.map(x => x.s))].sort(bySubj).map(s => '<h2 class="sj">' + esc(s) + '</h2><div class="gd">' + A.filter(x => x.s === s).map(x =>
+    const k = q.trim().toLowerCase(), A = all().filter(x => (!sub || x.s === sub) && (!gr || inG(x.g, gr)) && (!k || [x.t, x.s, x.g, x.d].join(' ').toLowerCase().includes(k)));
+    $('ls').innerHTML = '<p class="mu" style="margin:0">' + A.length + ' ใบงาน</p>' + ([...new Set(A.map(x => x.s))].sort(bySubj).map(s => '<h2 class="sj">' + esc(s) + '</h2><div class="gd">' + A.filter(x => x.s === s).sort(byG).map(x =>
       '<a class="it" ' + (x.w ? 'href="#' + x.id + '"' : 'href="' + esc(x.u) + '" target="_blank" rel="noopener"') + '>' +
-      (x.w ? '<div class="th" aria-hidden="true"><div class="pv">' + first(x.w) + '</div></div>' : '<div class="th em" aria-hidden="true">📝</div>') +
-      '<div class="t"><h2>' + esc(x.t) + '</h2><p>' + esc([x.g, x.d].filter(Boolean).join(' · ')) + '</p></div></a>').join('') + '</div>').join('') || '<p class="mu">ไม่พบใบงานที่ค้นหา</p>';
-    fit();
+      (x.w ? '<div class="th" aria-hidden="true"><div class="pv" data-w="' + x.id + '"></div></div>' : '<div class="th em" aria-hidden="true">📝</div>') +
+      '<div class="t"><h2>' + esc(x.t) + '</h2><p>' + esc([x.g, x.d].filter(Boolean).join(' · ')) + '</p></div></a>').join('') + '</div>').join('') || '<p class="mu">ไม่พบใบงานที่ค้นหา</p>');
+    if (io) io.disconnect();
+    const put = e => { e.innerHTML = first(WS.LIST.find(w => w.id === e.dataset.w)); e.removeAttribute('data-w'); const a = e.firstElementChild; a.style.transform = 'scale(' + e.clientWidth / a.offsetWidth + ')'; };
+    io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); put(e.target); } }), { rootMargin: '600px' });
+    document.querySelectorAll('[data-w]').forEach(e => io.observe(e));
   }
+
   const first = w => { const d = document.createElement('div'); d.innerHTML = WS.pages(w, 'ก')[0]; return d.innerHTML; };
   function show(w) {
     $('hh').textContent = w.t; $('bkt').textContent = 'ใบงาน'; $('bk').href = '#';

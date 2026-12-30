@@ -40,7 +40,7 @@
       if (s.startsWith('\\frac', i)) { i += 5; const a = grp(), b = grp(); out += '<span class="fr"><span>' + math(a) + '</span><span>' + math(b) + '</span></span>'; prev = 'x'; }
       else if (s.startsWith('\\box', i)) { i += 4; out += '<span class="bx"></span>'; prev = 'x'; }
       else if (c === '^') { i++; out += '<sup>' + math(grp()) + '</sup>'; prev = 'x'; }
-      else if ('+-='.includes(c)) { i++; const bin = c === '=' || /[\w)]/.test(prev); out += bin ? '<span class="op">' + (c === '-' ? '−' : c) + '</span>' : (c === '-' ? '−' : c); prev = c; }
+      else if ('+-=×÷<>≤≥'.includes(c)) { i++; const bin = '=×÷<>≤≥'.includes(c) || /[\w)]/.test(prev); out += bin ? '<span class="op">' + (c === '-' ? '−' : c === '<' ? '&lt;' : c === '>' ? '&gt;' : c) + '</span>' : (c === '-' ? '−' : c); prev = c; }
       else if (/[a-zA-Z]/.test(c)) { i++; out += '<i>' + c + '</i>'; prev = c; }
       else if (c === ' ') i++;
       else { i++; out += c; prev = c; }
@@ -48,7 +48,7 @@
     return out;
   }
   const MARK = d => '<svg class="mk" viewBox="0 0 20 20"><path d="' + d + '"/></svg>', OK = MARK('M3 11l5 5L17 4'), NO = MARK('M4 4l12 12M16 4L4 16');
-  const tx = s => String(s).replace(/_{3,}/g, m => '<u class="bl" style="width:' + m.length * 4 + 'mm"></u>').replace(/✓/g, OK).replace(/✗/g, NO).replace(/\$([^$]+)\$/g, (_, m) => '<span class="m">' + math(m) + '</span>');
+  const tx = s => String(s).replace(/_{3,}/g, m => '<u class="bl" style="width:' + m.length * 4 + 'mm"></u>').replace(/✓/g, OK).replace(/✗/g, NO).replace(/\$([^$]+)\$/g, (_, m) => '<span class="m">' + math(m) + '</span>').replace(/(?:\p{Extended_Pictographic}[\ufe0f\u200d\u{1F3FB}-\u{1F3FF}]*)+/gu, m => '<span class="em">' + m + '</span>');
   /* ---------- หน้ากระดาษ A4 ---------- */
   /* ---------- ตัวช่วยเขียนโจทย์แบบคลังข้อ (วิชาที่ไม่ใช่การคำนวณ) ----------
    * mc ข้อละ [โจทย์, ตัวเลือกถูก, ผิด, ผิด, ผิด] · match/an ข้อละ [โจทย์, คำตอบ] · ck ข้อละ [โจทย์, 1/0]
@@ -82,7 +82,7 @@
   }
   function pages(w, set) {   // ใบงานสำหรับนักเรียน
     const D = build(w, set); let part = 0;
-    return D.pages.map((ps, i) => '<div class="a4">' + head(w, set, D, i + 1, D.pages.length) +
+    return D.pages.map((ps, i) => '<div class="a4' + (w.big ? ' big' : '') + '">' + head(w, set, D, i + 1, D.pages.length) +
       (i === 0 && D.review ? '<div class="rv"><b>ทบทวน</b>' + D.review.map(x => '<div>' + tx(x) + '</div>').join('') + '</div>' : '') +
       ps.map(p => {
         const c = p.cols || 2, n = Math.ceil(p.items.length / c); part++;
@@ -104,9 +104,41 @@
   function keyPage(w, set) {   // เฉลย 1 หน้า
     const D = build(w, set);
     return '<div class="a4 key"><div class="hd"><img src="../icons/logo.png" alt=""><div class="ti"><small>เฉลยสำหรับครู · ' + w.s + ' · ' + w.g + '</small><b>' + w.t + '</b></div><div class="sc"><span>ชุด ' + set + '</span><div>เต็ม ' + total(D) + '</div></div></div>' +
-      D.pages.flat().map((p, i) => p.pt ? '<section><h4><b>ตอนที่ ' + (i + 1) + '</b> <small>(ข้อละ ' + p.pt + ' คะแนน)</small></h4><ol style="grid-template-columns:repeat(' + (p.k === 'sort' ? 1 : p.kc || 2) + ',1fr)">' +
+      D.pages.flat().map((p, i) => p.pt ? '<section><h4><b>ตอนที่ ' + (i + 1) + '</b> <small>(ข้อละ ' + p.pt + ' คะแนน)</small></h4><ol style="grid-template-columns:repeat(' + (p.k === 'sort' ? 1 : Math.max(1, Math.min(p.kc || 2, ...p.items.map(q => Math.floor(188 / (len(String(q.a).replace(/\\frac/g, '')) * 2.55 + 15)))))) + ',1fr)">' +
         (p.k === 'sort' ? p.heads.map(h => ({ h, a: '<b>' + h.replace(/ตะวันออก<br>/, 'ตะวันออก').replace(/<br>/g, ' ') + '</b> : ' + p.items.filter(q => q.a === h).map(q => q.q).join(', ') })) : p.items).map((q, j) => '<li><span class="n">' + (j + 1) + '.</span><div class="q">' + tx(q.a) + '</div></li>').join('') + '</ol></section>' : '').join('') +
       '<div class="ft"><span>โรงเรียนบ้านห้วยสะแก</span><span>เฉลย ชุด ' + set + '</span></div></div>';
   }
-  G.WS = { LIST, SETS, add: w => LIST.push(w), rng, sum, neg, term, poly, par, math, tx, build, setsOf, total, pages, keyPage };
+  /* ---------- เขียนใบงานแบบข้อความ (ดูตัวอย่างใน data/ และ README) ----------
+   * # p1-1 | ชื่อเรื่อง | คำอธิบาย [| ชั้น]      > ทบทวน      --- ขึ้นหน้า 2
+   * @m จับคู่ (โจทย์ = คำตอบ)  @c ถูกผิด (+ / -)  @q เลือกตอบ (โจทย์ | ถูก | ผิด..)  @f เติมคำ (โจทย์ ___ | คำตอบ)
+   * @a เขียนคำตอบท้ายข้อ (โจทย์ | คำตอบ)  @s แยกกลุ่ม (หัว: คำ, คำ)  @o เขียนอธิบาย (โจทย์ | แนวคำตอบ)  @p บทอ่าน  @n = ข้อความของคำสั่งเดิม
+   * ต่อท้ายชนิดด้วยตัวเลือกได้ เช่น @f2 = 2 คอลัมน์ · @o3 = เส้นเขียน 3 บรรทัด · ข้อความหลังชนิด = คำสั่งแทนค่าเริ่มต้น */
+  const TT = { m: 'จับคู่โดยนำตัวอักษรมาเติมหน้าข้อที่สัมพันธ์กัน', c: 'ใส่ ✓ หน้าข้อที่ถูก และใส่ ✗ หน้าข้อที่ผิด', q: 'กา ✗ ทับหน้าคำตอบที่ถูกต้อง', f: 'เติมคำหรือข้อความลงในช่องว่าง', a: 'เขียนคำตอบ', s: 'นำคำในกรอบไปเขียนลงในตารางให้ถูกต้อง', o: 'ตอบคำถาม', w: 'เลือกคำในกรอบเติมลงในช่องว่าง' };
+  function text(s, pre, src, base) {
+    src.trim().split(/^# /m).filter(x => x.trim()).forEach(b => {
+      const L = b.split('\n').map(x => x.trim()).filter(Boolean), [no, t, d, gg] = L[0].split('|').map(x => x.trim()), rv = [], P = [[]]; let c = null;
+      L.slice(1).forEach(x => {
+        if (x === '---') { P.push([]); c = null; } else if (x[0] === '>') rv.push(x.slice(1).trim());
+        else if (x[0] === '@') { const m = x.match(/^@([a-z])(\d*)\s*(.*)$/); c = { k: m[1], n: +m[2] || 0, t: m[3], L: [] }; P[P.length - 1].push(c); }
+        else c.L.push(x);
+      });
+      const g = (no[0] === 'p' ? 'ป.' : 'ม.') + no[1], sp = x => x.split('|').map(y => y.trim());
+      const w = { id: pre + '-' + no, s, g: gg || g, n: /^0/.test(gg || '') ? 1 : 2, t, d, big: /^p[123]/.test(no) };
+      if (P.flat().every(c => 'op'.includes(c.k))) w.n = 1;
+      w.make = (R, K) => ({ review: rv.length ? rv : 0, pages: P.map(cs => cs.map(c => {
+        const T = c.t || TT[c.k], I = c.L.map(sp), n = I.length;
+        if (c.k === 'm') return K.match(T, c.L.map(x => { const i = x.lastIndexOf(' = '); return [x.slice(0, i), x.slice(i + 3)]; }), n);
+        if (c.k === 'c') return K.ck(T, c.L.map(x => [x.slice(1).trim(), x[0] === '+' ? 1 : 0]), n, { cols: c.n || 1 });
+        if (c.k === 'q') return K.mc(T, I, n, { cols: c.n || 1 });
+        if (c.k === 'f') return K.fill(T, I, n, { cols: c.n || 1, kc: 2 });
+        if (c.k === 'w') return K.fill(T, I, n, { cols: c.n || 1, kc: 2, box: R.shuffle([...new Set(I.map(x => x[1]))]) });
+        if (c.k === 'a') return K.an(T, I, n, { cols: c.n || 2 });
+        if (c.k === 's') return K.sort(T, Object.fromEntries(c.L.map(x => { const i = x.indexOf(':'); return [x.slice(0, i).trim(), x.slice(i + 1).split(',').map(y => y.trim())]; })), 99);
+        if (c.k === 'p') return K.raw(T || 'อ่านเรื่องต่อไปนี้', '<div class="ps">' + c.L.map(x => '<p>' + x + '</p>').join('') + '</div>');
+        return K.open(T, I, c.n || 2, 2);
+      })) });
+      LIST.push(w);
+    });
+  }
+  G.WS = { LIST, SETS, text, add: w => LIST.push(w), rng, sum, neg, term, poly, par, math, tx, build, setsOf, total, pages, keyPage };
 })(typeof window !== 'undefined' ? window : globalThis);
