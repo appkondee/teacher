@@ -1101,7 +1101,6 @@ body.vmode>*:not(.view):not(script){display:none!important}
     if (!AUTH) return;
     const now = new Date(), iso = isoOf(now), wk = now.getDay() % 6 === 0, off = dayOff(iso), nm = nowMin();
     const head = (b, on, t) => '<div class="hc-h"><span class="hc-b' + (on ? ' on' : '') + '">' + b + '</span>' + (t ? '<span class="hc-t">' + escH(t) + '</span>' : '') + '</div>';
-    const sub = '<a href="sub/">หาครูสอนแทน</a>';
     if (wk || off) {
       hcPut(el, head(off ? '🚫 ' + (off.k === 'วันหยุด' ? 'วันหยุด' : 'งดเช็คชื่อ') : 'วันหยุด') + '<div><h2>' + (off ? escH(off.t) : 'วันนี้วัน' + DAYS[now.getDay()]) + '</h2><p>วันนี้ไม่ต้องเช็คชื่อ</p></div>' + nextTeach());
       return;
@@ -1125,10 +1124,10 @@ body.vmode>*:not(.view):not(script){display:none!important}
     }
     const missH = miss.length ? '<div class="hc-m"><span class="bad">ยังไม่ได้เช็คชื่อ</span>' + miss.join('') + '</div>' : '';
     let h;
-    if (cur) h = head('🕘 กำลังสอนตอนนี้', 1, 'คาบ ' + cur.p + ' · ' + cur.tm + ' น.') + '<div><h2>' + hcName(cur) + '</h2>' + stat(cur) + '</div>' + strip(next) + missH + '<div class="hc-a">' + btns(cur) + sub + '</div>';
-    else if (H && nm >= H.a && nm < H.b) h = head('🕗 เข้าแถวตอนนี้', 1, '08.00–08.30 น.') + '<div><h2>เช็คชื่อตอนเช้า · ชั้น ' + escH(HR.join(' + ')) + '</h2>' + stat(H) + '</div>' + strip(next) + '<div class="hc-a">' + btns(H) + sub + '</div>';
+    if (cur) h = head('🕘 กำลังสอนตอนนี้', 1, 'คาบ ' + cur.p + ' · ' + cur.tm + ' น.') + '<div><h2>' + hcName(cur) + '</h2>' + stat(cur) + '</div>' + strip(next) + missH + '<div class="hc-a">' + btns(cur) + '</div>';
+    else if (H && nm >= H.a && nm < H.b) h = head('🕗 เข้าแถวตอนนี้', 1, '08.00–08.30 น.') + '<div><h2>เช็คชื่อตอนเช้า · ชั้น ' + escH(HR.join(' + ')) + '</h2>' + stat(H) + '</div>' + strip(next) + '<div class="hc-a">' + btns(H) + '</div>';
     else if (next) { const w = next.a - nm;
-      h = head('คาบถัดไป' + (w <= 90 ? ' · อีก ' + w + ' นาที' : ''), w <= 10, 'คาบ ' + next.p + ' · ' + next.tm + ' น.') + '<div><h2>' + hcName(next) + '</h2><p>' + next.cls.map(c => { const r = roll(c); return r ? (next.cls.length > 1 ? '<b>' + escH(c) + '</b> ' : '') + r : ''; }).filter(Boolean).join('<br>') + '</p></div>' + strip(P[P.indexOf(next) + 1]).replace('คาบถัดไป:', 'ต่อด้วย:') + missH + '<div class="hc-a">' + sub + '</div>'; }
+      h = head('คาบถัดไป' + (w <= 90 ? ' · อีก ' + w + ' นาที' : ''), w <= 10, 'คาบ ' + next.p + ' · ' + next.tm + ' น.') + '<div><h2>' + hcName(next) + '</h2><p>' + next.cls.map(c => { const r = roll(c); return r ? (next.cls.length > 1 ? '<b>' + escH(c) + '</b> ' : '') + r : ''; }).filter(Boolean).join('<br>') + '</p></div>' + strip(P[P.indexOf(next) + 1]).replace('คาบถัดไป:', 'ต่อด้วย:') + missH; }
     else h = head(P.length ? 'สอนครบแล้ววันนี้' : 'ไม่มีคาบสอน') + '<div><h2>' + (P.length ? 'วันนี้สอนครบ ' + P.length + ' คาบแล้ว' : 'วันนี้ไม่มีคาบสอนในตารางของคุณ') + '</h2>' + (L && !miss.length && (P.length || H) ? '<p class="ok">✓ เช็คชื่อครบแล้ว</p>' : '') + '</div>' + nextTeach() + missH;
     hcPut(el, h);
   }
