@@ -231,7 +231,13 @@ body.offline .off-note{display:block}
 .hc-x{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px}
 .hc-x>div:first-child{flex:1 1 170px}
 #hc-now .hc-a a{min-height:40px;padding:0 12px;font-size:14.5px}
-@media(min-width:901px){.hc{grid-template-columns:fit-content(360px) minmax(0,1fr);align-items:end}
+@media(min-width:901px){.hc{grid-template-columns:fit-content(360px) minmax(0,1fr)}
+/* บนคอม: การ์ดคาบสอนเป็นแนวตั้ง แคบ สูงเต็มเท่าการ์ดภาพรวม ไม่เหลือพื้นหลังด้านบน (ครูขอ 30 ธ.ค. 2569) */
+#hc-now{width:232px;justify-content:space-between;gap:6px;padding:12px 14px}
+#hc-now .hc-h,#hc-now .hc-x{flex-direction:column;align-items:stretch;gap:4px}#hc-now .hc-b{align-self:flex-start}
+#hc-now .hc-x>div:first-child{flex:none}#hc-now .hc-a a{flex:1 1 auto;padding:0 8px}
+#hc-now .hc-x~.hc-s{display:none}#hc-now .hc-m>span{flex-basis:100%}#hc-now .hc-m a{flex:0 1 auto}
+#hc-login.dash>details{height:100%}#hc-day{grid-template-rows:auto 1fr}#hc-al button{flex:1 0 auto}
 #hc-day{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px 14px;padding:12px 16px;align-content:start}
 #hc-day h2{font-size:18px}#hc-sum{grid-column:2;grid-row:1/3;padding:10px 12px}#hc-day .hc-h{grid-column:1}#hc-al{grid-column:1;margin-top:0}
 #hc-sum .br{margin:6px 0}#hc-sum small{margin-top:5px}}
@@ -1123,8 +1129,8 @@ body.vmode>*:not(.view):not(script){display:none!important}
       return '<a' + (cls ? ' class="' + cls + '"' : '') + ' target="_blank" rel="noopener" data-sso="' + escH(q) + '" href="' + escH(ssoUrl(LINKS.check, q)) + '">' + txt + '</a>'; };
     const roll = c => { const x = L && (L.classes || []).find(k => k.c === c); if (!x || x.tot == null) return '';
       return (x.src === 'เข้าแถว' ? 'เช้านี้มา ' : escH(x.src) + ' มา ') + (x.ma + x.sai) + '/' + x.tot + (x.khad ? ' ขาด ' + x.khad : '') + (x.sick + x.kij ? ' ลา ' + (x.sick + x.kij) : ''); };
-    const stat = g => '<p>' + g.cls.map(c => (g.cls.length > 1 ? '<b>' + escH(c) + '</b> ' : '') + [L ? (done(c, g.p) ? '<span class="ok">✓ เช็คชื่อแล้ว</span>' : '<span class="bad">ยังไม่ได้เช็คชื่อ' + (g.p ? 'คาบนี้' : '') + '</span>') : '', g.p || (L && done(c, 0)) ? roll(c) : ''].filter(Boolean).join(' · ')).join('<br>') + '</p>';
-    const btns = g => g.cls.map(c => link(c, g.p, (L && done(c, g.p) ? 'ดูการเช็คชื่อ' : 'เช็คชื่อ' + (g.p ? 'คาบนี้' : 'ตอนเช้า')) + (g.cls.length > 1 ? ' ' + escH(c) : ''), L && done(c, g.p) ? '' : 'pri')).join('');
+    const stat = g => '<p>' + g.cls.map(c => (g.cls.length > 1 ? '<b>' + escH(c) + '</b> ' : '') + [L ? (done(c, g.p) ? '<span class="ok">✓ เช็คชื่อแล้ว</span>' : '<span class="bad">ยังไม่ได้เช็คชื่อ' + (g.p ? 'คาบนี้' : '') + '</span>') : '', g.cls.length < 2 && (g.p || (L && done(c, 0))) ? roll(c) : ''].filter(Boolean).join(' · ')).join('<br>') + '</p>';
+    const btns = g => g.cls.map(c => link(c, g.p, g.cls.length > 1 ? (L && done(c, g.p) ? 'ดู ' : 'เช็คชื่อ ') + escH(c) : L && done(c, g.p) ? 'ดูการเช็คชื่อ' : 'เช็คชื่อ' + (g.p ? 'คาบนี้' : 'ตอนเช้า'), L && done(c, g.p) ? '' : 'pri')).join('');
     const strip = g => g ? '<div class="hc-s"><span>คาบถัดไป: คาบ ' + g.p + ' ' + hcName(g) + '</span><span>' + escH(g.tm) + ' น.</span></div>' : '';
     const HR = myClasses(), cur = P.find(g => nm >= g.a && nm < g.b), next = P.find(g => g.a > nm), H = HR.length ? { p: 0, a: 480, b: 510, cls: HR } : null;
     // คาบที่ผ่านไปแล้ววันนี้แต่ยังไม่ได้เช็ค
