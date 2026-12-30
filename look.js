@@ -1,6 +1,6 @@
 /* สลับหน้าแรกครู แบบเดิม/แบบใหม่ (30 ธ.ค. 2569) · หน้าตาแบบใหม่อยู่ใน look.css
-   - แต่ละเครื่องจำแบบที่เลือกเอง (localStorage home_look = '2' คือแบบใหม่) · ไม่เคยเลือก = แบบเดิม
-     อยากให้ทุกเครื่องเริ่มที่แบบใหม่: แก้เงื่อนไขในบรรทัด <script> ใน <head> ของ index.html (แบบเดิมเก็บค่า '1')
+   - เริ่มที่แบบใหม่ทุกเครื่อง (ครูขอ 30 ธ.ค. 2569) · เครื่องที่เลือกแบบเดิมจำไว้เอง (localStorage home_look2 = '1')
+     ค่าเริ่มต้นอยู่ในบรรทัด <script> ใน <head> ของ index.html · ปุ่มสลับอยู่ท้ายหน้าใน footer
    - ปุ่มระบบเป็นชิ้นเดียวกันทั้งสองแบบ แค่ย้ายที่ ลิงก์และการทำงานจึงเหมือนกัน
    - เพิ่มปุ่มระบบใหม่: ใส่ใน index.html ตามเดิม แล้วเพิ่ม id ใน SETS กับคำอธิบายสั้นใน SUB (ลืมใส่ = ไปต่อท้ายหมวดสุดท้าย) */
 (() => {
@@ -44,7 +44,7 @@
 
   const bar = document.createElement('div'); bar.className = 'lk';
   bar.innerHTML = '<div role="group" aria-label="เลือกหน้าตาของหน้าแรก"><button type="button" data-look="1">📋 แบบเดิม</button><button type="button" data-look="2">🎨 แบบใหม่</button></div>';
-  main.before(bar);
+  (document.querySelector('footer') || main).append(bar);
 
   function apply() {
     const two = root.classList.contains('look2');
@@ -62,8 +62,8 @@
   bar.addEventListener('click', e => {
     const b = e.target.closest('[data-look]'); if (!b) return;
     root.classList.toggle('look2', b.dataset.look === '2');
-    try { localStorage.setItem('home_look', b.dataset.look); } catch (_) { /* เครื่องไม่ให้จำ ใช้ได้เฉพาะครั้งนี้ */ }
-    apply();
+    try { localStorage.setItem('home_look2', b.dataset.look); } catch (_) { /* เครื่องไม่ให้จำ ใช้ได้เฉพาะครั้งนี้ */ }
+    apply(); window.scrollTo(0, 0);
   });
   apply();
 })();

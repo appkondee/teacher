@@ -1,6 +1,6 @@
 /* หน้าแรกครู "แบบใหม่" (30 ธ.ค. 2569) — ทุกกฎอยู่ใต้ html.look2 จึงไม่กระทบแบบเดิม · คู่กับ look.js
    สีแผ่นปุ่ม: --f ของแต่ละ .dN (สว่าง/มืด) · ปุ่มใหม่ที่ยังไม่ตั้งสีจะใช้สีการ์ดปกติ */
-.lk{max-width:calc(1240px + 10vw);margin:14px auto -8px;padding:0 max(5vw,16px);display:flex;justify-content:flex-end}
+.lk{margin:16px 0 0;display:flex;justify-content:center}
 .lk>div{display:flex;border:1px solid var(--line);border-radius:12px;background:var(--card);padding:3px}
 .lk button{min-height:44px;padding:0 14px;border:0;border-radius:9px;background:none;color:var(--mute);font:600 15px Sarabun,sans-serif;cursor:pointer}
 .lk button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
@@ -43,13 +43,9 @@
 
 /* ปุ่มระบบ: แผ่นสี 3 หมวด */
 .look2 .doors{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,4fr);gap:18px 26px;margin-top:14px!important}
-.look2 .lk{height:0;margin:0 auto;position:relative;z-index:1}
-.look2 .lk>div{height:42px;padding:0;margin-top:14px;align-items:center}
-.look2 .lk button{min-height:42px;font-size:14px;padding:0 12px}
 .look2 .ds{display:block}
 .look2 .ds:first-child{grid-column:1/-1}
 .ds h3{margin:0 0 9px;font:600 18px/1.3 Prompt,Sarabun,sans-serif}
-.look2 .ds:first-child h3{min-height:42px;display:flex;align-items:center;margin-bottom:8px}
 .ds>div{display:grid;gap:12px;grid-template-columns:repeat(4,minmax(0,1fr))}
 .ds.s3>div{grid-template-columns:repeat(3,minmax(0,1fr))}
 .ds:first-child>div{grid-template-columns:2fr repeat(3,minmax(0,1fr))}

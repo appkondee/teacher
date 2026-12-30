@@ -438,7 +438,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
 @media print{html,body{background:#fff}.cv-top,.np{display:none!important}.view{max-width:none;padding:0}.cv-in{border:0;margin:0;padding:0;background:#fff}#sv-in>*:not(.sps){display:none!important}#sv-in>.sps{position:static;visibility:visible;width:100%;break-inside:avoid}}
 </style>
 <link rel="stylesheet" href="look.css">
-<script>try{if(localStorage.getItem('home_look')==='2')document.documentElement.classList.add('look2')}catch(e){}</script>
+<script>{let v;try{v=localStorage.getItem('home_look2')}catch(e){}if(v!=='1')document.documentElement.classList.add('look2')}</script>
 </head>
 <body>
 <div class="off-note">ไม่มีสัญญาณอินเทอร์เน็ต — เปิดหน้านี้ได้ แต่เข้าระบบต่าง ๆ ไม่ได้จนกว่าจะออนไลน์</div>
