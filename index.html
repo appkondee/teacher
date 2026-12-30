@@ -429,7 +429,11 @@ body.vmode>*:not(.view):not(script){display:none!important}
 .sps .g2{columns:2;column-gap:1.2em}.sps .g2 div{display:flex;gap:.6em;border-bottom:1px solid #ddd;padding:.12em .2em;break-inside:avoid}.sps .g2 span{flex:1}
 .sps .sg3{margin-top:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:1em;text-align:center;padding-top:1.6em}
 .sps .ln{border-bottom:1px dotted #000;height:1.5em}
-.art img{height:122px;width:122px;display:block;transition:transform .2s}.door:hover .art img{transform:scale(1.06)}@media(max-width:720px){.art img{height:104px;width:104px}}@media(max-width:600px){.art img{height:72px;width:72px}}@media(prefers-reduced-motion:reduce){.art img{transition:none}.door:hover .art img{transform:none}}
+.em{display:block;font:82px/1.15 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;transition:transform .2s}.door:hover .em{transform:scale(1.12) rotate(-6deg)}@media(max-width:720px){.em{font-size:72px}}@media(max-width:600px){.em{font-size:46px}}@media(prefers-reduced-motion:reduce){.em{transition:none}.door:hover .em{transform:none}}
+/* ปุ่มเล็กมีสีของตัวเอง (30 ธ.ค. 2569) */
+.stu #stu-link{background:#dbeafe;border-color:#bfdbfe;color:#1e3a8a}.stu #stu-copy{background:#ffedd5;border-color:#fed7aa;color:#7c2d12}
+#hc-re{background:#d9f5ee}
+@media(prefers-color-scheme:dark){.stu #stu-link{background:#1e3a5f;border-color:#2b4f7d;color:#dbeafe}.stu #stu-copy{background:#4a2a12;border-color:#6b3f1d;color:#ffedd5}#hc-re{background:#143d35}}
 @page{size:A4;margin:10mm}
 @media print{html,body{background:#fff}.cv-top,.np{display:none!important}.view{max-width:none;padding:0}.cv-in{border:0;margin:0;padding:0;background:#fff}#sv-in>*:not(.sps){display:none!important}#sv-in>.sps{position:static;visibility:visible;width:100%;break-inside:avoid}}
 </style>
@@ -457,7 +461,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
 <div class="dash" id="hc-login" hidden></div>
 <article class="hc-c" id="hc-now" hidden></article>
 <article class="hc-c" id="hc-day">
-  <div class="hc-h" style="flex-wrap:nowrap"><div><h2>ภาพรวมวันนี้</h2><span class="hc-t" id="hc-at">กำลังโหลด…</span></div><button type="button" id="hc-re" aria-label="รีเฟรชข้อมูล">↻</button></div>
+  <div class="hc-h" style="flex-wrap:nowrap"><div><h2>ภาพรวมวันนี้</h2><span class="hc-t" id="hc-at">กำลังโหลด…</span></div><button type="button" id="hc-re" aria-label="รีเฟรชข้อมูล">🔄</button></div>
   <button type="button" class="hc-r" id="hc-sum" aria-label="เปิดภาพรวมวันนี้ ดูรายห้อง"></button>
   <div id="hc-al"></div>
 </article>
@@ -476,7 +480,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
 </section>
 
 <section class="view" id="todayv" hidden aria-label="ภาพรวมวันนี้">
-<div class="cv-top"><button type="button" id="tv-back">← กลับหน้าแรก</button><h2>📋 ภาพรวมวันนี้</h2></div>
+<div class="cv-top"><button type="button" id="tv-back">← กลับหน้าแรก</button><h2>🏫 ภาพรวมวันนี้</h2></div>
 <div class="dash tv-in" id="tv-in"></div>
 </section>
 <section class="view" id="calv" hidden aria-label="ปฏิทินโรงเรียน">
@@ -499,7 +503,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
 </div>
 </section>
 <section class="view" id="affv" hidden aria-label="กิจการนักเรียน">
-<div class="cv-top"><button type="button" id="av-back">← กลับหน้าแรก</button><h2>🌱 กิจการนักเรียน</h2></div>
+<div class="cv-top"><button type="button" id="av-back">← กลับหน้าแรก</button><h2>🏅 กิจการนักเรียน</h2></div>
 <div class="cv-in" id="av-in"></div>
 </section>
 <section class="view" id="stuv" hidden aria-label="ข้อมูลนักเรียนรายคน">
@@ -508,14 +512,14 @@ body.vmode>*:not(.view):not(script){display:none!important}
 </section>
 <main class="doors">
   <a class="door d0" id="door-today" href="#today">
-    <div class="art"><img src="icons/fn/today.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">🏫</span></div>
     <div class="t"><h2>ภาพรวมวันนี้</h2>
     <p id="today-sum">คาบของฉันวันนี้ · การมาเรียนวันนี้</p></div>
     <ul><li>คาบสอนของฉันวันนี้ เช็คแล้ว/ยังไม่เช็ค</li><li>ยอด มา/ขาด/ลา ทั้งโรงเรียน แยกชาย-หญิง</li><li>นักเรียนกลุ่มเสี่ยงเวลาเรียน</li></ul>
     <span class="go">เปิดภาพรวมวันนี้ <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d2" id="door-check" href="#">
-    <div class="art"><img src="icons/fn/check.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">🙋</span></div>
     <div class="t"><h2>เช็คชื่อนักเรียน</h2>
     <p>บันทึกการมาเรียนประจำวันและรายคาบ</p></div>
     <ul><li>ครูประจำชั้นเช็คชื่อตอนเช้า</li><li>ครูประจำวิชาเช็ครายคาบ</li><li>ข้อมูลส่งเข้าเวลาเรียนใน ปพ.5 ให้อัตโนมัติ</li></ul>
@@ -523,63 +527,63 @@ body.vmode>*:not(.view):not(script){display:none!important}
   </a>
 
   <a class="door d1" id="door-pp5" href="#">
-    <div class="art"><img src="icons/fn/pp5.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">📗</span></div>
     <div class="t"><h2>ปพ.5 ออนไลน์</h2>
     <p>แบบบันทึกผลการพัฒนาคุณภาพผู้เรียน</p></div>
     <ul><li>เวลาเรียน คะแนน และตัวชี้วัด</li><li>คุณลักษณะฯ อ่าน-คิด-เขียน สมรรถนะ</li><li>พิมพ์ ปพ.5 เป็น PDF</li></ul>
     <span class="go">เข้าระบบ ปพ.5 <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d3" id="door-score" href="#">
-    <div class="art"><img src="icons/fn/score.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">💯</span></div>
     <div class="t"><h2>กรอกคะแนน ม.1–ม.3</h2>
     <p>บัญชีบันทึกคะแนนและเกรดรายวิชา (Google Sheets)</p></div>
     <ul><li>กรอกคะแนนเต็ม 100 เฉพาะช่องสีเหลือง</li><li>เกรดและเกรดเฉลี่ยคำนวณให้อัตโนมัติ</li><li>ใช้กับระบบประกาศผลการเรียน</li></ul>
     <span class="go">เปิดชีตกรอกคะแนน <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d4" id="door-tt" href="#">
-    <div class="art"><img src="icons/fn/tt.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">⏰</span></div>
     <div class="t"><h2>ตารางสอน</h2>
     <p>ดูตารางเรียนรายชั้น หรือตารางสอนของครูแต่ละคน</p></div>
     <ul><li>เลือกดูตามชั้น หรือตามชื่อครู</li><li>ไฮไลต์คาบที่กำลังเรียนอยู่ตอนนี้</li><li>ข้อมูลชุดเดียวกับระบบเช็คชื่อ</li></ul>
     <span class="go">ดูตารางสอน <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d5" id="door-hw" href="hw/">
-    <div class="art"><img src="icons/fn/hw.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">✏️</span></div>
     <div class="t"><h2>การบ้านออนไลน์</h2>
     <p>สั่งการบ้าน ตรวจอัตโนมัติ ดูว่าใครส่ง/ยังไม่ส่ง</p></div>
     <ul><li>ปรนัย เติมคำตอบ เขียนตอบ แนบรูปวิธีทำ</li><li>ใช้ได้ทุกวิชา ระบบตรวจคำตอบให้เอง</li><li>ส่งลิงก์และเตือนคนยังไม่ส่งเข้า LINE</li></ul>
     <span class="go">เข้าระบบการบ้าน <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d6" id="door-cal" href="#cal">
-    <div class="art"><img src="icons/fn/cal.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">🗓️</span></div>
     <div class="t"><h2>ปฏิทินโรงเรียน</h2>
     <p id="cal-next">วันสำคัญ กิจกรรม วันงดเช็คชื่อ</p></div>
     <ul><li>ลงกิจกรรม/วันสำคัญ เตือนครูล่วงหน้า</li><li>ตั้งวันงดเช็คชื่อ หรือวันกิจกรรมที่เช็คแค่เข้าแถว</li><li>ส่งรายการกิจกรรมเข้า LINE</li></ul>
     <span class="go">เปิดปฏิทิน <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d7" id="door-media" href="#media">
-    <div class="art"><img src="icons/fn/media.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">🎬</span></div>
     <div class="t"><h2>สื่อการสอน</h2>
     <p id="media-sum">รวมลิงก์สื่อการสอนของครูทุกคน</p></div>
     <ul><li>ครูเพิ่มลิงก์สื่อเองได้ (เว็บ วิดีโอ สไลด์ ใบงาน)</li><li>ค้นหาตามวิชา/ชั้น เปิดบนจอทีวีได้ทันที</li><li>ส่งลิงก์ให้นักเรียนทาง LINE</li></ul>
     <span class="go">เปิดคลังสื่อ <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d10" id="door-sheet" href="sheet/">
-    <div class="art"><img src="icons/fn/sheet.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">🖨️</span></div>
     <div class="t"><h2>ใบงาน</h2>
     <p>แบบฝึกหัดพร้อมพิมพ์ให้นักเรียนทำ</p></div>
     <ul><li>พิมพ์ลงกระดาษ A4 ได้ทันที</li><li>เรื่องละ 4 ชุด ตัวเลขต่างกัน กันลอก</li><li>มีเฉลยสำหรับครู</li></ul>
     <span class="go">เปิดใบงาน <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d8" id="door-aff" href="#affairs">
-    <div class="art"><img src="icons/fn/aff.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">🏅</span></div>
     <div class="t"><h2>กิจการนักเรียน</h2>
     <p>บันทึกพฤติกรรม ความดี และดูข้อมูลรายคน</p></div>
     <ul><li>เลือกชื่อ เลือกรายการ ระบบคิดคะแนนให้</li><li>บันทึกหลายคนพร้อมกันได้</li><li>หน้าเดียวครบ ไว้คุยกับผู้ปกครอง พิมพ์ได้</li></ul>
     <span class="go">เปิดกิจการนักเรียน <span aria-hidden="true">→</span></span>
   </a>
   <a class="door d9" id="door-cert" href="cert/">
-    <div class="art"><img src="icons/fn/cert.webp" alt="" width="122" height="122"></div>
+    <div class="art"><span class="em" aria-hidden="true">🎓</span></div>
     <div class="t"><h2>เกียรติบัตร</h2>
     <p>ออกเกียรติบัตรนักเรียน พิมพ์ได้หลายคนพร้อมกัน</p></div>
     <ul><li>เลือกแบบ เลือกชื่อ เห็นใบจริงก่อนพิมพ์</li><li>แต่ละคนได้รางวัลต่างกันได้</li><li>รันเลขที่และลงทะเบียนให้อัตโนมัติ</li></ul>
@@ -590,7 +594,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
 
 <section class="inst" id="inst"><div>
   <p id="inst-text"><b>ติดตั้งเป็นแอพบนมือถือ</b> กดครั้งเดียว จะได้ไอคอนไว้เปิดเร็วขึ้น</p>
-  <button id="inst-btn" type="button">ติดตั้งแอพ</button>
+  <button id="inst-btn" type="button">📲 ติดตั้งแอพ</button>
   <button class="x" id="inst-x" type="button" aria-label="ปิด">ไว้ทีหลัง</button>
 </div></section>
 
@@ -598,9 +602,9 @@ body.vmode>*:not(.view):not(script){display:none!important}
   <div><h3>ลืมรหัสเข้าใช้</h3><p>ระบบ ปพ.5 เข้าด้วย PIN ของครูแต่ละคน ถ้าลืมให้ติดต่อผู้ดูแลระบบ</p></div>
   <div><h3>ใช้บนมือถือได้</h3><p>Android: กดปุ่ม "ติดตั้งแอพ" · iPhone: เปิดใน Safari กดปุ่มแชร์ แล้วเลือก "เพิ่มไปยังหน้าจอโฮม"</p></div>
   <div><h3>แอพสำหรับนักเรียน</h3><p>นักเรียนดูการบ้าน ผลการเรียน และตารางเรียนได้ที่ลิงก์นี้ (ติดตั้งเป็นแอพบนมือถือได้)</p>
-    <div class="stu"><a href="https://appkondee.github.io/student/" id="stu-link">เปิดแอพนักเรียน</a><button type="button" class="ln" id="stu-line">ส่งลิงก์เข้า LINE</button><button type="button" id="stu-copy">คัดลอกลิงก์</button></div></div>
+    <div class="stu"><a href="https://appkondee.github.io/student/" id="stu-link">📱 เปิดแอพนักเรียน</a><button type="button" class="ln" id="stu-line">💬 ส่งลิงก์เข้า LINE</button><button type="button" id="stu-copy">🔗 คัดลอกลิงก์</button></div></div>
   <div><h3>เช็คชื่อก่อน แล้วค่อยเปิด ปพ.5</h3><p>เวลาเรียนใน ปพ.5 ดึงมาจากระบบเช็คชื่อ เช็คชื่อให้ครบก่อนพิมพ์รายงาน</p></div>
-  <div><h3>จะลา?</h3><p>เช็คว่าคาบที่ลามีครูคนไหนว่างสอนแทน <a class="sublink" href="sub/">หาครูสอนแทน →</a></p></div>
+  <div><h3>จะลา?</h3><p>เช็คว่าคาบที่ลามีครูคนไหนว่างสอนแทน <a class="sublink" href="sub/">🔎 หาครูสอนแทน →</a></p></div>
 </section>
 <footer>โรงเรียนบ้านห้วยสะแก · ตำบลห้วยสะแก อำเภอเมืองเพชรบูรณ์<div class="pay" id="pay" hidden></div></footer>
 <script src="look.js"></script>
@@ -728,7 +732,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     if (!AUTH) {
       document.getElementById('me-sum').innerHTML = '🔑 เข้าสู่ระบบครั้งเดียว ใช้ได้ทุกระบบ';
       box.innerHTML = '<p class="hint" style="margin-top:0">ใส่ PIN เดียวกับที่ใช้เข้า ปพ.5 แล้วเปิด ปพ.5 เช็คชื่อ และการบ้าน ได้เลยโดยไม่ต้องใส่ซ้ำ พร้อมเห็นคาบสอนของตัวเองวันนี้</p>'
-        + '<form class="lg" id="me-f"><input id="me-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" aria-label="PIN ของครู"><button type="submit">เข้าสู่ระบบ</button></form>'
+        + '<form class="lg" id="me-f"><input id="me-pin" type="password" inputmode="numeric" autocomplete="current-password" placeholder="PIN" aria-label="PIN ของครู"><button type="submit">🔓 เข้าสู่ระบบ</button></form>'
         + (meErr ? '<p class="err">' + escH(meErr) + '</p>' : '') + (meNote ? '<p class="hint" style="color:var(--band);font-weight:600">👉 ' + escH(meNote) + '</p>' : '');
       document.getElementById('me-f').addEventListener('submit', async e => {
         e.preventDefault(); const b = e.target.querySelector('button'), pin = document.getElementById('me-pin').value.trim();
@@ -1162,7 +1166,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
     const roll = c => { const x = L && (L.classes || []).find(k => k.c === c); if (!x || x.tot == null) return '';
       return (x.src === 'เข้าแถว' ? 'เช้านี้มา ' : escH(x.src) + ' มา ') + (x.ma + x.sai) + '/' + x.tot + (x.khad ? ' ขาด ' + x.khad : '') + (x.sick + x.kij ? ' ลา ' + (x.sick + x.kij) : ''); };
     const stat = g => '<p>' + g.cls.map(c => (g.cls.length > 1 ? '<b>' + escH(c) + '</b> ' : '') + [L ? (done(c, g.p) ? '<span class="ok">✓ เช็คชื่อแล้ว</span>' : '<span class="bad">ยังไม่ได้เช็คชื่อ' + (g.p ? 'คาบนี้' : '') + '</span>') : '', g.cls.length < 2 && (g.p || (L && done(c, 0))) ? roll(c) : ''].filter(Boolean).join(' · ')).join('<br>') + '</p>';
-    const btns = g => g.cls.map(c => link(c, g.p, g.cls.length > 1 ? (L && done(c, g.p) ? 'ดู ' : 'เช็คชื่อ ') + escH(c) : L && done(c, g.p) ? 'ดูการเช็คชื่อ' : 'เช็คชื่อ' + (g.p ? 'คาบนี้' : 'ตอนเช้า'), L && done(c, g.p) ? '' : 'pri')).join('');
+    const btns = g => g.cls.map(c => link(c, g.p, g.cls.length > 1 ? (L && done(c, g.p) ? '📋 ดู ' : '🙋 เช็คชื่อ ') + escH(c) : L && done(c, g.p) ? '📋 ดูการเช็คชื่อ' : '🙋 เช็คชื่อ' + (g.p ? 'คาบนี้' : 'ตอนเช้า'), L && done(c, g.p) ? '' : 'pri')).join('');
     const strip = g => g ? '<div class="hc-s"><span>คาบถัดไป: คาบ ' + g.p + ' ' + hcName(g) + '</span><span>' + escH(g.tm) + ' น.</span></div>' : '';
     const HR = myClasses(), cur = P.find(g => nm >= g.a && nm < g.b), next = P.find(g => g.a > nm), H = HR.length ? { p: 0, a: 480, b: 510, cls: HR } : null;
     // คาบที่ผ่านไปแล้ววันนี้แต่ยังไม่ได้เช็ค
@@ -1192,7 +1196,7 @@ body.vmode>*:not(.view):not(script){display:none!important}
       hcPut(box, '<span class="l"><span>นักเรียนมาเรียน</span><b>' + q + '%</b></span><span class="br"><i style="width:' + q + '%"></i></span><span class="b2">' + [[1, S.ma], [4, S.sai], [3, S.sick + S.kij], [2, S.khad]].map(k => k[1] ? '<i class="q' + k[0] + '" style="flex:' + k[1] + '"></i>' : '').join('') + '</span><span class="hc-k">'
         + [['c1', pr, 'มาเรียน'], ['c2', S.khad, 'ขาด'], ['c3', S.sick + S.kij, 'ลา'], ['c4', S.sai, 'มาสาย']].map(k => '<span><b class="' + k[0] + '">' + k[1] + '</b>' + k[2] + '</span>').join('') + '</span>'
         + '<small>' + (S.done < S.all ? 'นับจาก ' + S.done + ' ใน ' + S.all + ' ห้องที่เช็คชื่อแล้ว' : 'เช็คชื่อครบทั้ง ' + S.all + ' ห้องแล้ว') + ' · ดูรายห้อง ›</small>');
-    } else hcPut(box, '<span class="l"><span>' + (off ? '🚫 วันนี้งดเช็คชื่อ · ' + escH(off.t) : wk ? 'วันนี้วันหยุด ไม่มีการเช็คชื่อ' : L ? 'วันนี้ยังไม่มีห้องไหนเช็คชื่อ' : dashErr ? 'ดึงข้อมูลการเช็คชื่อไม่ได้ ลองกด ↻' : 'กำลังโหลดข้อมูลการเช็คชื่อ…') + '</span></span>');
+    } else hcPut(box, '<span class="l"><span>' + (off ? '🚫 วันนี้งดเช็คชื่อ · ' + escH(off.t) : wk ? 'วันนี้วันหยุด ไม่มีการเช็คชื่อ' : L ? 'วันนี้ยังไม่มีห้องไหนเช็คชื่อ' : dashErr ? 'ดึงข้อมูลการเช็คชื่อไม่ได้ ลองกด 🔄' : 'กำลังโหลดข้อมูลการเช็คชื่อ…') + '</span></span>');
     let h = '';
     if (AUTH && RISK) {
       const my = myClasses(), m = riskMine && my.length, li = RISK.list.filter(p => !m || my.includes(p.c)), nr = li.filter(p => p.lv === 'r').length, ny = li.length - nr, wh = m ? ' (ห้องของฉัน)' : '';

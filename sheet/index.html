@@ -31,7 +31,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .ch{display:flex;flex-wrap:wrap;gap:6px}
 .ch button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:46px;min-width:46px;padding:0 14px;font-weight:600;font-size:16px}
 .ch button.on{background:var(--btn);border-color:var(--btn);color:#fff}
-.sbj{flex-basis:100%;gap:8px}.sbj button{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:5px 16px 5px 8px;border-radius:16px;text-align:left}.sbj img{width:42px;height:42px;flex:none}@media(max-width:600px){.sbj{flex-wrap:nowrap;overflow-x:auto;flex-basis:calc(100% + 20px);margin:0 -10px;padding:0 10px 4px}.sbj button{white-space:nowrap;flex:none}}
+.sbj{flex-basis:100%;gap:8px}.sbj button{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:5px 16px 5px 8px;border-radius:16px;text-align:left}.sbj .em{flex:none;font:normal 30px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}@media(max-width:600px){.sbj{flex-wrap:nowrap;overflow-x:auto;flex-basis:calc(100% + 20px);margin:0 -10px;padding:0 10px 4px}.sbj button{white-space:nowrap;flex:none}}
 .sj{font-size:19px;font-weight:600;margin:18px 0 10px}
 .gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;display:flex;flex-direction:column}
@@ -149,8 +149,8 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
   // ใบงานที่ครูเพิ่มเป็นลิงก์ในคลังสื่อ (ประเภท "ใบงาน") นำมาแสดงรวมที่นี่ด้วย
   function pick(m) { return ((m && m.items) || []).filter(x => x.k === 'ใบงาน' && /^https:\/\//.test(x.u)); }
   const SJ = ['ภาษาไทย', 'คณิตศาสตร์', 'วิทยาศาสตร์และเทคโนโลยี', 'สังคมศึกษา ศาสนาและวัฒนธรรม', 'สุขศึกษาและพลศึกษา', 'ศิลปะ', 'การงานอาชีพ', 'ภาษาต่างประเทศ', 'กิจกรรมพัฒนาผู้เรียน'];
-  const IC = ['thai', 'math', 'sci', 'social', 'health', 'art', 'work', 'eng', 'act'];   // โลโก้วิชา icons/subj/ เรียงตรงกับ SJ
-  const logo = s => { const u = !s ? 'fn/sheet' : SJ.includes(s) ? 'subj/' + IC[SJ.indexOf(s)] : ''; return u ? '<img src="../icons/' + u + '.webp" alt="" width="40" height="40">' : ''; };
+  const IC = ['📖', '➗', '🔬', '🌏', '⚽', '🎨', '🛠️', '🔤', '🏕️'];   // อีโมจิวิชา เรียงตรงกับ SJ ชุดเดียวกับหน้าสื่อการสอน (ภาพ 3 มิติเดิมยังอยู่ที่ icons/subj/)
+  const logo = s => { const e = !s ? '🖨️' : IC[SJ.indexOf(s)] || ''; return e ? '<i class="em" aria-hidden="true">' + e + '</i>' : ''; };
   const rk = s => { const i = SJ.indexOf(s); return i < 0 ? 99 : i; }, bySubj = (a, b) => rk(a) - rk(b);
   const all = () => WS.LIST.map(w => ({ id: w.id, s: w.s, g: w.g, t: w.t, d: w.d, w })).concat(links.map(x => ({ s: x.s || 'อื่น ๆ', g: x.g, t: x.t, d: x.d, u: x.u })));
 

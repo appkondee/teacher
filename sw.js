@@ -1,14 +1,11 @@
 // เปลี่ยนเลขเวอร์ชันทุกครั้งที่แก้ไฟล์ เพื่อให้มือถือครูโหลดของใหม่
-const CACHE = 'งานครู-v111';
+const CACHE = 'งานครู-v112';
 const FILES = ['./', 'index.html', 'theme.js', 'look.css', 'look.js', 'hw/', 'hw/index.html', 'media/feedback.js', 'manifest.webmanifest',
   'icons/icon-192.png', 'icons/icon-512.png', 'icons/maskable-512.png',
   'icons/apple-touch-icon.png', 'icons/favicon-32.png', 'icons/logo.png',
-  'icons/fn/today.webp', 'icons/fn/check.webp', 'icons/fn/pp5.webp', 'icons/fn/score.webp', 'icons/fn/tt.webp',
-  'icons/fn/hw.webp', 'icons/fn/cal.webp', 'icons/fn/media.webp', 'icons/fn/aff.webp', 'icons/fn/cert.webp',
   'cert/', 'cert/index.html', 'cert/logo.webp', 'cert/thai.svg', 'cert/modern.svg', 'cert/kids.svg',
-  'icons/fn/sheet.webp', 'sheet/', 'sheet/index.html', 'sheet/ws.js', 'sheet/math/mono-add.js', 'sheet/math/poly-add.js',
-  'sheet/data/thai.js', 'sheet/data/math.js', 'sheet/data/sci.js', 'sheet/data/social.js', 'sheet/data/health.js', 'sheet/data/art.js', 'sheet/data/work.js', 'sheet/data/eng.js', 'sheet/data/act.js',
-  'icons/subj/thai.webp', 'icons/subj/math.webp', 'icons/subj/sci.webp', 'icons/subj/social.webp', 'icons/subj/health.webp', 'icons/subj/art.webp', 'icons/subj/work.webp', 'icons/subj/eng.webp', 'icons/subj/act.webp'];
+  'sheet/', 'sheet/index.html', 'sheet/ws.js', 'sheet/math/mono-add.js', 'sheet/math/poly-add.js',
+  'sheet/data/thai.js', 'sheet/data/math.js', 'sheet/data/sci.js', 'sheet/data/social.js', 'sheet/data/health.js', 'sheet/data/art.js', 'sheet/data/work.js', 'sheet/data/eng.js', 'sheet/data/act.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));

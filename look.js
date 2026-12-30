@@ -37,13 +37,13 @@
 
   // ท้ายหน้า: คำแนะนำพับไว้ในแบบใหม่
   [...info.children].forEach(d => d.classList.add(d.querySelector('.stu') ? 'stud' : d.querySelector('.sublink') ? 'subd' : 'tip'));
-  const more = document.createElement('button'); more.type = 'button'; more.className = 'inf-b'; more.textContent = 'วิธีใช้และลืมรหัส'; more.setAttribute('aria-expanded', 'false');
+  const more = document.createElement('button'); more.type = 'button'; more.className = 'inf-b'; more.textContent = '💡 วิธีใช้และลืมรหัส'; more.setAttribute('aria-expanded', 'false');
   more.addEventListener('click', () => more.setAttribute('aria-expanded', info.classList.toggle('open')));
   info.append(more);
   const stud = info.querySelector('.stud'), after = stud && stud.nextSibling, first = info.firstChild;
 
   const bar = document.createElement('div'); bar.className = 'lk';
-  bar.innerHTML = '<div role="group" aria-label="เลือกหน้าตาของหน้าแรก"><button type="button" data-look="1">แบบเดิม</button><button type="button" data-look="2">แบบใหม่</button></div>';
+  bar.innerHTML = '<div role="group" aria-label="เลือกหน้าตาของหน้าแรก"><button type="button" data-look="1">📋 แบบเดิม</button><button type="button" data-look="2">🎨 แบบใหม่</button></div>';
   main.before(bar);
 
   function apply() {
