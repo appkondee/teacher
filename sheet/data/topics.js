@@ -100,16 +100,16 @@ WS.TOPICS = Object.fromEntries(`
 🧾 บัญชีและธุรกิจ: wk-p5-5 wk-account wk-m3-2
 👩‍🍳 อาชีพ: wk-p1-4 wk-p2-5 wk-job wk-m1-5 wk-m2-5 wk-m3-5
 = ภาษาต่างประเทศ
-🔠 ตัวอักษร ตัวเลข และเวลา: en-p1-1 en-p1-2 en-p3-1 en-p4-1
-🍎 คำศัพท์รอบตัว: en-p1-3 en-p1-4 en-p1-5 en-p2-2 en-p2-3 en-p2-4 en-p3-4 en-p4-4 en-p5-2
-👋 การสนทนา: en-p2-1 en-p2-5 en-p5-4 en-p5-5 en-m1-1
-📦 คำนาม บุพบท และกริยาพื้นฐาน: en-p3-2 en-p3-3 en-plural en-p4-3 en-m1-3
-☀️ Present Tense: en-p4-2 en-p5-1 en-present en-m1-2 en-m2-2
-⏪ Past Tense: en-p6-1 en-past en-m1-4 en-m2-1
-🔮 Future, Modals และประโยคเงื่อนไข: en-p6-2 en-m2-3 en-m3-3
-📏 การเปรียบเทียบ: en-p5-3 en-p6-3
+🔠 ตัวอักษร ตัวเลข และเวลา: en-p1-1 en-p1-2 en-p3-1 en-p4-1 en-p1-10 en-p2-6 en-p2-9 en-p3-9 en-p3-10 en-p4-8
+🍎 คำศัพท์รอบตัว: en-p1-3 en-p1-4 en-p1-5 en-p2-2 en-p2-3 en-p2-4 en-p3-4 en-p4-4 en-p5-2 en-p1-7 en-p1-8 en-p1-9 en-p1-11 en-p2-7 en-p2-8 en-p2-10 en-p3-6 en-p3-8 en-p4-6 en-p4-7 en-p5-8 en-p6-6
+👋 การสนทนา: en-p2-1 en-p2-5 en-p5-4 en-p5-5 en-m1-1 en-p1-6 en-p5-7 en-p6-10 en-m1-7 en-m3-7
+📦 คำนาม บุพบท และกริยาพื้นฐาน: en-p3-2 en-p3-3 en-plural en-p4-3 en-m1-3 en-p3-7 en-p4-9 en-p5-6 en-p5-9 en-p6-8 en-m2-7
+☀️ Present Tense: en-p4-2 en-p5-1 en-present en-m1-2 en-m2-2 en-p4-5 en-m1-8
+⏪ Past Tense: en-p6-1 en-past en-m1-4 en-m2-1 en-p6-9 en-m3-6 en-m3-8
+🔮 Future, Modals และประโยคเงื่อนไข: en-p6-2 en-m2-3 en-m3-3 en-p6-5 en-m1-6 en-m2-6 en-m2-8
+📏 การเปรียบเทียบ: en-p5-3 en-p6-3 en-m1-5 en-m2-5
 🔗 Passive, Relative Clauses และ Reported Speech: en-m3-1 en-m3-2 en-m3-4
-📖 การอ่านและการเขียน: en-p3-5 en-p6-4 en-m2-4 en-m3-5
+📖 การอ่านและการเขียน: en-p3-5 en-p6-4 en-m2-4 en-m3-5 en-p5-10 en-p6-7 en-m1-9 en-m2-9 en-m3-9 en-m3-10 en-m3-11
 = กิจกรรมพัฒนาผู้เรียน
 😊 รู้จักตนเองและอารมณ์: act-p1-1 act-p1-3 act-p2-3 act-p4-1 act-p5-1 act-self
 🎯 เป้าหมาย เวลา และการเรียน: act-p2-1 act-p3-1 act-p6-1 act-m1-1 act-goal
