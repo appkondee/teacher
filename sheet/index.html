@@ -33,7 +33,13 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .ch button.on{background:var(--btn);border-color:var(--btn);color:#fff}
 .sbj{flex-basis:100%;gap:8px}.sbj button{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:5px 16px 5px 8px;border-radius:16px;text-align:left}.sbj .em{flex:none;font:normal 30px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}@media(max-width:600px){.sbj{flex-wrap:nowrap;overflow-x:auto;flex-basis:calc(100% + 20px);margin:0 -10px;padding:0 10px 4px}.sbj button{white-space:nowrap;flex:none}}
 .grd{flex-basis:100%}.grd button{min-height:44px}@media(max-width:600px){.grd{display:grid;grid-template-columns:repeat(5,1fr)}.grd button{padding:0 4px}}
-.sj{font-size:19px;font-weight:600;margin:18px 0 10px}
+.sj{font-size:19px;font-weight:600;margin:22px 0 10px}.sj small{font:400 15px Sarabun,sans-serif;color:var(--mute)}.sj .of{display:block}
+.dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
+.sb{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}.sb h2{font-size:18px;font-weight:600;margin-bottom:8px}.sb h2 a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}.sb h2 .em{flex:none;font:normal 28px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.tps{display:flex;flex-wrap:wrap;gap:8px}.sb .tps{display:grid;gap:0}
+.tp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none;font-size:16px;line-height:1.35}.tp b{margin-left:auto;font-weight:600;font-size:14px;color:var(--mute)}
+.sb .tp{border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 4px;background:none}.tp:hover span{text-decoration:underline}.tp.on{background:var(--btn);border-color:var(--btn);color:#fff}.tp.on b{color:inherit}
+.gb{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 9px;font-weight:600;font-size:14px;margin-bottom:4px}
 .gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;display:flex;flex-direction:column}
 .it:hover{border-color:var(--btn)}
@@ -168,13 +174,14 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 <!-- ภาพประกอบ -->
 <script src="data/pics.js"></script>
 <script src="data/picq.js"></script>
+<script src="data/topics.js"></script>
 <script>
 (() => {
   const $ = i => document.getElementById(i), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } } };
   const API = 'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec';
   const teacher = !!LS.get('home_auth');   // เข้าระบบ PIN แล้วจึงเห็นปุ่มเฉลย (กันนักเรียนเปิดเจอ ไม่ใช่ความลับจริงจัง)
-  let io, links = pick(LS.get('home_media')), sub = '', gr = LS.get('ws_grade') || '', q = '', cur = '', on = ['ก'], key = teacher;
+  let io, links = pick(LS.get('home_media')), sub = '', tp = '', gr = LS.get('ws_grade') || '', q = '', cur = '', on = ['ก'], key = teacher;
   // ใบงานที่ครูเพิ่มเป็นลิงก์ในคลังสื่อ (ประเภท "ใบงาน") นำมาแสดงรวมที่นี่ด้วย
   function pick(m) { return ((m && m.items) || []).filter(x => x.k === 'ใบงาน' && /^https:\/\//.test(x.u)); }
   const SJ = ['ภาษาไทย', 'คณิตศาสตร์', 'วิทยาศาสตร์และเทคโนโลยี', 'สังคมศึกษา ศาสนาและวัฒนธรรม', 'สุขศึกษาและพลศึกษา', 'ศิลปะ', 'การงานอาชีพ', 'ภาษาต่างประเทศ', 'กิจกรรมพัฒนาผู้เรียน'];
@@ -189,24 +196,42 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
   function fit() {
     document.querySelectorAll('.pv').forEach(p => { const a = p.firstElementChild; if (a) a.style.transform = 'scale(' + p.clientWidth / a.offsetWidth + ')'; });
   }
+  // เรื่องของใบงาน (data/topics.js) · ใบที่ยังไม่จัดเรื่องหรือเป็นลิงก์ของครู = "อื่น ๆ"
+  const ETC = 'อื่น ๆ', TP = {}; Object.keys(WS.TOPICS || {}).forEach(k => WS.TOPICS[k].forEach(([t, a]) => a.forEach(i => { TP[i] = t; })));
+  const tOf = x => TP[x.id] || ETC, tRank = (k, t) => { const i = (WS.TOPICS[k] || []).findIndex(z => z[0] === t); return i < 0 ? 99 : i; };
+  const topics = (k, A) => [...new Set(A.map(tOf))].sort((a, b) => tRank(k, a) - tRank(k, b));
+  const url = (k, t) => k ? '#/' + encodeURIComponent(k) + (t ? '/' + encodeURIComponent(t) : '') : '#';
+  const mark = (sel, f) => document.querySelectorAll(sel).forEach(x => { const o = f(x); x.classList.toggle('on', o); x.setAttribute('aria-pressed', o); });
+  let here = '#';
   function list() {
-    $('hh').textContent = 'ใบงาน'; $('bkt').textContent = 'หน้าแรก'; $('bk').href = '../';
-    const A = all(), subs = [...new Set(A.map(x => x.s))].sort(bySubj);
-    if (!subs.includes(sub)) sub = '';
+    $('bkt').textContent = sub ? (tp ? 'ทุกเรื่อง' : 'ใบงานทุกวิชา') : 'หน้าแรก'; $('bk').href = sub ? url(tp ? sub : '') : '../'; $('hh').textContent = tp || sub || 'ใบงาน';
+    const subs = [...new Set(all().map(x => x.s))].sort(bySubj);
     $('app').innerHTML = '<div class="bar"><input id="q" type="search" placeholder="ค้นหาเรื่อง วิชา หรือชั้น" aria-label="ค้นหาใบงาน">' +
-      (subs.length > 1 ? '<div class="ch sbj">' + ['', ...subs].map(s => '<button type="button" data-s="' + esc(s) + '"' + (s === sub ? ' class="on"' : '') + ' aria-pressed="' + (s === sub) + '">' + logo(s) + '<span>' + (s ? esc(s) : 'ทุกวิชา') + '</span></button>').join('') + '</div>' : '') + '<div class="ch grd">' + ['', ...GR].map(g => '<button type="button" data-g="' + g + '"' + (g === gr ? ' class="on"' : '') + ' aria-pressed="' + (g === gr) + '">' + (g || 'ทุกชั้น') + '</button>').join('') + '</div></div><div id="ls"></div>' +
+      '<div class="ch sbj">' + ['', ...subs].map(k => '<button type="button" data-s="' + esc(k) + '"' + (k === sub ? ' class="on"' : '') + ' aria-pressed="' + (k === sub) + '">' + logo(k) + '<span>' + (k ? esc(k) : 'ทุกวิชา') + '</span></button>').join('') + '</div><div class="ch grd">' + ['', ...GR].map(g => '<button type="button" data-g="' + g + '"' + (g === gr ? ' class="on"' : '') + ' aria-pressed="' + (g === gr) + '">' + (g || 'ทุกชั้น') + '</button>').join('') + '</div></div><div id="ls"></div>' +
       '<p class="mu">มีใบงานของตัวเองอยู่แล้ว เพิ่มลิงก์ได้ที่ <a href="../#media">สื่อการสอน</a> แล้วเลือกประเภท “ใบงาน” จะมาแสดงที่หน้านี้ด้วย</p>';
     $('q').value = q; $('q').oninput = e => { q = e.target.value; cards(); };
-    document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { sub = b.dataset.s; const x = document.querySelector('.sbj').scrollLeft; list(); const n = document.querySelector('.sbj'), o = n.querySelector('.on'); n.scrollLeft = x; if (n.scrollWidth > n.clientWidth) n.scrollLeft = o.offsetLeft - n.offsetLeft - (n.clientWidth - o.offsetWidth) / 2; });
-    document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { gr = b.dataset.g; try { localStorage.setItem('ws_grade', JSON.stringify(gr)); } catch (e) {} document.querySelectorAll('[data-g]').forEach(x => { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b); }); cards(); });
+    document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { q = ''; const h = url(b.dataset.s); if ((location.hash || '#') === h) { tp = ''; list(); } else location.hash = h; });
+    const n = document.querySelector('.sbj'), o = n.querySelector('.on'); if (o && n.scrollWidth > n.clientWidth) n.scrollLeft = o.offsetLeft - n.offsetLeft - (n.clientWidth - o.offsetWidth) / 2;
+    document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { gr = b.dataset.g; try { localStorage.setItem('ws_grade', JSON.stringify(gr)); } catch (e) {} mark('[data-g]', x => x === b); cards(); });
     cards();
   }
-  function cards() {
-    const k = q.trim().toLowerCase(), A = all().filter(x => (!sub || x.s === sub) && (!gr || inG(x.g, gr)) && (!k || [x.t, x.s, x.g, x.d].join(' ').toLowerCase().includes(k)));
-    $('ls').innerHTML = '<p class="mu" style="margin:0">' + A.length + ' ใบงาน</p>' + ([...new Set(A.map(x => x.s))].sort(bySubj).map(s => '<h2 class="sj">' + esc(s) + '</h2><div class="gd">' + A.filter(x => x.s === s).sort(byG).map(x =>
-      '<a class="it" ' + (x.w ? 'href="#' + x.id + '"' : 'href="' + esc(x.u) + '" target="_blank" rel="noopener"') + '>' +
+  const card = x => '<a class="it" ' + (x.w ? 'href="#' + x.id + '"' : 'href="' + esc(x.u) + '" target="_blank" rel="noopener"') + '>' +
       (x.w ? '<div class="th" aria-hidden="true"><div class="pv" data-w="' + x.id + '"></div></div>' : '<div class="th em" aria-hidden="true">📝</div>') +
-      '<div class="t"><h2>' + esc(x.t) + '</h2><p>' + esc([x.g, x.d].filter(Boolean).join(' · ')) + '</p></div></a>').join('') + '</div>').join('') || '<p class="mu">ไม่พบใบงานที่ค้นหา</p>');
+      '<div class="t">' + (x.g ? '<span class="gb">' + esc(x.g) + '</span>' : '') + '<h2>' + esc(x.t) + '</h2>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div></a>';
+  // ยังไม่เลือกวิชา = สารบัญเรื่อง · เลือกวิชา = แบ่งหัวข้อเรื่อง · เลือกเรื่อง = เฉพาะเรื่องนั้น เรียงตามชั้น · ค้นหา = แบ่งตามวิชาและเรื่อง
+  function cards() {
+    const k = q.trim().toLowerCase(), A = all().filter(x => (!sub || x.s === sub) && (!tp || k || tOf(x) === tp) && (!gr || inG(x.g, gr)) && (!k || [x.t, x.s, x.g, x.d, tOf(x)].join(' ').toLowerCase().includes(k))).sort(byG);
+    const S = [...new Set(A.map(x => x.s))].sort(bySubj), of = (s, t) => A.filter(x => x.s === s && tOf(x) === t);
+    const link = (s, t, on) => '<a class="tp' + (on ? ' on' : '') + '"' + (on ? ' aria-current="true"' : '') + ' href="' + url(s, t) + '"><span>' + esc(t || 'ทุกเรื่อง') + '</span>' + (t ? '<b>' + of(s, t).length + '</b>' : '') + '</a>';
+    let h = '';
+    if (!A.length) h = '<p class="mu">ไม่พบใบงาน' + (gr ? 'ชั้น ' + gr + ' ลองเลือก “ทุกชั้น”' : 'ที่ค้นหา') + '</p>';
+    else if (!sub && !k) h = '<p class="mu" style="margin:0 0 12px">เลือกเรื่องที่ต้องการ' + (gr ? ' (เฉพาะ ' + gr + ')' : '') + ' ตัวเลขคือจำนวนใบงาน</p><div class="dir">' + S.map(s => '<section class="sb"><h2><a href="' + url(s) + '">' + logo(s) + '<span>' + esc(s) + '</span></a></h2><div class="tps">' + topics(s, A.filter(x => x.s === s)).map(t => link(s, t)).join('') + '</div></section>').join('') + '</div>';
+    else {
+      const all1 = sub && !k ? all().filter(x => x.s === sub && (!gr || inG(x.g, gr))) : 0;
+      if (all1) h = '<nav class="tps" aria-label="เรื่อง">' + link(sub, '', !tp) + topics(sub, all1).map(t => '<a class="tp' + (t === tp ? ' on' : '') + '"' + (t === tp ? ' aria-current="true"' : '') + ' href="' + url(sub, t) + '"><span>' + esc(t) + '</span><b>' + all1.filter(x => tOf(x) === t).length + '</b></a>').join('') + '</nav>';
+      h += S.map(s => topics(s, A.filter(x => x.s === s)).map(t => { const B = of(s, t); return '<h2 class="sj">' + (sub ? '' : '<small class="of">' + esc(s) + '</small>') + esc(t) + ' <small>' + B.length + ' ใบ</small></h2><div class="gd">' + B.map(card).join('') + '</div>'; }).join('')).join('');
+    }
+    $('ls').innerHTML = h;
     if (io) io.disconnect();
     const put = e => { e.innerHTML = first(WS.LIST.find(w => w.id === e.dataset.w)); e.removeAttribute('data-w'); const a = e.firstElementChild; a.style.transform = 'scale(' + e.clientWidth / a.offsetWidth + ')'; };
     io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); put(e.target); } }), { rootMargin: '600px' });
@@ -215,7 +240,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 
   const first = w => { const d = document.createElement('div'); d.innerHTML = WS.pages(w, 'ก')[0]; return d.innerHTML; };
   function show(w) {
-    $('hh').textContent = w.t; $('bkt').textContent = 'ใบงาน'; $('bk').href = '#';
+    $('hh').textContent = w.t; $('bkt').textContent = tp || (sub ? 'กลับ' : 'ใบงาน'); $('bk').href = here;
     $('app').innerHTML = '<div class="two"><div class="card"><h2>' + esc(w.t) + '</h2><p class="mu" style="margin:2px 0 0">' + esc(w.s + ' · ' + w.g) + '</p>' +
       (WS.setsOf(w).length > 1 ? '<span class="lb">ชุดโจทย์<small>แต่ละชุดโจทย์หรือลำดับข้อต่างกัน เลือกได้หลายชุด</small></span>' : '') + '<div class="ch"' + (WS.setsOf(w).length > 1 ? '' : ' hidden') + '>' + WS.setsOf(w).map(s => '<button type="button" data-n="' + s + '" aria-pressed="' + on.includes(s) + '"' + (on.includes(s) ? ' class="on"' : '') + '>' + s + '</button>').join('') + '</div>' +
       (!WS.total(WS.build(w, 'ก')) ? '' : teacher ? '<label class="ck"><input type="checkbox" id="ky"' + (key ? ' checked' : '') + '> พิมพ์เฉลยต่อท้าย</label>' : '<p class="mu" style="margin-top:12px">เฉลยแสดงเมื่อครู<a href="../">เข้าระบบ</a>แล้ว</p>') +
@@ -240,10 +265,15 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
       window.print();
     } finally { b.disabled = false; setTimeout(() => { document.title = t; }, 1000); }
   }
+  let y = 0;   // จำตำแหน่งเลื่อนของรายการ กลับจากใบงานแล้วอยู่ที่เดิม
   function route() {
-    const w = WS.LIST.find(x => '#' + x.id === location.hash); if (!w || w.id !== cur) { scrollTo(0, 0); on = ['ก']; } cur = w ? w.id : '';
-    w ? show(w) : list();
+    const w = WS.LIST.find(x => '#' + x.id === location.hash), back = !w && cur && (location.hash || '#') === here;
+    if (w) { if (w.id !== cur) { if (!cur) y = scrollY0; on = ['ก']; cur = w.id; show(w); scrollTo(0, 0); } return; }
+    let m; try { m = location.hash.match(/^#\/([^/]+)(?:\/(.+))?$/); m = m && m.slice(1).map(x => x ? decodeURIComponent(x) : ''); } catch (e) { m = 0; }
+    const A = all(); sub = m && A.some(x => x.s === m[0]) ? m[0] : ''; tp = sub && m[1] && A.some(x => x.s === sub && tOf(x) === m[1]) ? m[1] : '';
+    if (!back && sub !== wasS) q = ''; wasS = sub; cur = ''; here = url(sub, tp); list(); scrollTo(0, back ? y : 0);
   }
+  let wasS = '', scrollY0 = 0; addEventListener('scroll', () => { if (!cur && location.hash === (here === '#' ? '' : here) || !cur && location.hash === '#') scrollY0 = scrollY; }, { passive: true });
   addEventListener('hashchange', route); addEventListener('resize', fit); route();
   fetch(API + '?api=media', { cache: 'no-store' }).then(r => r.json()).then(x => { if (x && Array.isArray(x.items)) { const n = pick(x); if (JSON.stringify(n) !== JSON.stringify(links)) { links = n; if (!cur) list(); } } }).catch(() => {});
 })();
