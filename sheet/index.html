@@ -113,7 +113,14 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .key section{margin-top:4mm}
 .key .m{white-space:normal}
 
-.a4 .em{font-family:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;font-size:1.25em;line-height:1;font-weight:400}.a4 .big .em{font-size:1.5em}
+.a4 img.em{width:1.5em;height:1.5em;vertical-align:-.38em;object-fit:contain;margin:0 .06em}.a4.big img.em{width:1.75em;height:1.75em;vertical-align:-.5em}
+.a4 img.sd{float:right;width:1.8em;height:1.8em;margin:-.1em 0 -.2em 2mm;object-fit:contain}.a4 .ck img.sd{width:1.5em;height:1.5em;margin:0 0 0 2mm}
+.a4 .pg{display:grid;gap:2mm 4mm;padding-top:1mm}.a4 .pg>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:4mm}.a4 .pg .n{position:absolute;left:0;top:0}.a4 .pg u{width:100%;height:5mm}.a4 .pg .gs{height:17mm;display:flex;align-items:center;justify-content:center;flex-wrap:nowrap}.a4 .pg .gi,.a4 .pg .gp{height:17mm;width:17mm}.a4 .pg .gi:not(:only-child){height:9.5mm;width:9.5mm}
+.a4 .pg.w>div{flex-direction:row}.a4 .pg.w .n{position:static;width:6mm}.a4 .pg.w .gs{height:13mm}.a4 .pg.w .gi:only-child,.a4 .pg.w .gp{height:13mm;width:13mm}.a4 .pg.w u{flex:1}
+.a4 .gf{display:grid;grid-template-columns:var(--w,104mm) 1fr;gap:6mm;align-items:center}.a4 .gf .fig{width:100%;display:block}.a4 .gf ol{grid-auto-rows:minmax(8mm,1fr);height:100%}.a4 .gf li{align-items:end;grid-template-columns:8mm 1fr!important}.a4 .gf u{height:6mm}
+.eco .a4 .bk,.nop .a4 .scn{display:none}.eco .a4 .scn{border:.3mm solid #999}
+.a4 .hp{display:inline-flex;gap:1mm}.a4 .hd .he{width:9mm;height:9mm;filter:none}.a4 .hd2 .he{width:6mm;height:6mm;margin:-1mm 0 -1mm 1mm}
+.a4 .scn{display:block;width:100%;flex:none;margin-top:3mm;border-radius:3mm}
 .a4.big li{font-size:5.5mm;grid-template-columns:10.5mm minmax(0,1fr)}.a4.big .ck li{grid-template-columns:21mm minmax(0,1fr)}.a4.big h4{font-size:5mm}.a4.big .wb{font-size:5.4mm}.a4.big .ck li{font-size:5.4mm}
 .a4 .fgw{grid-template-columns:8.5mm minmax(0,1fr)}.a4 .q svg.pc{display:block;margin:1mm auto 0}
 #pr{display:none}
@@ -132,6 +139,8 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 <main id="app"></main>
 <div id="pr" aria-hidden="true"></div>
 <script src="ws.js"></script>
+<script src="scene.js"></script>
+<script src="figs.js"></script>
 <script src="math/mono-add.js"></script>
 <script src="math/poly-add.js"></script>
 <script src="data/thai.js"></script>
@@ -158,13 +167,17 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 <script src="data/art-all.js"></script>
 <script src="data/wk-all.js"></script>
 <script src="data/act-all.js"></script>
+<!-- ภาพประกอบ -->
+<script src="data/pics.js"></script>
+<script src="data/picq.js"></script>
+<script src="data/pics-h.js"></script>
 <script>
 (() => {
   const $ = i => document.getElementById(i), esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } } };
   const API = 'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec';
   const teacher = !!LS.get('home_auth');   // เข้าระบบ PIN แล้วจึงเห็นปุ่มเฉลย (กันนักเรียนเปิดเจอ ไม่ใช่ความลับจริงจัง)
-  let io, links = pick(LS.get('home_media')), sub = '', gr = LS.get('ws_grade') || '', q = '', cur = '', on = ['ก'], key = teacher;
+  let io, links = pick(LS.get('home_media')), sub = '', gr = LS.get('ws_grade') || '', q = '', cur = '', on = ['ก'], key = teacher, pm = LS.get('ws_pic') || ''; document.body.className = pm;
   // ใบงานที่ครูเพิ่มเป็นลิงก์ในคลังสื่อ (ประเภท "ใบงาน") นำมาแสดงรวมที่นี่ด้วย
   function pick(m) { return ((m && m.items) || []).filter(x => x.k === 'ใบงาน' && /^https:\/\//.test(x.u)); }
   const SJ = ['ภาษาไทย', 'คณิตศาสตร์', 'วิทยาศาสตร์และเทคโนโลยี', 'สังคมศึกษา ศาสนาและวัฒนธรรม', 'สุขศึกษาและพลศึกษา', 'ศิลปะ', 'การงานอาชีพ', 'ภาษาต่างประเทศ', 'กิจกรรมพัฒนาผู้เรียน'];
@@ -209,8 +222,10 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
     $('app').innerHTML = '<div class="two"><div class="card"><h2>' + esc(w.t) + '</h2><p class="mu" style="margin:2px 0 0">' + esc(w.s + ' · ' + w.g) + '</p>' +
       (WS.setsOf(w).length > 1 ? '<span class="lb">ชุดโจทย์<small>แต่ละชุดโจทย์หรือลำดับข้อต่างกัน เลือกได้หลายชุด</small></span>' : '') + '<div class="ch"' + (WS.setsOf(w).length > 1 ? '' : ' hidden') + '>' + WS.setsOf(w).map(s => '<button type="button" data-n="' + s + '" aria-pressed="' + on.includes(s) + '"' + (on.includes(s) ? ' class="on"' : '') + '>' + s + '</button>').join('') + '</div>' +
       (!WS.total(WS.build(w, 'ก')) ? '' : teacher ? '<label class="ck"><input type="checkbox" id="ky"' + (key ? ' checked' : '') + '> พิมพ์เฉลยต่อท้าย</label>' : '<p class="mu" style="margin-top:12px">เฉลยแสดงเมื่อครู<a href="../">เข้าระบบ</a>แล้ว</p>') +
+      '<span class="lb">ภาพประกอบ</span><div class="ch">' + [['', 'เต็มฉาก'], ['eco', 'ประหยัดหมึก'], ['nop', 'ไม่มีฉาก']].map(p => '<button type="button" data-p="' + p[0] + '" aria-pressed="' + (p[0] === pm) + '"' + (p[0] === pm ? ' class="on"' : '') + '>' + p[1] + '</button>').join('') + '</div>' +
       '<button type="button" class="pri" id="go"></button><p class="mu" style="margin-top:10px">' + (WS.build(w, 'ก').pages.length > 1 ? 'พิมพ์สองหน้าได้ใบงานชุดละ 1 แผ่นพอดี ' : '') + 'ตั้งจำนวนสำเนาในหน้าต่างพิมพ์</p></div><div class="ps" id="ps"></div></div>';
     document.querySelectorAll('[data-n]').forEach(b => b.onclick = () => { const s = b.dataset.n; on = on.includes(s) ? (on.length > 1 ? on.filter(x => x !== s) : on) : WS.SETS.filter(x => x === s || on.includes(x)); show(w); });
+    document.querySelectorAll('[data-p]').forEach(b => b.onclick = () => { pm = b.dataset.p; try { localStorage.setItem('ws_pic', JSON.stringify(pm)); } catch (e) {} document.body.className = pm; show(w); });
     if ($('ky')) $('ky').onchange = e => { key = e.target.checked; draw(w); };
     $('go').onclick = () => go(w);
     draw(w);
@@ -226,7 +241,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
     $('pr').innerHTML = sheets(w).join('');
     const t = document.title; document.title = 'ใบงาน ' + w.t + ' ชุด ' + on.join('');
     try {
-      await Promise.race([Promise.all([document.fonts.ready, ...[...$('pr').querySelectorAll('img')].map(i => i.decode().catch(() => {}))]), new Promise(r => setTimeout(r, 4000))]);
+      await Promise.race([Promise.all([document.fonts.ready, ...[...$('pr').querySelectorAll('img')].map(i => i.decode().catch(() => {})), ...[...new Set([...$('pr').querySelectorAll('image')].map(i => i.getAttribute('href')))].map(u => { const i = new Image(); i.src = u; return i.decode().catch(() => {}); })]), new Promise(r => setTimeout(r, 8000))]);
       window.print();
     } finally { b.disabled = false; setTimeout(() => { document.title = t; }, 1000); }
   }

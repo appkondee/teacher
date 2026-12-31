@@ -1,0 +1,1 @@
+ภาพในโฟลเดอร์นี้มาจาก Noto Emoji (Google) สัญญาอนุญาต Apache License 2.0 https://github.com/googlefonts/noto-emoji (ภาพวัดไทย ธงชาติ และครอบครัว ทำขึ้น/ประกอบใหม่)
