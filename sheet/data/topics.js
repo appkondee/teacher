@@ -91,11 +91,11 @@ WS.TOPICS = Object.fromEntries(`
 🎧 ดนตรีกับสังคม: art-m2-4 art-m3-3 art-m3-4 art-p6-6 art-m2-7
 💃 นาฏศิลป์และการละคร: art-p1-4 art-p2-4 art-p3-4 art-p4-3 art-p5-3 art-p6-4 art-m1-5 art-m2-5 art-m3-5 art-p3-7 art-p4-7 art-p5-6 art-p6-7 art-m2-8 art-m3-8
 = การงานอาชีพ
-🧺 งานบ้านและเสื้อผ้า: wk-p1-1 wk-p2-1 wk-p3-1 wk-p4-2 wk-p6-3 wk-m3-1
-🍳 อาหาร: wk-p2-3 wk-p5-3 wk-m1-3 wk-m2-4
-🌾 งานเกษตร: wk-p1-3 wk-p2-2 wk-p3-2 wk-garden wk-p6-4 wk-m2-2 wk-m3-3
-🔨 งานช่างและเครื่องมือ: wk-p1-2 wk-p3-3 wk-p4-4 wk-m1-4 wk-m3-4
-🧶 งานประดิษฐ์และงานผ้า: wk-p1-5 wk-p2-4 wk-p3-4 wk-p4-3 wk-p5-4 wk-p6-5 wk-m2-3
+🧺 งานบ้านและเสื้อผ้า: wk-p1-1 wk-p2-1 wk-p3-1 wk-p4-2 wk-p6-3 wk-m3-1 wk-p5-6 wk-m1-8 wk-m2-7
+🍳 อาหาร: wk-p2-3 wk-p5-3 wk-m1-3 wk-m2-4 wk-p1-6 wk-p3-6 wk-p4-6 wk-p6-6 wk-m3-7
+🌾 งานเกษตร: wk-p1-3 wk-p2-2 wk-p3-2 wk-garden wk-p6-4 wk-m2-2 wk-m3-3 wk-m1-7
+🔨 งานช่างและเครื่องมือ: wk-p1-2 wk-p3-3 wk-p4-4 wk-m1-4 wk-m3-4 wk-p5-7 wk-p6-7 wk-m2-6
+🧶 งานประดิษฐ์และงานผ้า: wk-p1-5 wk-p2-4 wk-p3-4 wk-p4-3 wk-p5-4 wk-p6-5 wk-m2-3 wk-m1-6 wk-m3-6
 🤝 การทำงานและการจัดการ: wk-p3-5 wk-p4-5 wk-m1-2 wk-m2-1
 🧾 บัญชีและธุรกิจ: wk-p5-5 wk-account wk-m3-2
 👩‍🍳 อาชีพ: wk-p1-4 wk-p2-5 wk-job wk-m1-5 wk-m2-5 wk-m3-5
@@ -111,12 +111,12 @@ WS.TOPICS = Object.fromEntries(`
 🔗 Passive, Relative Clauses และ Reported Speech: en-m3-1 en-m3-2 en-m3-4
 📖 การอ่านและการเขียน: en-p3-5 en-p6-4 en-m2-4 en-m3-5 en-p5-10 en-p6-7 en-m1-9 en-m2-9 en-m3-9 en-m3-10 en-m3-11
 = กิจกรรมพัฒนาผู้เรียน
-😊 รู้จักตนเองและอารมณ์: act-p1-1 act-p1-3 act-p2-3 act-p4-1 act-p5-1 act-self
+😊 รู้จักตนเองและอารมณ์: act-p1-1 act-p1-3 act-p2-3 act-p4-1 act-p5-1 act-self act-m2-3
 🎯 เป้าหมาย เวลา และการเรียน: act-p2-1 act-p3-1 act-p6-1 act-m1-1 act-goal
 💼 อาชีพและการศึกษาต่อ: act-p6-2 act-m3-1 act-m3-2
 📱 การเงินและโลกออนไลน์: act-p4-2 act-p5-2 act-m2-1
-⚜️ ลูกเสือ: act-p1-2 act-p2-2 act-p3-2 act-scout
+⚜️ ลูกเสือ: act-p1-2 act-p2-2 act-p3-2 act-scout act-p4-5 act-p5-5 act-p6-5 act-m1-3 act-m3-3
 💚 จิตอาสา: act-p1-4 act-p2-4 act-p3-4 act-p4-3 act-p5-3 act-m1-2
 🤝 การอยู่ร่วมกันและทำงานเป็นทีม: act-p3-3 act-p6-3 act-m2-2
-🧠 ชุมนุมนักคิดและนักอ่าน: act-p1-5 act-p2-5 act-p3-5 act-p4-4 act-p5-4 act-p6-4
+🧠 ชุมนุมนักคิดและนักอ่าน: act-p1-5 act-p2-5 act-p3-5 act-p4-4 act-p5-4 act-p6-4 act-m1-4 act-m2-4 act-m3-4
 `.trim().split(/^= /m).filter(Boolean).map(b => { const L = b.trim().split('\n'); return [L[0].trim(), L.slice(1).map(x => { const i = x.lastIndexOf(':'), j = x.indexOf(' '), t = x.slice(j + 1, i); WS.TICON[L[0].trim() + '/' + t] = x.slice(0, j); return [t, x.slice(i + 1).trim().split(' ')]; })]; }));
