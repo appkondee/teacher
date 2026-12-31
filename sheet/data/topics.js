@@ -2,16 +2,19 @@
 WS.TICON = {};
 WS.TOPICS = Object.fromEntries(`
 = ภาษาไทย
-🔤 พยัญชนะ สระ วรรณยุกต์: th-p1-1 th-p1-2 th-p1-4 th-p6-1 th-m1-1
-✏️ ตัวสะกดและการสะกดคำ: th-p1-3 th-p2-1 th-matra th-p4-1 th-p2-2 th-p3-1
-🏷️ ชนิดและความหมายของคำ: th-p2-3 th-p2-4 th-p3-2 th-p3-4 th-p5-1
-🧩 การสร้างคำและคำยืม: th-p6-3 th-m1-2 th-m2-1 th-m3-1
-💬 ประโยค: th-p1-5 th-p3-3 th-p4-3 th-p6-2 th-m2-2
-👑 ราชาศัพท์และระดับภาษา: th-royal th-m3-4
-🦜 สำนวนและสุภาษิต: th-p4-2 th-p5-2 th-m1-3
-📖 การอ่าน: th-p2-5 th-p4-4 th-p5-3 th-p6-4 th-read th-m2-4 th-m3-3
-✍️ การเขียน: th-p4-5 th-m1-4 th-m3-5
-📜 บทร้อยกรองและวรรณคดี: th-p5-4 th-m2-3 th-m2-5 th-m3-2
+🔤 พยัญชนะ สระ วรรณยุกต์: th-p1-1 th-p1-2 th-p1-4 th-p6-1 th-m1-1 th-p2-6 th-p3-5
+✏️ ตัวสะกดและการสะกดคำ: th-p1-3 th-p2-1 th-matra th-p4-1 th-p2-2 th-p3-1 th-p1-7 th-p2-7 th-p4-8
+🏷️ ชนิดและความหมายของคำ: th-p2-3 th-p2-4 th-p3-2 th-p3-4 th-p5-1 th-p4-6 th-p6-5 th-m1-5
+🧩 การสร้างคำและคำยืม: th-p6-3 th-m1-2 th-m2-1 th-m3-1 th-p5-7 th-m2-7
+💬 ประโยค: th-p1-5 th-p3-3 th-p4-3 th-p6-2 th-m2-2 th-p2-9 th-p5-5 th-m3-6
+👑 ราชาศัพท์และระดับภาษา: th-royal th-m3-4 th-m2-6
+🦜 สำนวนและสุภาษิต: th-p4-2 th-p5-2 th-m1-3 th-p6-6
+📖 การอ่าน: th-p2-5 th-p4-4 th-p5-3 th-p6-4 th-read th-m2-4 th-m3-3 th-p1-8 th-p3-8 th-p5-6
+✍️ การเขียน: th-p4-5 th-m1-4 th-m3-5 th-p2-10 th-p3-9 th-p5-8 th-p6-8 th-m2-8 th-m3-7
+🗣️ ภาษาถิ่น: th-p3-7 th-p4-9
+🎤 การฟัง การดู และการพูด: th-m1-7 th-m3-8
+🎵 คำคล้องจอง คำขวัญ และบทร้อยกรอง: th-p1-6 th-p2-8 th-p3-6 th-p4-7 th-p5-4 th-p6-7 th-m1-6 th-m2-3 th-m3-2
+📚 วรรณคดีและวรรณกรรม: th-p1-9 th-p2-11 th-p3-10 th-p4-10 th-p5-9 th-p6-9 th-m1-8 th-m1-9 th-m1-10 th-m1-11 th-m2-9 th-m2-10 th-m2-11 th-m2-12 th-m2-13 th-m2-5 th-m2-14 th-m3-9 th-m3-10 th-m3-11 th-m3-12 th-m3-13
 = คณิตศาสตร์
 🔢 จำนวนนับ: ma-p1-1 ma-p1-4 ma-p2-1 ma-p3-1 ma-p4-1
 ➕ การบวกและการลบ: ma-p1-2 ma-p1-3 ma-p1-5 ma-p2-2 ma-p3-2 ma-p4-6
