@@ -38,7 +38,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .sb{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}.sb h2{font-size:18px;font-weight:600;margin-bottom:8px}.sb h2 a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}.sb h2 .em{flex:none;font:normal 28px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
 .tps{display:flex;flex-wrap:wrap;gap:8px}.sb .tps{display:grid;gap:0}
 .tp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none;font-size:16px;line-height:1.35}.tp b{margin-left:auto;font-weight:600;font-size:14px;color:var(--mute)}
-.sb .tp{border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 4px;background:none}.tp:hover span{text-decoration:underline}.tp.on{background:var(--btn);border-color:var(--btn);color:#fff}.tp.on b{color:inherit}
+.sb .tp{border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 4px;background:none}.tp .em,.sj .em{flex:none;font:normal 20px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.sb .tp .em{font-size:22px;width:28px}.tp:hover span{text-decoration:underline}.tp.on{background:var(--btn);border-color:var(--btn);color:#fff}.tp.on b{color:inherit}
 .gb{display:inline-block;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:0 9px;font-weight:600;font-size:14px;margin-bottom:4px}
 .gd{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
 .it{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;color:inherit;text-decoration:none;display:flex;flex-direction:column}
@@ -197,6 +197,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
     document.querySelectorAll('.pv').forEach(p => { const a = p.firstElementChild; if (a) a.style.transform = 'scale(' + p.clientWidth / a.offsetWidth + ')'; });
   }
   // เรื่องของใบงาน (data/topics.js) · ใบที่ยังไม่จัดเรื่องหรือเป็นลิงก์ของครู = "อื่น ๆ"
+  const ti = (s, t) => t ? '<i class="em" aria-hidden="true">' + ((WS.TICON || {})[s + '/' + t] || '📄') + '</i>' : '<i class="em" aria-hidden="true">📚</i>';
   const ETC = 'อื่น ๆ', TP = {}; Object.keys(WS.TOPICS || {}).forEach(k => WS.TOPICS[k].forEach(([t, a]) => a.forEach(i => { TP[i] = t; })));
   const tOf = x => TP[x.id] || ETC, tRank = (k, t) => { const i = (WS.TOPICS[k] || []).findIndex(z => z[0] === t); return i < 0 ? 99 : i; };
   const topics = (k, A) => [...new Set(A.map(tOf))].sort((a, b) => tRank(k, a) - tRank(k, b));
@@ -222,14 +223,14 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
   function cards() {
     const k = q.trim().toLowerCase(), A = all().filter(x => (!sub || x.s === sub) && (!tp || k || tOf(x) === tp) && (!gr || inG(x.g, gr)) && (!k || [x.t, x.s, x.g, x.d, tOf(x)].join(' ').toLowerCase().includes(k))).sort(byG);
     const S = [...new Set(A.map(x => x.s))].sort(bySubj), of = (s, t) => A.filter(x => x.s === s && tOf(x) === t);
-    const link = (s, t, on) => '<a class="tp' + (on ? ' on' : '') + '"' + (on ? ' aria-current="true"' : '') + ' href="' + url(s, t) + '"><span>' + esc(t || 'ทุกเรื่อง') + '</span>' + (t ? '<b>' + of(s, t).length + '</b>' : '') + '</a>';
+    const link = (s, t, on) => '<a class="tp' + (on ? ' on' : '') + '"' + (on ? ' aria-current="true"' : '') + ' href="' + url(s, t) + '">' + ti(s, t) + '<span>' + esc(t || 'ทุกเรื่อง') + '</span>' + (t ? '<b>' + of(s, t).length + '</b>' : '') + '</a>';
     let h = '';
     if (!A.length) h = '<p class="mu">ไม่พบใบงาน' + (gr ? 'ชั้น ' + gr + ' ลองเลือก “ทุกชั้น”' : 'ที่ค้นหา') + '</p>';
     else if (!sub && !k) h = '<p class="mu" style="margin:0 0 12px">เลือกเรื่องที่ต้องการ' + (gr ? ' (เฉพาะ ' + gr + ')' : '') + ' ตัวเลขคือจำนวนใบงาน</p><div class="dir">' + S.map(s => '<section class="sb"><h2><a href="' + url(s) + '">' + logo(s) + '<span>' + esc(s) + '</span></a></h2><div class="tps">' + topics(s, A.filter(x => x.s === s)).map(t => link(s, t)).join('') + '</div></section>').join('') + '</div>';
     else {
       const all1 = sub && !k ? all().filter(x => x.s === sub && (!gr || inG(x.g, gr))) : 0;
-      if (all1) h = '<nav class="tps" aria-label="เรื่อง">' + link(sub, '', !tp) + topics(sub, all1).map(t => '<a class="tp' + (t === tp ? ' on' : '') + '"' + (t === tp ? ' aria-current="true"' : '') + ' href="' + url(sub, t) + '"><span>' + esc(t) + '</span><b>' + all1.filter(x => tOf(x) === t).length + '</b></a>').join('') + '</nav>';
-      h += S.map(s => topics(s, A.filter(x => x.s === s)).map(t => { const B = of(s, t); return '<h2 class="sj">' + (sub ? '' : '<small class="of">' + esc(s) + '</small>') + esc(t) + ' <small>' + B.length + ' ใบ</small></h2><div class="gd">' + B.map(card).join('') + '</div>'; }).join('')).join('');
+      if (all1) h = '<nav class="tps" aria-label="เรื่อง">' + link(sub, '', !tp) + topics(sub, all1).map(t => '<a class="tp' + (t === tp ? ' on' : '') + '"' + (t === tp ? ' aria-current="true"' : '') + ' href="' + url(sub, t) + '">' + ti(sub, t) + '<span>' + esc(t) + '</span><b>' + all1.filter(x => tOf(x) === t).length + '</b></a>').join('') + '</nav>';
+      h += S.map(s => topics(s, A.filter(x => x.s === s)).map(t => { const B = of(s, t); return '<h2 class="sj">' + (sub ? '' : '<small class="of">' + esc(s) + '</small>') + ti(s, t) + ' ' + esc(t) + ' <small>' + B.length + ' ใบ</small></h2><div class="gd">' + B.map(card).join('') + '</div>'; }).join('')).join('');
     }
     $('ls').innerHTML = h;
     if (io) io.disconnect();

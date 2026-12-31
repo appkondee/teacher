@@ -1,101 +1,102 @@
-/* จัดใบงานเป็นเรื่อง: วิชา → เรื่อง: รหัสใบงาน (ใบหนึ่งอยู่เรื่องเดียว) ใบใหม่ต้องเพิ่มที่นี่ ถ้าไม่เพิ่มจะไปอยู่ "อื่น ๆ" */
+/* จัดใบงานเป็นเรื่อง: วิชา → เรื่อง: รหัสใบงาน (ใบหนึ่งอยู่เรื่องเดียว · อีโมจิหน้าชื่อเรื่อง = ภาพบนปุ่ม) ใบใหม่ต้องเพิ่มที่นี่ ถ้าไม่เพิ่มจะไปอยู่ "อื่น ๆ" */
+WS.TICON = {};
 WS.TOPICS = Object.fromEntries(`
 = ภาษาไทย
-พยัญชนะ สระ วรรณยุกต์: th-p1-1 th-p1-2 th-p1-4 th-p6-1 th-m1-1
-ตัวสะกดและการสะกดคำ: th-p1-3 th-p2-1 th-matra th-p4-1 th-p2-2 th-p3-1
-ชนิดและความหมายของคำ: th-p2-3 th-p2-4 th-p3-2 th-p3-4 th-p5-1
-การสร้างคำและคำยืม: th-p6-3 th-m1-2 th-m2-1 th-m3-1
-ประโยค: th-p1-5 th-p3-3 th-p4-3 th-p6-2 th-m2-2
-ราชาศัพท์และระดับภาษา: th-royal th-m3-4
-สำนวนและสุภาษิต: th-p4-2 th-p5-2 th-m1-3
-การอ่าน: th-p2-5 th-p4-4 th-p5-3 th-p6-4 th-read th-m2-4 th-m3-3
-การเขียน: th-p4-5 th-m1-4 th-m3-5
-บทร้อยกรองและวรรณคดี: th-p5-4 th-m2-3 th-m2-5 th-m3-2
+🔤 พยัญชนะ สระ วรรณยุกต์: th-p1-1 th-p1-2 th-p1-4 th-p6-1 th-m1-1
+✏️ ตัวสะกดและการสะกดคำ: th-p1-3 th-p2-1 th-matra th-p4-1 th-p2-2 th-p3-1
+🏷️ ชนิดและความหมายของคำ: th-p2-3 th-p2-4 th-p3-2 th-p3-4 th-p5-1
+🧩 การสร้างคำและคำยืม: th-p6-3 th-m1-2 th-m2-1 th-m3-1
+💬 ประโยค: th-p1-5 th-p3-3 th-p4-3 th-p6-2 th-m2-2
+👑 ราชาศัพท์และระดับภาษา: th-royal th-m3-4
+🦜 สำนวนและสุภาษิต: th-p4-2 th-p5-2 th-m1-3
+📖 การอ่าน: th-p2-5 th-p4-4 th-p5-3 th-p6-4 th-read th-m2-4 th-m3-3
+✍️ การเขียน: th-p4-5 th-m1-4 th-m3-5
+📜 บทร้อยกรองและวรรณคดี: th-p5-4 th-m2-3 th-m2-5 th-m3-2
 = คณิตศาสตร์
-จำนวนนับ: ma-p1-1 ma-p1-4 ma-p2-1 ma-p3-1 ma-p4-1
-การบวกและการลบ: ma-p1-2 ma-p1-3 ma-p1-5 ma-p2-2 ma-p3-2
-การคูณและการหาร: ma-p2-3 ma-p2-4 ma-p3-3 ma-p4-2
-ตัวประกอบ ห.ร.ม. ค.ร.น.: ma-p6-1
-เศษส่วน: ma-p3-4 ma-p4-3 ma-p5-1 ma-p5-2
-ทศนิยม: ma-p4-4 ma-p5-3 ma-p6-2
-อัตราส่วนและร้อยละ: ma-p5-4 ma-p6-3 ma-p6-5 ma-m1-4
-เวลา เงิน และการวัด: ma-p2-5 ma-p3-5
-รูปเรขาคณิต พื้นที่ และปริมาตร: ma-p4-5 ma-p5-5 ma-p6-4 ma-m2-1 ma-m3-4
-จำนวนเต็มและเลขยกกำลัง: integers ma-m1-5 ma-m1-3
-เอกนามและพหุนาม: mono-add poly-add factoring
-สมการและอสมการ: linear-eq ma-m3-1 ma-m3-2 ma-m3-3
-สถิติและความน่าจะเป็น: ma-m2-2 ma-m3-5
+🔢 จำนวนนับ: ma-p1-1 ma-p1-4 ma-p2-1 ma-p3-1 ma-p4-1
+➕ การบวกและการลบ: ma-p1-2 ma-p1-3 ma-p1-5 ma-p2-2 ma-p3-2
+✖️ การคูณและการหาร: ma-p2-3 ma-p2-4 ma-p3-3 ma-p4-2
+🧮 ตัวประกอบ ห.ร.ม. ค.ร.น.: ma-p6-1
+🍕 เศษส่วน: ma-p3-4 ma-p4-3 ma-p5-1 ma-p5-2
+💧 ทศนิยม: ma-p4-4 ma-p5-3 ma-p6-2
+🏷️ อัตราส่วนและร้อยละ: ma-p5-4 ma-p6-3 ma-p6-5 ma-m1-4
+⏰ เวลา เงิน และการวัด: ma-p2-5 ma-p3-5
+📐 รูปเรขาคณิต พื้นที่ และปริมาตร: ma-p4-5 ma-p5-5 ma-p6-4 ma-m2-1 ma-m3-4
+🌡️ จำนวนเต็มและเลขยกกำลัง: integers ma-m1-5 ma-m1-3
+🅰️ เอกนามและพหุนาม: mono-add poly-add factoring
+⚖️ สมการและอสมการ: linear-eq ma-m3-1 ma-m3-2 ma-m3-3
+📊 สถิติและความน่าจะเป็น: ma-m2-2 ma-m3-5
 = วิทยาศาสตร์และเทคโนโลยี
-สัตว์และสิ่งมีชีวิต: sci-p1-1 sci-p2-2 sci-p3-1 sci-p4-1
-พืช: sci-p1-2 sci-p2-1 sci-p4-2 sci-m1-4
-ร่างกายมนุษย์: sci-p1-3 sci-p6-1 sci-m2-1
-เซลล์และพันธุกรรม: sci-p5-2 sci-cell sci-m3-1
-ระบบนิเวศ: sci-p5-1 sci-m3-4
-วัสดุและสมบัติของสาร: sci-p1-4 sci-p2-3 sci-p3-4 sci-p4-3 sci-m1-3
-การแยกสาร สารละลาย และปฏิกิริยา: sci-p5-3 sci-p6-2 sci-m2-2 sci-m2-3 sci-m3-2
-แรงและการเคลื่อนที่: sci-p3-2 sci-p4-4 sci-p5-4 sci-m2-4
-แสง เสียง คลื่น และความร้อน: sci-p2-4 sci-m1-5 sci-m3-3
-ไฟฟ้า: sci-p3-3 sci-p6-3 sci-ohm
-โลก ดิน หิน น้ำ และอากาศ: sci-p2-5 sci-p6-4 sci-p6-5 sci-m1-6 sci-m2-5
-ดาราศาสตร์และท้องฟ้า: sci-p1-5 sci-p3-5 sci-solar sci-p5-5
+🐘 สัตว์และสิ่งมีชีวิต: sci-p1-1 sci-p2-2 sci-p3-1 sci-p4-1
+🌱 พืช: sci-p1-2 sci-p2-1 sci-p4-2 sci-m1-4
+🧍 ร่างกายมนุษย์: sci-p1-3 sci-p6-1 sci-m2-1
+🧬 เซลล์และพันธุกรรม: sci-p5-2 sci-cell sci-m3-1
+🏞️ ระบบนิเวศ: sci-p5-1 sci-m3-4
+🧱 วัสดุและสมบัติของสาร: sci-p1-4 sci-p2-3 sci-p3-4 sci-p4-3 sci-m1-3
+🧪 การแยกสาร สารละลาย และปฏิกิริยา: sci-p5-3 sci-p6-2 sci-m2-2 sci-m2-3 sci-m3-2
+🚀 แรงและการเคลื่อนที่: sci-p3-2 sci-p4-4 sci-p5-4 sci-m2-4
+🌈 แสง เสียง คลื่น และความร้อน: sci-p2-4 sci-m1-5 sci-m3-3
+💡 ไฟฟ้า: sci-p3-3 sci-p6-3 sci-ohm
+🌍 โลก ดิน หิน น้ำ และอากาศ: sci-p2-5 sci-p6-4 sci-p6-5 sci-m1-6 sci-m2-5
+🪐 ดาราศาสตร์และท้องฟ้า: sci-p1-5 sci-p3-5 sci-solar sci-p5-5
 = สังคมศึกษา ศาสนาและวัฒนธรรม
-ศาสนาและหลักธรรม: soc-p1-4 soc-p2-3 soc-p4-3 soc-p5-4 soc-buddha soc-m2-4
-ครอบครัว โรงเรียน และชุมชน: soc-p1-1 soc-p1-2 soc-p2-1 soc-p2-2
-หน้าที่พลเมืองและประชาธิปไตย: soc-p1-3 soc-p3-4 soc-p4-1 soc-p5-2
-กฎหมายและสิทธิ: soc-p6-2 soc-m1-4 soc-m3-5
-เงินและเศรษฐศาสตร์: soc-p1-5 soc-p2-4 soc-p3-3 soc-p4-5 soc-p5-3 soc-p6-3 soc-m1-5 soc-m2-5 soc-m3-4
-เวลาและศักราช: soc-p3-1 soc-era
-ประวัติศาสตร์ไทย: soc-p3-2 soc-p4-2 soc-p5-1 soc-p6-1 soc-m2-1 soc-m3-1
-ประวัติศาสตร์สากล: soc-m2-3 soc-m3-2
-แผนที่และภูมิศาสตร์ไทย: soc-p2-5 soc-p3-5 soc-p4-4 soc-region soc-p6-4
-ทวีปและประเทศต่าง ๆ: soc-m1-3 soc-m2-2 soc-m3-3
+🙏 ศาสนาและหลักธรรม: soc-p1-4 soc-p2-3 soc-p4-3 soc-p5-4 soc-buddha soc-m2-4
+🏠 ครอบครัว โรงเรียน และชุมชน: soc-p1-1 soc-p1-2 soc-p2-1 soc-p2-2
+🗳️ หน้าที่พลเมืองและประชาธิปไตย: soc-p1-3 soc-p3-4 soc-p4-1 soc-p5-2
+⚖️ กฎหมายและสิทธิ: soc-p6-2 soc-m1-4 soc-m3-5
+💰 เงินและเศรษฐศาสตร์: soc-p1-5 soc-p2-4 soc-p3-3 soc-p4-5 soc-p5-3 soc-p6-3 soc-m1-5 soc-m2-5 soc-m3-4
+📅 เวลาและศักราช: soc-p3-1 soc-era
+🏯 ประวัติศาสตร์ไทย: soc-p3-2 soc-p4-2 soc-p5-1 soc-p6-1 soc-m2-1 soc-m3-1
+🗿 ประวัติศาสตร์สากล: soc-m2-3 soc-m3-2
+🗺️ แผนที่และภูมิศาสตร์ไทย: soc-p2-5 soc-p3-5 soc-p4-4 soc-region soc-p6-4
+🌏 ทวีปและประเทศต่าง ๆ: soc-m1-3 soc-m2-2 soc-m3-3
 = สุขศึกษาและพลศึกษา
-ร่างกายและอวัยวะ: pe-p1-1 pe-p2-1 pe-p4-1 pe-p5-1 pe-p6-2 pe-m1-3
-การเจริญเติบโตและวัยรุ่น: pe-p2-2 pe-p3-1 pe-p5-2 pe-m2-1 pe-m3-1
-อาหารและโภชนาการ: pe-p1-3 pe-p3-2 pe-food pe-p4-3 pe-m1-4 pe-m3-2
-อารมณ์ ครอบครัว และความสัมพันธ์: pe-p1-5 pe-p4-2 pe-p6-3
-โรค ยา และการดูแลสุขภาพ: pe-p2-3 pe-p3-3 pe-p5-3 pe-p6-4 pe-m2-2
-ความปลอดภัยและปฐมพยาบาล: pe-p1-4 pe-p2-5 pe-p3-4 pe-aid pe-m2-3
-สารเสพติดและความรุนแรง: pe-p5-4 pe-m1-6 pe-m3-3
-การเคลื่อนไหวและออกกำลังกาย: pe-p1-2 pe-p2-4 pe-p3-5 pe-p6-5 pe-heart pe-m3-4
-กีฬา: pe-p4-4 pe-p5-5 pe-m1-5 pe-m2-4
+🦴 ร่างกายและอวัยวะ: pe-p1-1 pe-p2-1 pe-p4-1 pe-p5-1 pe-p6-2 pe-m1-3
+🧒 การเจริญเติบโตและวัยรุ่น: pe-p2-2 pe-p3-1 pe-p5-2 pe-m2-1 pe-m3-1
+🥗 อาหารและโภชนาการ: pe-p1-3 pe-p3-2 pe-food pe-p4-3 pe-m1-4 pe-m3-2
+😊 อารมณ์ ครอบครัว และความสัมพันธ์: pe-p1-5 pe-p4-2 pe-p6-3
+💊 โรค ยา และการดูแลสุขภาพ: pe-p2-3 pe-p3-3 pe-p5-3 pe-p6-4 pe-m2-2
+🩹 ความปลอดภัยและปฐมพยาบาล: pe-p1-4 pe-p2-5 pe-p3-4 pe-aid pe-m2-3
+🚭 สารเสพติดและความรุนแรง: pe-p5-4 pe-m1-6 pe-m3-3
+🏃 การเคลื่อนไหวและออกกำลังกาย: pe-p1-2 pe-p2-4 pe-p3-5 pe-p6-5 pe-heart pe-m3-4
+⚽ กีฬา: pe-p4-4 pe-p5-5 pe-m1-5 pe-m2-4
 = ศิลปะ
-สี: art-p1-1 art-p2-1 art-p4-1 art-color
-เส้น รูปร่าง และองค์ประกอบศิลป์: art-p1-2 art-p2-2 art-p3-1 art-p3-2 art-p5-1 art-p6-1 art-m1-2
-งานปั้น วาด และออกแบบ: art-p1-5 art-p3-5 art-m1-3 art-m2-1 art-m2-2 art-m3-1 art-m3-2
-ศิลปะไทยและท้องถิ่น: art-p2-5 art-p4-4 art-p6-2
-เสียงและจังหวะ: art-p1-3 art-p2-3 art-p3-3
-เครื่องดนตรีและวงดนตรี: art-p4-2 art-thai art-p5-2 art-m1-4
-โน้ตและองค์ประกอบดนตรี: art-p6-3 art-note art-m2-3
-ดนตรีกับสังคม: art-m2-4 art-m3-3 art-m3-4
-นาฏศิลป์และการละคร: art-p1-4 art-p2-4 art-p3-4 art-p4-3 art-p5-3 art-p6-4 art-m1-5 art-m2-5 art-m3-5
+🌈 สี: art-p1-1 art-p2-1 art-p4-1 art-color
+📏 เส้น รูปร่าง และองค์ประกอบศิลป์: art-p1-2 art-p2-2 art-p3-1 art-p3-2 art-p5-1 art-p6-1 art-m1-2
+🖌️ งานปั้น วาด และออกแบบ: art-p1-5 art-p3-5 art-m1-3 art-m2-1 art-m2-2 art-m3-1 art-m3-2
+🧵 ศิลปะไทยและท้องถิ่น: art-p2-5 art-p4-4 art-p6-2
+🔔 เสียงและจังหวะ: art-p1-3 art-p2-3 art-p3-3
+🎸 เครื่องดนตรีและวงดนตรี: art-p4-2 art-thai art-p5-2 art-m1-4
+🎼 โน้ตและองค์ประกอบดนตรี: art-p6-3 art-note art-m2-3
+🎧 ดนตรีกับสังคม: art-m2-4 art-m3-3 art-m3-4
+💃 นาฏศิลป์และการละคร: art-p1-4 art-p2-4 art-p3-4 art-p4-3 art-p5-3 art-p6-4 art-m1-5 art-m2-5 art-m3-5
 = การงานอาชีพ
-งานบ้านและเสื้อผ้า: wk-p1-1 wk-p2-1 wk-p3-1 wk-p4-2 wk-p6-3 wk-m3-1
-อาหาร: wk-p2-3 wk-p5-3 wk-m1-3 wk-m2-4
-งานเกษตร: wk-p1-3 wk-p2-2 wk-p3-2 wk-garden wk-p6-4 wk-m2-2 wk-m3-3
-งานช่างและเครื่องมือ: wk-p1-2 wk-p3-3 wk-p4-4 wk-m1-4 wk-m3-4
-งานประดิษฐ์และงานผ้า: wk-p1-5 wk-p2-4 wk-p3-4 wk-p4-3 wk-p5-4 wk-p6-5 wk-m2-3
-การทำงานและการจัดการ: wk-p3-5 wk-p4-5 wk-m1-2 wk-m2-1
-บัญชีและธุรกิจ: wk-p5-5 wk-account wk-m3-2
-อาชีพ: wk-p1-4 wk-p2-5 wk-job wk-m1-5 wk-m2-5 wk-m3-5
+🧺 งานบ้านและเสื้อผ้า: wk-p1-1 wk-p2-1 wk-p3-1 wk-p4-2 wk-p6-3 wk-m3-1
+🍳 อาหาร: wk-p2-3 wk-p5-3 wk-m1-3 wk-m2-4
+🌾 งานเกษตร: wk-p1-3 wk-p2-2 wk-p3-2 wk-garden wk-p6-4 wk-m2-2 wk-m3-3
+🔨 งานช่างและเครื่องมือ: wk-p1-2 wk-p3-3 wk-p4-4 wk-m1-4 wk-m3-4
+🧶 งานประดิษฐ์และงานผ้า: wk-p1-5 wk-p2-4 wk-p3-4 wk-p4-3 wk-p5-4 wk-p6-5 wk-m2-3
+🤝 การทำงานและการจัดการ: wk-p3-5 wk-p4-5 wk-m1-2 wk-m2-1
+🧾 บัญชีและธุรกิจ: wk-p5-5 wk-account wk-m3-2
+👩‍🍳 อาชีพ: wk-p1-4 wk-p2-5 wk-job wk-m1-5 wk-m2-5 wk-m3-5
 = ภาษาต่างประเทศ
-ตัวอักษร ตัวเลข และเวลา: en-p1-1 en-p1-2 en-p3-1 en-p4-1
-คำศัพท์รอบตัว: en-p1-3 en-p1-4 en-p1-5 en-p2-2 en-p2-3 en-p2-4 en-p3-4 en-p4-4 en-p5-2
-การสนทนา: en-p2-1 en-p2-5 en-p5-4 en-p5-5 en-m1-1
-คำนาม บุพบท และกริยาพื้นฐาน: en-p3-2 en-p3-3 en-plural en-p4-3 en-m1-3
-Present Tense: en-p4-2 en-p5-1 en-present en-m1-2 en-m2-2
-Past Tense: en-p6-1 en-past en-m1-4 en-m2-1
-Future, Modals และประโยคเงื่อนไข: en-p6-2 en-m2-3 en-m3-3
-การเปรียบเทียบ: en-p5-3 en-p6-3
-Passive, Relative Clauses และ Reported Speech: en-m3-1 en-m3-2 en-m3-4
-การอ่านและการเขียน: en-p3-5 en-p6-4 en-m2-4 en-m3-5
+🔠 ตัวอักษร ตัวเลข และเวลา: en-p1-1 en-p1-2 en-p3-1 en-p4-1
+🍎 คำศัพท์รอบตัว: en-p1-3 en-p1-4 en-p1-5 en-p2-2 en-p2-3 en-p2-4 en-p3-4 en-p4-4 en-p5-2
+👋 การสนทนา: en-p2-1 en-p2-5 en-p5-4 en-p5-5 en-m1-1
+📦 คำนาม บุพบท และกริยาพื้นฐาน: en-p3-2 en-p3-3 en-plural en-p4-3 en-m1-3
+☀️ Present Tense: en-p4-2 en-p5-1 en-present en-m1-2 en-m2-2
+⏪ Past Tense: en-p6-1 en-past en-m1-4 en-m2-1
+🔮 Future, Modals และประโยคเงื่อนไข: en-p6-2 en-m2-3 en-m3-3
+📏 การเปรียบเทียบ: en-p5-3 en-p6-3
+🔗 Passive, Relative Clauses และ Reported Speech: en-m3-1 en-m3-2 en-m3-4
+📖 การอ่านและการเขียน: en-p3-5 en-p6-4 en-m2-4 en-m3-5
 = กิจกรรมพัฒนาผู้เรียน
-รู้จักตนเองและอารมณ์: act-p1-1 act-p1-3 act-p2-3 act-p4-1 act-p5-1 act-self
-เป้าหมาย เวลา และการเรียน: act-p2-1 act-p3-1 act-p6-1 act-m1-1 act-goal
-อาชีพและการศึกษาต่อ: act-p6-2 act-m3-1 act-m3-2
-การเงินและโลกออนไลน์: act-p4-2 act-p5-2 act-m2-1
-ลูกเสือ: act-p1-2 act-p2-2 act-p3-2 act-scout
-จิตอาสา: act-p1-4 act-p2-4 act-p3-4 act-p4-3 act-p5-3 act-m1-2
-การอยู่ร่วมกันและทำงานเป็นทีม: act-p3-3 act-p6-3 act-m2-2
-ชุมนุมนักคิดและนักอ่าน: act-p1-5 act-p2-5 act-p3-5 act-p4-4 act-p5-4 act-p6-4
-`.trim().split(/^= /m).filter(Boolean).map(b => { const L = b.trim().split('\n'); return [L[0].trim(), L.slice(1).map(x => { const i = x.lastIndexOf(':'); return [x.slice(0, i), x.slice(i + 1).trim().split(' ')]; })]; }));
+😊 รู้จักตนเองและอารมณ์: act-p1-1 act-p1-3 act-p2-3 act-p4-1 act-p5-1 act-self
+🎯 เป้าหมาย เวลา และการเรียน: act-p2-1 act-p3-1 act-p6-1 act-m1-1 act-goal
+💼 อาชีพและการศึกษาต่อ: act-p6-2 act-m3-1 act-m3-2
+📱 การเงินและโลกออนไลน์: act-p4-2 act-p5-2 act-m2-1
+⚜️ ลูกเสือ: act-p1-2 act-p2-2 act-p3-2 act-scout
+💚 จิตอาสา: act-p1-4 act-p2-4 act-p3-4 act-p4-3 act-p5-3 act-m1-2
+🤝 การอยู่ร่วมกันและทำงานเป็นทีม: act-p3-3 act-p6-3 act-m2-2
+🧠 ชุมนุมนักคิดและนักอ่าน: act-p1-5 act-p2-5 act-p3-5 act-p4-4 act-p5-4 act-p6-4
+`.trim().split(/^= /m).filter(Boolean).map(b => { const L = b.trim().split('\n'); return [L[0].trim(), L.slice(1).map(x => { const i = x.lastIndexOf(':'), j = x.indexOf(' '), t = x.slice(j + 1, i); WS.TICON[L[0].trim() + '/' + t] = x.slice(0, j); return [t, x.slice(i + 1).trim().split(' ')]; })]; }));
