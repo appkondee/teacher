@@ -1,391 +1,346 @@
-/* ภาพประจำเรื่องของใบงาน: รหัสเรื่อง ฉาก[คำบนกระดาน] ภาพ | ฉากหน้า 2 ภาพ (ชื่อฉากดูใน scene.js) */
-WS.SCN = `
-mono-add class[$] 👩‍🏫📐✏️🎒🧑‍🎓 | desk 📏📐✏️📒🧮
-poly-add class[$] 👨‍🏫📚✏️👩‍🎓🧮 | desk 🧮✏️📓📐💡
-integers mount 🧗‍♂️🌡️🐧⛄❄️ | under 🐟🐙🤿🐢🐠
-linear-eq market ⚖️🍎🍊🍌🧑‍🌾 | class[x = ?] 👩‍🏫🧮✏️📒🧑‍🎓
-factoring class[$] 🧩👨‍🏫✏️📚👩‍🎓 | desk 🧩📐✏️📒💡
-ma-p1-1 garden 🐰🐥🍎🌼🦋 | field 🐔🐷🦆🐶
-ma-p1-2 market 🍎🍊👧👦🧺 | garden 🐶🐱🐰🐥🌞
-ma-p1-3 garden 🐿️🌰🍓👧🎈 | sea 🐚🦀⛵👦☀️
-ma-p1-4 market 🥚🍬🍭👩🧺 | class[10 20 30] 🧮👩‍🏫👦👧✏️
-ma-p1-5 market 🍌🥭👩‍🌾👧🛒 | home 🧸🎈🪀👦👧
-ma-p2-1 class[100] 👩‍🏫🧮👧👦📚 | sea 🐚🐠⛵🦀☀️
-ma-p2-2 market 🍉🍍👨‍🌾👧🛒 | road 🚌🚗🚲🏍️
-ma-p2-3 garden 🐛🐞🐝🌷🌻 | kitchen 🍩🧁🍪🍰👧
-ma-p2-4 kitchen 🍕🍪🍬👧👦 | garden 🥕🐰🐰🥕🧺
-ma-p2-5 class[?] 🕐👩‍🏫📏👦📐 | home ⏰🧵✂️📏👧
-ma-p3-1 road 🚌🏍️🚗🏫⛽ | class[12,345] 👨‍🏫🧮👧👦📒
-ma-p3-2 field 🥚🐔👨‍🌾🚜🧺 | market 🍚🥬💵👩🛒
-ma-p3-3 field 🥭🍌📦👩‍🌾🛻 | class[×  ÷] 👩‍🏫🧮👦👧✏️
-ma-p3-4 kitchen 🍕🍰🍉👧👦 | fest 🎂🧁🍫🍊🎈
-ma-p3-5 market 💵🪙⚖️🍊⏰ | kitchen 🥛🍚⚖️🥣⏱️
-ma-p4-1 road 🏙️🏦💵🚌✈️ | world 🌏✈️🚢👨‍👩‍👧‍👦
-ma-p4-2 market 📦🍎🥚🛒👨‍🌾 | road 🚌🚌🚌👧👦
-ma-p4-3 kitchen 🍕🥧🍫👩‍🍳🧁 | fest 🍉🍰🍊👧👦
-ma-p4-4 sport 🏃‍♂️⏱️🏊‍♀️🥇🏃‍♀️ | market ⚖️🍇🥩🛒👩
-ma-p4-5 garden 👨‍🌾📏🥬🏡🌻 | class[▭] 👩‍🏫📐📏👦👧
-ma-p5-1 kitchen 🥣🥛👩‍🍳🍞🧈 | garden 🥕🥬🌽👨‍🌾🪣
-ma-p5-2 kitchen 🍰🍫🍕👦👧 | field 🌾🚜👨‍🌾🌽🐄
-ma-p5-3 market 🧵🥩⚖️🧾🛒 | road ⛽🚗💵🛻🧮
-ma-p5-4 market 🏷️👕👟👜🛍️ | class[%] 👩‍🏫📊🧮👧👦
-ma-p5-5 garden 📦🧱📐👷🪁 | under 🐟🐠🐡🐢🫧
-ma-p6-1 class[2 3 5 7] 👨‍🏫🧮👧👦💡 | fest 🎁🎈🍬🧃🎀
-ma-p6-2 kitchen 🥣⚖️👩‍🍳🍯🧂 | sport 🚴‍♂️⏱️🏃‍♀️🏅📏
-ma-p6-3 kitchen 🍹🍋🍯👧👦 | world 🗺️📏🧭🚗🏔️
-ma-p6-4 sport ⛺🎡🚲⚽🎯 | desk 📐🧭✏️🍕📏
-ma-p6-5 market 👗🏷️👟👩🛍️ | road 🏦💵📈🪙👨‍💼
-ma-m1-3 space 🌍🔭🚀⭐🪐 | lab 🔬🦠🧫🧬💻
-ma-m1-4 kitchen 🥣🍹⚖️👩‍🍳🥤 | world 🗺️🧭📏🚗⛰️
-ma-m1-5 mount 🌡️❄️⛄🐧🧊 | under 🤿🐟🐙🐢🐋
-ma-m2-1 road 🪜🏠👷📐🧱 | garden 🪁👦🌳📏🏡
-ma-m2-2 sport 📊🏀🥇👟⏱️ | class[ข้อมูล] 👩‍🏫📈📋👧👦
-ma-m3-1 class[x > 0] ⚖️👨‍🏫📏🧮👩‍🎓 | sport 🎢👧📏👦🎟️
-ma-m3-2 sport ⛲🏀🎯🚀📐 | desk 📐✏️📒🧮💡
-ma-m3-3 market 🍎🍊💵🧾👩 | class[x , y] 👩‍🏫📈✏️📒👨‍🎓
-ma-m3-4 desk ⚽🍦📦⛺🥫 | road 🎪🏀🎪🧊🎈
-ma-m3-5 fest 🎲🪙🃏🎁🎈 | desk 🎲🎯🎰🪙📊
-th-matra class[$] 👩‍🏫📖✏️👧👦 | village 🐂🐸🥬🐄🐕
-th-royal temple 👑🏰💐🪷🙏 | class[ราชาศัพท์] 👨‍🏫📖👑👧👦
-th-read home 📖👓👧🔖📚 | desk 📰📖✏️🔎📝
-th-p1-1 class[$] 🐔🥚🍾🐃👩‍🏫 | garden 🐍🐘🐢🐟🦉
-th-p1-2 garden 🐘🐓🌳🐜🏠 | home 👧📖🖍️🧸👦
-th-p1-3 class[$] 👩‍🏫👧👦📚✏️ | village 🐒🦁🐦🏠🌙
-th-p1-4 garden 🐶🐱🐔🐷👧 | class[่ ้ ๊ ๋] 👩‍🏫📖👦👧🖍️
-th-p1-5 home 👩👧👦🐶🥣 | garden 👦🐕🌳🐦☀️
-th-p2-1 class[$] 👨‍🏫👧👦📖✏️ | village 🌳🐔🌽🦆🏡
-th-p2-2 forest 🐊🦅🐅🦋🐢 | village 👧🍌🐃👨‍🌾☁️
-th-p2-3 village 👨‍🌾🐘🚲🏠🐕 | home 👩‍🍳🍚👧🪑📚
-th-p2-4 forest 🐘🐁🐢🐇🌳 | home 🔥🧊👴👶💡
-th-p2-5 forest 🐢🐇🌳🦊🌼 | home 📖👧👦🧸🌙
-th-p3-1 class[$] 👩‍🏫📖👧👦🎻 | space ☀️🌙⭐🪐🚀
-th-p3-2 village 👦👧🐕🚲⚽ | class[คำ] 👩‍🏫📚✏️👧👦
-th-p3-3 school 👩‍🏫👧👦💬❓ | home 📢👵👦🙏🍚
-th-p3-4 desk 📖🔎📚✏️👓 | class[$] 👨‍🏫📖👧👦💡
-th-p4-1 class[$] 👩‍🏫📖✏️👧👦 | desk 📚📝🔎💡🖋️
-th-p4-2 village 🐃🎻🐸🐘👴 | sea 🚣‍♂️🌊🐟⛵👨‍🌾
-th-p4-3 village 👧🍚🐕👦⚽ | class[ประโยค] 👩‍🏫✏️📖👧👦
-th-p4-4 home 📖👧📰👓📚 | garden 👦📖🌳🐦🪑
-th-p4-5 desk ✉️📮🖋️📝📬 | village 🏡📮👩‍✈️👧✉️
-th-p5-1 class[$] 👨‍🏫📖👧👦✏️ | road 🚌👧🌳🏫😲
-th-p5-2 village 🐓🐍🐒🐃👵 | desk 📖💡✏️💬📝
-th-p5-3 desk 📰📺🔎🤔📢 | market 📢🧴🥤🛒👩
-th-p5-4 mount ⛰️🌳🐦🌺🚣 | desk 🖋️📜✏️📖🌸
-th-p6-1 class[$] 👩‍🏫📖👧👦✏️ | desk 📚🔎📝💡👓
-th-p6-2 class[ประโยค] 👨‍🏫🔗📖👧👦 | home 👧📖👦🎵🍚
-th-p6-3 world 🌏📖✈️🥟🛕 | market 🍜🥢🍞☕🧀
-th-p6-4 desk 📊📝📈🖋️🚸 | road 🚦🚸🛑👧🚌
-th-m1-1 class[$] 👄👂🗣️📖👩‍🏫 | desk 🎧🎙️📖✏️💡
-th-m1-2 class[คำ + คำ] 👨‍🏫🧩📖👧👦 | desk 🧩📚✏️📝🔎
-th-m1-3 village 🐘👴👧🔥🦜 | temple 📜🪔👑🙏📖
-th-m1-4 desk 💻📝🔎📚📎 | class[รายงาน] 👩‍🎓🎤📊📋👨‍🏫
-th-m2-1 class[คำ ๆ] 📜👨‍🏫🪷📖👧 | temple 📿📖🪔🙏🪷
-th-m2-2 class[ประโยค] 👩‍🏫🔗📖🧩👨‍🎓 | desk 📖✏️🔎📝💡
-th-m2-3 mount 🌺🐦🌳🦋🌙 | desk 🖋️📜🌸📖💭
-th-m2-4 desk 📖🔎💭🖋️☕ | mount 🌄🌾🍃🐦📖
-th-m2-5 temple 🪨📜👑🐘🙏 | village 🐟🌾🔔🐃🐎
-th-m3-1 class[$] 📖👩‍🏫✏️👧👦 | village 🏡🐃🌾🐔👵
-th-m3-2 mount 🌲🦚🌺🏞️🌙 | desk 🖋️📜📖🪶💡
-th-m3-3 desk 📰📱🔎🤔📺 | class[จริงหรือไม่] 👩‍🏫📢💬👩‍🎓👨‍🎓
-th-m3-4 class[ภาษา] 🎤👨‍💼💬📱👩‍🏫 | desk 💻📱✉️📝📖
-th-m3-5 stage 🎤👩‍💼🙋‍♀️🙋‍♂️💬 | desk 📝📖🖋️🔎📋
-en-plural market 🍎🥚🍌🧺🐱 | village 🐑🐭👶🦆📦
-en-present home ⏰🪥🥣🎒🚌 | school 👧👦⚽📚🚲
-en-past village 📷🚲🏡👵🎂 | sea ⛱️🐚👧🍦⛵
-en-p1-1 class[ABC] 👩‍🏫👧👦🔤📚 | forest 🐜🐻🐱🐶🐘
-en-p1-2 class[123] 🔢👩‍🏫👧👦🧮 | garden 🐞🌼🐥🍓🦋
-en-p1-3 desk 🎨🖍️🖌️🌈🖼️ | garden 👧🎈🌷🦋🌈
-en-p1-4 home 👨👩👧👦👶 | garden 👴👵🐶🏡👧
-en-p1-5 forest 🐘🐯🐵🐰🐦 | field 🐄🐷🐔🦆🐶
-en-p2-1 school 👋👧👦👩‍🏫😊 | village 🙋‍♀️🙋‍♂️🌞🏡🐕
-en-p2-2 class[Hello] 📚✏️🎒📏🪑 | desk 🖊️📐📓✂️🖍️
-en-p2-3 home 👀👂👃🖐️🦶 | sport 🤸‍♂️🙆‍♀️👧👦🐵
-en-p2-4 kitchen 🍚🥚🍌🥛🍞 | market 🍎🍊🍉🐟🧃
-en-p2-5 school 📅👧🏃‍♂️👦⚽ | home 🎤📖🖍️💃🚴‍♀️
-en-p3-1 fest 🎂🎈👧👦🎁 | class[20 + 1] 🔢👩‍🏫🧮👧👦
-en-p3-2 home 📦🐱🪑🐶🛏️ | class[?] 🎒📚🪑⚽🐭
-en-p3-3 school 👧👦👩‍🏫😀👋 | class[am is are] 👩‍🏫📖👧👦✏️
-en-p3-4 mount 👕🧥🌂🧢☀️ | home 👗👖👟🧦👒
-en-p3-5 garden 🐶🐱🐇👧🦴 | home 📖🐶🐟🐦👦
-en-p4-1 home ⏰🕐👧🥣🛏️ | school 🕗🚌👦🎒🔔
-en-p4-2 garden 🏃‍♂️📖🎤🍳👧 | sport ⚽🏊‍♀️🚴‍♀️🤸‍♂️👦
-en-p4-3 class[Who?] 👩‍🦰👨‍🦱👩👦👓 | garden 👧👴👱‍♀️🧔👶
-en-p4-4 road 🏥🏦🏫🏪🚌 | world 🗺️🧭🚶‍♀️🚲🏨
-en-p5-1 home ⏰🛁🥣🎒🛏️ | school 🚌📚⚽🍱🕒
-en-p5-2 road 👩‍⚕️👨‍🚒👮‍♀️👩‍🍳👨‍🌾 | clinic 👩‍⚕️🩺👨‍🔧✂️👩‍🏫
-en-p5-3 forest 🐘🐁🦒🐢🐆 | road 🚲🚗🚀✈️🐌
-en-p5-4 clinic 🤒🤧😷👩‍⚕️💊 | sport 💧🍎🏃‍♀️🛌🥗
-en-p5-5 market 🛍️👕💵🧾👩 | kitchen 🥚🥛🍞🧀🍎
-en-p6-1 village 📷👵👴🏡🚲 | sport 🎬🍿🎢👧👦
-en-p6-2 road 🌧️☂️🚌🔮📅 | world ✈️🧳🗺️🏖️📷
-en-p6-3 forest 🐘🦒🐆🐋🐢 | mount 🏆🏔️🥇🧗‍♀️🌊
-en-p6-4 fest 🎉🎁🎂🪅💌 | night 🎆🏮🪔🎇🌙
-en-m1-1 school 👋👩‍🎓👨‍🎓💬📇 | desk ✏️📝📖🌏💬
-en-m1-2 sport ⚽🏊‍♂️🚴‍♀️📅⏰ | home 📺📖🍳👩🧹
-en-m1-3 kitchen 🍚🥚🥛🍎🧂 | market 🍞🍯🍌🧀🛒
-en-m1-4 sea ⛱️🏝️⛵🐚📷 | mount ⛺🚂🧳🥾📷
-en-m2-1 home 📺☎️🌧️👩‍🍳📖 | road 🚲⚡🚌👧☂️
-en-m2-2 world ✈️🗼🧳📷🍣 | desk 📖✅📅💻✏️
-en-m2-3 road 🛑🚸🚭🪖👮 | class[Rules] 👩‍🏫📵📚👧👦
-en-m2-4 forest ♻️🌍🌳🐼🌱 | sea 🐢🐋🥤🚮🐟
-en-m3-1 road 🏭🚗💡📱🌉 | world 📖🖼️🏰☕🎻
-en-m3-2 road 👩‍⚕️🏥📱🎸👨‍🍳 | class[who which] 👩‍🏫📖🧩👨‍🎓👩‍🎓
-en-m3-3 mount 🧊🔥☂️🌧️🏆 | world 💰✈️🏝️🚀💭
-en-m3-4 stage 🎤🗣️💬📰📞 | desk 💬📝📖📱✏️
-en-m3-5 desk 📖📰🔎✏️📝 | class[O-NET] 👩‍🏫📚⏱️👨‍🎓👩‍🎓
-sci-solar space ☀️🌍🪐🚀🔭 | night 🔭👧👨‍🚀⭐🛰️
-sci-cell lab 🔬🌿🧫🧬👩‍🔬 | garden 🌿🐱🍃🧅🌱
-sci-ohm lab 🔋💡🔌👨‍🔬📈 | home 💡📺🔌🔦🧰
-sci-p1-1 forest 🐘🐟🐦🐝🐍 | field 🐄🐔🦆🐕🐈
-sci-p1-2 garden 🌳🌻🌵🪴🌾 | field 🥬🍌🌽🥕🍅
-sci-p1-3 home 👀👂👃👅🖐️ | sport 🏃‍♂️🤸‍♀️👧👦👣
-sci-p1-4 home 🧸🥄🪑🧦🪁 | garden 🚲🧺🥛⚽🪀
-sci-p1-5 stage 🥁🔔🎸🐓🔊 | space ☀️🌙⭐🌍🔭
-sci-p2-1 garden 🌱🌻🐝🦋🍅 | field 🌽🥕🍉👨‍🌾💧
-sci-p2-2 garden 🐕🌳🪨🚗🧒 | under 🐟🐢🪨🐚🦀
-sci-p2-3 lab 🧽🧥🪵🥤🧻 | home ☂️🧦🥄🪟🧺
-sci-p2-4 home 💡🕯️🔦👀🪞 | night 🔦🌙🔥👧🦉
-sci-p2-5 garden 🪴🪱🌱👨‍🌾🐜 | field 🌾🚜🥔🏺🌽
-sci-p3-1 garden 🐸🦋🐔🐛🥚 | field 🐄💧🌾🐣👧
-sci-p3-2 lab 🧲📎🔩🔑🪙 | sport ⚽🚲🛒👦🛷
-sci-p3-3 home 💡🔌📺🔋🧊 | mount 🌬️☀️💧⚡🏭
-sci-p3-4 lab 🧊🔥🧱🕯️🍫 | kitchen 🧊🍳🍞🫖🥣
-sci-p3-5 mount 🌅🧭🌬️👧🪁 | garden 🏡🌳🐓☀️☁️
-sci-p4-1 forest 🐸🍄🌲🦎🐦 | under 🐟🐙🦀🐢🐬
-sci-p4-2 garden 🌳🌻🌱🍃🐝 | lab 🌱💧🔬🌿👩‍🔬
-sci-p4-3 lab 🧊💧🎈🧱⚖️ | kitchen 🫖🥛🧂🥄🍯
-sci-p4-4 space 👨‍🚀🌍🌙🍎🚀 | lab ⚖️🔦🪟🪨📏
-sci-p5-1 forest 🌿🐛🐦🐍🦅 | under 🐟🦈🐙🪼🐢
-sci-p5-2 home 👨‍👩‍👧‍👦👀👃🐱🐈 | field 🐔🐤🌽🐄🐂
-sci-p5-3 lab 🧊🔥🧪🧂💧 | kitchen 🍳🫧🍚🕯️🥄
-sci-p5-4 stage 🥁🎸🔊👂🔔 | sport 🛷🚲⚽👟🛞
-sci-p5-5 sea 🌊🌧️☁️🚰🐟 | space ⭐🔭🌙🪐👧
-sci-p6-1 kitchen 🍚🥩🥦🥑🥛 | clinic 👦🍎👩‍⚕️🦷💧
-sci-p6-2 lab 🧲🥣🧪🧂⚗️ | kitchen 🍚🫘☕🥛🥄
-sci-p6-3 lab 🔋💡🔌🧲🔦 | home 💡🎄🔔🔋🧸
-sci-p6-4 mount 🪨🦕🐚💎⛏️ | forest 🦖🦴🌿🪨👨‍🔬
-sci-p6-5 space 🌍🌙☀️🔭🛰️ | sea 🌊🌪️🌧️🏝️⛵
-sci-m1-3 lab 🧪⚗️🥇🧂👩‍🔬 | kitchen 🍯🥛🍹🧂🍚
-sci-m1-4 garden 🌻🐝🌳💧🦋 | lab 🌱🔬🌿🥕👨‍🔬
-sci-m1-5 lab 🔥🌡️🧊⚗️♨️ | kitchen 🍳🫖🧊🥘🔥
-sci-m1-6 mount 🌤️🌧️⛈️🎈🌬️ | sea 🌀🌊⛵🌧️📡
-sci-m2-1 clinic 🫀🫁🧠🦴👩‍⚕️ | lab 🔬🩸🧬🫁👨‍🔬
-sci-m2-2 lab ⚗️🧪🧲🥤👩‍🔬 | kitchen 🧂☕🫗🍵🥣
-sci-m2-3 lab 🧪🥤⚖️🧂👨‍🔬 | clinic 🧴💊💉🩺🧃
-sci-m2-4 sport 🚴‍♂️🏋️‍♂️🎢🏃‍♀️⚽ | road 🚗🚌🏍️🛞⏱️
-sci-m2-5 mount 🌋🪨⛽💧⛏️ | field 🌱🪱🌽🚜👨‍🌾
-sci-m3-1 lab 🧬🌸🔬🐁👩‍🔬 | home 👨‍👩‍👧‍👦👶👀🐈🌷
-sci-m3-2 lab 🧪🔥⚗️🥼🫧 | road 🏗️🧱🥫🚲🔩
-sci-m3-3 stage 🌈🔊🎸🔦🔭 | sea 🌊📡🏄‍♂️👓💡
-sci-m3-4 forest 🐘🦋🌳🐅🍄 | under 🐠🐢🪸🦈🦑
-soc-region world 🗺️🐘⛰️🏖️🌾 | mount 🚂🛕🌴🐃🏙️
-soc-buddha temple 🪷🙏🕯️🪔🌕 | village 🥣👵👧💐🙏
-soc-era temple 📜📅🏺👑🐘 | desk 📅📖⏳🖋️🧮
-soc-p1-1 home 👨👩👧👴👵 | garden 🏡👨‍👩‍👧‍👦🐕🧹🍚
-soc-p1-2 school 👩‍🏫👧👦🎒🔔 | class[กฎของห้อง] 👩‍🏫🙋‍♀️🙋‍♂️🚮📚
-soc-p1-3 school 🇹🇭👧👦🐘🎉 | temple 👑🎂🌸💐🙏
-soc-p1-4 temple 🙏🪷🕌⛪👧 | village 👵👦🧹🐕💛
-soc-p1-5 home 📅🌅🌙⏰🧒 | market 🪙💵🐷🍎👧
-soc-p2-1 village 🏫🏥🛕👮👩‍⚕️ | market 👩‍🌾🍚🐟🛒👦
-soc-p2-2 temple 🙏👧👵🌸👦 | fest 💦🪷🎏🪔👧
-soc-p2-3 temple 🪷📿🙏🥣🕯️ | village 👦🙏🌳🐘🪔
-soc-p2-4 market 🐷🪙💵👧🧃 | home 📒🐷✏️👦🪙
-soc-p2-5 forest 🌳🚮♻️🌱👧 | world 🗺️🧭🏫🏡🚶‍♀️
-soc-p3-1 class[พ.ศ. ค.ศ.] 📅⏳👩‍🏫👧👦 | village 📷👵👶🏡⏳
-soc-p3-2 temple 👑🐘🛡️📜💐 | village 🐴⚔️🏰🚩🙏
-soc-p3-3 market 🛒🍚💵👩‍🌾🐟 | road 🚚🏪💇‍♀️🚌🛠️
-soc-p3-4 class[เลือกตั้ง] 🗳️🙋‍♀️🙋‍♂️👩‍🏫📋 | school 👧👦🤝📣🗳️
-soc-p3-5 world 🗺️🧭⛰️🌊🏝️ | mount 🏞️🌾🐃🏡🌳
-soc-p4-1 class[ประชาธิปไตย] 🗳️👩‍🏫🤝⚖️👧 | school 🙋‍♂️🙋‍♀️📋📣🇹🇭
-soc-p4-2 temple 🏺🐘📜👑🪷 | field 🐟🌾🔔🐃🏺
-soc-p4-3 temple 🪷🙏📿🕯️📖 | world 🛕🕌⛪📖🙏
-soc-p4-4 mount ⛰️🌫️🍅🥬🏞️ | field 🌽🥭🌾👨‍🌾🐓
-soc-p4-5 market 💵🧾👜🥬👩 | field 👨‍🌾🐟🌾🥚🐷
-soc-p5-1 temple ⚔️🏰🐘👑⛵ | sea ⛵🚢📦🗺️⚓
-soc-p5-2 village 👨‍👩‍👧‍👦👩‍🏫👮🏥👧 | road 🏛️🗳️🚒🚮👷
-soc-p5-3 road 🏭👷📦🚚🏪 | market 🤝🛒👩‍🌾🥛🧾
-soc-p5-4 temple 🪷🙏⚖️🤝💛 | home 👦👵📖🧹💛
-soc-p6-1 temple 👑🏰⛵📜🐘 | road 🚂🏤📮☎️🏛️
-soc-p6-2 road 🚦🪖👮⚖️🏍️ | home 📇📄👶🏠✍️
-soc-p6-3 market 💵🧾🏦🛒🪙 | road 🏫🏥🛣️🏦👷
-soc-p6-4 world 🗺️🧭⛰️🌊📷 | mount 🌾🏞️🌧️🐘🌴
-soc-m1-3 world 🌏🍜🛺🏯🐘 | sea 🚢🌾🌋🛕🏝️
-soc-m1-4 class[สิทธิเด็ก] ⚖️👧👦📖🛡️ | road 🏛️🗳️📜👩‍⚖️🇹🇭
-soc-m1-5 market 💵⚖️🛒📊🍚 | field 👨‍🌾🌾🐟🥬🏡
-soc-m2-1 temple 🏰👑🐘⚔️📜 | sea ⛵🧭📦⚓🗺️
-soc-m2-2 world 🗼🏰🦁🦒🐘 | mount 🏔️🦓🌍🐪🚂
-soc-m2-3 world 🏺📜🧱🐎🌾 | temple 🛕🐘🪷🏯📿
-soc-m2-4 temple 🪷🙏📿📖🕯️ | village 👴👧🥣💐🙏
-soc-m2-5 road 🏦📈💵🐷👩‍💼 | market 🏪⚖️🛒🏷️👨‍💼
-soc-m3-1 road 🚂🏫🏥⚖️👑 | temple 👑📜🏛️🚢🎓
-soc-m3-2 world 🕊️🌍🤝📰🚢 | road 📻📰🏛️✈️🎖️
-soc-m3-3 world 🗽🦅🦙🌎🌽 | mount 🏔️🐻🦜🌵🐂
-soc-m3-4 market 📈📉⚖️🛒💵 | road 🏭📦🚚🏦👨‍💼
-soc-m3-5 class[ยุติธรรม] ⚖️👩‍⚖️📖👨‍🎓👮 | road 🏛️🤝📄🕊️🌍
-pe-food kitchen 🍚🥩🥬🍌🥑 | field 🐔🐟🥕🍊👨‍🌾
-pe-aid clinic 🩹🧰👩‍⚕️🚑👦 | sport 🤕🧊🏥📞👨‍⚕️
-pe-heart sport 🏃‍♂️❤️⏱️🚴‍♀️🥇 | clinic 🫀🩺📈👟👨‍⚕️
-pe-p1-1 home 👀👂👃🦷🖐️ | clinic 🪥🧼🧴🛁👧
-pe-p1-2 sport 🏃‍♂️🤸‍♀️🚶‍♀️👧👦 | garden 🐸🦘🐰🦆👦
-pe-p1-3 kitchen 🍚🥚🥛🍎🥦 | field 🐔🥕🍌🐟👧
-pe-p1-4 school 🛝👧👦⚽🚸 | home 🔌🔪🔥⚠️👩
-pe-p1-5 home 👨👩👧👦💛 | garden 😀😢😠😨😴
-pe-p2-1 clinic 🫀🫁🧠👦🩺 | sport 🏃‍♂️❤️👧🍎🥛
-pe-p2-2 garden 👶🧒👧👩👵 | home 👨‍👩‍👧‍👦🎂🖼️👴🤱
-pe-p2-3 clinic 🤒💊🩹👩‍⚕️🌡️ | home 😷🧴🧼🛏️🥣
-pe-p2-4 sport ⚽🏃‍♀️🪁👧👦 | school 🤸‍♂️🏐🏸👟🎯
-pe-p2-5 road 🚦🚸🪖👮🚲 | sea 🛟🏊‍♀️🚣‍♂️🦺👧
-pe-p3-1 garden 👶👧📏⚖️🥛 | home 🎂🧒🍎🛌📈
-pe-p3-2 kitchen 🍚🥩🥬🍊🥜 | market 🐟🥚🥕🍌👩
-pe-p3-3 clinic 😷🤧🦠🧼👩‍⚕️ | home 🦟🧴🍲🥄🛏️
-pe-p3-4 clinic 🩹👦🧴🩺🧰 | sport 🤕🚲💧👧📞
-pe-p3-5 sport ⚽🏐🤝👧👦 | garden 🚴‍♀️🪁🏃‍♂️🐕🌳
-pe-p4-1 clinic 🦴💪🦵👦🩺 | sport 🏋️‍♂️🤸‍♀️🚴‍♂️🥛🏃‍♀️
-pe-p4-2 home 😊😟👧💬👩 | school 🙅‍♀️👧👦🤝🛡️
-pe-p4-3 market 🥫🧃🔎🏷️🛒 | kitchen 🥛🍪🧂🍬👩
-pe-p4-4 sport 🤸‍♂️🙆‍♀️🏃‍♂️⚽🏐 | school 👟🥇👧👦🎽
-pe-p5-1 clinic 👦🍎🥛🚽👩‍⚕️ | kitchen 🥦🍌💧🍚🥗
-pe-p5-2 school 👧👦📏👕🪞 | home 🧼🚿🧴👨‍👩‍👧‍👦💬
-pe-p5-3 market 📺📢🧴🥤🤔 | home 🧼🦷🍎🛌🏃‍♂️
-pe-p5-4 school 🚭🛡️👧👦💪 | clinic 🫁🧠👨‍⚕️📞❤️
-pe-p5-5 sport 🏐⚽🏓🏸🥋 | village 🪁👦👧🏃‍♂️🐓
-pe-p6-2 clinic 🫀🫁🩸🩺👩‍⚕️ | sport 🏃‍♀️❤️💨🚴‍♂️👟
-pe-p6-3 school 👧👦💬🤝💛 | home 📱👩👧🛡️❤️
-pe-p6-4 village 🚮💧🦟🌳👧 | clinic 😷🧼💉🦠👨‍⚕️
-pe-p6-5 sport 🏃‍♂️💪⏱️🤸‍♀️🚴‍♀️ | desk 📋📅👟🍎📈
-pe-m1-3 clinic 🧠👀👂🖐️👩‍⚕️ | sport ⚽🧠⚡🏃‍♂️🏸
-pe-m1-4 kitchen ⚖️🥗🍚🍎🍟 | clinic 📏⚖️📈👨‍⚕️🥦
-pe-m1-5 sport 💪⏱️🏐🏃‍♀️⚽ | school 🤸‍♂️🏋️‍♀️👟🥇🏅
-pe-m1-6 school 🚭🛡️👩‍🎓👨‍🎓💬 | home 👨‍👩‍👧‍👦💬❤️📞🤝
-pe-m2-1 school 👩‍🎓👨‍🎓💬❤️🤝 | clinic 👩‍⚕️💬📋🛡️📖
-pe-m2-2 clinic 🏥👩‍⚕️💊🩺📋 | garden 🧘‍♀️🎧🌳📖😊
-pe-m2-3 road 🚦🪖🚨🧯👮 | night 📱📞👧🔦🚓
-pe-m2-4 sport 🏀⛹️‍♂️👟⏱️🏅 | lab 🫀💪📈💧🔬
-pe-m3-1 home 👶🧒👩‍🎓👨‍💼👵 | garden 👨‍👩‍👧‍👦💛🏡👴🐕
-pe-m3-2 kitchen 🥗🥦🐟🍎💧 | clinic 🩺❤️📉⚖️👨‍⚕️
-pe-m3-3 road 🚗🚑🪖👮📵 | home 📺📱🛡️👨‍👩‍👧‍👦💬
-pe-m3-4 sport 🏆🥇📋🏃‍♂️🏐 | school 📣🎽⏱️🏅👨‍🏫
-art-color desk 🎨🖌️🌈🖍️🖼️ | garden 🌷🦋🌻🐦🌈
-art-note stage 🎼🎹🎻🎵👩‍🎤 | class[♪ ♫] 👩‍🏫🎹🎶👧👦
-art-thai stage 🥁🪘🪈🎻👨 | temple 🥁🪘🔔💃🪷
-art-p1-1 desk 🎨🖍️🔺🔵🟨 | garden 🏠🌳☀️⚽🪁
-art-p1-2 desk ✏️🖍️🖌️👧🖼️ | sea 🌊🐟⛵🐚🐌
-art-p1-3 stage 🥁🎸🔔🎤👧 | field 🐓🐄🐸🐕🦆
-art-p1-4 stage 💃👧👦🎭🎶 | forest 🐘🐒🦋🐇🐍
-art-p1-5 desk 🏺🍃🐢🪨👦 | garden 🍂🌿🌸🐚🐌
-art-p2-1 desk 🎨🖌️👧🖼️💧 | garden 🌈🦋🌺🐦🍊
-art-p2-2 desk 🔺🟦🟡📐✂️ | road 🏠🚀🚌🤖🏰
-art-p2-3 stage 🥁🐘🐦🎺🔔 | field 🐓🐄🐱🎵👦
-art-p2-4 stage 💃🙏👧👦🎶 | garden 🦋🐦🌳🐒👧
-art-p2-5 village 🏺🧺🪭🖼️👵 | temple 🖼️🐉🪷🏮👧
-art-p3-1 desk 🖌️😀😢🎨🖍️ | sea 🌊🌅⛵🐟☁️
-art-p3-2 desk 🖼️🍎🏺🌻🖌️ | garden 🏡🌳👧🐕⛅
-art-p3-3 stage 🥁👏🎤👧👦 | class[♩ ♪] 👩‍🏫🎵🪘🔔👦
-art-p3-4 stage 💃🙏🎭🪷🥁 | temple 💃🌸👧🎶🪭
-art-p3-5 desk ✂️📦🥤🧴🎨 | home 🪴🖼️🧺👜👧
-art-p4-1 mount 🏔️🌳🏡🌅🚲 | desk 🎨🖌️🖼️🔥❄️
-art-p4-2 stage 🥁🎻🪈🎹🎺 | class[♪ ♫] 👩‍🏫🎼🎶👧👦
-art-p4-3 stage 🎭💃🪷🥁👑 | temple 💃🐒🙏🌸🎶
-art-p4-4 temple 🪷🐘🏺🖌️🌸 | village 💃🧺🪭🐉🪔
-art-p5-1 desk 🖼️🎨📐🌻✂️ | mount 🌳🌳🌲🐦🏡
-art-p5-2 stage 🥁🪘🎻🪈🔔 | class[ด ร ม] 👩‍🏫🎶🪘👧👦
-art-p5-3 stage 💃🪭🌾🥁👘 | village 🎏💃🪘🧺🌸
-art-p6-1 desk 🍎💡✏️⚽📦 | class[แสงเงา] 👩‍🏫🏺🔦🖼️👧
-art-p6-2 temple 🖼️🖌️🐘🪷👨‍🎨 | desk 🎨🏺🖼️🗿🖌️
-art-p6-3 stage 🎼🎹🎺🎻👩‍🎤 | class[♩ ♪ ♫] 👨‍🏫🎵🎷👧👦
-art-p6-4 stage 🎭👸🤴💃🎬 | class[ท่ารำ] 👩‍🏫💃🎶👧👦
-art-m1-2 road 🏙️🌳🖼️👁️📐 | desk ✏️🎨📏🖌️🖼️
-art-m1-3 desk 🎨🖌️🗿🏺🖼️ | class[ศิลปะ] 👩‍🎨🖼️🧑‍🎨✏️🗿
-art-m1-4 stage 🥁🎻🎺🎸🎹 | world 🎶🌏🪘🪗🪕
-art-m1-5 stage 🎭💃👑🥁🌸 | temple 💃🐒👹🏹🪷
-art-m2-1 desk 🎨📐💡✏️👜 | road 🏠🪑🚲👗🖼️
-art-m2-2 desk 👸👹🖌️📖🤠 | stage 🎭🦸‍♀️🧙‍♂️🧛🤖
-art-m2-3 stage 🎼🎹🎻🎷🎺 | class[♩ ♪ ♫] 👩‍🏫🎶🥁👩‍🎓👨‍🎓
-art-m2-4 stage 🎤🎧🎸🎬👩‍🎤 | road 🎧🎻📻🎙️👨‍🏫
-art-m2-5 stage 💃🪭🥁🎏📝 | village 🌾💃🧺🪘👵
-art-m3-1 desk 🖼️⚖️🎨📐🖌️ | road 🏛️🗿🖼️🌉👩‍🎨
-art-m3-2 desk 📁🖼️📷💻🎨 | road 👩‍🎨👗🎬🏠📐
-art-m3-3 temple 🪘🥁🎻📜👑 | stage 🎹🎻🎼🕰️🎺
-art-m3-4 stage 🎤🎸🥁💡🎟️ | desk 🎼📋🎧✏️🎶
-art-m3-5 stage 🎭📜🎬💃💡 | village 🎏💃👵👧🎶
-wk-account desk 📒🧾🧮💵✏️ | market 🛒🥬💵👩🐷
-wk-garden garden 🥬🌱🧑‍🌾🪣🥕 | field 🌶️🍅🍆🌽🥒
-wk-job road 👩‍⚕️👨‍🌾👮👩‍🍳👨‍🔧 | school 👩‍🏫👨‍🚒👩‍🚀💇‍♀️👨‍✈️
-wk-p1-1 home 👧👕🛏️🪥🎒 | kitchen 🥣👦🥄🧽🍚
-wk-p1-2 home 🧹✂️🥄🪣🧽 | garden 🪴🧺👦🚿🌱
-wk-p1-3 garden 🌱🫘💧👧🪴 | field 🥕🌽☀️👨‍🌾🐛
-wk-p1-4 field 👨‍🌾👩‍🍳👨‍🔧👧👮 | market 👩‍🌾🍜🛒🐟👦
-wk-p1-5 desk ✂️📦🧴🚗👦 | garden 🪁🚤🪀👧🎏
-wk-p2-1 home 🧹🧽🪣👧👦 | kitchen 🍽️🧼👩🥄🧺
-wk-p2-2 garden 🥬🌶️🍆👧🌱 | kitchen 🍲🥒🍅👩‍🍳🥗
-wk-p2-3 kitchen 🍚🍳🥗👩👧 | home 🍽️🥄👨‍👩‍👧‍👦🙏🥛
-wk-p2-4 desk 📄✂️🖍️🦢🎀 | sea ⛵🐟🐸👧🦋
-wk-p2-5 village 👮👩‍⚕️👨‍🌾👩‍🏫💇‍♀️ | market 👩‍🌾👨‍🍳🍜🐟👧
-wk-p3-1 home 👕🧺🧦👟👧 | garden 🧼👚🪣☀️👖
-wk-p3-2 garden 🪴🌱🌶️💧👦 | kitchen 🥬🍅🍲👩‍🍳🥒
-wk-p3-3 home 🔨🪛🪚🧰👨‍🔧 | desk 🪑🔩📏🧷🧵
-wk-p3-4 desk 🥥🍃🐚✂️🎨 | home 🖼️🪴🧺🌸👧
-wk-p3-5 school 👧👦🧹🤝⏰ | class[ช่วยกัน] 👩‍🏫📋👧👦💛
-wk-p4-2 home 🧹🛋️🛏️🪟👧 | garden 🏡🪴🚮🌳👦
-wk-p4-3 garden 🌹🌻🌺🪴💧 | temple 🍃💐🪷👧🙏
-wk-p4-4 home 🔌💡📺🔧👨‍🔧 | desk 🪛🔋🔦🧰🔩
-wk-p4-5 school 🙏👩‍🏫👧👦📄 | desk ✉️📝💻🖨️📎
-wk-p5-3 kitchen 🥭🐟🍅🫙👩‍🍳 | market 🥚🥒🍌🌶️👩
-wk-p5-4 desk 🧵🪡🧶✂️👚 | home 👜🧸🎀🧺👧
-wk-p5-5 market 🏪💵🧾👩‍🌾🛍️ | desk 📋📅✅💡📒
-wk-p6-3 home 🧹🔌🪑👕🔨 | kitchen 🧽🍽️🧴👦🪣
-wk-p6-4 field 🐔🐟🐷🌱👨‍🌾 | garden 🌿🪴✂️🌳👧
-wk-p6-5 desk 🔨✂️🧵🪵🎁 | market 🧺🏷️💵👜👩
-wk-m1-2 desk 📋💡📅✅🤝 | class[วางแผน] 👩‍🎓👨‍🎓📊🗂️👩‍🏫
-wk-m1-3 kitchen 🍛🥕🔪🍮👩‍🍳 | fest 🍉🌹🍡🍲🍧
-wk-m1-4 home 🔧🚰💡🪛👨‍🔧 | desk 🧰🔨🔩📏🪚
-wk-m1-5 road 👩‍⚕️👨‍💻👩‍🍳👨‍🔧🧭 | school 👩‍🎓👨‍🎓💭📋🎯
-wk-m2-1 desk 💻📚🔎📝💡 | home 💡🚰♻️🔌👧
-wk-m2-2 field 🌱🚜🪱👨‍🌾🌽 | garden 🥬💧🐛🪴👩‍🌾
-wk-m2-3 desk 🧵🪡👗✂️🧶 | home 👕🧺🪡👜🧸
-wk-m2-4 kitchen 🥗🐟🥦👩‍🍳🍲 | fest 🍽️🍰🍹🎈🌸
-wk-m2-5 road 👨‍💼📄🤝👩‍💼🏢 | desk 📝💻📋📞🎯
-wk-m3-1 home 🧹⏱️🧺👩🧽 | kitchen 🍳🍽️🧼👨‍🍳📋
-wk-m3-2 market 🏪💵📒🛒👩‍💼 | desk 🧮📈🧾💰📊
-wk-m3-3 field 🌽🥭🌶️👨‍🌾🚜 | kitchen 🫙🍌🌞👩‍🍳📦
-wk-m3-4 road 👷👨‍🔧🏗️🛠️💻 | home 🔌🖨️🤖🔧💡
-wk-m3-5 road 🎓🏫🛠️👩‍🎓🧭 | desk 📚📝🎯💼📅
-act-scout camp ⛺🔥🪢🧭👦 | forest 🎒🥾👧🪵🗺️
-act-self garden 👩‍🎓🪞💭🌳👨‍🎓 | road 👩‍⚕️👨‍🍳👩‍💻🎨⚽
-act-goal mount 🏔️🎯🚩👩‍🎓⭐ | desk 📅📝✅📚🎯
-act-p1-1 school 👧👦👋😊🎒 | garden 🍦🐶⚽🎈🖍️
-act-p1-2 camp 👦⛺🐺🔥🧢 | forest 🥾🐒🌳👦🎒
-act-p1-3 garden 😀😢😠😨👧 | home 🧸👩👦💬💛
-act-p1-4 school 🧹🚮👧👦🌱 | home 👵👦🍽️🐕💛
-act-p1-5 class[สนุกคิด] 🧩♟️👧👦🎲 | garden 🎨🎵⚽📚🪁
-act-p2-1 home ⏰👧🥣📚🛏️ | school 🕗🎒👦⚽🚌
-act-p2-2 camp 👦🐺⛺🙌🔥 | forest 🧢🌳🎒🐾👦
-act-p2-3 stage 🎤🎨⚽📖👧 | garden 👦🎸🏃‍♂️🌱🧩
-act-p2-4 class[ช่วยกัน] 🧹👧👦📚🪴 | school 🚮🌱🤝💛👩‍🏫
-act-p2-5 desk 🧩🔍🎲♟️👦 | class[?] 👧👦💡🧮👩‍🏫
-act-p3-1 mount 🎯🚩👧⭐⛰️ | desk 📝✅📅📖🐷
-act-p3-2 camp 🪢🧭⛺👦🔥 | forest 🥾🗺️🌳🎒👦
-act-p3-3 school 👧👦🛡️🤝💬 | class[เพื่อนกัน] 👩‍🏫💛👧👦😊
-act-p3-4 forest 🌱♻️🌍👧👦 | sea 🐢🚮🐟👦🌊
-act-p3-5 home 📚👧👓🔖🧸 | garden 📖👦🌳🦊🐇
-act-p4-1 garden 👧🪞💭📖👦 | class[ฉันเรียนรู้] 👀👂🖐️👧👦
-act-p4-2 market 🐷🪙🛒👧💵 | home 📒👦🐷✏️🎁
-act-p4-3 school 🤝🧹👧👦🌱 | class[ทีม] 📋🧩👧👦💡
-act-p4-4 desk 🕵️‍♂️🔎🧩👣🗝️ | class[?] 🕵️‍♀️💡👧👦🎲
-act-p5-1 garden 🧘‍♀️😤😊🌳🎧 | home 💬👩👦📖🎨
-act-p5-2 home 💻🔒📱👧🛡️ | desk 🔑📱⚠️💬👀
-act-p5-3 village 🧹🌳👵👦🚮 | temple 👧🧹🪣💐🤝
-act-p5-4 lab 🔬🧪👧👦🚀 | desk 🧩💡🧲🔎🪁
-act-p6-1 school 👩‍🎓👨‍🎓🎒📚🎉 | desk 📅✏️📒💭⏰
-act-p6-2 road 👩‍⚕️👨‍🚒👩‍🍳👨‍💻👩‍🚀 | field 👨‍🌾👩‍🔬👷👩‍🎨👨‍🔧
-act-p6-3 mount 🚩🧗‍♀️🤝👧👦 | class[ทีมเรา] 🙋‍♀️🙋‍♂️💡📋🤝
-act-p6-4 desk 📖✏️💡🔎📰 | home 📚👧💻📝👦
-act-m1-1 desk 📚⏰📅✏️🎧 | home 👩‍🎓💻📖🛌⏱️
-act-m1-2 village 🤝🌱👩‍🎓👨‍🎓🧹 | school 📋📣🎨🚮💛
-act-m2-1 desk 📱💻🤖🔎📰 | class[จริงหรือปลอม] 👩‍🏫🤖📸💬👨‍🎓
-act-m2-2 camp 🤝🧩👩‍🎓👨‍🎓🔥 | class[แก้ปัญหา] 💡📋🙋‍♀️🙋‍♂️🎯
-act-m3-1 road 🏫🛠️🎓🧭👩‍🎓 | desk 📚📝🎯💭📅
-act-m3-2 desk 📁🏅📷📝🎓 | village 🤝🌱👩‍🎓👨‍🎓💛
+/* ภาพเล็กในหัวกระดาษ (ไม่กินที่โจทย์ ใช้ 3 ภาพแรก) · คณิตศาสตร์ไม่มีภาพตกแต่ง */
+WS.HP = `
+th-matra 👩‍🏫📖✏️👧👦
+th-royal 👑🏰💐🪷🙏
+th-read 📖👓👧🔖📚
+th-p1-1 🐔🥚🍾🐃👩‍🏫
+th-p1-2 🐘🐓🌳🐜🏠
+th-p1-3 👩‍🏫👧👦📚✏️
+th-p1-4 🐶🐱🐔🐷👧
+th-p1-5 👩👧👦🐶🥣
+th-p2-1 👨‍🏫👧👦📖✏️
+th-p2-2 🐊🦅🐅🦋🐢
+th-p2-3 👨‍🌾🐘🚲🏠🐕
+th-p2-4 🐘🐁🐢🐇🌳
+th-p2-5 🐢🐇🌳🦊🌼
+th-p3-1 👩‍🏫📖👧👦🎻
+th-p3-2 👦👧🐕🚲⚽
+th-p3-3 👩‍🏫👧👦💬❓
+th-p3-4 📖🔎📚✏️👓
+th-p4-1 👩‍🏫📖✏️👧👦
+th-p4-2 🐃🎻🐸🐘👴
+th-p4-3 👧🍚🐕👦⚽
+th-p4-4 📖👧📰👓📚
+th-p4-5 ✉️📮🖋️📝📬
+th-p5-1 👨‍🏫📖👧👦✏️
+th-p5-2 🐓🐍🐒🐃👵
+th-p5-3 📰📺🔎🤔📢
+th-p5-4 ⛰️🌳🐦🌺🚣
+th-p6-1 👩‍🏫📖👧👦✏️
+th-p6-2 👨‍🏫🔗📖👧👦
+th-p6-3 🌏📖✈️🥟🛕
+th-p6-4 📊📝📈🖋️🚸
+th-m1-1 👄👂🗣️📖👩‍🏫
+th-m1-2 👨‍🏫🧩📖👧👦
+th-m1-3 🐘👴👧🔥🦜
+th-m1-4 💻📝🔎📚📎
+th-m2-1 📜👨‍🏫🪷📖👧
+th-m2-2 👩‍🏫🔗📖🧩👨‍🎓
+th-m2-3 🌺🐦🌳🦋🌙
+th-m2-4 📖🔎💭🖋️☕
+th-m2-5 🪨📜👑🐘🙏
+th-m3-1 📖👩‍🏫✏️👧👦
+th-m3-2 🌲🦚🌺🏞️🌙
+th-m3-3 📰📱🔎🤔📺
+th-m3-4 🎤👨‍💼💬📱👩‍🏫
+th-m3-5 🎤👩‍💼🙋‍♀️🙋‍♂️💬
+en-plural 🍎🥚🍌🧺🐱
+en-present ⏰🪥🥣🎒🚌
+en-past 📷🚲🏡👵🎂
+en-p1-1 👩‍🏫👧👦🔤📚
+en-p1-2 🔢👩‍🏫👧👦🧮
+en-p1-3 🎨🖍️🖌️🌈🖼️
+en-p1-4 👨👩👧👦👶
+en-p1-5 🐘🐯🐵🐰🐦
+en-p2-1 👋👧👦👩‍🏫😊
+en-p2-2 📚✏️🎒📏🪑
+en-p2-3 👀👂👃🖐️🦶
+en-p2-4 🍚🥚🍌🥛🍞
+en-p2-5 📅👧🏃‍♂️👦⚽
+en-p3-1 🎂🎈👧👦🎁
+en-p3-2 📦🐱🪑🐶🛏️
+en-p3-3 👧👦👩‍🏫😀👋
+en-p3-4 👕🧥🌂🧢☀️
+en-p3-5 🐶🐱🐇👧🦴
+en-p4-1 ⏰🕐👧🥣🛏️
+en-p4-2 🏃‍♂️📖🎤🍳👧
+en-p4-3 👩‍🦰👨‍🦱👩👦👓
+en-p4-4 🏥🏦🏫🏪🚌
+en-p5-1 ⏰🛁🥣🎒🛏️
+en-p5-2 👩‍⚕️👨‍🚒👮‍♀️👩‍🍳👨‍🌾
+en-p5-3 🐘🐁🦒🐢🐆
+en-p5-4 🤒🤧😷👩‍⚕️💊
+en-p5-5 🛍️👕💵🧾👩
+en-p6-1 📷👵👴🏡🚲
+en-p6-2 🌧️☂️🚌🔮📅
+en-p6-3 🐘🦒🐆🐋🐢
+en-p6-4 🎉🎁🎂🪅💌
+en-m1-1 👋👩‍🎓👨‍🎓💬📇
+en-m1-2 ⚽🏊‍♂️🚴‍♀️📅⏰
+en-m1-3 🍚🥚🥛🍎🧂
+en-m1-4 ⛱️🏝️⛵🐚📷
+en-m2-1 📺☎️🌧️👩‍🍳📖
+en-m2-2 ✈️🗼🧳📷🍣
+en-m2-3 🛑🚸🚭🪖👮
+en-m2-4 ♻️🌍🌳🐼🌱
+en-m3-1 🏭🚗💡📱🌉
+en-m3-2 👩‍⚕️🏥📱🎸👨‍🍳
+en-m3-3 🧊🔥☂️🌧️🏆
+en-m3-4 🎤🗣️💬📰📞
+en-m3-5 📖📰🔎✏️📝
+sci-solar ☀️🌍🪐🚀🔭
+sci-cell 🔬🌿🧫🧬👩‍🔬
+sci-ohm 🔋💡🔌👨‍🔬📈
+sci-p1-1 🐘🐟🐦🐝🐍
+sci-p1-2 🌳🌻🌵🪴🌾
+sci-p1-3 👀👂👃👅🖐️
+sci-p1-4 🧸🥄🪑🧦🪁
+sci-p1-5 🥁🔔🎸🐓🔊
+sci-p2-1 🌱🌻🐝🦋🍅
+sci-p2-2 🐕🌳🪨🚗🧒
+sci-p2-3 🧽🧥🪵🥤🧻
+sci-p2-4 💡🕯️🔦👀🪞
+sci-p2-5 🪴🪱🌱👨‍🌾🐜
+sci-p3-1 🐸🦋🐔🐛🥚
+sci-p3-2 🧲📎🔩🔑🪙
+sci-p3-3 💡🔌📺🔋🧊
+sci-p3-4 🧊🔥🧱🕯️🍫
+sci-p3-5 🌅🧭🌬️👧🪁
+sci-p4-1 🐸🍄🌲🦎🐦
+sci-p4-2 🌳🌻🌱🍃🐝
+sci-p4-3 🧊💧🎈🧱⚖️
+sci-p4-4 👨‍🚀🌍🌙🍎🚀
+sci-p5-1 🌿🐛🐦🐍🦅
+sci-p5-2 👨‍👩‍👧‍👦👀👃🐱🐈
+sci-p5-3 🧊🔥🧪🧂💧
+sci-p5-4 🥁🎸🔊👂🔔
+sci-p5-5 🌊🌧️☁️🚰🐟
+sci-p6-1 🍚🥩🥦🥑🥛
+sci-p6-2 🧲🥣🧪🧂⚗️
+sci-p6-3 🔋💡🔌🧲🔦
+sci-p6-4 🪨🦕🐚💎⛏️
+sci-p6-5 🌍🌙☀️🔭🛰️
+sci-m1-3 🧪⚗️🥇🧂👩‍🔬
+sci-m1-4 🌻🐝🌳💧🦋
+sci-m1-5 🔥🌡️🧊⚗️♨️
+sci-m1-6 🌤️🌧️⛈️🎈🌬️
+sci-m2-1 🫀🫁🧠🦴👩‍⚕️
+sci-m2-2 ⚗️🧪🧲🥤👩‍🔬
+sci-m2-3 🧪🥤⚖️🧂👨‍🔬
+sci-m2-4 🚴‍♂️🏋️‍♂️🎢🏃‍♀️⚽
+sci-m2-5 🌋🪨⛽💧⛏️
+sci-m3-1 🧬🌸🔬🐁👩‍🔬
+sci-m3-2 🧪🔥⚗️🥼🫧
+sci-m3-3 🌈🔊🎸🔦🔭
+sci-m3-4 🐘🦋🌳🐅🍄
+soc-region 🗺️🐘⛰️🏖️🌾
+soc-buddha 🪷🙏🕯️🪔🌕
+soc-era 📜📅🏺👑🐘
+soc-p1-1 👨👩👧👴👵
+soc-p1-2 👩‍🏫👧👦🎒🔔
+soc-p1-3 🇹🇭👧👦🐘🎉
+soc-p1-4 🙏🪷🕌⛪👧
+soc-p1-5 📅🌅🌙⏰🧒
+soc-p2-1 🏫🏥🛕👮👩‍⚕️
+soc-p2-2 🙏👧👵🌸👦
+soc-p2-3 🪷📿🙏🥣🕯️
+soc-p2-4 🐷🪙💵👧🧃
+soc-p2-5 🌳🚮♻️🌱👧
+soc-p3-1 📅⏳👩‍🏫👧👦
+soc-p3-2 👑🐘🛡️📜💐
+soc-p3-3 🛒🍚💵👩‍🌾🐟
+soc-p3-4 🗳️🙋‍♀️🙋‍♂️👩‍🏫📋
+soc-p3-5 🗺️🧭⛰️🌊🏝️
+soc-p4-1 🗳️👩‍🏫🤝⚖️👧
+soc-p4-2 🏺🐘📜👑🪷
+soc-p4-3 🪷🙏📿🕯️📖
+soc-p4-4 ⛰️🌫️🍅🥬🏞️
+soc-p4-5 💵🧾👜🥬👩
+soc-p5-1 ⚔️🏰🐘👑⛵
+soc-p5-2 👨‍👩‍👧‍👦👩‍🏫👮🏥👧
+soc-p5-3 🏭👷📦🚚🏪
+soc-p5-4 🪷🙏⚖️🤝💛
+soc-p6-1 👑🏰⛵📜🐘
+soc-p6-2 🚦🪖👮⚖️🏍️
+soc-p6-3 💵🧾🏦🛒🪙
+soc-p6-4 🗺️🧭⛰️🌊📷
+soc-m1-3 🌏🍜🛺🏯🐘
+soc-m1-4 ⚖️👧👦📖🛡️
+soc-m1-5 💵⚖️🛒📊🍚
+soc-m2-1 🏰👑🐘⚔️📜
+soc-m2-2 🗼🏰🦁🦒🐘
+soc-m2-3 🏺📜🧱🐎🌾
+soc-m2-4 🪷🙏📿📖🕯️
+soc-m2-5 🏦📈💵🐷👩‍💼
+soc-m3-1 🚂🏫🏥⚖️👑
+soc-m3-2 🕊️🌍🤝📰🚢
+soc-m3-3 🗽🦅🦙🌎🌽
+soc-m3-4 📈📉⚖️🛒💵
+soc-m3-5 ⚖️👩‍⚖️📖👨‍🎓👮
+pe-food 🍚🥩🥬🍌🥑
+pe-aid 🩹🧰👩‍⚕️🚑👦
+pe-heart 🏃‍♂️❤️⏱️🚴‍♀️🥇
+pe-p1-1 👀👂👃🦷🖐️
+pe-p1-2 🏃‍♂️🤸‍♀️🚶‍♀️👧👦
+pe-p1-3 🍚🥚🥛🍎🥦
+pe-p1-4 🛝👧👦⚽🚸
+pe-p1-5 👨👩👧👦💛
+pe-p2-1 🫀🫁🧠👦🩺
+pe-p2-2 👶🧒👧👩👵
+pe-p2-3 🤒💊🩹👩‍⚕️🌡️
+pe-p2-4 ⚽🏃‍♀️🪁👧👦
+pe-p2-5 🚦🚸🪖👮🚲
+pe-p3-1 👶👧📏⚖️🥛
+pe-p3-2 🍚🥩🥬🍊🥜
+pe-p3-3 😷🤧🦠🧼👩‍⚕️
+pe-p3-4 🩹👦🧴🩺🧰
+pe-p3-5 ⚽🏐🤝👧👦
+pe-p4-1 🦴💪🦵👦🩺
+pe-p4-2 😊😟👧💬👩
+pe-p4-3 🥫🧃🔎🏷️🛒
+pe-p4-4 🤸‍♂️🙆‍♀️🏃‍♂️⚽🏐
+pe-p5-1 👦🍎🥛🚽👩‍⚕️
+pe-p5-2 👧👦📏👕🪞
+pe-p5-3 📺📢🧴🥤🤔
+pe-p5-4 🚭🛡️👧👦💪
+pe-p5-5 🏐⚽🏓🏸🥋
+pe-p6-2 🫀🫁🩸🩺👩‍⚕️
+pe-p6-3 👧👦💬🤝💛
+pe-p6-4 🚮💧🦟🌳👧
+pe-p6-5 🏃‍♂️💪⏱️🤸‍♀️🚴‍♀️
+pe-m1-3 🧠👀👂🖐️👩‍⚕️
+pe-m1-4 ⚖️🥗🍚🍎🍟
+pe-m1-5 💪⏱️🏐🏃‍♀️⚽
+pe-m1-6 🚭🛡️👩‍🎓👨‍🎓💬
+pe-m2-1 👩‍🎓👨‍🎓💬❤️🤝
+pe-m2-2 🏥👩‍⚕️💊🩺📋
+pe-m2-3 🚦🪖🚨🧯👮
+pe-m2-4 🏀⛹️‍♂️👟⏱️🏅
+pe-m3-1 👶🧒👩‍🎓👨‍💼👵
+pe-m3-2 🥗🥦🐟🍎💧
+pe-m3-3 🚗🚑🪖👮📵
+pe-m3-4 🏆🥇📋🏃‍♂️🏐
+art-color 🎨🖌️🌈🖍️🖼️
+art-note 🎼🎹🎻🎵👩‍🎤
+art-thai 🥁🪘🪈🎻👨
+art-p1-1 🎨🖍️🔺🔵🟨
+art-p1-2 ✏️🖍️🖌️👧🖼️
+art-p1-3 🥁🎸🔔🎤👧
+art-p1-4 💃👧👦🎭🎶
+art-p1-5 🏺🍃🐢🪨👦
+art-p2-1 🎨🖌️👧🖼️💧
+art-p2-2 🔺🟦🟡📐✂️
+art-p2-3 🥁🐘🐦🎺🔔
+art-p2-4 💃🙏👧👦🎶
+art-p2-5 🏺🧺🪭🖼️👵
+art-p3-1 🖌️😀😢🎨🖍️
+art-p3-2 🖼️🍎🏺🌻🖌️
+art-p3-3 🥁👏🎤👧👦
+art-p3-4 💃🙏🎭🪷🥁
+art-p3-5 ✂️📦🥤🧴🎨
+art-p4-1 🏔️🌳🏡🌅🚲
+art-p4-2 🥁🎻🪈🎹🎺
+art-p4-3 🎭💃🪷🥁👑
+art-p4-4 🪷🐘🏺🖌️🌸
+art-p5-1 🖼️🎨📐🌻✂️
+art-p5-2 🥁🪘🎻🪈🔔
+art-p5-3 💃🪭🌾🥁👘
+art-p6-1 🍎💡✏️⚽📦
+art-p6-2 🖼️🖌️🐘🪷👨‍🎨
+art-p6-3 🎼🎹🎺🎻👩‍🎤
+art-p6-4 🎭👸🤴💃🎬
+art-m1-2 🏙️🌳🖼️👁️📐
+art-m1-3 🎨🖌️🗿🏺🖼️
+art-m1-4 🥁🎻🎺🎸🎹
+art-m1-5 🎭💃👑🥁🌸
+art-m2-1 🎨📐💡✏️👜
+art-m2-2 👸👹🖌️📖🤠
+art-m2-3 🎼🎹🎻🎷🎺
+art-m2-4 🎤🎧🎸🎬👩‍🎤
+art-m2-5 💃🪭🥁🎏📝
+art-m3-1 🖼️⚖️🎨📐🖌️
+art-m3-2 📁🖼️📷💻🎨
+art-m3-3 🪘🥁🎻📜👑
+art-m3-4 🎤🎸🥁💡🎟️
+art-m3-5 🎭📜🎬💃💡
+wk-account 📒🧾🧮💵✏️
+wk-garden 🥬🌱🧑‍🌾🪣🥕
+wk-job 👩‍⚕️👨‍🌾👮👩‍🍳👨‍🔧
+wk-p1-1 👧👕🛏️🪥🎒
+wk-p1-2 🧹✂️🥄🪣🧽
+wk-p1-3 🌱🫘💧👧🪴
+wk-p1-4 👨‍🌾👩‍🍳👨‍🔧👧👮
+wk-p1-5 ✂️📦🧴🚗👦
+wk-p2-1 🧹🧽🪣👧👦
+wk-p2-2 🥬🌶️🍆👧🌱
+wk-p2-3 🍚🍳🥗👩👧
+wk-p2-4 📄✂️🖍️🦢🎀
+wk-p2-5 👮👩‍⚕️👨‍🌾👩‍🏫💇‍♀️
+wk-p3-1 👕🧺🧦👟👧
+wk-p3-2 🪴🌱🌶️💧👦
+wk-p3-3 🔨🪛🪚🧰👨‍🔧
+wk-p3-4 🥥🍃🐚✂️🎨
+wk-p3-5 👧👦🧹🤝⏰
+wk-p4-2 🧹🛋️🛏️🪟👧
+wk-p4-3 🌹🌻🌺🪴💧
+wk-p4-4 🔌💡📺🔧👨‍🔧
+wk-p4-5 🙏👩‍🏫👧👦📄
+wk-p5-3 🥭🐟🍅🫙👩‍🍳
+wk-p5-4 🧵🪡🧶✂️👚
+wk-p5-5 🏪💵🧾👩‍🌾🛍️
+wk-p6-3 🧹🔌🪑👕🔨
+wk-p6-4 🐔🐟🐷🌱👨‍🌾
+wk-p6-5 🔨✂️🧵🪵🎁
+wk-m1-2 📋💡📅✅🤝
+wk-m1-3 🍛🥕🔪🍮👩‍🍳
+wk-m1-4 🔧🚰💡🪛👨‍🔧
+wk-m1-5 👩‍⚕️👨‍💻👩‍🍳👨‍🔧🧭
+wk-m2-1 💻📚🔎📝💡
+wk-m2-2 🌱🚜🪱👨‍🌾🌽
+wk-m2-3 🧵🪡👗✂️🧶
+wk-m2-4 🥗🐟🥦👩‍🍳🍲
+wk-m2-5 👨‍💼📄🤝👩‍💼🏢
+wk-m3-1 🧹⏱️🧺👩🧽
+wk-m3-2 🏪💵📒🛒👩‍💼
+wk-m3-3 🌽🥭🌶️👨‍🌾🚜
+wk-m3-4 👷👨‍🔧🏗️🛠️💻
+wk-m3-5 🎓🏫🛠️👩‍🎓🧭
+act-scout ⛺🔥🪢🧭👦
+act-self 👩‍🎓🪞💭🌳👨‍🎓
+act-goal 🏔️🎯🚩👩‍🎓⭐
+act-p1-1 👧👦👋😊🎒
+act-p1-2 👦⛺🐺🔥🧢
+act-p1-3 😀😢😠😨👧
+act-p1-4 🧹🚮👧👦🌱
+act-p1-5 🧩♟️👧👦🎲
+act-p2-1 ⏰👧🥣📚🛏️
+act-p2-2 👦🐺⛺🙌🔥
+act-p2-3 🎤🎨⚽📖👧
+act-p2-4 🧹👧👦📚🪴
+act-p2-5 🧩🔍🎲♟️👦
+act-p3-1 🎯🚩👧⭐⛰️
+act-p3-2 🪢🧭⛺👦🔥
+act-p3-3 👧👦🛡️🤝💬
+act-p3-4 🌱♻️🌍👧👦
+act-p3-5 📚👧👓🔖🧸
+act-p4-1 👧🪞💭📖👦
+act-p4-2 🐷🪙🛒👧💵
+act-p4-3 🤝🧹👧👦🌱
+act-p4-4 🕵️‍♂️🔎🧩👣🗝️
+act-p5-1 🧘‍♀️😤😊🌳🎧
+act-p5-2 💻🔒📱👧🛡️
+act-p5-3 🧹🌳👵👦🚮
+act-p5-4 🔬🧪👧👦🚀
+act-p6-1 👩‍🎓👨‍🎓🎒📚🎉
+act-p6-2 👩‍⚕️👨‍🚒👩‍🍳👨‍💻👩‍🚀
+act-p6-3 🚩🧗‍♀️🤝👧👦
+act-p6-4 📖✏️💡🔎📰
+act-m1-1 📚⏰📅✏️🎧
+act-m1-2 🤝🌱👩‍🎓👨‍🎓🧹
+act-m2-1 📱💻🤖🔎📰
+act-m2-2 🤝🧩👩‍🎓👨‍🎓🔥
+act-m3-1 🏫🛠️🎓🧭👩‍🎓
+act-m3-2 📁🏅📷📝🎓
 `;
 /* ภาพประจำคำ: ใส่หน้าคำที่ตรงกันทั้งคำ (กรอบแยกกลุ่ม จับคู่ ตัวเลือก) เงื่อนไขการใส่อยู่ใน ws.js ฟังก์ชัน deco */
 WS.DIC = Object.fromEntries(`
@@ -399,6 +354,4 @@ WS.DIC = Object.fromEntries(`
 โรงเรียน:🏫,วัด:🛕,ธนาคาร:🏦,โรงพยาบาล:🏥,ตลาด:🏪,มัสยิด:🕌,โบสถ์:⛪,ไปรษณีย์:🏤,โรงงาน:🏭,
 กีตาร์:🎸,ไวโอลิน:🎻,ทรัมเป็ต:🎺,เปียโน:🎹,ขลุ่ย:🪈,แซกโซโฟน:🎷,กลอง:🥁,กลองชุด:🥁,แอกคอร์เดียน:🪗,ระฆัง:🔔,แตร:🎺,ปรบมือ:👏,โบกมือ:👋,ร้องเพลง:🎤,ว่ายน้ำ:🏊‍♀️,วิ่ง:🏃‍♂️,เดิน:🚶‍♀️,นอน:🛌,นอนหลับ:🛌,เต้นรำ:💃,ขี่จักรยาน:🚴‍♀️,ปั่นจักรยาน:🚴‍♀️,เล่นกีฬา:⚽,อ่านหนังสือ:📖,วาดภาพ:🎨,วาดรูป:🎨,แปรงฟัน:🪥,ล้างมือ:🧼,ล้างจาน:🍽️,กวาดบ้าน:🧹,รดน้ำต้นไม้:🪴,เก็บขยะ:🚮,ซักผ้า:🧺,ปลูกต้นไม้:🌱,แบดมินตัน:🏸,วอลเลย์บอล:🏐,บาสเกตบอล:🏀,เทนนิส:🎾,ปิงปอง:🏓,ยิงธนู:🏹,มวย:🥊,หมากรุก:♟️,
 โกรธ:😠,ดีใจ:😄,เสียใจ:😢,กลัว:😨,หัวเราะ:😆,ร้องไห้:😭,ง่วง:😴,ยิ้ม:😊,ตกใจ:😱,เศร้า:😢`.replace(/\n/g, '').split(',').filter(Boolean).map(x => x.split(':')));
-/* คำที่ใช้เฉพาะในประโยคโจทย์ */
-WS.DIC2 = Object.fromEntries(`ข้าว:🌾,เงิน:💵,เหรียญ:🪙,ออม:🐷,ซื้อ:🛒,ร้าน:🏪,แม่ค้า:👩‍🌾,พ่อค้า:👨‍🌾,ทุเรียน:🥭,มังคุด:🍇,ลูกแก้ว:🔮,ขนมเค้ก:🍰,เค้ก:🍰,คุกกี้:🍪,ดอกเบี้ย:🏦,เครื่องคิดเลข:🧮,สวน:🌳,สวนสัตว์:🦁,ป่า:🌲,ป่าไม้:🌲,นิทาน:📖,เรื่อง:📖,ข่าว:📰,หนังสือพิมพ์:📰,โฆษณา:📢,พระ:🙏,พระสงฆ์:🙏,ไหว้:🙏,ศาสนา:🙏,กษัตริย์:👑,พระมหากษัตริย์:👑,รัชกาล:👑,พระราชา:👑,สงคราม:⚔️,กฎหมาย:⚖️,ศาล:⚖️,สิทธิ:⚖️,เลือกตั้ง:🗳️,ประชาธิปไตย:🗳️,ขยะ:🚮,รีไซเคิล:♻️,อากาศ:🌤️,พายุ:🌀,น้ำท่วม:🌊,แผ่นดินไหว:🏚️,อุณหภูมิ:🌡️,ร้อน:🔥,ไฟฟ้า:⚡,พลังงาน:⚡,เสียง:🔊,แสง:💡,สาร:🧪,ทดลอง:🧪,เซลล์:🔬,เลือด:🩸,โรค:🦠,เชื้อโรค:🦠,ไข้:🤒,ป่วย:🤒,หวัด:🤧,แผล:🩹,บาดเจ็บ:🤕,ออกกำลังกาย:🏋️‍♀️,กีฬา:🏅,แข่งขัน:🏆,นักกีฬา:🏃‍♂️,บุหรี่:🚭,สูบบุหรี่:🚭,สุรา:🚫,ยาเสพติด:🚫,สารเสพติด:🚫,ถนน:🛣️,ข้ามถนน:🚸,อุบัติเหตุ:🚑,หมวกกันน็อก:🪖,จราจร:🚦,ดนตรี:🎵,เพลง:🎶,จังหวะ:🥁,ละคร:🎭,รำ:💃,นาฏศิลป์:💃,การแสดง:🎭,สี:🎨,ศิลปะ:🎨,ศิลปิน:👨‍🎨,ปั้น:🏺,งานปั้น:🏺,เย็บ:🪡,ผ้า:🧵,ทอผ้า:🧵,ทำอาหาร:🍳,อาหาร:🍲,ปุ๋ย:🪴,ดิน:🪴,เมล็ด:🌱,ต้นกล้า:🌱,ปลูก:🌱,พืช:🌿,สัตว์:🐾,อาชีพ:💼,งาน:📋,เป้าหมาย:🎯,เวลา:⏰,วางแผน:📅,เพื่อน:🧑‍🤝‍🧑,ช่วย:🤝,ช่วยเหลือ:🤝,ลูกเสือ:⛺,เชือก:🪢,เงื่อน:🪢,ออนไลน์:🌐,อินเทอร์เน็ต:🌐,รหัสผ่าน:🔑,เรียน:📚,การบ้าน:📝,สอบ:📝,ครอบครัว:👨‍👩‍👧‍👦,พี่:👦,น้อง:👶,วันเกิด:🎂,สงกรานต์:💦,ลอยกระทง:🪷,เศร้า:😢,เครียด:😣,อารมณ์:😊,ความสุข:😊,กิน:🍽️,รับประทาน:🍽️,อาบน้ำ:🛁,นอนหลับ:🛌,ประเทศ:🌏,โลกร้อน:🌍,ทิศ:🧭,แผนผัง:🗺️,น้ำมัน:⛽,ถ่านหิน:⛏️,ทอง:🥇,เหล็ก:🔩,พลาสติก:🥤,คอนกรีต:🧱,อิฐ:🧱,ห้องเรียน:🏫,ห้องสมุด:📚,สระว่ายน้ำ:🏊‍♀️,ลูกเต๋า:🎲,ไพ่:🃏,สลาก:🎟️,รถเข็น:🛒,ลูกบาศก์:🎲,กรวย:🍦,ลูกโลก:🌐,ตึก:🏢,เสาธง:🚩,เชื้อเพลิง:⛽,ภาษี:🧾,ใบเสร็จ:🧾,สหกรณ์:🏪,สินค้า:📦,โรงงาน:🏭,ราคา:🏷️,ลดราคา:🏷️`.split(',').map(x => x.split(':')));
 WS.DICE = Object.fromEntries(`cat:🐱,dog:🐶,bird:🐦,fish:🐟,rabbit:🐰,elephant:🐘,lion:🦁,tiger:🐯,monkey:🐵,cow:🐄,pig:🐷,duck:🦆,horse:🐴,mouse:🐭,snake:🐍,turtle:🐢,whale:🐋,cheetah:🐆,giraffe:🦒,egg:🥚,apple:🍎,orange:🍊,banana:🍌,mango:🥭,milk:🥛,rice:🍚,bread:🍞,cake:🍰,pizza:🍕,coffee:☕,water:💧,juice:🧃,sugar:🍬,soup:🍲,noodles:🍜,breakfast:🥣,lunch:🍱,dinner:🍽️,book:📖,pen:🖊️,pencil:✏️,bag:🎒,ruler:📏,desk:🪑,chair:🪑,table:🪑,box:📦,bed:🛏️,door:🚪,window:🪟,key:🔑,phone:📱,computer:💻,tv:📺,camera:📷,letter:✉️,car:🚗,bus:🚌,bike:🚲,bicycle:🚲,train:🚂,plane:✈️,boat:⛵,taxi:🚕,house:🏠,home:🏠,school:🏫,hospital:🏥,bank:🏦,temple:🛕,market:🏪,shop:🏪,supermarket:🛒,beach:🏖️,sea:🌊,mountain:⛰️,forest:🌲,tree:🌳,flower:🌸,park:🌳,library:📚,museum:🏛️,teacher:👩‍🏫,doctor:👨‍⚕️,nurse:👩‍⚕️,farmer:👨‍🌾,police:👮,chef:👨‍🍳,singer:👩‍🎤,scientist:👨‍🔬,mother:👩,mum:👩,father:👨,dad:👨,brother:👦,sister:👧,baby:👶,grandmother:👵,grandfather:👴,friend:🧑‍🤝‍🧑,family:👨‍👩‍👧‍👦,football:⚽,basketball:🏀,badminton:🏸,tennis:🎾,swim:🏊‍♀️,swimming:🏊‍♀️,run:🏃‍♂️,running:🏃‍♂️,guitar:🎸,piano:🎹,music:🎵,sing:🎤,song:🎶,dance:💃,dancing:💃,paint:🎨,picture:🖼️,movie:🎬,film:🎬,game:🎮,rain:🌧️,raining:🌧️,rainy:🌧️,rained:🌧️,snow:❄️,sun:☀️,sunny:☀️,hot:🔥,cold:🧊,umbrella:☂️,shirt:👕,dress:👗,shoes:👟,hat:👒,money:💵,baht:💵,birthday:🎂,party:🎉,present:🎁,gift:🎁,homework:📝,test:📝,exam:📝,english:📖,headache:🤕,fever:🤒,sick:🤒,medicine:💊,toothache:🦷,teeth:🦷,plastic:🥤,recycle:♻️,trash:🚮,rubbish:🚮,earth:🌍,world:🌍,thailand:🐘,bangkok:🏙️,japan:🗾,london:🎡,helmet:🪖,seatbelt:🚗,garden:🌷,kitchen:🍳,cook:🍳,cooking:🍳,clock:⏰,o'clock:🕐,morning:🌅,night:🌙,study:📚,early:⏰,telephone:☎️,kite:🪁,ball:⚽,toy:🧸`.split(',').map(x => x.split(':')));

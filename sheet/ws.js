@@ -90,7 +90,7 @@
   }
   /* ภาพหน้าคำ (data/pics.js WS.DIC): ใส่เมื่อเกินครึ่งของชุดคำมีภาพ (ตัวเลือกต้องมีครบทุกตัว) · ไม่ใส่วิชาภาษาอังกฤษ/คณิต และข้อที่ถามจากภาพหรือสี เพราะภาพจะบอกคำตอบ */
   function deco(w, p) {
-    const D = WS.DIC, HAS = x => /\p{Extended_Pictographic}/u.test(x); if (!D || w.nopic || /คณิต|ต่างประเทศ/.test(w.s) || HAS(p.t)) return p;
+    const D = WS.DIC, HAS = x => /\p{Extended_Pictographic}/u.test(x); if (!D || w.nopic || !/^ป/.test(w.g) || /คณิต|ต่างประเทศ/.test(w.s) || HAS(p.t)) return p;
     const f = x => D[String(x).trim()] ? (/สังคม/.test(w.s) && x.trim() === 'ตา' ? '👴' : D[x.trim()]) + ' ' + x : x, on = (a, r) => a.length > 1 && !a.some(HAS) && a.filter(x => D[String(x).trim()]).length >= a.length * r;
     const askPic = x => /ภาพ|รูป|สี|วาด/.test(x);
     if (p.k === 'sort') { if (askPic(p.t + p.heads.join()) || !on(p.items.map(q => q.q), .5)) return p; return Object.assign({}, p, { items: p.items.map(q => Object.assign({}, q, { q: f(q.q) })) }); }
@@ -99,36 +99,33 @@
     if (p.k === 'mc') return Object.assign({}, p, { items: p.items.map(q => q.c && !HAS(q.q) && !askPic(q.q + p.t) && on(q.c, 1) ? Object.assign({}, q, { c: q.c.map(f) }) : q) });
     return p;
   }
-  /* ภาพท้ายโจทย์: หาคำที่มีภาพในประโยคโจทย์ (ตัดคำไทยด้วย Intl.Segmenter) ใส่ภาพชิดขวา ภาพละครั้งต่อหน้า เป็นคำที่อยู่ในโจทย์อยู่แล้วจึงไม่บอกคำตอบ */
+  /* ภาพท้ายโจทย์ เฉพาะ ป.1–ป.3 ช่วยเด็กที่ยังอ่านไม่คล่อง: หาคำที่มีภาพในประโยคโจทย์ (ตัดคำไทยด้วย Intl.Segmenter) ใส่ภาพชิดขวา ภาพละครั้งต่อหน้า เป็นคำที่อยู่ในโจทย์อยู่แล้วจึงไม่บอกคำตอบ */
   const SEG = G.Intl && Intl.Segmenter ? new Intl.Segmenter('th', { granularity: 'word' }) : 0;
   const NOT = new Set('ตา มือ วัด ปู แพ ใบ ดอก ลม ฝรั่ง ขา ไม้ ผม น้ำ แก้ว ส้ม เนย เขา ไฟ เดิน นอน ปาก บัว หิน เสือ'.split(' '));
   function side(w, p, q, used) {
-    const D = WS.DIC, t = String(q.q); if (!D || !SEG || w.nopic || q.fig || !/^(mc|ck|)$/.test(p.k || '') || /\p{Extended_Pictographic}|<|ภาพ|รูป/u.test(t + p.t)) return '';
+    const D = WS.DIC, t = String(q.q); if (!D || !SEG || w.nopic || !w.big || /คณิต/.test(w.s) || q.fig || !/^(mc|ck|)$/.test(p.k || '') || /\p{Extended_Pictographic}|<|ภาพ|รูป/u.test(t + p.t)) return '';
     const en = /ต่างประเทศ/.test(w.s); if (en && t.split(' ').length < 4 || t.length < 9 || len(t) * (w.big ? 2.8 : 2.4) > 182 / (p.cols || (p.k === '' || !p.k ? 2 : 1)) - (p.k === 'ck' ? 32 : 22)) return '';   // โจทย์ยาวเต็มบรรทัดไม่ใส่ จะได้ไม่ตัดบรรทัดเพิ่ม
-    for (const x of SEG.segment(en ? t.toLowerCase() : t.replace(/ผืนผ้า|ขนมเปียกปูน|แม่น้ำ|เซลล์ไฟฟ้า|นิ้วหัวแม่มือ|แม่สี|แม่เหล็ก|แม่ไก่|บ้านเรือน/g, ' '))) { const k = x.segment, e = en ? (WS.DICE || {})[k] || (WS.DICE || {})[k.replace(/s$/, '')] : NOT.has(k) ? 0 : D[k] || (WS.DIC2 || {})[k]; if (e && !used.has(e)) { used.add(e); return WS.img(e, 'sd'); } }
+    for (const x of SEG.segment(en ? t.toLowerCase() : t.replace(/ผืนผ้า|ขนมเปียกปูน|แม่น้ำ|เซลล์ไฟฟ้า|นิ้วหัวแม่มือ|แม่สี|แม่เหล็ก|แม่ไก่|บ้านเรือน/g, ' '))) { const k = x.segment, e = en ? (WS.DICE || {})[k] || (WS.DICE || {})[k.replace(/s$/, '')] : NOT.has(k) ? 0 : D[k]; if (e && !used.has(e)) { used.add(e); return WS.img(e, 'sd'); } }
     return '';
   }
   const setsOf = w => SETS.slice(0, w.n || 4);
   const len = s => String(s).replace(/<[^>]+>|\$|[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e{}^\\]/g, '').length;
   function total(D) { return D.pages.flat().reduce((s, p) => s + p.items.length * p.pt, 0); }
   function head(w, set, D, no, of) {
-    if (no > 1) return '<div class="hd2"><span>' + w.t + (total(D) ? ' <b>ชุด ' + set + '</b>' : '') + banner(w, no - 1, 1) + '</span><span>ชื่อ <u style="width:62mm"></u> เลขที่ <u style="width:12mm"></u></span></div>';
-    return '<div class="hd"><img src="../icons/logo.png" alt=""><div class="ti"><small>ใบงาน ' + (/^กิจกรรม/.test(w.s) ? '' : 'วิชา') + w.s + ' · ' + w.g + '</small><b>' + w.t + '</b></div>' + banner(w, 0, 1) +
+    if (no > 1) return '<div class="hd2"><span>' + w.t + (total(D) ? ' <b>ชุด ' + set + '</b>' : '') + '</span><span>ชื่อ <u style="width:62mm"></u> เลขที่ <u style="width:12mm"></u></span></div>';
+    return '<div class="hd"><img src="../icons/logo.png" alt=""><div class="ti"><small>ใบงาน ' + (/^กิจกรรม/.test(w.s) ? '' : 'วิชา') + w.s + ' · ' + w.g + '</small><b>' + w.t + '</b></div>' + deckpics(w) +
       (total(D) ? '<div class="sc"><span>ชุด ' + set + '</span><div>ได้ <u></u> / ' + total(D) + '</div></div>' : '') + '</div>' +
       '<div class="nm"><span class="gr">ชื่อ <u></u></span><span>ชั้น <u style="width:18mm"></u></span><span>เลขที่ <u style="width:13mm"></u></span><span>วันที่ <u style="width:36mm"></u></span></div>';
   }
-  let SC;   // ฉากภาพประกอบ: เรื่อง/ภาพอยู่ใน data/pics.js · ความสูง (มม.) ต่อหน้าอยู่ใน WS.SH สร้างจาก qa/free.js
-  const hOf = (w, i) => ((WS.SH || {})[w.id] || [])[i];
-  function banner(w, i, mini) {
-    const h = hOf(w, i); if (!WS.scene || h == null || !h !== !!mini) return '';
-    if (!SC) { SC = {}; (WS.SCN || '').trim().split('\n').forEach(l => { const k = l.indexOf(' '); SC[l.slice(0, k)] = l.slice(k + 1).split(' | '); }); }
-    const m = ((SC[w.id] || [])[i] || '').match(/^([a-z]+)(?:\[([^\]]*)\])? (.+)$/); if (!m) return '';
-    if (mini) return '<span class="hp">' + WS.split(m[3]).slice(0, 4).map(e => WS.img(e, 'he')).join('') + '</span>';   // หน้าที่เต็มแล้ว ใส่ภาพในหัวกระดาษแทนฉาก
-    return WS.scene(m[1], WS.split(m[3]), h, 182, m[2] === '$' ? (/คณิต/.test(w.s) ? 'x² + 2x' : 'ก ข ค') : m[2]);
+  let HP;   // ภาพเล็กในหัวกระดาษหน้าแรก (data/pics.js) เท่าที่ชื่อเรื่องเหลือที่ให้ ไม่กินที่โจทย์
+  function deckpics(w) {
+    if (!HP) { HP = {}; (WS.HP || '').trim().split('\n').forEach(l => { const k = l.indexOf(' '); HP[l.slice(0, k)] = WS.split(l.slice(k + 1)); }); }
+    const n = Math.min(3, Math.floor((126 - len(w.t) * 3.7) / 10));
+    return HP[w.id] && n > 0 ? '<span class="hp">' + HP[w.id].slice(0, n).map(e => WS.img(e, 'he')).join('') + '</span>' : '';
   }
   function pages(w, set) {   // ใบงานสำหรับนักเรียน
     const D = build(w, set); let part = 0, used;
-    return D.pages.map((ps, i) => (used = new Set()) && '<div class="a4' + (w.big ? ' big' : '') + '">' + head(w, set, D, i + 1, D.pages.length) + banner(w, i) +
+    return D.pages.map((ps, i) => (used = new Set()) && '<div class="a4' + (w.big ? ' big' : '') + '">' + head(w, set, D, i + 1, D.pages.length) +
       (i === 0 && D.review ? '<div class="rv"><b>ทบทวน</b>' + D.review.map(x => '<div>' + tx(x) + '</div>').join('') + '</div>' : '') +
       ps.map(p => {
         p = deco(w, p); const c = p.cols || 2, n = Math.ceil(p.items.length / c); part++;
