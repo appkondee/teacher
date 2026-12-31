@@ -36,17 +36,21 @@ WS.TOPICS = Object.fromEntries(`
 📋 แผนภูมิและการนำเสนอข้อมูล: ma-p1-8 ma-p2-9 ma-p3-7 ma-p4-10 ma-p5-6 ma-p6-9
 = วิทยาศาสตร์และเทคโนโลยี
 🐘 สัตว์และสิ่งมีชีวิต: sci-p1-1 sci-p2-2 sci-p3-1 sci-p4-1
-🌱 พืช: sci-p1-2 sci-p2-1 sci-p4-2 sci-m1-4
-🧍 ร่างกายมนุษย์: sci-p1-3 sci-p6-1 sci-m2-1
-🧬 เซลล์และพันธุกรรม: sci-p5-2 sci-cell sci-m3-1
-🏞️ ระบบนิเวศ: sci-p5-1 sci-m3-4
-🧱 วัสดุและสมบัติของสาร: sci-p1-4 sci-p2-3 sci-p3-4 sci-p4-3 sci-m1-3
-🧪 การแยกสาร สารละลาย และปฏิกิริยา: sci-p5-3 sci-p6-2 sci-m2-2 sci-m2-3 sci-m3-2
-🚀 แรงและการเคลื่อนที่: sci-p3-2 sci-p4-4 sci-p5-4 sci-m2-4
-🌈 แสง เสียง คลื่น และความร้อน: sci-p2-4 sci-m1-5 sci-m3-3
-💡 ไฟฟ้า: sci-p3-3 sci-p6-3 sci-ohm
-🌍 โลก ดิน หิน น้ำ และอากาศ: sci-p2-5 sci-p6-4 sci-p6-5 sci-m1-6 sci-m2-5
-🪐 ดาราศาสตร์และท้องฟ้า: sci-p1-5 sci-p3-5 sci-solar sci-p5-5
+🌱 พืช: sci-p1-2 sci-p2-1 sci-p4-2 sci-m1-4 sci-m1-10
+🧍 ร่างกายมนุษย์: sci-p1-3 sci-p6-1 sci-m2-1 sci-m2-10
+🧬 เซลล์และพันธุกรรม: sci-p5-2 sci-cell sci-m3-1 sci-m1-9
+🏞️ ระบบนิเวศ: sci-p5-1 sci-m3-4 sci-m3-8
+🧱 วัสดุและสมบัติของสาร: sci-p1-4 sci-p2-3 sci-p3-4 sci-p4-3 sci-m1-3 sci-m1-8
+🧪 การแยกสาร สารละลาย และปฏิกิริยา: sci-p5-3 sci-p6-2 sci-m2-2 sci-m2-3 sci-m3-2 sci-m3-7
+🚀 แรงและการเคลื่อนที่: sci-p3-2 sci-p4-4 sci-p5-4 sci-m2-4 sci-m2-6 sci-m2-7 sci-m2-8
+🌈 แสง เสียง คลื่น และความร้อน: sci-p2-4 sci-m1-5 sci-m3-3 sci-p5-6 sci-m3-9
+💡 ไฟฟ้า: sci-p3-3 sci-p6-3 sci-ohm sci-m3-6
+🌍 โลก ดิน หิน น้ำ และอากาศ: sci-p2-5 sci-p6-4 sci-p6-5 sci-m1-6 sci-m2-5 sci-p1-6 sci-p3-6 sci-p6-7 sci-m1-11 sci-m2-9
+🪐 ดาราศาสตร์และท้องฟ้า: sci-p1-5 sci-p3-5 sci-solar sci-p5-5 sci-p4-5 sci-p5-7 sci-p6-6 sci-m3-5
+🔬 ทักษะกระบวนการวิทยาศาสตร์: sci-p1-7 sci-p2-6 sci-p3-7 sci-p4-6 sci-p5-8 sci-p6-8 sci-m1-7
+🤖 วิทยาการคำนวณ: การแก้ปัญหาและโปรแกรม: sci-p1-8 sci-p2-7 sci-p3-8 sci-p4-7 sci-p5-9 sci-p6-9 sci-m1-14 sci-m2-13 sci-m3-12
+💻 วิทยาการคำนวณ: ข้อมูลและความปลอดภัย: sci-p1-9 sci-p2-8 sci-p3-9 sci-p4-8 sci-p5-10 sci-p6-10 sci-m1-15 sci-m2-14 sci-m3-13
+⚙️ การออกแบบและเทคโนโลยี: sci-m1-12 sci-m1-13 sci-m2-11 sci-m2-12 sci-m3-10 sci-m3-11
 = สังคมศึกษา ศาสนาและวัฒนธรรม
 🙏 ศาสนาและหลักธรรม: soc-p1-4 soc-p2-3 soc-p4-3 soc-p5-4 soc-buddha soc-m2-4
 🏠 ครอบครัว โรงเรียน และชุมชน: soc-p1-1 soc-p1-2 soc-p2-1 soc-p2-2
