@@ -31,11 +31,14 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
 .ch{display:flex;flex-wrap:wrap;gap:6px}
 .ch button{border:1px solid var(--line);background:var(--card);border-radius:12px;min-height:46px;min-width:46px;padding:0 14px;font-weight:600;font-size:16px}
 .ch button.on{background:var(--btn);border-color:var(--btn);color:#fff}
-.sbj{flex-basis:100%;gap:8px}.sbj button{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:5px 16px 5px 8px;border-radius:16px;text-align:left}.sbj .em{flex:none;font:normal 30px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}@media(max-width:600px){.sbj{flex-wrap:nowrap;overflow-x:auto;flex-basis:calc(100% + 20px);margin:0 -10px;padding:0 10px 4px}.sbj button{white-space:nowrap;flex:none}}
+.sbj{flex-basis:100%;gap:8px}.sbj[hidden]{display:none}.sbj button{display:inline-flex;align-items:center;gap:8px;min-height:54px;padding:5px 16px 5px 8px;border-radius:16px;text-align:left}.sbj .em{flex:none;font:normal 30px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}@media(max-width:600px){.sbj{flex-wrap:nowrap;overflow-x:auto;flex-basis:calc(100% + 20px);margin:0 -10px;padding:0 10px 4px}.sbj button{white-space:nowrap;flex:none}}
 .grd{flex-basis:100%}.grd button{min-height:44px}@media(max-width:600px){.grd{display:grid;grid-template-columns:repeat(5,1fr)}.grd button{padding:0 4px}}
 .sj{font-size:19px;font-weight:600;margin:22px 0 10px}.sj small{font:400 15px Sarabun,sans-serif;color:var(--mute)}.sj .of{display:block}
 .dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px;align-items:start}
-.sb{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px}.sb h2{font-size:18px;font-weight:600;margin-bottom:8px}.sb h2 a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px;min-height:44px}.sb h2 .em{flex:none;font:normal 28px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.sb{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px}.dd>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;border-radius:17px}.dd>summary::-webkit-details-marker{display:none}.dd>summary small{margin-left:auto;font:400 14px Sarabun,sans-serif;color:var(--mute);white-space:nowrap}.dd>summary::after{content:"";flex:none;width:9px;height:9px;margin:-5px 6px 0 4px;border:solid var(--mute);border-width:0 2.5px 2.5px 0;transform:rotate(45deg)}.dd[open]>summary::after{transform:rotate(225deg);margin-top:5px}.dd>summary:hover{background:var(--bg)}
+.sb>summary{min-height:66px;padding:8px 12px}.sb>summary h2{font-size:18px;font-weight:600;line-height:1.35}.sb>summary .em{flex:none;font:normal 30px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.sb .tps{padding:0 12px 10px}
+@media(min-width:760px){.sb[open]{z-index:5;border-radius:18px 18px 0 0}.sb .tps{position:absolute;left:-1px;right:-1px;top:100%;background:var(--card);border:1px solid var(--line);border-top:0;border-radius:0 0 18px 18px;box-shadow:0 14px 30px rgba(0,0,0,.28)}}
+.pk{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:4px}.pk>summary{min-height:52px;padding:6px 12px;font-weight:600;font-size:17px}.pk>summary .em{flex:none;font:normal 24px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.pk .tps{padding:4px 12px 12px}
 .tps{display:flex;flex-wrap:wrap;gap:8px}.sb .tps{display:grid;gap:0}
 .tp{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:4px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:inherit;text-decoration:none;font-size:16px;line-height:1.35}.tp b{margin-left:auto;font-weight:600;font-size:14px;color:var(--mute)}
 .sb .tp{border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 4px;background:none}.tp .em,.sj .em{flex:none;font:normal 20px/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}.sb .tp .em{font-size:22px;width:28px}.tp:hover span{text-decoration:underline}.tp.on{background:var(--btn);border-color:var(--btn);color:#fff}.tp.on b{color:inherit}
@@ -193,7 +196,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
   const LS = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } } };
   const API = 'https://script.google.com/macros/s/AKfycbxnQt1efSz0wJBoPSJr-MRXRiv3GoBl22S8Ys1kUM_M2mhf0kVt7D_SbOCO6y27LDgC/exec';
   const teacher = !!LS.get('home_auth');   // เข้าระบบ PIN แล้วจึงเห็นปุ่มเฉลย (กันนักเรียนเปิดเจอ ไม่ใช่ความลับจริงจัง)
-  let io, links = pick(LS.get('home_media')), sub = '', tp = '', gr = LS.get('ws_grade') || '', q = '', cur = '', on = ['ก'], key = teacher;
+  let op = '', io, links = pick(LS.get('home_media')), sub = '', tp = '', gr = LS.get('ws_grade') || '', q = '', cur = '', on = ['ก'], key = teacher;
   // ใบงานที่ครูเพิ่มเป็นลิงก์ในคลังสื่อ (ประเภท "ใบงาน") นำมาแสดงรวมที่นี่ด้วย
   function pick(m) { return ((m && m.items) || []).filter(x => x.k === 'ใบงาน' && /^https:\/\//.test(x.u)); }
   const SJ = ['ภาษาไทย', 'คณิตศาสตร์', 'วิทยาศาสตร์และเทคโนโลยี', 'สังคมศึกษา ศาสนาและวัฒนธรรม', 'สุขศึกษาและพลศึกษา', 'ศิลปะ', 'การงานอาชีพ', 'ภาษาต่างประเทศ', 'กิจกรรมพัฒนาผู้เรียน'];
@@ -220,7 +223,7 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
     $('bkt').textContent = sub ? (tp ? 'ทุกเรื่อง' : 'ใบงานทุกวิชา') : 'หน้าแรก'; $('bk').href = sub ? url(tp ? sub : '') : '../'; $('hh').textContent = tp || sub || 'ใบงาน';
     const subs = [...new Set(all().map(x => x.s))].sort(bySubj);
     $('app').innerHTML = '<div class="bar"><input id="q" type="search" placeholder="ค้นหาเรื่อง วิชา หรือชั้น" aria-label="ค้นหาใบงาน">' +
-      '<div class="ch sbj">' + ['', ...subs].map(k => '<button type="button" data-s="' + esc(k) + '"' + (k === sub ? ' class="on"' : '') + ' aria-pressed="' + (k === sub) + '">' + logo(k) + '<span>' + (k ? esc(k) : 'ทุกวิชา') + '</span></button>').join('') + '</div><div class="ch grd">' + ['', ...GR].map(g => '<button type="button" data-g="' + g + '"' + (g === gr ? ' class="on"' : '') + ' aria-pressed="' + (g === gr) + '">' + (g || 'ทุกชั้น') + '</button>').join('') + '</div></div><div id="ls"></div>' +
+      '<div class="ch sbj"' + (sub ? '' : ' hidden') + '>' + ['', ...subs].map(k => '<button type="button" data-s="' + esc(k) + '"' + (k === sub ? ' class="on"' : '') + ' aria-pressed="' + (k === sub) + '">' + logo(k) + '<span>' + (k ? esc(k) : 'ทุกวิชา') + '</span></button>').join('') + '</div><div class="ch grd">' + ['', ...GR].map(g => '<button type="button" data-g="' + g + '"' + (g === gr ? ' class="on"' : '') + ' aria-pressed="' + (g === gr) + '">' + (g || 'ทุกชั้น') + '</button>').join('') + '</div></div><div id="ls"></div>' +
       '<p class="mu">มีใบงานของตัวเองอยู่แล้ว เพิ่มลิงก์ได้ที่ <a href="../#media">สื่อการสอน</a> แล้วเลือกประเภท “ใบงาน” จะมาแสดงที่หน้านี้ด้วย</p>';
     $('q').value = q; $('q').oninput = e => { q = e.target.value; cards(); };
     document.querySelectorAll('[data-s]').forEach(b => b.onclick = () => { q = ''; const h = url(b.dataset.s); if ((location.hash || '#') === h) { tp = ''; list(); } else location.hash = h; });
@@ -232,19 +235,24 @@ main{max-width:1180px;margin:0 auto;padding:14px max(3vw,10px) 40px}
       (x.w ? '<div class="th" aria-hidden="true"><div class="pv" data-w="' + x.id + '"></div></div>' : '<div class="th em" aria-hidden="true">📝</div>') +
       '<div class="t">' + (x.g ? '<span class="gb">' + esc(x.g) + '</span>' : '') + '<h2>' + esc(x.t) + '</h2>' + (x.d ? '<p>' + esc(x.d) + '</p>' : '') + '</div></a>';
   // ยังไม่เลือกวิชา = สารบัญเรื่อง · เลือกวิชา = แบ่งหัวข้อเรื่อง · เลือกเรื่อง = เฉพาะเรื่องนั้น เรียงตามชั้น · ค้นหา = แบ่งตามวิชาและเรื่อง
+  const shut = () => { op = ''; document.querySelectorAll('.sb[open]').forEach(d => { d.open = false; }); };
+  document.addEventListener('click', e => { if (innerWidth >= 760 && !e.target.closest('.sb,.grd')) shut(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { const d = document.querySelector('.sb[open]'); if (d) { shut(); d.firstElementChild.focus(); } } });
   function cards() {
     const k = q.trim().toLowerCase(), A = all().filter(x => (!sub || x.s === sub) && (!tp || k || tOf(x) === tp) && (!gr || inG(x.g, gr)) && (!k || [x.t, x.s, x.g, x.d, tOf(x)].join(' ').toLowerCase().includes(k))).sort(byG);
     const S = [...new Set(A.map(x => x.s))].sort(bySubj), of = (s, t) => A.filter(x => x.s === s && tOf(x) === t);
     const link = (s, t, on) => '<a class="tp' + (on ? ' on' : '') + '"' + (on ? ' aria-current="true"' : '') + ' href="' + url(s, t) + '">' + ti(s, t) + '<span>' + esc(t || 'ทุกเรื่อง') + '</span>' + (t ? '<b>' + of(s, t).length + '</b>' : '') + '</a>';
     let h = '';
     if (!A.length) h = '<p class="mu">ไม่พบใบงาน' + (gr ? 'ชั้น ' + gr + ' ลองเลือก “ทุกชั้น”' : 'ที่ค้นหา') + '</p>';
-    else if (!sub && !k) h = '<p class="mu" style="margin:0 0 12px">เลือกเรื่องที่ต้องการ' + (gr ? ' (เฉพาะ ' + gr + ')' : '') + ' ตัวเลขคือจำนวนใบงาน</p><div class="dir">' + S.map(s => '<section class="sb"><h2><a href="' + url(s) + '">' + logo(s) + '<span>' + esc(s) + '</span></a></h2><div class="tps">' + topics(s, A.filter(x => x.s === s)).map(t => link(s, t)).join('') + '</div></section>').join('') + '</div>';
+    else if (!sub && !k) h = '<p class="mu" style="margin:0 0 12px">กดที่วิชาเพื่อเลือกเรื่อง' + (gr ? ' (เฉพาะ ' + gr + ')' : '') + '</p><div class="dir">' + S.map(s => { const T = topics(s, A.filter(x => x.s === s)); return '<details class="sb dd" data-o="' + esc(s) + '"' + (s === op ? ' open' : '') + '><summary>' + logo(s) + '<h2>' + esc(s) + '</h2><small>' + T.length + ' เรื่อง</small></summary><div class="tps">' + link(s, '') + T.map(t => link(s, t)).join('') + '</div></details>'; }).join('') + '</div>';
     else {
       const all1 = sub && !k ? all().filter(x => x.s === sub && (!gr || inG(x.g, gr))) : 0;
-      if (all1) h = '<nav class="tps" aria-label="เรื่อง">' + link(sub, '', !tp) + topics(sub, all1).map(t => '<a class="tp' + (t === tp ? ' on' : '') + '"' + (t === tp ? ' aria-current="true"' : '') + ' href="' + url(sub, t) + '">' + ti(sub, t) + '<span>' + esc(t) + '</span><b>' + all1.filter(x => tOf(x) === t).length + '</b></a>').join('') + '</nav>';
+      if (all1) h = '<details class="pk dd"><summary>' + ti(sub, tp) + '<span>' + esc(tp || 'ทุกเรื่อง') + '</span><small>เปลี่ยนเรื่อง</small></summary><nav class="tps" aria-label="เรื่อง">' + link(sub, '', !tp) + topics(sub, all1).map(t => '<a class="tp' + (t === tp ? ' on' : '') + '"' + (t === tp ? ' aria-current="true"' : '') + ' href="' + url(sub, t) + '">' + ti(sub, t) + '<span>' + esc(t) + '</span><b>' + all1.filter(x => tOf(x) === t).length + '</b></a>').join('') + '</nav></details>';
       h += S.map(s => topics(s, A.filter(x => x.s === s)).map(t => { const B = of(s, t); return '<h2 class="sj">' + (sub ? '' : '<small class="of">' + esc(s) + '</small>') + ti(s, t) + ' ' + esc(t) + ' <small>' + B.length + ' ใบ</small></h2><div class="gd">' + B.map(card).join('') + '</div>'; }).join('')).join('');
     }
     $('ls').innerHTML = h;
+    // กางทีละวิชา · ชดเชยการเลื่อนเมื่อวิชาที่อยู่เหนือขึ้นไปพับเก็บ ปุ่มที่กดจะไม่กระโดด
+    document.querySelectorAll('.sb>summary').forEach(m => m.onclick = e => { e.preventDefault(); const d = m.parentNode, o = d.open, y0 = m.getBoundingClientRect().top; shut(); d.open = !o; op = o ? '' : d.dataset.o; scrollBy(0, m.getBoundingClientRect().top - y0); });
     if (io) io.disconnect();
     const put = e => { e.innerHTML = first(WS.LIST.find(w => w.id === e.dataset.w)); e.removeAttribute('data-w'); const a = e.firstElementChild; a.style.transform = 'scale(' + e.clientWidth / a.offsetWidth + ')'; };
     io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { io.unobserve(e.target); put(e.target); } }), { rootMargin: '600px' });
