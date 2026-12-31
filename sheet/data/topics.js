@@ -55,16 +55,21 @@ WS.TOPICS = Object.fromEntries(`
 💻 วิทยาการคำนวณ: ข้อมูลและความปลอดภัย: sci-p1-9 sci-p2-8 sci-p3-9 sci-p4-8 sci-p5-10 sci-p6-10 sci-m1-15 sci-m2-14 sci-m3-13
 ⚙️ การออกแบบและเทคโนโลยี: sci-m1-12 sci-m1-13 sci-m2-11 sci-m2-12 sci-m3-10 sci-m3-11
 = สังคมศึกษา ศาสนาและวัฒนธรรม
-🙏 ศาสนาและหลักธรรม: soc-p1-4 soc-p2-3 soc-p4-3 soc-p5-4 soc-buddha soc-m2-4
+🙏 ศาสนาและหลักธรรม: soc-p1-4 soc-p2-3 soc-p4-3 soc-p5-4 soc-buddha soc-m2-4 soc-p4-6 soc-p6-5 soc-p6-6 soc-m1-7 soc-m3-7
 🏠 ครอบครัว โรงเรียน และชุมชน: soc-p1-1 soc-p1-2 soc-p2-1 soc-p2-2
-🗳️ หน้าที่พลเมืองและประชาธิปไตย: soc-p1-3 soc-p3-4 soc-p4-1 soc-p5-2
-⚖️ กฎหมายและสิทธิ: soc-p6-2 soc-m1-4 soc-m3-5
-💰 เงินและเศรษฐศาสตร์: soc-p1-5 soc-p2-4 soc-p3-3 soc-p4-5 soc-p5-3 soc-p6-3 soc-m1-5 soc-m2-5 soc-m3-4
-📅 เวลาและศักราช: soc-p3-1 soc-era
-🏯 ประวัติศาสตร์ไทย: soc-p3-2 soc-p4-2 soc-p5-1 soc-p6-1 soc-m2-1 soc-m3-1
+🗳️ หน้าที่พลเมืองและประชาธิปไตย: soc-p1-3 soc-p3-4 soc-p4-1 soc-p5-2 soc-p1-8 soc-p2-7 soc-p6-8 soc-m2-8 soc-m3-9
+⚖️ กฎหมายและสิทธิ: soc-p6-2 soc-m1-4 soc-m3-5 soc-p5-9 soc-m2-7
+💰 เงินและเศรษฐศาสตร์: soc-p1-5 soc-p2-4 soc-p3-3 soc-p4-5 soc-p5-3 soc-p6-3 soc-m1-5 soc-m2-5 soc-m3-4 soc-p1-11 soc-p2-8 soc-p3-9 soc-p5-12 soc-p6-12 soc-m1-15 soc-m2-12 soc-m3-14
+📅 เวลาและศักราช: soc-p3-1 soc-era soc-p1-9 soc-p2-9
+🏯 ประวัติศาสตร์ไทย: soc-p3-2 soc-p4-2 soc-p5-1 soc-p6-1 soc-m2-1 soc-m3-1 soc-p4-10 soc-m1-11 soc-m1-12 soc-m2-11 soc-m3-12
 🗿 ประวัติศาสตร์สากล: soc-m2-3 soc-m3-2
-🗺️ แผนที่และภูมิศาสตร์ไทย: soc-p2-5 soc-p3-5 soc-p4-4 soc-region soc-p6-4
-🌏 ทวีปและประเทศต่าง ๆ: soc-m1-3 soc-m2-2 soc-m3-3
+🗺️ แผนที่และภูมิศาสตร์ไทย: soc-p2-5 soc-p3-5 soc-p4-4 soc-region soc-p6-4 soc-p2-11 soc-p5-11 soc-m1-14
+🌏 ทวีปและประเทศต่าง ๆ: soc-m1-3 soc-m2-2 soc-m3-3 soc-p6-11 soc-m1-13
+🪷 พุทธประวัติ พุทธสาวก และชาดก: soc-p1-6 soc-p2-6 soc-p3-6 soc-p5-6 soc-m1-6 soc-m2-6 soc-m3-6
+🕯️ ศาสนพิธีและหน้าที่ชาวพุทธ: soc-p1-7 soc-p3-7 soc-p4-7 soc-p5-7 soc-p6-7 soc-m1-8 soc-m3-8
+🎎 วัฒนธรรม ประเพณี และภูมิปัญญา: soc-p2-10 soc-p3-8 soc-p4-8 soc-p5-8 soc-p6-9 soc-m1-9 soc-m2-9 soc-m3-10
+🔎 หลักฐานและวิธีการทางประวัติศาสตร์: soc-p3-10 soc-p4-9 soc-p5-10 soc-p6-10 soc-m1-10 soc-m2-10 soc-m3-11
+♻️ สิ่งแวดล้อมและทรัพยากร: soc-p1-10 soc-p3-11 soc-p4-11 soc-m2-13 soc-m3-13
 = สุขศึกษาและพลศึกษา
 🦴 ร่างกายและอวัยวะ: pe-p1-1 pe-p2-1 pe-p4-1 pe-p5-1 pe-p6-2 pe-m1-3
 🧒 การเจริญเติบโตและวัยรุ่น: pe-p2-2 pe-p3-1 pe-p5-2 pe-m2-1 pe-m3-1
